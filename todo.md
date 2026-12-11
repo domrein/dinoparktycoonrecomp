@@ -37,7 +37,7 @@ gameplay tweak.
 
 ## To do
 
-- [ ] Remove the stack probe. `sp_watch` logs every push from `cpu.h`, and
+- [x] Remove the stack probe. `sp_watch` logs every push from `cpu.h`, and
   `fn_031FF` in `recomp_002.c` calls it before printing "Stack overflow!".
   It found the Fences bug. It is not part of the game. Drop the function in
   `runtime16.c`, the hook in `push16`, the call in `fn_031FF`, and the
