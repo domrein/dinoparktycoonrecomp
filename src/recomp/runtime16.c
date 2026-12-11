@@ -907,20 +907,38 @@ static uint16_t pit_counter(void)
     return (uint16_t)(0xFFFFu - (uint16_t)(t & 0xFFFFu));   /* counts down */
 }
 
+/* Bit 3 of port 0x3DA, at the mode 13h rate. Page flips and palette fades
+ * wait for an edge of it: while the bit is set, then while it is clear.
+ * Toggling it on every read finished those waits in two polls, so the title
+ * logo and the intro cards ran through before a frame of them could be shown. */
+static int vga_vretrace(void)
+{
+#ifdef _WIN32
+    return (host_ms() % 14) >= 12;
+#else
+    /* 70 Hz is 14286 µs. The blank is the last ~1.8 ms of that frame. */
+    return (mono_ns() / 1000ULL) % 14286ULL >= 12500ULL;
+#endif
+}
+
+static void timer_tick(CPU *cpu);
+
 uint8_t port_in8(CPU *cpu, uint16_t port) {
     switch (port) {
-        case 0x3DA: {                    /* CRT status: toggle retrace */
-            /* The game polls this to pace itself, which makes it the natural
-             * place to put a frame on screen. Throttled: the poll spins far
-             * faster than anything needs redrawing. */
-            static uint8_t t; static unsigned long last_ms;
+        case 0x3DA: {                    /* CRT status */
+            /* Bit 0 is display enable. The beam-synced copy waits on it
+             * once per word, so it flips every read; a real horizontal
+             * period there turns a full-screen blit into a multi-second
+             * stall.
+             *
+             * The guest sits in this poll while it waits for the beam, so
+             * the timer interrupt has to be able to land here. */
+            static uint8_t beam;
             g_port_reads[0]++;
-            /* Pace on a clock, not a poll count. One flush per 1024 polls came
-             * out at about a frame a second, which is unplayable; how often the
-             * game asks says nothing about how often the screen should change. */
             vga_flush_paced(cpu);
-            (void)last_ms;
-            t ^= 0x09; return t;
+            timer_tick(cpu);
+            beam ^= 0x01;
+            return (uint8_t)(beam | (vga_vretrace() ? 0x08 : 0));
         }
         case 0x40:                       /* PIT counter 0, low byte then high */
             g_pit_hi = !g_pit_hi;
