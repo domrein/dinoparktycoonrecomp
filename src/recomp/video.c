@@ -2,6 +2,9 @@
 #include "video.h"
 #include <stdio.h>
 #include <string.h>
+#ifndef _WIN32
+#include <unistd.h>
+#endif
 
 /* VGA DAC channels are 6-bit; replicate the high bits so 63 reaches 255. */
 static unsigned char chan8(unsigned char v6) { return (unsigned char)((v6 << 2) | (v6 >> 4)); }
@@ -191,7 +194,7 @@ enum { kScaleX = 5, kScaleY = 6 };
 static SDL_Window   *g_win;
 static SDL_Renderer *g_ren;
 static SDL_Texture  *g_tex;
-static int g_w, g_h, g_closed;
+static int g_w, g_h;
 static int g_mx, g_my, g_mbtn;
 static uint8_t g_keyq[64];
 static int g_keyq_head, g_keyq_tail;
@@ -286,7 +289,6 @@ void vga_window_mouse(int *x, int *y, int *buttons)
 int vga_window_open(const char *title, int w, int h)
 {
     if (g_win) return 1;
-    if (g_closed) return 0;
     SDL_SetMainReady();
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
@@ -310,20 +312,20 @@ int vga_window_open(const char *title, int w, int h)
     return 1;
 }
 
-static void close_window(void)
-{
-    if (g_tex) { SDL_DestroyTexture(g_tex); g_tex = NULL; }
-    if (g_ren) { SDL_DestroyRenderer(g_ren); g_ren = NULL; }
-    if (g_win) { SDL_DestroyWindow(g_win); g_win = NULL; }
-    g_closed = 1;
-}
-
 int vga_window_pump(void)
 {
     if (!g_win) return 0;
     SDL_Event ev;
+    int quit = 0;
     while (SDL_PollEvent(&ev)) {
-        if (ev.type == SDL_QUIT) { close_window(); return 0; }
+        /* The red button and Cmd+Q both ask the process to leave. Tearing the
+         * window down from inside this poll runs while Cocoa is still in
+         * windowShouldClose, and that call never returns. */
+        if (ev.type == SDL_QUIT
+            || (ev.type == SDL_WINDOWEVENT && ev.window.event == SDL_WINDOWEVENT_CLOSE)) {
+            quit = 1;
+            continue;
+        }
         if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
             uint8_t sc = pc_set1(ev.key.keysym.scancode);
             if (sc) push_key(sc);
@@ -338,6 +340,7 @@ int vga_window_pump(void)
             note_mouse(ev.button.x, ev.button.y, btn);
         }
     }
+    if (quit) _exit(0);
     return g_win != NULL;
 }
 
