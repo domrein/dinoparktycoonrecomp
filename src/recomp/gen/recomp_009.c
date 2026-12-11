@@ -8205,6 +8205,97 @@ L_fn_17874_0000E8:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
+
+/* Screen enter 13C5:3D01. The lifter left it after a retf, so the far call missed. */
+void fn_17951(CPU *cpu)
+{
+    cpu->cs = SEG_13C5;
+    RECOMP_ENTER("fn_17951");
+    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
+    if (cc_a(cpu)) goto L_fn_17874_0000E8;   /* ja 0x00E8 */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_031FF(cpu);                           /* call 0000:31FF */
+L_fn_17874_0000E8:;
+    cpu->ax = (uint16_t)(0x14);              /* mov ax, 0x14 */
+    push16(cpu, cpu->ax);                    /* push ax */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->ds);                    /* push ds */
+    cpu->ax = (uint16_t)(0xA5DA);            /* mov ax, 0xA5DA */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_05000(cpu);                           /* call 0000:5000 */
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
+    push16(cpu, SEG_13C5);                   /* push cs */
+    push16(cpu, 0xFFFF);                     /* near call return addr */
+    fn_17874(cpu);                           /* call 0x0000 */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    { uint16_t _r = cpu->dx ^ cpu->dx; flags_logic16(cpu, _r); cpu->dx = (uint16_t)(_r); } /* xor dx, dx */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    cpu->ax = (uint16_t)(0x20);              /* mov ax, 0x20 */
+    push16(cpu, cpu->ax);                    /* push ax */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    cpu->dx = (uint16_t)(0x960);             /* mov dx, 0x960 */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_2EF2B(cpu);                           /* call 2EE1:011B */
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
+    mem_write16(cpu, cpu->ds, 0xA496, (uint16_t)(cpu->dx)); /* mov word ds:[0xA496], dx */
+    mem_write16(cpu, cpu->ds, 0xA494, (uint16_t)(cpu->ax)); /* mov word ds:[0xA494], ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_2F498(cpu);                           /* call 2EE1:0688 */
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
+    mem_write16(cpu, cpu->ds, 0xA492, (uint16_t)(cpu->dx)); /* mov word ds:[0xA492], dx */
+    mem_write16(cpu, cpu->ds, 0xA490, (uint16_t)(cpu->ax)); /* mov word ds:[0xA490], ax */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    { uint16_t _r = cpu->dx ^ cpu->dx; flags_logic16(cpu, _r); cpu->dx = (uint16_t)(_r); } /* xor dx, dx */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    cpu->ax = (uint16_t)(0x20);              /* mov ax, 0x20 */
+    push16(cpu, cpu->ax);                    /* push ax */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    cpu->dx = (uint16_t)(0x600);             /* mov dx, 0x600 */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_2EF2B(cpu);                           /* call 2EE1:011B */
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
+    mem_write16(cpu, cpu->ds, 0xA5F4, (uint16_t)(cpu->dx)); /* mov word ds:[0xA5F4], dx */
+    mem_write16(cpu, cpu->ds, 0xA5F2, (uint16_t)(cpu->ax)); /* mov word ds:[0xA5F2], ax */
+    push16(cpu, cpu->dx);                    /* push dx */
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_2F498(cpu);                           /* call 2EE1:0688 */
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
+    mem_write16(cpu, cpu->ds, 0xA5F0, (uint16_t)(cpu->dx)); /* mov word ds:[0xA5F0], dx */
+    mem_write16(cpu, cpu->ds, 0xA5EE, (uint16_t)(cpu->ax)); /* mov word ds:[0xA5EE], ax */
+    mem_write16(cpu, cpu->ds, 0xBA92, (uint16_t)(0x0)); /* mov word ds:[0xBA92], 0x0 */
+    push16(cpu, SEG_13C5);                   /* push cs */
+    push16(cpu, 0xFFFF);                     /* near call return addr */
+    fn_17777(cpu);                           /* call 0xFF03 */
+    push16(cpu, SEG_13C5);                   /* push cs */
+    push16(cpu, 0xFFFF);                     /* near call return addr */
+    fn_17257(cpu);                           /* call 0xF9E3 */
+    mem_write16(cpu, cpu->ds, 0xBA92, (uint16_t)(0x1)); /* mov word ds:[0xBA92], 0x1 */
+    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+    fn_01B4D(cpu);                           /* call 0000:1B4D */
+    cpu->bx = (uint16_t)(0x14);              /* mov bx, 0x14 */
+    cpu->dx = (cpu->ax & 0x8000) ? 0xFFFF : 0x0000; /* cwd */
+    { int32_t _n = (int32_t)(((uint32_t)cpu->dx << 16) | cpu->ax); int16_t _d = (int16_t)cpu->bx; long long _q = _d ? (long long)_n / _d : 0; if (_d && _q >= -32768 && _q <= 32767) { cpu->ax = (uint16_t)(int16_t)_q; cpu->dx = (uint16_t)(int16_t)((long long)_n % _d); } else { cpu->cs = SEG_13C5; cpu->ip = 0x017F; recomp_div0("idiv16"); } } /* idiv bx */
+    mem_write16(cpu, cpu->ds, 0xBA90, (uint16_t)(cpu->dx)); /* mov word ds:[0xBA90], dx */
+    mem_write16(cpu, cpu->ds, 0x452A, (uint16_t)(0x0)); /* mov word ds:[0x452A], 0x0 */
+    mem_write16(cpu, cpu->ds, 0xA4DE, (uint16_t)(0xFFFF)); /* mov word ds:[0xA4DE], 0xFFFF */
+    mem_write16(cpu, cpu->ds, 0xA4DA, (uint16_t)(0xFF9C)); /* mov word ds:[0xA4DA], 0xFF9C */
+    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x4530)); /* mov ax, word ds:[0x4530] */
+    mem_write16(cpu, cpu->ds, 0x3C58, (uint16_t)(cpu->ax)); /* mov word ds:[0x3C58], ax */
+    mem_write16(cpu, cpu->ds, 0x3DEE, (uint16_t)(cpu->ax)); /* mov word ds:[0x3DEE], ax */
+    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+}
 void fn_17A17(CPU *cpu)
 {
     cpu->cs = SEG_13C5;
