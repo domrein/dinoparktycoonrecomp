@@ -43,7 +43,7 @@ gameplay tweak.
   `runtime16.c`, the hook in `push16`, the call in `fn_031FF`, and the
   `execinfo.h` include.
 
-- [ ] Commit the Fences-tab fix on its own. In `fn_236F5` (`recomp_012.c`),
+- [x] Commit the Fences-tab fix on its own. In `fn_236F5` (`recomp_012.c`),
   `jmp word cs:[bx+0x47E]` targets four bodies still inside that function.
   The lift returned instead, so the `sub sp, 0x124` frame stayed live and
   the store quit. The fix is the switch on `bx` (0, 2, 4, 6). Always on.

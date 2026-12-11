@@ -6690,7 +6690,18 @@ L_fn_236F5_00008D:;
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
 L_fn_236F5_00009A:;
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_202C, mem_read16(cpu, SEG_202C, (uint16_t)(cpu->bx + 0x47E))); return; /* jmp word cs:[bx+0x47E] */
+    /* jmp word cs:[bx+0x47E]. Table lives in segment 234B (right after this
+       function's retf) and every target is a body below, still in fn_236F5.
+       Dispatching it as a tail call returned without mov sp, bp, so the
+       0x124-byte frame stayed live and the store's fences tab overflowed. */
+    switch (cpu->bx) {
+    case 0: goto L_fn_236F5_0000A1;
+    case 2: goto L_fn_236F5_0000CD;
+    case 4: goto L_fn_236F5_0000FD;
+    case 6: goto L_fn_236F5_00012C;
+    default: goto L_fn_236F5_0001ED;
+    }
+L_fn_236F5_0000A1:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6862), 0xFFFF); /* cmp word ds:[0x6862], 0xFFFF */
     if (cc_e(cpu)) goto L_fn_236F5_0000C2;   /* je 0x00C2 */
     cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x6862)); /* mov bx, word ds:[0x6862] */
@@ -6709,6 +6720,7 @@ L_fn_236F5_0000C2:;
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0x0)); /* mov word ss:[bp+-0x4], 0x0 */
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
+L_fn_236F5_0000CD:;
     push16(cpu, SEG_202C);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_235BF(cpu);                           /* call 0xFECA */
@@ -6730,6 +6742,7 @@ L_fn_236F5_0000F2:;
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0x0)); /* mov word ss:[bp+-0x4], 0x0 */
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
+L_fn_236F5_0000FD:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6864), 0xFFFF); /* cmp word ds:[0x6864], 0xFFFF */
     if (cc_e(cpu)) goto L_fn_236F5_000120;   /* je 0x0120 */
     cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x6864)); /* mov bx, word ds:[0x6864] */
@@ -6750,6 +6763,7 @@ L_fn_236F5_000125:;
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_2366D(cpu);                           /* call 0xFF78 */
     goto L_fn_236F5_0001ED;                  /* jmp 0x01ED */
+L_fn_236F5_00012C:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0xBFB7)); /* mov ax, word ds:[0xBFB7] */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x8F)); /* add ax, 0x8F */
     push16(cpu, cpu->ax);                    /* push ax */
