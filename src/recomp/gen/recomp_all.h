@@ -655,6 +655,7 @@ void fn_18B26(CPU *cpu);
 void fn_18C63(CPU *cpu);
 void fn_18C96(CPU *cpu);
 void fn_18D26(CPU *cpu);
+void fn_18E2B(CPU *cpu);
 void fn_18E69(CPU *cpu);
 void fn_19158(CPU *cpu);
 void fn_19224(CPU *cpu);
