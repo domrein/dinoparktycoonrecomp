@@ -178,7 +178,7 @@ void fn_005E0(CPU *cpu)
     cpu->sp = (uint16_t)(cpu->sp + 4);         /* retf */
 }
 
-/* 32-bit divide entries live in longmath.c (fn_0172F, fn_01736). */
+/* 32-bit divide entries live in longmath.c (fn_0172F, fn_01736, fn_0173E). */
 
 /*
  * int86x(int intno, union REGS *in, union REGS *out, struct SREGS *seg)

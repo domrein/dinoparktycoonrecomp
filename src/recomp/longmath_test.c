@@ -60,6 +60,38 @@ static uint32_t five_percent(uint32_t value)
     return value;
 }
 
+/* 8086 IDIV identity: dividend = quotient * divisor + remainder. */
+static void expect_identity(int32_t dividend, int32_t divisor)
+{
+    int sp;
+    int32_t q = (int32_t)call_div(fn_0172F, (uint32_t)dividend, (uint32_t)divisor, &sp);
+    int32_t r = (int32_t)call_div(fn_0173E, (uint32_t)dividend, (uint32_t)divisor, &sp);
+    int64_t back = (int64_t)q * divisor + r;
+    if (back == dividend && sp == 12) return;
+    fprintf(stderr, "FAIL identity %d / %d: q %d r %d back %lld sp %d\n",
+            dividend, divisor, q, r, (long long)back, sp);
+    g_failed++;
+}
+
+/* fn_20E95: nonzero remainder bumps the quotient by its sign.
+ * A zero quotient takes the negative bump (the guest's jbe). */
+static int32_t round_away(int32_t dividend, int32_t divisor)
+{
+    int sp;
+    int32_t q = (int32_t)call_div(fn_0172F, (uint32_t)dividend, (uint32_t)divisor, &sp);
+    int32_t r = (int32_t)call_div(fn_0173E, (uint32_t)dividend, (uint32_t)divisor, &sp);
+    if (r == 0) return q;
+    return q + (q > 0 ? 1 : -1);
+}
+
+/* fn_2DC93: add 1 only when the signed remainder is greater than zero. */
+static int remainder_bump(int32_t dividend, int32_t divisor)
+{
+    int sp;
+    int32_t r = (int32_t)call_div(fn_0173E, (uint32_t)dividend, (uint32_t)divisor, &sp);
+    return r > 0 ? 1 : 0;
+}
+
 int main(void)
 {
     int sp = 0;
@@ -85,6 +117,58 @@ int main(void)
     expect_u("signed divide pops", (uint32_t)sp, 12);
     expect_u("signed truncates toward zero",
              call_div(fn_0172F, (uint32_t)(int32_t)-90, 100, &sp), 0);
+
+    /* fn_0173E is the signed remainder. The clock split takes a long modulo
+     * 60. The store and the budget round a quotient from this remainder.
+     * The sign follows the dividend, matching 8086 IDIV. */
+    expect_u("1000080 % 100",
+             call_div(fn_0173E, 1000080, 100, &sp), 80);
+    expect_u("remainder pops retf 8", (uint32_t)sp, 12);
+    expect_u("exact multiple remainder is 0",
+             call_div(fn_0173E, 10500, 100, &sp), 0);
+    expect_u("125 % 60", call_div(fn_0173E, 125, 60, &sp), 5);
+    expect_u("3600 % 60", call_div(fn_0173E, 3600, 60, &sp), 0);
+    expect_u("signed -1000080 % 100",
+             call_div(fn_0173E, (uint32_t)(int32_t)-1000080, 100, &sp),
+             (uint32_t)(int32_t)-80);
+    expect_u("signed -125 % 60",
+             call_div(fn_0173E, (uint32_t)(int32_t)-125, 60, &sp),
+             (uint32_t)(int32_t)-5);
+    expect_u("positive dividend keeps a positive remainder",
+             call_div(fn_0173E, 1000080, (uint32_t)(int32_t)-100, &sp), 80);
+    expect_u("zero divisor remainder",
+             call_div(fn_0173E, 5000, 0, &sp), 0);
+    expect_u("zero divisor remainder still pops", (uint32_t)sp, 12);
+
+    /* n = q*d + r, including a negative divisor and a 32-bit magnitude. */
+    expect_identity(1000080, 100);
+    expect_identity(-1000080, 100);
+    expect_identity(1000080, -100);
+    expect_identity(-1000080, -100);
+    expect_identity(125, 60);
+    expect_identity(-125, 60);
+    expect_identity(10, 3);
+    expect_identity(-10, 3);
+    expect_identity(5, 10);
+    expect_identity(0, 100);
+    expect_identity(INT32_MAX, 3);
+    expect_identity(INT32_MIN, 3);
+
+    /* fn_20E95: a nonzero remainder bumps the quotient by its sign.
+     * A zero quotient takes the negative bump. */
+    expect_u("10/3 rounds away to 4", (uint32_t)round_away(10, 3), 4);
+    expect_u("-10/3 rounds away to -4",
+             (uint32_t)round_away(-10, 3), (uint32_t)(int32_t)-4);
+    expect_u("exact 10/5 stays 2", (uint32_t)round_away(10, 5), 2);
+    expect_u("5/10 bumps down from a zero quotient",
+             (uint32_t)round_away(5, 10), (uint32_t)(int32_t)-1);
+
+    /* fn_2DC93 adds 1 only when the signed remainder is greater than zero. */
+    expect_u("positive remainder bumps", (uint32_t)remainder_bump(10, 3), 1);
+    expect_u("negative remainder does not bump", (uint32_t)remainder_bump(-10, 3), 0);
+    expect_u("exact remainder does not bump", (uint32_t)remainder_bump(10, 5), 0);
+    expect_u("positive remainder of a negative quotient still bumps",
+             (uint32_t)remainder_bump(10, -3), 1);
 
     if (g_failed) {
         fprintf(stderr, "%d failed\n", g_failed);

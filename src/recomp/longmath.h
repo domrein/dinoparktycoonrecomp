@@ -26,5 +26,6 @@ void ldiv_frame(struct CPU *cpu, int is_unsigned, int want_remainder);
 
 void fn_0172F(struct CPU *cpu); /* cx 0: signed quotient */
 void fn_01736(struct CPU *cpu); /* cx 1: unsigned quotient */
+void fn_0173E(struct CPU *cpu); /* cx 2: signed remainder; sign follows the dividend */
 
 #endif

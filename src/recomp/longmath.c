@@ -37,3 +37,4 @@ void ldiv_frame(struct CPU *cpu, int is_unsigned, int want_remainder)
 
 void fn_0172F(struct CPU *cpu) { ldiv_frame(cpu, 0, 0); }
 void fn_01736(struct CPU *cpu) { ldiv_frame(cpu, 1, 0); }
+void fn_0173E(struct CPU *cpu) { ldiv_frame(cpu, 0, 1); }
