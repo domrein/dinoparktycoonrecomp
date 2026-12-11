@@ -17,12 +17,13 @@ SRC := src/boot.c \
        src/recomp/music.c \
        src/recomp/ems.c \
        src/recomp/digi.c \
+       src/recomp/longmath.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
 DEP := $(OBJ:.o=.d)
 
-.PHONY: all run clean
+.PHONY: all run clean test
 all: bin/dinopark
 
 bin/dinopark: $(OBJ)
@@ -37,6 +38,14 @@ bin/%.o: src/%.c
 
 run: bin/dinopark
 	./bin/dinopark
+
+# Logic tests. No SDL and no game image.
+bin/longmath_test: src/recomp/longmath.c src/recomp/longmath_test.c src/recomp/longmath.h src/recomp/cpu.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/longmath.c src/recomp/longmath_test.c
+
+test: bin/longmath_test
+	./bin/longmath_test
 
 clean:
 	rm -rf bin

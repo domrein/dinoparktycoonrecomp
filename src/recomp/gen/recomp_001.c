@@ -1940,13 +1940,9 @@ void fn_0172C(CPU *cpu)
     fn_0172F(cpu); return;                   /* fallthrough 0x00172F */
 }
 
-void fn_01736(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01736");
-    cpu->cx = (uint16_t)(0x1);               /* mov cx, 0x1 */
-    recomp_dispatch(cpu, 0x174, 0x9); return; /* tail-jmp 0x001749 */ /* jmp 0x0013 */
-}
+/* fn_01736 is the unsigned quotient. The lifter's tail jump to 0x1749 missed
+ * dispatch and returned the dividend, so cash math kept the undivided product.
+ * The body is longmath.c. */
 
 void fn_0173B(CPU *cpu)
 {
