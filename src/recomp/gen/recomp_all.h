@@ -355,6 +355,7 @@ void fn_07C38(CPU *cpu);
 void fn_07C6F(CPU *cpu);
 void fn_07CAC(CPU *cpu);
 void fn_07CDA(CPU *cpu);
+void fn_07CFC(CPU *cpu);
 void fn_07D18(CPU *cpu);
 void fn_07D28(CPU *cpu);
 void fn_07DA6(CPU *cpu);

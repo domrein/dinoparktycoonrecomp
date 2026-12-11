@@ -644,22 +644,6 @@ void fn_07CDA(CPU *cpu)
     cpu->es = (uint16_t)(pop16(cpu));        /* pop es */
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->ds);                    /* push ds */
-    cpu->ax = (uint16_t)(0x3020);            /* mov ax, 0x3020 */
-    cpu->ds = (uint16_t)(cpu->ax);           /* mov ds, ax */
-    { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x258, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x258), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x258] */
-    if (cc_ne(cpu)) goto L_fn_07CDA_000033;  /* jne 0x0033 */
-    { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x25A, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x25A), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x25A] */
-L_fn_07CDA_000033:;
-    push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_07D18(cpu);                           /* call 0x003E */
-    push16(cpu, (uint16_t)(cpu->flags | 0x0002)); /* pushf */
-    { uint16_t _o=0x25C; uint16_t _s=cpu->ds; push16(cpu,SEG_07CA); push16(cpu,0xFFFF); dispatch_far(cpu, mem_read16(cpu,_s,(uint16_t)(_o+2)), mem_read16(cpu,_s,_o)); } /* call far word ds:[0x25C] */
-    cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
-    cpu->ax = (uint16_t)(pop16(cpu));        /* pop ax */
-    /* iret - return from interrupt */       /* iret */
-    return;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x260)); /* mov ax, word ds:[0x260] */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x9248)); /* add ax, 0x9248 */
     { uint16_t _v = (uint16_t)cpu->ax; uint8_t _n = (0x1) & 0x1F; if (_n) { uint8_t _c = _n % 16; uint16_t _r = (_c ? (uint16_t)((_v >> _c) | (_v << (16 - _c))) : _v); cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (((_r >> (16 - 1)) & 1) ? FLAG_CF : 0) | ((((_r >> (16 - 1)) ^ (_r >> (16 - 2))) & 1) ? FLAG_OF : 0); cpu->ax = (uint16_t)(_r); } } /* ror ax, 0x1 */
@@ -779,6 +763,31 @@ L_fn_07CDA_00013E:;
     mem_write16(cpu, cpu->ds, 0x8D11, (uint16_t)(0xFFFF)); /* mov word ds:[0x8D11], 0xFFFF */
     mem_write16(cpu, cpu->ds, 0x85B5, (uint16_t)(0x0)); /* mov word ds:[0x85B5], 0x0 */
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+}
+
+/* INT 8, installed by fn_07CAC as 07CA:005C. The lifter folded it into
+ * fn_07CDA because it has no Borland prologue, and that function returns at
+ * its own retf, so the tick at DGROUP:0258 never advanced. */
+void fn_07CFC(CPU *cpu)
+{
+    cpu->cs = SEG_07CA;
+    RECOMP_ENTER("fn_07CFC");
+    push16(cpu, cpu->ax);                    /* push ax */
+    push16(cpu, cpu->ds);                    /* push ds */
+    cpu->ax = (uint16_t)(0x3020);            /* mov ax, 0x3020 */
+    cpu->ds = (uint16_t)(cpu->ax);           /* mov ds, ax */
+    { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x258, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x258), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x258] */
+    if (cc_ne(cpu)) goto L_fn_07CFC_000011;  /* jne */
+    { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x25A, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x25A), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x25A] */
+L_fn_07CFC_000011:;
+    push16(cpu, 0xFFFF);                     /* near call return addr */
+    fn_07D18(cpu);                           /* call fn_07D18 */
+    push16(cpu, (uint16_t)(cpu->flags | 0x0002)); /* pushf */
+    { uint16_t _o=0x25C; uint16_t _s=cpu->ds; push16(cpu,SEG_07CA); push16(cpu,0xFFFF); dispatch_far(cpu, mem_read16(cpu,_s,(uint16_t)(_o+2)), mem_read16(cpu,_s,_o)); } /* call far word ds:[0x25C] */
+    cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
+    cpu->ax = (uint16_t)(pop16(cpu));        /* pop ax */
+    /* iret - return from interrupt */       /* iret */
+    return;
 }
 
 void fn_07D18(CPU *cpu)
