@@ -20,6 +20,7 @@
 #include <time.h>
 #include <glob.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #endif
 
 #define LOADSEG  0x0000   /* image loaded so seg:off matches lift (image space) */
@@ -1656,6 +1657,20 @@ static void int21(CPU *cpu) {
             cpu->flags &= ~FLAG_CF;
             break;
     }
+}
+
+_Noreturn void dino_quit(void)
+{
+    /* _exit skips atexit, which is the only place the miss list is written
+     * when the guest never returns from startup. */
+    recomp_dump_misses("work/dino_misses.txt");
+    fflush(stdout);
+    fflush(stderr);
+#ifdef _WIN32
+    ExitProcess(0);
+#else
+    _exit(0);
+#endif
 }
 
 void dos_int21(CPU *cpu)  { int_handler(cpu, 0x21); }

@@ -33,6 +33,9 @@ int  recomp_dispatch(CPU *cpu, unsigned seg, unsigned off);   /* 1 = dispatched 
 void dispatch_near(CPU *cpu, unsigned seg, unsigned off);
 void dispatch_far(CPU *cpu, unsigned seg, unsigned off);   /* 4-byte frame */
 void recomp_dump_misses(const char *path);   /* in-range dispatch misses -> file */
+/* Leave the process. Exit to DOS used to replay the publisher cards and only
+ * then call DOS terminate; this is the quit those buttons should hit. */
+_Noreturn void dino_quit(void);
 
 /* boot: load the image + relocations into cpu->mem and seed segment regs */
 int  dino_load_image(CPU *cpu, const char *path);
