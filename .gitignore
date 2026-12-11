@@ -1,0 +1,6 @@
+# Build output and runtime dumps.
+bin/
+work/
+
+# Local game files. original/ is a symlink to the installed DOS tree.
+original
