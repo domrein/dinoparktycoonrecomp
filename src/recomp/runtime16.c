@@ -528,6 +528,7 @@ int recomp_mem_read8(CPU *cpu, uint32_t addr, uint8_t *out)
 }
 
 static int g_vga_live;
+static int g_window_tried;             /* mode 13h has asked for a window */
 static uint8_t g_video_mode = 0x03;
 
 static unsigned long host_elapsed_ms(void)
@@ -1092,8 +1093,11 @@ static void key_inject(CPU *cpu, uint8_t sc)
  *
  * The window hands over PC scancodes with 0x80 set on release, which is exactly
  * what key_inject wants, so a person at the keyboard is playing the game
- * directly. The script stays for runs with nobody there -- headless, or when
- * DINO_KEYS names one -- and is what walks the intro along under the harness. */
+ * directly. The script is for a headless run, or when DINO_KEYS names one.
+ * It must not start during boot: the window does not exist yet, and latching
+ * "no window, so keep sending space" there leaves space held for the whole
+ * session. Every intro card then skips, and the control under the pointer
+ * fires on its own. */
 static void key_tick(CPU *cpu)
 {
     key_init();
@@ -1102,21 +1106,30 @@ static void key_tick(CPU *cpu)
     for (int k; (k = vga_window_key()) >= 0; )
         key_inject(cpu, (uint8_t)k);
 
-    static int use_script = -1;
-    if (use_script < 0) use_script = getenv("DINO_KEYS") != NULL || !g_vga_live;
-    if (!use_script || !g_key_n) return;
+    int use_script = getenv("DINO_KEYS") != NULL || (g_window_tried && !g_vga_live);
+    static int releasing;
+    static int held = -1;
+    if (!use_script || !g_key_n) {
+        if (held >= 0) {
+            key_inject(cpu, (uint8_t)(held | 0x80));
+            held = -1;
+            releasing = 0;
+        }
+        return;
+    }
 
     unsigned long t = vga_ticks();
     if (t - g_key_last_tick < KEY_PERIOD) return;
     g_key_last_tick = t;
 
-    static int releasing;
     uint8_t sc = (uint8_t)g_key_script[g_key_i];
     if (releasing) {
         key_inject(cpu, (uint8_t)(sc | 0x80));
+        held = -1;
         if (g_key_i + 1 < g_key_n) g_key_i++;   /* hold on the last one */
     } else {
         key_inject(cpu, sc);
+        held = sc;
         trace("[kbd] scancode %02X into the game\'s own queue\n", sc);
     }
     releasing = !releasing;
@@ -1892,6 +1905,7 @@ void int_handler(CPU *cpu, int vec) {
                     trace("[INT10] set mode %02X\n", cpu->al);
                     g_video_mode = cpu->al;
                     if (cpu->al == 0x13) {
+                        g_window_tried = 1;
                         g_vga_live = vga_window_open("DinoPark", VGA_W, VGA_H);
                         memset(&cpu->mem[VGA_BASE], 0, VGA_W * VGA_H);
                     }
