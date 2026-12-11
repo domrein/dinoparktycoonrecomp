@@ -7,6 +7,20 @@ uint32_t lmul_u32(uint32_t a, uint32_t b)
     return a * b;
 }
 
+/* DX:AX * CX:BX -> DX:AX. BX, CX, and SI stay. ret_bytes is 4 (retf) or 2 (ret). */
+static void multiply(struct CPU *cpu, int ret_bytes)
+{
+    uint32_t a = ((uint32_t)cpu->dx << 16) | cpu->ax;
+    uint32_t b = ((uint32_t)cpu->cx << 16) | cpu->bx;
+    uint32_t r = lmul_u32(a, b);
+    cpu->ax = (uint16_t)r;
+    cpu->dx = (uint16_t)(r >> 16);
+    cpu->sp = (uint16_t)(cpu->sp + ret_bytes);
+}
+
+void fn_0163F(struct CPU *cpu) { multiply(cpu, 4); }
+void fn_01AE8(struct CPU *cpu) { multiply(cpu, 2); }
+
 static uint32_t divide(uint32_t a, uint32_t b, int is_unsigned, int want_remainder)
 {
     if (b == 0) return 0;

@@ -47,6 +47,36 @@ static uint32_t call_div(void (*fn)(CPU *), uint32_t dividend, uint32_t divisor,
     return r;
 }
 
+/* Register multiply. DX:AX * CX:BX -> DX:AX. ret_bytes is 4 or 2. */
+static uint32_t call_mul(void (*fn)(CPU *), uint32_t a, uint32_t b, int ret_bytes,
+                         uint16_t si_in, int *sp_delta, uint16_t *bx_after,
+                         uint16_t *si_after, uint16_t *cx_after)
+{
+    CPU cpu;
+    memset(&cpu, 0, sizeof cpu);
+    cpu.mem = calloc(1, MEM_SIZE);
+    if (!cpu.mem) { perror("calloc"); exit(1); }
+    cpu.ss = 0x2000;
+    cpu.sp = 0x200;
+    cpu.ax = (uint16_t)a;
+    cpu.dx = (uint16_t)(a >> 16);
+    cpu.bx = (uint16_t)b;
+    cpu.cx = (uint16_t)(b >> 16);
+    cpu.si = si_in;
+    mem_write16(&cpu, cpu.ss, cpu.sp, 0xFFFF);
+    if (ret_bytes == 4)
+        mem_write16(&cpu, cpu.ss, (uint16_t)(cpu.sp + 2), 0x1234);
+    uint16_t before = cpu.sp;
+    fn(&cpu);
+    *sp_delta = (uint16_t)(cpu.sp - before);
+    *bx_after = cpu.bx;
+    *si_after = cpu.si;
+    *cx_after = cpu.cx;
+    uint32_t r = ((uint32_t)cpu.dx << 16) | cpu.ax;
+    free(cpu.mem);
+    return r;
+}
+
 /* fn_27ECA: copy the long, ×105, ÷100, ÷50, ×50. That is a 5% step.
  * Skipping both divides leaves ×105 ×50 = ×5250. */
 static uint32_t five_percent(uint32_t value)
@@ -95,6 +125,7 @@ static int remainder_bump(int32_t dividend, int32_t divisor)
 int main(void)
 {
     int sp = 0;
+    uint16_t bx = 0, si = 0, cx = 0;
 
     expect_u("10000 / 100", call_div(fn_01736, 10000, 100, &sp), 100);
     expect_u("divide pops retf 8", (uint32_t)sp, 12);
@@ -109,6 +140,30 @@ int main(void)
     expect_u("5000 becomes 5250", five_percent(5000), 5250);
     expect_u("10000 becomes 10500", five_percent(10000), 10500);
     expect_u("undivided 5% step is ×5250", lmul_u32(10000, 5250), 52500000u);
+
+    /* The cash step calls the far multiply. The near entry is the same
+     * product with a 2-byte return. BX and SI stay, including when both
+     * high words are nonzero (the path that used SI as scratch). */
+    expect_u("far 10000 * 105",
+             call_mul(fn_0163F, 10000, 105, 4, 0xBEEF, &sp, &bx, &si, &cx),
+             1050000);
+    expect_u("far multiply pops retf", (uint32_t)sp, 4);
+    expect_u("far multiply keeps bx", bx, 105);
+    expect_u("far multiply keeps si", si, 0xBEEF);
+    expect_u("far multiply keeps cx", cx, 0);
+    expect_u("near 10000 * 105",
+             call_mul(fn_01AE8, 10000, 105, 2, 0xBEEF, &sp, &bx, &si, &cx),
+             1050000);
+    expect_u("near multiply pops ret", (uint32_t)sp, 2);
+    expect_u("wide product low 32 bits",
+             call_mul(fn_0163F, 0x00010001u, 0x00010001u, 4, 0xABCD, &sp, &bx, &si, &cx),
+             0x00020001u);
+    expect_u("wide product keeps bx", bx, 0x0001);
+    expect_u("wide product keeps cx", cx, 0x0001);
+    expect_u("wide product keeps si", si, 0xABCD);
+    expect_u("product past 32 bits keeps the low half",
+             call_mul(fn_01AE8, 0xFFFFFFFFu, 0xFFFFFFFFu, 2, 1, &sp, &bx, &si, &cx),
+             1u);
 
     /* A negative long, signed. -1000080 / 100 is -10000, not the raw product. */
     expect_u("signed -1000080 / 100",
