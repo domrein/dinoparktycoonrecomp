@@ -306,6 +306,7 @@ int vga_window_open(const char *title, int w, int h)
                               SDL_TEXTUREACCESS_STREAMING, w, h);
     if (!g_tex) { fprintf(stderr, "SDL_CreateTexture: %s\n", SDL_GetError()); return 0; }
     g_w = w; g_h = h;
+    SDL_ShowCursor(SDL_DISABLE);
     return 1;
 }
 
