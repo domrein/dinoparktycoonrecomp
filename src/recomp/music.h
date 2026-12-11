@@ -6,7 +6,8 @@
  * showed `FORM....XDIR` sitting at the far pointer it passed. That is enough to
  * play: hand the bytes here and they go out of the host's MIDI port.
  *
- * Off Windows this is all no-ops; the game is silent and otherwise unaffected.
+ * Windows sends the events to the MIDI mapper. Mac sends them to the system
+ * DLS synth. DINO_MUSIC=0 leaves the game silent either way.
  */
 #ifndef DINO_MUSIC_H
 #define DINO_MUSIC_H

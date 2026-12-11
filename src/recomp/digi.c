@@ -162,9 +162,131 @@ void digi_stop(void)
     if (g_wo) waveOutReset(g_wo);
 }
 
-#else   /* not Windows */
+#else   /* Mac: one SDL device, the same one-at-a-time PCM */
 
-int  digi_play(const uint8_t *p, unsigned n, unsigned r) { (void)p; (void)n; (void)r; return 0; }
-void digi_stop(void) { }
+#include <SDL.h>
+
+static int              g_on = -1;
+static SDL_AudioDeviceID g_dev;
+static int              g_rate;
+static uint8_t         *g_buf;
+static unsigned         g_len, g_pos;
+
+static int enabled(void)
+{
+    if (g_on < 0) {
+        const char *e = getenv("DINO_SFX");
+        g_on = !(e && !atoi(e));
+    }
+    return g_on;
+}
+
+/* Unsigned 8-bit at g_rate, already resampled. Silence is 128. */
+static void fill(void *ud, Uint8 *stream, int bytes)
+{
+    (void)ud;
+    Sint16 *o = (Sint16 *)stream;
+    int n = bytes / (int)sizeof(Sint16);
+    for (int i = 0; i < n; i++) {
+        int s = 0;
+        if (g_pos < g_len) s = ((int)g_buf[g_pos++] - 128) << 8;
+        o[i] = (Sint16)s;
+    }
+}
+
+static int open_device(void)
+{
+    if (g_dev) return 1;
+    if (SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) {
+        fprintf(stderr, "[sfx] SDL_InitSubSystem: %s\n", SDL_GetError());
+        g_on = 0;
+        return 0;
+    }
+    SDL_AudioSpec want, have;
+    memset(&want, 0, sizeof want);
+    want.freq = DIGI_RATE;
+    want.format = AUDIO_S16SYS;
+    want.channels = 1;
+    want.samples = 1024;
+    want.callback = fill;
+    g_dev = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
+    if (!g_dev) {
+        fprintf(stderr, "[sfx] SDL_OpenAudioDevice: %s\n", SDL_GetError());
+        g_on = 0;
+        return 0;
+    }
+    if (have.format != AUDIO_S16SYS || have.channels != 1) {
+        fprintf(stderr, "[sfx] device is format %u, %u ch\n", have.format, have.channels);
+        SDL_CloseAudioDevice(g_dev);
+        g_dev = 0;
+        g_on = 0;
+        return 0;
+    }
+    g_rate = have.freq;
+    SDL_PauseAudioDevice(g_dev, 0);
+    fprintf(stderr, "[sfx] %d Hz\n", g_rate);
+    return 1;
+}
+
+int digi_play(const uint8_t *pcm, unsigned len, unsigned rate)
+{
+    if (!enabled() || !pcm || len < 64) return 0;
+    if (rate < 4000 || rate > 45000) return 0;
+    if (!open_device()) return 0;
+
+    unsigned out_len = (unsigned)((uint64_t)len * (unsigned)g_rate / rate);
+    if (out_len < 1 || out_len > 4u * 1024 * 1024) return 0;
+    uint8_t *nb = malloc(out_len);
+    if (!nb) return 0;
+    for (unsigned i = 0; i < out_len; i++) {
+        uint64_t src = (uint64_t)i * (unsigned)rate / (unsigned)g_rate;
+        nb[i] = pcm[src < len ? (unsigned)src : len - 1];
+    }
+
+    { static int dump = -1, n;
+      if (dump < 0) dump = getenv("DINO_SFX_DUMP") != NULL;
+      if (dump && n < 64) {
+          long sum = 0; int lo = 255, hi = 0;
+          for (unsigned i = 0; i < len; i++) {
+              sum += pcm[i];
+              if (pcm[i] < lo) lo = pcm[i];
+              if (pcm[i] > hi) hi = pcm[i];
+          }
+          char path[64];
+          snprintf(path, sizeof path, "work/sfx_%02d.wav", n++);
+          FILE *f = fopen(path, "wb");
+          if (f) {
+              unsigned dl = len, rl = 36 + dl;
+              fwrite("RIFF", 1, 4, f); fwrite(&rl, 4, 1, f); fwrite("WAVEfmt ", 1, 8, f);
+              unsigned sz = 16; unsigned short one = 1, bits = 8;
+              unsigned sr = rate, br = rate;
+              fwrite(&sz, 4, 1, f); fwrite(&one, 2, 1, f); fwrite(&one, 2, 1, f);
+              fwrite(&sr, 4, 1, f); fwrite(&br, 4, 1, f);
+              fwrite(&one, 2, 1, f); fwrite(&bits, 2, 1, f);
+              fwrite("data", 1, 4, f); fwrite(&dl, 4, 1, f);
+              fwrite(pcm, 1, len, f);
+              fclose(f);
+          }
+          fprintf(stderr, "[sfx] %s  %u bytes @%u Hz  mean %ld, range %d..%d\n",
+                  path, len, rate, sum / (long)len, lo, hi);
+      } }
+
+    /* The callback owns g_buf between locks. A new effect replaces the old. */
+    SDL_LockAudioDevice(g_dev);
+    free(g_buf);
+    g_buf = nb;
+    g_len = out_len;
+    g_pos = 0;
+    SDL_UnlockAudioDevice(g_dev);
+    return 1;
+}
+
+void digi_stop(void)
+{
+    if (!g_dev) return;
+    SDL_LockAudioDevice(g_dev);
+    g_len = 0;
+    SDL_UnlockAudioDevice(g_dev);
+}
 
 #endif

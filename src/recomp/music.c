@@ -224,9 +224,148 @@ int music_play_xmi(const uint8_t *data, size_t len)
     return 1;
 }
 
-#else   /* not Windows: parse it, but there is nowhere to send it */
+#else   /* Mac: the same events, out of the system General MIDI synth */
 
-int  music_play_xmi(const uint8_t *d, size_t n) { (void)d; (void)n; return 0; }
-void music_stop(void) { }
+#include <AudioToolbox/AudioToolbox.h>
+#include <pthread.h>
+#include <stdatomic.h>
+#include <time.h>
+
+static AudioUnit        g_synth;
+static AudioUnit        g_out;
+static pthread_t        g_thread;
+static int              g_live;
+static atomic_int       g_stop;
+
+static void all_notes_off(void)
+{
+    if (!g_synth) return;
+    for (int ch = 0; ch < 16; ch++) {
+        MusicDeviceMIDIEvent(g_synth, (UInt32)(0xB0 | ch), 123, 0, 0);
+        MusicDeviceMIDIEvent(g_synth, (UInt32)(0xB0 | ch), 121, 0, 0);
+    }
+}
+
+static void *player(void *unused)
+{
+    (void)unused;
+    int hz = TICKS_PER_SEC;
+    { const char *e = getenv("DINO_MUSIC_HZ"); if (e && atoi(e) > 0) hz = atoi(e); }
+
+    struct timespec t0;
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+    for (unsigned i = 0; i < g_ev_n && !atomic_load(&g_stop); i++) {
+        uint64_t due = (uint64_t)g_ev[i].tick * 1000000000ull / (unsigned)hz;
+        for (;;) {
+            if (atomic_load(&g_stop)) break;
+            struct timespec now;
+            clock_gettime(CLOCK_MONOTONIC, &now);
+            int64_t elapsed = (now.tv_sec - t0.tv_sec) * 1000000000ll +
+                              (now.tv_nsec - t0.tv_nsec);
+            if (elapsed >= (int64_t)due) break;
+            uint64_t wait = due - (uint64_t)elapsed;
+            if (wait > 20000000ull) wait = 20000000ull;
+            struct timespec ts;
+            ts.tv_sec = (time_t)(wait / 1000000000ull);
+            ts.tv_nsec = (long)(wait % 1000000000ull);
+            nanosleep(&ts, NULL);
+        }
+        if (atomic_load(&g_stop)) break;
+        const uint8_t *m = g_ev[i].msg;
+        MusicDeviceMIDIEvent(g_synth, m[0], m[1], m[2], 0);
+    }
+    return NULL;
+}
+
+static int open_synth(void)
+{
+    if (g_out) return 1;
+
+    AudioComponentDescription od;
+    memset(&od, 0, sizeof od);
+    od.componentType = kAudioUnitType_Output;
+    od.componentSubType = kAudioUnitSubType_DefaultOutput;
+    od.componentManufacturer = kAudioUnitManufacturer_Apple;
+    AudioComponent oc = AudioComponentFindNext(NULL, &od);
+    if (!oc) {
+        fprintf(stderr, "[music] no default output\n");
+        return 0;
+    }
+
+    static const OSType subs[] = {
+        kAudioUnitSubType_DLSSynth, kAudioUnitSubType_MIDISynth
+    };
+    static const char *names[] = { "DLS", "MIDI" };
+    for (int i = 0; i < 2; i++) {
+        AudioComponentDescription sd;
+        memset(&sd, 0, sizeof sd);
+        sd.componentType = kAudioUnitType_MusicDevice;
+        sd.componentSubType = subs[i];
+        sd.componentManufacturer = kAudioUnitManufacturer_Apple;
+        AudioComponent sc = AudioComponentFindNext(NULL, &sd);
+        if (!sc) continue;
+
+        AudioUnit synth = NULL, out = NULL;
+        if (AudioComponentInstanceNew(sc, &synth) != noErr) continue;
+        if (AudioComponentInstanceNew(oc, &out) != noErr) {
+            AudioComponentInstanceDispose(synth);
+            continue;
+        }
+        AudioUnitConnection conn;
+        conn.sourceAudioUnit = synth;
+        conn.sourceOutputNumber = 0;
+        conn.destInputNumber = 0;
+        if (AudioUnitSetProperty(out, kAudioUnitProperty_MakeConnection,
+                                 kAudioUnitScope_Input, 0, &conn, sizeof conn) != noErr
+            || AudioUnitInitialize(synth) != noErr
+            || AudioUnitInitialize(out) != noErr
+            || AudioOutputUnitStart(out) != noErr) {
+            AudioComponentInstanceDispose(out);
+            AudioComponentInstanceDispose(synth);
+            continue;
+        }
+        g_synth = synth;
+        g_out = out;
+        fprintf(stderr, "[music] %s synth\n", names[i]);
+        return 1;
+    }
+    fprintf(stderr, "[music] no MIDI synth available\n");
+    return 0;
+}
+
+void music_stop(void)
+{
+    if (g_live) {
+        atomic_store(&g_stop, 1);
+        pthread_join(g_thread, NULL);
+        g_live = 0;
+    }
+    all_notes_off();
+}
+
+int music_play_xmi(const uint8_t *data, size_t len)
+{
+    { static int off = -1;
+      if (off < 0) { const char *e = getenv("DINO_MUSIC"); off = e && !atoi(e); }
+      if (off) return 0; }
+
+    music_stop();
+
+    uint32_t elen = 0;
+    const uint8_t *evnt = find_chunk(data, data + len, "EVNT", &elen, 0);
+    if (!evnt) return 0;
+
+    if (!g_ev) { g_ev = calloc(MAX_EVENTS, sizeof *g_ev); if (!g_ev) return 0; }
+    if (!parse_evnt(evnt, evnt + elen)) return 0;
+    if (!open_synth()) return 0;
+
+    atomic_store(&g_stop, 0);
+    if (pthread_create(&g_thread, NULL, player, NULL) != 0) return 0;
+    g_live = 1;
+
+    fprintf(stderr, "[music] %u events, %u ticks\n",
+            g_ev_n, g_ev_n ? g_ev[g_ev_n - 1].tick : 0);
+    return 1;
+}
 
 #endif
