@@ -49,7 +49,7 @@ gameplay tweak.
   the store quit. The fix is the switch on `bx` (0, 2, 4, 6). Always on.
   A replay through the store loaded `store.pic` three times and stayed up.
 
-- [ ] Commit the sprite-cursor return on its own. Two jumps in `recomp_006.c`
+- [x] Commit the sprite-cursor return on its own. Two jumps in `recomp_006.c`
   go to linear `0x9C87` (`pop ds, di, si, es, bp`, `cld`, `retf`) inside
   `fn_09ACB`. A missed dispatch left BP holding the sprite cursor, and the
   caller's `mov sp, bp` collapsed the stack. Always on.

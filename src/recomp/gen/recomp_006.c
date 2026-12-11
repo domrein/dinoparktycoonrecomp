@@ -2784,7 +2784,17 @@ L_fn_0A648_000108:;
     RECOMP_TICK(cpu);
     goto L_fn_0A648_0000F8;                  /* jmp 0x00F8 */
 L_fn_0A648_000112:;
-    recomp_dispatch(cpu, 0x9C8, 0x7); return; /* tail-jmp 0x009C87 */ /* jmp 0xF63F */
+    /* jmp 0x9C87, the pop ds/di/si/es/bp; cld; retf in the middle of fn_09ACB.
+     * BP is the sprite cursor here. A dispatch of that address misses, and
+     * returning without these pops leaves the cursor in BP so the caller's
+     * mov sp, bp collapses the stack. */
+    cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
+    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
+    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
+    cpu->es = (uint16_t)(pop16(cpu));        /* pop es */
+    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
+    cpu->flags &= ~FLAG_DF;                  /* cld */
+    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 L_fn_0A648_000115:;
     cpu->es = (uint16_t)(pop16(cpu));        /* pop es */
     mem_write16(cpu, SEG_091D, 0xE, (uint16_t)(0x0)); /* mov word cs:[0xE], 0x0 */
@@ -2845,7 +2855,17 @@ L_fn_0A648_000197:;
     goto L_fn_0A648_0001A9;                  /* jmp 0x01A9 */
     /* nop */                                /* nop */
 L_fn_0A648_0001A6:;
-    recomp_dispatch(cpu, 0x9C8, 0x7); return; /* tail-jmp 0x009C87 */ /* jmp 0xF63F */
+    /* jmp 0x9C87, the pop ds/di/si/es/bp; cld; retf in the middle of fn_09ACB.
+     * BP is the sprite cursor here. A dispatch of that address misses, and
+     * returning without these pops leaves the cursor in BP so the caller's
+     * mov sp, bp collapses the stack. */
+    cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
+    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
+    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
+    cpu->es = (uint16_t)(pop16(cpu));        /* pop es */
+    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
+    cpu->flags &= ~FLAG_DF;                  /* cld */
+    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 L_fn_0A648_0001A9:;
     { uint8_t _r = cpu->al & 0x3F; flags_logic8(cpu, _r); cpu->al = (uint8_t)(_r); } /* and al, 0x3F */
     if (cc_ne(cpu)) goto L_fn_0A648_0001B0;  /* jne 0x01B0 */
