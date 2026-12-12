@@ -140,8 +140,23 @@ gameplay tweak.
   the display, and the picture in it is still the 320×200 frame, so the
   sides are black. The park clips and scrolls by `0x140` (`ds:0x3DEE` in
   `recomp_011.c`). A wide view draws that same park past column 320 into
-  a wider frame and maps the mouse across it. Title cards and the other
-  320-wide pictures stay centered. Do not stretch the 320×200 frame.
+  a wider frame and maps the mouse across it. Where an asset stops at the
+  old edge, generate the missing strip so it continues. The town view
+  tiles outward, and generated art fills the gaps. Title cards and the
+  other 320-wide pictures stay centered. Do not stretch the 320×200 frame.
+
+- [ ] Tighten the economy. With the switch on, admission is 500 and the
+  three off-season attendance slots are 50, and the game is now very easy.
+  Bring it back to a park that can fail. Starting cash and the loan
+  ceiling stay 5000 until a pass says otherwise. The file on disk stays
+  original. Default on.
+
+- [ ] Make the tutorial optional, and make taking it a guided opening.
+  The one in the game barely says what to do, and a new player can ruin
+  the park before it starts. At the start they choose. Skip leaves every
+  purchase open. Taking it walks them through one plot of the right land,
+  the right dinosaur, and the right food, and it does not let those
+  choices go wrong.
 
 ## Working rules
 
