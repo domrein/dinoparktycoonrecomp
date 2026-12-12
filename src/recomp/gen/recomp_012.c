@@ -108,16 +108,32 @@ L_fn_20345_0000AE:;
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
 L_fn_20345_0000B9:;
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_1D0A, mem_read16(cpu, SEG_1D0A, (uint16_t)(cpu->bx + 0x2E4))); return; /* jmp word cs:[bx+0x2E4] */
+    /* jmp word cs:[bx+0x2E4]. Table lives in segment 202C, right after this
+       function's retf, and every target is a body still in fn_20345.
+       The lift read segment 1D0A and returned, so the sub sp, 0x26 frame
+       stayed live and these six rows never ran. */
+    switch (cpu->bx) {
+    case 0:  goto L_fn_20345_0000C0;
+    case 2:  goto L_fn_20345_0000C9;
+    case 4:  goto L_fn_20345_0000D2;
+    case 6:  goto L_fn_20345_0000DB;
+    case 8:  goto L_fn_20345_000183;
+    case 10: goto L_fn_20345_00018F;
+    default: goto L_fn_20345_0001AA;
+    }
+L_fn_20345_0000C0:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xC))); /* mov ax, word ss:[bp+-0xC] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x4], ax */
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
+L_fn_20345_0000C9:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xE))); /* mov ax, word ss:[bp+-0xE] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x4], ax */
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
+L_fn_20345_0000D2:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x10))); /* mov ax, word ss:[bp+-0x10] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x4], ax */
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
+L_fn_20345_0000DB:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xC)), 0x0); /* cmp word ss:[bp+-0xC], 0x0 */
     if (cc_ne(cpu)) goto L_fn_20345_0000E9;  /* jne 0x00E9 */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0xFFFF)); /* mov word ss:[bp+-0x4], 0xFFFF */
@@ -197,10 +213,12 @@ L_fn_20345_000179:;
     goto L_fn_20345_0000F3;                  /* jmp 0x00F3 */
 L_fn_20345_000181:;
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
+L_fn_20345_000183:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x6FA6)); /* mov ax, word ds:[0x6FA6] */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x6FAA))); /* add ax, word ds:[0x6FAA] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x4], ax */
     goto L_fn_20345_0001AA;                  /* jmp 0x01AA */
+L_fn_20345_00018F:;
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0x0)); /* mov word ss:[bp+-0x4], 0x0 */
     { uint16_t _r = cpu->si ^ cpu->si; flags_logic16(cpu, _r); cpu->si = (uint16_t)(_r); } /* xor si, si */
     goto L_fn_20345_0001A4;                  /* jmp 0x01A4 */
