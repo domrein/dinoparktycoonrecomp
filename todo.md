@@ -133,6 +133,9 @@ gameplay tweak.
   row fills a 16:9 display. The window fills the usable display and keeps
   the 4:3 picture centered. `video.h` already says that.
 
+- [ ] Show every dinosaur in a pen. A pen that holds more than one still
+  draws a single dinosaur. Draw one for each dinosaur in that pen.
+
 ## Working rules
 
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
