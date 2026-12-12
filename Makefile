@@ -17,6 +17,7 @@ SRC := src/boot.c \
        src/recomp/music.c \
        src/recomp/ems.c \
        src/recomp/digi.c \
+       src/recomp/settings.c \
        src/recomp/longmath.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 

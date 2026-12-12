@@ -783,6 +783,11 @@ L_fn_0C662_000021:;
 L_fn_0C662_00002F:;
     { uint16_t _r = cpu->si ^ cpu->si; flags_logic16(cpu, _r); cpu->si = (uint16_t)(_r); } /* xor si, si */
 L_fn_0C662_000031:;
+    /* A click on the MECC card skips it the way Space does, and skips the
+     * Manley card that follows, so the title is what comes up. */
+    { extern int intro_card_click(void);
+      extern void intro_arm_title(void);
+      if (intro_card_click()) { cpu->si = (uint16_t)(0x2); intro_arm_title(); } }
     push16(cpu, SEG_0B29);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_0C5DF(cpu);                           /* call 0xFF7D */

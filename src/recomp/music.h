@@ -22,4 +22,7 @@ int  music_play_xmi(const uint8_t *data, size_t len);
 /* Silence the output and stop the player. */
 void music_stop(void);
 
+/* Start or stop to match the title-screen music switch. */
+void music_sync(void);
+
 #endif

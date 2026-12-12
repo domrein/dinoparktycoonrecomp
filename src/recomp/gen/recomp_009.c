@@ -9283,6 +9283,13 @@ void fn_180AF(CPU *cpu)
 {
     cpu->cs = SEG_13C5;
     RECOMP_ENTER("fn_180AF");
+    /* A click on the MECC card armed this. Skip the Manley card and let the
+     * caller bring up the title. */
+    { extern int intro_title_armed(void);
+      if (intro_title_armed()) {
+          { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; }
+      }
+    }
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
     if (cc_a(cpu)) goto L_fn_180AF_00000B;   /* ja 0x000B */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
@@ -9334,6 +9341,8 @@ L_fn_180AF_00000B:;
 L_fn_180AF_00006A:;
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_07BA2(cpu);                           /* call 07AC:00E2 */
+    { extern int intro_card_click(void);
+      if (intro_card_click()) goto L_fn_180AF_0000C4; }
     { uint16_t _r = cpu->ax | cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, ax */
     RECOMP_TICK(cpu);
     if (cc_ne(cpu)) goto L_fn_180AF_00006A;  /* jne 0x006A */
@@ -9366,6 +9375,8 @@ L_fn_180AF_00008C:;
 L_fn_180AF_0000B4:;
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_07BA2(cpu);                           /* call 07AC:00E2 */
+    { extern int intro_card_click(void);
+      if (intro_card_click()) cpu->ax = (uint16_t)(0x1); }
     { uint16_t _r = cpu->ax | cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, ax */
     if (cc_ne(cpu)) goto L_fn_180AF_0000C4;  /* jne 0x00C4 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xA8CA), 0x0); /* cmp word ds:[0xA8CA], 0x0 */

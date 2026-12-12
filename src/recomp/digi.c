@@ -22,6 +22,7 @@
  * single channel and a new effect replaces whatever is playing.
  */
 #include "digi.h"
+#include "settings.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -33,7 +34,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-static int       g_on = -1;
+static int       g_dead;
 static HWAVEOUT  g_wo;
 static WAVEHDR   g_hdr[DIGI_SLOTS];
 static uint8_t  *g_buf[DIGI_SLOTS];
@@ -41,11 +42,7 @@ static unsigned  g_cap[DIGI_SLOTS];
 
 static int enabled(void)
 {
-    if (g_on < 0) {
-        const char *e = getenv("DINO_SFX");
-        g_on = !(e && !atoi(e));
-    }
-    return g_on;
+    return !g_dead && settings_sfx();
 }
 
 static int open_device(void)
@@ -61,7 +58,7 @@ static int open_device(void)
     f.nAvgBytesPerSec = DIGI_RATE;
     if (waveOutOpen(&g_wo, WAVE_MAPPER, &f, 0, 0, CALLBACK_NULL) != MMSYSERR_NOERROR) {
         g_wo = NULL;
-        g_on = 0;
+        g_dead = 1;
         fprintf(stderr, "[sfx] no wave output available\n");
         return 0;
     }
@@ -166,7 +163,7 @@ void digi_stop(void)
 
 #include <SDL.h>
 
-static int              g_on = -1;
+static int              g_dead;
 static SDL_AudioDeviceID g_dev;
 static int              g_rate;
 static uint8_t         *g_buf;
@@ -174,11 +171,7 @@ static unsigned         g_len, g_pos;
 
 static int enabled(void)
 {
-    if (g_on < 0) {
-        const char *e = getenv("DINO_SFX");
-        g_on = !(e && !atoi(e));
-    }
-    return g_on;
+    return !g_dead && settings_sfx();
 }
 
 /* Unsigned 8-bit at g_rate, already resampled. Silence is 128. */
@@ -199,7 +192,7 @@ static int open_device(void)
     if (g_dev) return 1;
     if (SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) {
         fprintf(stderr, "[sfx] SDL_InitSubSystem: %s\n", SDL_GetError());
-        g_on = 0;
+        g_dead = 1;
         return 0;
     }
     SDL_AudioSpec want, have;
@@ -212,14 +205,14 @@ static int open_device(void)
     g_dev = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
     if (!g_dev) {
         fprintf(stderr, "[sfx] SDL_OpenAudioDevice: %s\n", SDL_GetError());
-        g_on = 0;
+        g_dead = 1;
         return 0;
     }
     if (have.format != AUDIO_S16SYS || have.channels != 1) {
         fprintf(stderr, "[sfx] device is format %u, %u ch\n", have.format, have.channels);
         SDL_CloseAudioDevice(g_dev);
         g_dev = 0;
-        g_on = 0;
+        g_dead = 1;
         return 0;
     }
     g_rate = have.freq;

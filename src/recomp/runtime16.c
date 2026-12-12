@@ -10,6 +10,7 @@
 #include "music.h"
 #include "ems.h"
 #include "digi.h"
+#include "settings.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -671,7 +672,7 @@ const uint8_t *vga_compose_frame(CPU *cpu) { return vga_frame(cpu); }
  * is watching still leaves behind the sequence of screens it went through.
  * The single best frame says what the game can draw; a strip says where it
  * got to. */
-static void film_note(CPU *cpu)
+static void film_note(const uint8_t *frame)
 {
     static int period = -1;
     static unsigned long last;
@@ -686,14 +687,18 @@ static void film_note(CPU *cpu)
     last = now;
     char path[64];
     snprintf(path, sizeof path, "work/film_%03d.bmp", n++);
-    vga_write_bmp(path, vga_frame(cpu), VGA_W, VGA_H, (const uint8_t *)g_palette);
+    vga_write_bmp(path, frame, VGA_W, VGA_H, (const uint8_t *)g_palette);
 }
 
 void vga_flush(CPU *cpu)
 {
     if (!g_vga_live) return;
-    film_note(cpu);
-    vga_window_present(vga_frame(cpu), (const uint8_t *)g_palette);
+    const uint8_t *src = vga_frame(cpu);
+    static uint8_t shown[VGA_W * VGA_H];
+    memcpy(shown, src, sizeof shown);
+    settings_paint(shown);
+    film_note(shown);
+    vga_window_present(shown, (const uint8_t *)g_palette);
 }
 
 /* At most one frame per 16ms, from anywhere.
@@ -1122,8 +1127,10 @@ static void key_tick(CPU *cpu)
     key_init();
     if (!g_dgroup) return;
 
-    for (int k; (k = vga_window_key()) >= 0; )
+    for (int k; (k = vga_window_key()) >= 0; ) {
+        if (settings_key(k)) continue;
         key_inject(cpu, (uint8_t)k);
+    }
 
     int use_script = getenv("DINO_KEYS") != NULL || (g_window_tried && !g_vga_live);
     static int releasing;
@@ -1807,6 +1814,7 @@ static void mouse33(CPU *cpu)
     int x, y, b;
     vga_window_mouse(&x, &y, &b);
     click_script(&x, &y, &b);
+    b = settings_mouse(x, y, b);
 
     for (int i = 0; i < 2; i++) {
         int mask = 1 << i;
@@ -1858,6 +1866,40 @@ static void mouse33(CPU *cpu)
             trace("[MOUSE] AX=%04X (unhandled)\n", cpu->ax);
             break;
     }
+}
+
+/* The publisher cards only watch the keyboard. A click on the MECC card is
+ * Space for that card and also skips the Manley card, so the title comes up.
+ * A click on the Manley card ends it. The press is marked already seen so the
+ * title does not take the same click as one of its buttons. */
+static int g_intro_down;
+static int g_skip_to_title;
+
+int intro_card_click(void)
+{
+    if (!settings_enhanced()) return 0;
+    int x, y, b = 0;
+    vga_window_mouse(&x, &y, &b);
+    click_script(&x, &y, &b);
+    int down = (b & 3) != 0;
+    int edge = down && !g_intro_down;
+    g_intro_down = down;
+    if (!edge) return 0;
+    g_m_prev |= (b & 3);
+    g_m_press[0] = 0;
+    g_m_press[1] = 0;
+    fprintf(stderr, "[intro] click\n");
+    return 1;
+}
+
+void intro_arm_title(void) { g_skip_to_title = 1; }
+
+int intro_title_armed(void)
+{
+    int s = g_skip_to_title;
+    g_skip_to_title = 0;
+    if (s) fprintf(stderr, "[intro] skip to title\n");
+    return s;
 }
 
 /* Which interrupts the game actually uses, by vector. The park loop turned out

@@ -10,4 +10,6 @@ Point `original/` at a copy you already have (that path is gitignored), then fro
 make run
 ```
 
-`DINO_MUSIC=0` silences the theme. `DINO_SFX=0` silences effects.
+The title screen has an Options button, drawn like the stone plaques beside it. It turns music and sound effects on or off, and turns the port's own enhancements off. A click on the MECC card or the Manley card goes to the title. With enhancements off, those cards ignore the mouse, and Exit to DOS plays them again before it leaves. The same plaque stores an economy choice and a widescreen choice. The choice is kept in `work/port.cfg`.
+
+`DINO_MUSIC=0` silences the theme for that launch. `DINO_SFX=0` silences effects. `DINO_ENHANCE=0` starts with enhancements off.

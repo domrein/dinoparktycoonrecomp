@@ -19,6 +19,7 @@
  * are not what set the rate. DINO_MUSIC_HZ overrides it if a piece sounds off.
  */
 #include "music.h"
+#include "settings.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -141,6 +142,19 @@ static int parse_evnt(const uint8_t *p, const uint8_t *end)
     return g_ev_n > 0;
 }
 
+static uint8_t *g_keep;
+static size_t g_keep_len;
+
+static void remember_xmi(const uint8_t *data, size_t len)
+{
+    if (!data || !len || data == g_keep) return;
+    uint8_t *n = (uint8_t *)realloc(g_keep, len);
+    if (!n) return;
+    memcpy(n, data, len);
+    g_keep = n;
+    g_keep_len = len;
+}
+
 #ifdef _WIN32
 #include <windows.h>
 #include <mmsystem.h>
@@ -196,9 +210,8 @@ void music_stop(void)
 
 int music_play_xmi(const uint8_t *data, size_t len)
 {
-    { static int off = -1;
-      if (off < 0) { const char *e = getenv("DINO_MUSIC"); off = e && !atoi(e); }
-      if (off) return 0; }
+    remember_xmi(data, len);
+    if (!settings_music()) return 0;
 
     music_stop();
 
@@ -222,6 +235,12 @@ int music_play_xmi(const uint8_t *data, size_t len)
     fprintf(stderr, "[music] %u events, %u ticks\n",
             g_ev_n, g_ev_n ? g_ev[g_ev_n - 1].tick : 0);
     return 1;
+}
+
+void music_sync(void)
+{
+    if (!settings_music()) { music_stop(); return; }
+    if (!g_thread && g_keep) music_play_xmi(g_keep, g_keep_len);
 }
 
 #else   /* Mac: the same events, out of the system General MIDI synth */
@@ -345,9 +364,8 @@ void music_stop(void)
 
 int music_play_xmi(const uint8_t *data, size_t len)
 {
-    { static int off = -1;
-      if (off < 0) { const char *e = getenv("DINO_MUSIC"); off = e && !atoi(e); }
-      if (off) return 0; }
+    remember_xmi(data, len);
+    if (!settings_music()) return 0;
 
     music_stop();
 
@@ -366,6 +384,12 @@ int music_play_xmi(const uint8_t *data, size_t len)
     fprintf(stderr, "[music] %u events, %u ticks\n",
             g_ev_n, g_ev_n ? g_ev[g_ev_n - 1].tick : 0);
     return 1;
+}
+
+void music_sync(void)
+{
+    if (!settings_music()) { music_stop(); return; }
+    if (!g_live && g_keep) music_play_xmi(g_keep, g_keep_len);
 }
 
 #endif

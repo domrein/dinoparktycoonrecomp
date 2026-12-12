@@ -54,7 +54,7 @@ gameplay tweak.
   `fn_09ACB`. A missed dispatch left BP holding the sprite cursor, and the
   caller's `mov sp, bp` collapsed the stack. Always on.
 
-- [ ] Land Options. `settings.c` and `settings.h` draw the plaque and keep
+- [x] Land Options. `settings.c` and `settings.h` draw the plaque and keep
   `work/port.cfg`. Music and effects honor their rows (`music.c`, `digi.c`).
   Enhancements on: a click on the MECC card or the Manley card goes to the
   title (`recomp_007.c`, `recomp_009.c`), and Exit to DOS calls `dino_quit()`
