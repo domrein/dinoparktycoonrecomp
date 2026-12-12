@@ -32,8 +32,8 @@ gameplay tweak.
   stay. `e370d81`.
 - [x] Music and sound effects play through the system MIDI synth and SDL.
   `31dd100`.
-- [x] Exit to DOS quits. `32d4c6e`. The Options switch that can play the
-  publisher cards again is still local. See Options below.
+- [x] Exit to DOS quits. `32d4c6e`. Enhancements off plays the publisher
+  cards again. That switch is the Options item below.
 
 ## To do
 
@@ -84,23 +84,48 @@ gameplay tweak.
   - `recomp_011.c`: `cs:[bx+0x9F]`
   - `recomp_012.c`: `cs:[bx+0x2E4]`, `cs:[bx+0x4C4]`, `cs:[bx+0xFD]`
   - `recomp_013.c`: `cs:[bx+0x33C]`
-  - `recomp_002.c`: `ds:[0x7B5A]`, `ds:[0x7918]`
+  - `recomp_002.c`: `ds:[0x7B5A]` twice (one site is past a `retf`; the
+    other is the body of `fn_02C4B`), `ds:[0x7918]` twice
 
-  One table per commit. If the targets are bodies inside the same function,
-  jump to them. If the target is a real other function, leave the dispatch.
-  Always on.
+  Those are nine sites on seven tables. They dispatch and return with no
+  switch. One table per commit. If the targets are bodies inside the same
+  function, jump to them. If the target is a real other function, leave
+  the dispatch. Always on.
+
+  A second pass is the same `jmp word` where some targets are already a
+  switch and the `default` still returns. There are 52 of those. A word
+  the switch does not list abandons the frame the way Fences did.
+
+  A fixed-address tail jump (`tail-jmp`, `tail-jcc`) is the sprite class.
+  Fix one when its target is a label inside the caller and a frame is
+  still live. Do not audit every conditional tail in one pass.
+
+- [ ] Drop the click recorder. `runtime16.c` still has `DINO_CLICK=live`,
+  which rereads `/tmp/dino-click.txt`. It is a diagnostic, and it is the
+  only uncommitted change. Remove it so the next commit cannot pick it up.
+
+- [ ] Cover the economy table with `make test`. On writes admission 500 and
+  the three 33s as 50. Off restores the snapshot. The other slots, starting
+  cash, and the loan ceiling stay. The test does not open the game or touch
+  `VARS.DAT`.
 
 - [ ] Keep replacing Borland helpers, one commit each, with a `make test`
   case. Next is the shift helper `fn_017DD`, then the dead fallthrough copy
   of the multiply left inside `fn_01613` (the live entries are already
   `fn_0163F` and `fn_01AE8`). The unsigned remainder at linear `0x1746`
   (cx 3) has no caller and no dispatch entry. Add it when a caller shows up.
+  A 16-bit divide whose quotient does not fit calls `recomp_div0` and
+  continues with the dividend still in the registers. Leave that path until
+  a caller shows a wrong result.
 
-- [ ] Name the cash settlement a tweak will edit. `fn_27ECA` applies the 5%
-  step. `fn_28063` adds amount × 90 / 100 into the cash long at `ds:0xBAD4`
-  (low) and `ds:0xBAD6` (high). Put a short comment on those two, or a thin
-  wrapper beside `longmath.c`, when the formula itself is what changes. Do
-  not rewrite the surrounding screen to get there.
+- [ ] Name the cash settlement now. `fn_27ECA` applies the 5% step.
+  `fn_28063` adds amount × 90 / 100 into the cash long at `ds:0xBAD4`
+  (low) and `ds:0xBAD6` (high). Comment those two where they stand. Do not
+  rewrite the surrounding screen to get there.
+
+- [ ] Correct the widescreen sentence in `settings.h`. It still says the
+  row fills a 16:9 display. The window fills the usable display and keeps
+  the 4:3 picture centered. `video.h` already says that.
 
 ## Working rules
 
