@@ -616,7 +616,17 @@ L_fn_1B5D1_000038:;
     flags_cmp16(cpu, cpu->bx, 0x3);          /* cmp bx, 0x3 */
     if (cc_a(cpu)) goto L_fn_1B5D1_000079;   /* ja 0x0079 */
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_1A4E, mem_read16(cpu, SEG_1A4E, (uint16_t)(cpu->bx + 0x9F))); return; /* jmp word cs:[bx+0x9F] */
+    /* jmp word cs:[bx+0x9F]. Table lives in segment 1B5D, right after this
+       function's retf, and every target is a mov si still in fn_1B5D1.
+       The lift read segment 1A4E and returned, so the push bp / push si
+       frame stayed live and these four keys never set si. */
+    switch (cpu->bx) {
+    case 0: goto L_fn_1B5D1_000056;
+    case 2: goto L_fn_1B5D1_00005B;
+    case 4: goto L_fn_1B5D1_000060;
+    case 6: goto L_fn_1B5D1_000074;
+    default: goto L_fn_1B5D1_000079;
+    }
 L_fn_1B5D1_000047:;
     cpu->si = (uint16_t)(0xF);               /* mov si, 0xF */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
@@ -626,10 +636,13 @@ L_fn_1B5D1_00004C:;
 L_fn_1B5D1_000051:;
     cpu->si = (uint16_t)(0x11);              /* mov si, 0x11 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
+L_fn_1B5D1_000056:;
     cpu->si = (uint16_t)(0x12);              /* mov si, 0x12 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
+L_fn_1B5D1_00005B:;
     cpu->si = (uint16_t)(0x13);              /* mov si, 0x13 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
+L_fn_1B5D1_000060:;
     cpu->si = (uint16_t)(0x14);              /* mov si, 0x14 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
 L_fn_1B5D1_000065:;
@@ -641,6 +654,7 @@ L_fn_1B5D1_00006A:;
 L_fn_1B5D1_00006F:;
     cpu->si = (uint16_t)(0x17);              /* mov si, 0x17 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
+L_fn_1B5D1_000074:;
     cpu->si = (uint16_t)(0x18);              /* mov si, 0x18 */
     goto L_fn_1B5D1_00007C;                  /* jmp 0x007C */
 L_fn_1B5D1_000079:;

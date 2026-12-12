@@ -76,18 +76,24 @@ gameplay tweak.
   applies the choice immediately. Default on. `DINO_WIDE`. This follows
   Options, because the row lives on that plaque.
 
+- [x] Keep `fn_1B5D1`'s jump inside the function. In `recomp_011.c`,
+  `jmp word cs:[bx+0x9F]` targets four `mov si` bodies still in that
+  function (si 0x12, 0x13, 0x14, 0x18). The table is in segment 1B5D,
+  right after the retf. The lift read segment 1A4E and returned, so the
+  `push bp` / `push si` frame stayed live. The fix is the switch on `bx`
+  (0, 2, 4, 6). Always on.
+
 - [ ] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
   when the target is a label inside the caller. Sites still in that shape:
 
-  - `recomp_011.c`: `cs:[bx+0x9F]`
   - `recomp_012.c`: `cs:[bx+0x2E4]`, `cs:[bx+0x4C4]`, `cs:[bx+0xFD]`
   - `recomp_013.c`: `cs:[bx+0x33C]`
   - `recomp_002.c`: `ds:[0x7B5A]` twice (one site is past a `retf`; the
     other is the body of `fn_02C4B`), `ds:[0x7918]` twice
 
-  Those are nine sites on seven tables. They dispatch and return with no
+  Those are eight sites on six tables. They dispatch and return with no
   switch. One table per commit. If the targets are bodies inside the same
   function, jump to them. If the target is a real other function, leave
   the dispatch. Always on.
