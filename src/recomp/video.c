@@ -1,5 +1,6 @@
 /* video.c - see video.h. */
 #include "video.h"
+#include "settings.h"
 #include <stdio.h>
 #include <string.h>
 #ifndef _WIN32
@@ -45,6 +46,7 @@ int vga_write_bmp(const char *path, const unsigned char *pixels,
 
 static HWND g_wnd;
 static int  g_w, g_h, g_scale = 3, g_closed;
+static int  g_ox, g_oy, g_picw, g_pich;
 static struct { BITMAPINFOHEADER h; RGBQUAD pal[256]; } g_dib;
 
 /* Mouse state, in VGA pixels. The window scales the 320x200 screen up, so
@@ -55,8 +57,12 @@ static int g_mx, g_my, g_mbtn;
 
 static void note_mouse(LPARAM lp, int btn)
 {
-    g_mx = (short)LOWORD(lp) / g_scale;
-    g_my = (short)HIWORD(lp) / g_scale;
+    int rx = (short)LOWORD(lp) - g_ox;
+    int ry = (short)HIWORD(lp) - g_oy;
+    if (g_picw > 0 && g_pich > 0) {
+        g_mx = rx * g_w / g_picw;
+        g_my = ry * g_h / g_pich;
+    }
     if (g_mx < 0) g_mx = 0; else if (g_mx >= g_w) g_mx = g_w - 1;
     if (g_my < 0) g_my = 0; else if (g_my >= g_h) g_my = g_h - 1;
     if (btn >= 0) g_mbtn = btn;
@@ -146,7 +152,42 @@ int vga_window_open(const char *title, int w, int h)
 
     ShowWindow(g_wnd, SW_SHOW);
     UpdateWindow(g_wnd);
+    vga_apply_layout();
     return 1;
+}
+
+void vga_apply_layout(void)
+{
+    if (!g_wnd || !g_w || !g_h) return;
+    int wide = settings_wide();
+    RECT work;
+    SystemParametersInfoA(SPI_GETWORKAREA, 0, &work, 0);
+    int win_w = g_w * g_scale;
+    int win_h = g_h * g_scale;
+    int pos_x = (work.left + work.right - win_w) / 2;
+    int pos_y = (work.top + work.bottom - win_h) / 2;
+    if (wide && work.right > work.left && work.bottom > work.top) {
+        win_w = work.right - work.left;
+        win_h = work.bottom - work.top;
+        pos_x = work.left;
+        pos_y = work.top;
+    }
+    int pw = win_w;
+    int ph = pw * g_h / g_w;
+    if (ph > win_h) {
+        ph = win_h;
+        pw = ph * g_w / g_h;
+    }
+    g_picw = pw;
+    g_pich = ph;
+    g_ox = (win_w - pw) / 2;
+    g_oy = (win_h - ph) / 2;
+    RECT frame = {0, 0, win_w, win_h};
+    AdjustWindowRect(&frame, (DWORD)GetWindowLongA(g_wnd, GWL_STYLE), FALSE);
+    SetWindowPos(g_wnd, NULL, pos_x, pos_y,
+                 frame.right - frame.left, frame.bottom - frame.top, SWP_NOZORDER);
+    fprintf(stderr, "[wide] %s window %dx%d picture %dx%d at %d,%d\n",
+            wide ? "on" : "off", win_w, win_h, pw, ph, g_ox, g_oy);
 }
 
 void vga_window_present(const unsigned char *pixels, const unsigned char *pal6)
@@ -161,7 +202,12 @@ void vga_window_present(const unsigned char *pixels, const unsigned char *pal6)
     /* An 8-bit DIB needs DWORD-aligned rows. 320 divides by 4, and so does every
      * VGA width we present, so the framebuffer can be handed over untouched. */
     HDC dc = GetDC(g_wnd);
-    StretchDIBits(dc, 0, 0, g_w * g_scale, g_h * g_scale, 0, 0, g_w, g_h,
+    RECT rc;
+    GetClientRect(g_wnd, &rc);
+    FillRect(dc, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH));
+    int dw = g_picw > 0 ? g_picw : g_w * g_scale;
+    int dh = g_pich > 0 ? g_pich : g_h * g_scale;
+    StretchDIBits(dc, g_ox, g_oy, dw, dh, 0, 0, g_w, g_h,
                   pixels, (BITMAPINFO *)&g_dib, DIB_RGB_COLORS, SRCCOPY);
     ReleaseDC(g_wnd, dc);
 }
@@ -186,6 +232,22 @@ void vga_window_wait(void)
 
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
+#if defined(__APPLE__)
+#include <objc/runtime.h>
+#include <objc/message.h>
+/* SDL_RaiseWindow orders the window inside this process. macOS still leaves
+ * the previously active app in front until this process is activated. */
+static void mac_activate(void)
+{
+    Class appcls = objc_getClass("NSApplication");
+    SEL shared = sel_registerName("sharedApplication");
+    SEL activate = sel_registerName("activateIgnoringOtherApps:");
+    id (*msg_cls)(Class, SEL) = (id (*)(Class, SEL))objc_msgSend;
+    void (*msg_b)(id, SEL, BOOL) = (void (*)(id, SEL, BOOL))objc_msgSend;
+    id app = msg_cls(appcls, shared);
+    if (app) msg_b(app, activate, YES);
+}
+#endif
 
 /* 320x200 VGA pixels are 5:6 on a 4:3 screen, so the window is exactly 5 by 6
  * of those pixels. Nearest-neighbor keeps each one a hard rectangle. */
@@ -195,6 +257,7 @@ static SDL_Window   *g_win;
 static SDL_Renderer *g_ren;
 static SDL_Texture  *g_tex;
 static int g_w, g_h;
+static SDL_Rect g_view;
 static int g_mx, g_my, g_mbtn;
 static uint8_t g_keyq[64];
 static int g_keyq_head, g_keyq_tail;
@@ -270,10 +333,13 @@ static uint8_t pc_set1(SDL_Scancode s)
 
 static void note_mouse(int wx, int wy, int btn)
 {
-    float lx, ly;
+    float lx = 0, ly = 0;
+    if (!g_ren || g_view.w <= 0 || g_view.h <= 0) return;
     SDL_RenderWindowToLogical(g_ren, wx, wy, &lx, &ly);
-    g_mx = (int)lx / kScaleX;
-    g_my = (int)ly / kScaleY;
+    int rx = (int)lx - g_view.x;
+    int ry = (int)ly - g_view.y;
+    g_mx = rx * g_w / g_view.w;
+    g_my = ry * g_h / g_view.h;
     if (g_mx < 0) g_mx = 0; else if (g_w && g_mx >= g_w) g_mx = g_w - 1;
     if (g_my < 0) g_my = 0; else if (g_h && g_my >= g_h) g_my = g_h - 1;
     if (btn >= 0) g_mbtn = btn;
@@ -309,7 +375,55 @@ int vga_window_open(const char *title, int w, int h)
     if (!g_tex) { fprintf(stderr, "SDL_CreateTexture: %s\n", SDL_GetError()); return 0; }
     g_w = w; g_h = h;
     SDL_ShowCursor(SDL_DISABLE);
+    SDL_SetRenderDrawColor(g_ren, 0, 0, 0, 255);
+    vga_apply_layout();
     return 1;
+}
+
+void vga_apply_layout(void)
+{
+    if (!g_win || !g_ren || !g_w || !g_h) return;
+    int wide = settings_wide();
+    int aspect_w = g_w * kScaleX;
+    int aspect_h = g_h * kScaleY;
+    int win_w = aspect_w;
+    int win_h = aspect_h;
+    int pos_x = SDL_WINDOWPOS_CENTERED;
+    int pos_y = SDL_WINDOWPOS_CENTERED;
+    if (wide) {
+        int idx = SDL_GetWindowDisplayIndex(g_win);
+        if (idx < 0) idx = 0;
+        SDL_Rect b;
+        if (SDL_GetDisplayUsableBounds(idx, &b) == 0 && b.w > 0 && b.h > 0) {
+            win_w = b.w;
+            win_h = b.h;
+            pos_x = b.x;
+            pos_y = b.y;
+        }
+    }
+    /* The title bar sits outside the client. A bordered window sized to the
+     * usable bounds would hang off the bottom of the screen, so widescreen
+     * drops the border and the 4:3 window puts it back. */
+    SDL_SetWindowBordered(g_win, wide ? SDL_FALSE : SDL_TRUE);
+    SDL_SetWindowSize(g_win, win_w, win_h);
+    SDL_SetWindowPosition(g_win, pos_x, pos_y);
+#if defined(__APPLE__)
+    mac_activate();
+#endif
+    SDL_RaiseWindow(g_win);
+    SDL_RenderSetLogicalSize(g_ren, win_w, win_h);
+    int pw = win_w;
+    int ph = pw * aspect_h / aspect_w;
+    if (ph > win_h) {
+        ph = win_h;
+        pw = ph * aspect_w / aspect_h;
+    }
+    g_view.x = (win_w - pw) / 2;
+    g_view.y = (win_h - ph) / 2;
+    g_view.w = pw;
+    g_view.h = ph;
+    fprintf(stderr, "[wide] %s window %dx%d picture %dx%d at %d,%d\n",
+            wide ? "on" : "off", win_w, win_h, pw, ph, g_view.x, g_view.y);
 }
 
 int vga_window_pump(void)
@@ -356,8 +470,10 @@ void vga_window_present(const unsigned char *pixels, const unsigned char *pal6)
         g_rgb[i * 3 + 2] = chan8(c[2]);
     }
     SDL_UpdateTexture(g_tex, NULL, g_rgb, g_w * 3);
+    SDL_SetRenderDrawColor(g_ren, 0, 0, 0, 255);
     SDL_RenderClear(g_ren);
-    SDL_RenderCopy(g_ren, g_tex, NULL, NULL);
+    SDL_Rect dst = g_view.w > 0 ? g_view : (SDL_Rect){0, 0, g_w * kScaleX, g_h * kScaleY};
+    SDL_RenderCopy(g_ren, g_tex, NULL, &dst);
     SDL_RenderPresent(g_ren);
 }
 

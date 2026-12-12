@@ -10,11 +10,12 @@
  * DINO_ENHANCE, DINO_ECONOMY, and DINO_WIDE when those are set for this launch.
  * A click in the menu saves the file. Enhancements currently means a click on
  * either publisher card goes to the title, and Exit to DOS leaves at once.
- * Economy selects the rebalanced visitor and ticket table. The widescreen
- * row is stored here; the window follows it in its own slice.
+ * Economy selects the rebalanced visitor and ticket table. Wide fills the
+ * display and keeps the picture at 4:3.
  */
 #include "settings.h"
 #include "economy.h"
+#include "video.h"
 #include "music.h"
 #include "digi.h"
 #include <stdio.h>
@@ -320,6 +321,7 @@ int settings_mouse(int x, int y, int buttons)
         } else if (inside(wide, x, y)) {
             g_wide = !g_wide;
             save();
+            vga_apply_layout();
         } else if (inside(done, x, y)) {
             g_open = 0;
         }

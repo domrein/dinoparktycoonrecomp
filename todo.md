@@ -69,7 +69,7 @@ gameplay tweak.
   and the loan ceiling stay 5000. The file on disk is not written. Default
   on. `DINO_ECONOMY`. Off is the original table.
 
-- [ ] Land widescreen. `video.c` fills the usable display with a borderless
+- [x] Land widescreen. `video.c` fills the usable display with a borderless
   window and keeps the 4:3 picture centered, nearest-neighbor, with black
   bars. Off is the bordered 1600×1200 window. The picture is not stretched.
   The mouse maps through the destination rect, and `vga_apply_layout()`

@@ -15,6 +15,11 @@
 /* Open the window (idempotent). Returns 1 if there is one to draw into. */
 int  vga_window_open(const char *title, int w, int h);
 
+/* Apply settings_wide(): fill the usable display and keep the 4:3 picture
+ * centered, or the bordered 1600x1200 window. Safe to call before the
+ * window exists. */
+void vga_apply_layout(void);
+
 /* Copy a w*h byte framebuffer to the window through pal6. */
 void vga_window_present(const uint8_t *pixels, const uint8_t *pal6);
 
