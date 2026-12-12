@@ -62,7 +62,7 @@ gameplay tweak.
   plays them before it leaves. Defaults on. `DINO_MUSIC`, `DINO_SFX`,
   `DINO_ENHANCE`. The Makefile and the README go with this slice.
 
-- [ ] Land the economy switch. `economy.c` rewrites the guest copy of the
+- [x] Land the economy switch. `economy.c` rewrites the guest copy of the
   vars table after a successful load (`fn_28FF0` in `recomp_013.c`,
   `si == 0x16C`) and again when the row is toggled. Admission 350 becomes
   500. Attendance at vars 27, 31, and 35 goes from 33 to 50. Starting cash

@@ -5926,7 +5926,13 @@ L_fn_28FF0_00006F:;
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xC)); /* add sp, 0xC */
     cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
     flags_cmp16(cpu, cpu->si, 0x16C);        /* cmp si, 0x16C */
-    if (cc_e(cpu)) goto L_fn_28FF0_0000B9;   /* je 0x00B9 */
+    if (cc_e(cpu)) {
+        /* The 91 integers are in the guest buffer. Swap in the rebalanced
+         * table when Economy is on. The file on disk is not written. */
+        { extern void economy_loaded(CPU *cpu);
+          economy_loaded(cpu); }
+        goto L_fn_28FF0_0000B9;
+    }
     cpu->ax = (uint16_t)(0x5B);              /* mov ax, 0x5B */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, cpu->si);                    /* push si */
@@ -6589,6 +6595,8 @@ L_fn_290BC_00020B:;
     { uint16_t _v = cpu->bx; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, cl */
     mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x4033), (uint16_t)(cpu->ax)); /* mov word ds:[bx+-0x4033], ax */
     mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x4035), (uint16_t)(cpu->dx)); /* mov word ds:[bx+-0x4035], dx */
+    { extern void economy_note_ticket(unsigned cents);
+      if (cpu->si == 0) economy_note_ticket(cpu->dx); }
     { int _cf = cf(cpu); cpu->si = (uint16_t)(flags_add16(cpu, cpu->si, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc si */
 L_fn_290BC_000226:;
     flags_cmp16(cpu, cpu->si, 0x4);          /* cmp si, 0x4 */

@@ -8,12 +8,13 @@
  *
  * Music and effects start from work/port.cfg, then from DINO_MUSIC, DINO_SFX,
  * DINO_ENHANCE, DINO_ECONOMY, and DINO_WIDE when those are set for this launch.
- * A click in the menu saves the file. Enhancements means a click on either
- * publisher card goes to the title, and Exit to DOS leaves at once. The
- * economy and widescreen rows are stored here; the table and the window
- * follow them in their own slices.
+ * A click in the menu saves the file. Enhancements currently means a click on
+ * either publisher card goes to the title, and Exit to DOS leaves at once.
+ * Economy selects the rebalanced visitor and ticket table. The widescreen
+ * row is stored here; the window follows it in its own slice.
  */
 #include "settings.h"
+#include "economy.h"
 #include "music.h"
 #include "digi.h"
 #include <stdio.h>
@@ -315,6 +316,7 @@ int settings_mouse(int x, int y, int buttons)
         } else if (inside(econ, x, y)) {
             g_econ = !g_econ;
             save();
+            economy_refresh();
         } else if (inside(wide, x, y)) {
             g_wide = !g_wide;
             save();
