@@ -100,9 +100,9 @@ gameplay tweak.
   Fix one when its target is a label inside the caller and a frame is
   still live. Do not audit every conditional tail in one pass.
 
-- [ ] Drop the click recorder. `runtime16.c` still has `DINO_CLICK=live`,
-  which rereads `/tmp/dino-click.txt`. It is a diagnostic, and it is the
-  only uncommitted change. Remove it so the next commit cannot pick it up.
+- [x] Drop the click recorder. `DINO_CLICK=live` reread
+  `/tmp/dino-click.txt` from `runtime16.c`. It was never on main. The
+  fixed list, `sweep`, and `monkey` modes stay.
 
 - [ ] Cover the economy table with `make test`. On writes admission 500 and
   the three 33s as 50. Off restores the snapshot. The other slots, starting
