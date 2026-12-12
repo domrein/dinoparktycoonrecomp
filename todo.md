@@ -136,6 +136,13 @@ gameplay tweak.
 - [ ] Show every dinosaur in a pen. A pen that holds more than one still
   draws a single dinosaur. Draw one for each dinosaur in that pen.
 
+- [ ] Draw the park wider when widescreen is on. The window already fills
+  the display, and the picture in it is still the 320×200 frame, so the
+  sides are black. The park clips and scrolls by `0x140` (`ds:0x3DEE` in
+  `recomp_011.c`). A wide view draws that same park past column 320 into
+  a wider frame and maps the mouse across it. Title cards and the other
+  320-wide pictures stay centered. Do not stretch the 320×200 frame.
+
 ## Working rules
 
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
