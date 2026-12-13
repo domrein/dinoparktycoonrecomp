@@ -3406,6 +3406,10 @@ L_fn_06939_000039:;
     if (cc_e(cpu)) goto L_fn_06939_000043;   /* je 0x0043 */
     goto L_fn_06939_0000D3;                  /* jmp 0x00D3 */
 L_fn_06939_000043:;
+    /* Capture the hamburger with the background, so a later restore
+     * puts the plaque back instead of the park that was under it. */
+    { extern void settings_paint_under_cursor(CPU *cpu);
+      settings_paint_under_cursor(cpu); }
     mem_write16(cpu, cpu->ds, 0x7B88, (uint16_t)(0xFC80)); /* mov word ds:[0x7B88], 0xFC80 */
     mem_write16(cpu, cpu->ds, 0x7B86, (uint16_t)(0xFDE8)); /* mov word ds:[0x7B86], 0xFDE8 */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7BBA)); /* mov ax, word ds:[0x7BBA] */
@@ -3609,6 +3613,8 @@ L_fn_06A8D_000043:;
     push16(cpu, SEG_0693);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_079CB(cpu);                           /* call 0x0F3E */
+    { extern void settings_paint_under_cursor(CPU *cpu);
+      settings_paint_under_cursor(cpu); }
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7BBA)); /* mov ax, word ds:[0x7BBA] */
     cpu->ax = (uint16_t)(flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x7BBE))); /* sub ax, word ds:[0x7BBE] */
     cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
@@ -3906,6 +3912,8 @@ L_fn_06C43_00005C:;
     push16(cpu, SEG_0693);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_079CB(cpu);                           /* call 0x0D88 */
+    { extern void settings_paint_under_cursor(CPU *cpu);
+      settings_paint_under_cursor(cpu); }
     goto L_fn_06C43_000077;                  /* jmp 0x0077 */
     goto L_fn_06C43_000077;                  /* jmp 0x0077 */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
@@ -4109,6 +4117,10 @@ L_fn_06C43_00026E:;
     if (cc_ne(cpu)) goto L_fn_06C43_00029C;  /* jne 0x029C */
     mem_write16(cpu, cpu->ds, 0x98, (uint16_t)(0x0)); /* mov word ds:[0x98], 0x0 */
 L_fn_06C43_00029C:;
+    /* The save below is what the next restore puts back. The plaque
+     * has to be in that rectangle, or the park shows through the button. */
+    { extern void settings_paint_under_cursor(CPU *cpu);
+      settings_paint_under_cursor(cpu); }
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xA27E), 0x0); /* cmp word ds:[0xA27E], 0x0 */
     if (cc_e(cpu)) goto L_fn_06C43_0002C6;   /* je 0x02C6 */
     push16(cpu, mem_read16(cpu, cpu->ds, 0x7B88)); /* push word ds:[0x7B88] */
@@ -4712,6 +4724,8 @@ void fn_072B0(CPU *cpu)
     push16(cpu, SEG_0693); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_072B0_000012:;
+    { extern void settings_paint_under_cursor(CPU *cpu);
+      settings_paint_under_cursor(cpu); }
     push16(cpu, mem_read16(cpu, cpu->ds, 0x9AAB)); /* push word ds:[0x9AAB] */
     push16(cpu, SEG_0693); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0DC3F(cpu);                           /* call 0D88:03BF */

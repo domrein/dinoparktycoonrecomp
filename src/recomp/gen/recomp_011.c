@@ -2423,6 +2423,9 @@ L_fn_1C2A6_00033D:;
 L_fn_1C2A6_000342:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA)), 0x0); /* cmp word ss:[bp+-0xA], 0x0 */
     if (cc_ne(cpu)) goto L_fn_1C2A6_000357;  /* jne 0x0357 */
+    { extern int settings_over_hamburger(void);
+      if (settings_over_hamburger())
+          mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x8), (uint16_t)(0x0)); }
     cpu->al = (uint8_t)(0x0);                /* mov al, 0x0 */
     push16(cpu, cpu->ax);                    /* push ax */
     cpu->al = (uint8_t)(mem_read8(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x8))); /* mov al, byte ss:[bp+-0x8] */

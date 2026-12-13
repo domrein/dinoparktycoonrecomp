@@ -22,8 +22,17 @@ int  settings_enhanced(void);
 int  settings_economy(void);
 int  settings_wide(void);
 
-/* Draw the hamburger, and the extra rows while the game's menu is up. */
+/* Draw the extra rows while the game's menu is up. The hamburger itself
+ * is drawn into the VGA buffer by settings_paint_under_cursor, before
+ * the game cursor, so this copy must not paint it again. */
 void settings_paint(uint8_t *fb);
+
+/* Draw the hamburger into chained VGA, under the game cursor.
+ * Called before a cursor blit and before the cursor background is saved. */
+void settings_paint_under_cursor(struct CPU *cpu);
+
+/* Pointer is on the hamburger, which is showing. Park hover cursor is id 0. */
+int  settings_over_hamburger(void);
 
 /* Drop button bits the hamburger or an extra row is using.
  * x,y are VGA pixels. Returns the button mask to hand the game. */

@@ -69,7 +69,7 @@ static int g_music = 1, g_sfx = 1, g_enh = 1, g_econ = 1, g_wide = 1;
 static int g_title, g_park, g_menu, g_opening, g_open_req;
 static int g_mx, g_my, g_mb, g_was_down;
 static int g_cols;
-static uint8_t c_hi, c_edge;
+static uint8_t c_hi, c_face, c_edge;
 static int g_dx, g_dy, g_dw, g_band_y, g_band_h;
 
 static void ensure(void)
@@ -196,14 +196,29 @@ static void grab(const uint8_t *fb)
     uint8_t lo = fb[181 * W + 250];
     uint8_t edge = fb[149 * W + 234];
     if (hi == face || face == lo || edge == face || edge == hi) return;
-    c_hi = hi; c_edge = edge;
+    c_hi = hi; c_face = face; c_edge = edge;
     g_cols = 1;
 }
 
+/* Raised plaque, then the three bars. down swaps the bevel so the
+ * press reads the way the game's own buttons do. */
 static void hamburger(uint8_t *fb, Box b, int down)
 {
-    uint8_t ink = g_cols ? c_edge : 0;
     uint8_t hi = g_cols ? c_hi : 15;
+    uint8_t face = g_cols ? c_face : 7;
+    uint8_t edge = g_cols ? c_edge : 0;
+    uint8_t ink = edge;
+    if (ink == face) ink = face < 8 ? 15 : 0;
+    uint8_t top = down ? edge : hi;
+    uint8_t bot = down ? hi : edge;
+    for (int y = 0; y < b.h; y++)
+        for (int x = 0; x < b.w; x++) {
+            int edge_px = x == 0 || y == 0 || x == b.w - 1 || y == b.h - 1;
+            uint8_t c = face;
+            if (edge_px)
+                c = (x == 0 || y == 0) ? top : bot;
+            put(fb, b.x + x, b.y + y, c);
+        }
     int x = b.x + 3;
     int y = b.y + (down ? 4 : 3);
     for (int i = 0; i < 3; i++) {
@@ -254,17 +269,49 @@ inked:
     }
 }
 
+static int ham_up(void)
+{
+    return (g_title || g_park) && !g_menu;
+}
+
+static void paint_ham(uint8_t *fb)
+{
+    if (!ham_up()) return;
+    Box h = ham_btn();
+    hamburger(fb, h, (g_mb & 1) && inside(h, g_mx, g_my));
+}
+
 void settings_paint(uint8_t *fb)
 {
     ensure();
     g_title = title_up(fb);
     if (g_title) grab(fb);
-    if ((g_title || g_park) && !g_menu) {
-        Box h = ham_btn();
-        int down = (g_mb & 1) && inside(h, g_mx, g_my);
-        hamburger(fb, h, down);
-    }
+    /* The bars are already in the VGA buffer, under the game cursor.
+     * Painting them again here would cover that cursor. */
     rows(fb);
+}
+
+/* fn_072B0 is about to draw the game cursor. Put the button in the
+ * VGA buffer first so the sprite lands on top of it. Mode 13h is
+ * chained, so this is the same memory the cursor blit writes. */
+void settings_paint_under_cursor(struct CPU *cpu)
+{
+    ensure();
+    if (!cpu || !cpu->mem) return;
+    uint8_t *fb = cpu->mem + 0xA0000u;
+    g_title = title_up(fb);
+    if (g_title) grab(fb);
+    paint_ham(fb);
+}
+
+/* Park hover uses cursor id 0 (hotspot 5,0). Id 1, hotspot 0,0, is the
+ * arrow on empty ground. The hamburger is not a game hit, so park_frame
+ * would leave the arrow; this asks for the same id as a real control. */
+int settings_over_hamburger(void)
+{
+    ensure();
+    if (!ham_up()) return 0;
+    return inside(ham_btn(), g_mx, g_my);
 }
 
 void settings_note_music(int on)
