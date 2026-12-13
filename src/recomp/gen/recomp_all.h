@@ -485,8 +485,8 @@ void fn_0CCD7(CPU *cpu);
 void fn_0CDDB(CPU *cpu);
 void fn_0CF75(CPU *cpu);
 void fn_0CF9D(CPU *cpu);
-void fn_0CFCC(CPU *cpu);
-void fn_0D1FE(CPU *cpu);
+void escape_menu_callback(CPU *cpu); /* linear 0x0CFCC */
+void escape_menu(CPU *cpu);          /* linear 0x0D1FE */
 void fn_0D689(CPU *cpu);
 void fn_0D6C3(CPU *cpu);
 void fn_0D6FD(CPU *cpu);
@@ -590,7 +590,7 @@ void fn_13780(CPU *cpu);
 void fn_13898(CPU *cpu);
 void fn_138F1(CPU *cpu);
 void fn_13916(CPU *cpu);
-void fn_139AC(CPU *cpu);
+void text_edit(CPU *cpu); /* linear 0x139AC */
 void fn_13C59(CPU *cpu);
 void fn_13CA7(CPU *cpu);
 void fn_13E1C(CPU *cpu);
@@ -721,7 +721,7 @@ void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
 void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);
-void fn_1C2A6(CPU *cpu);
+void park_frame(CPU *cpu); /* linear 0x1C2A6 */
 void fn_1C6F8(CPU *cpu);
 void fn_1CA93(CPU *cpu);
 void fn_1CB77(CPU *cpu);

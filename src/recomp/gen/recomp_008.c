@@ -5903,7 +5903,7 @@ L_fn_125DA_0000FC:;
     /* nop */                                /* nop */
     push16(cpu, SEG_10AE);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_139AC(cpu);                           /* call 0x13D2 */
+    text_edit(cpu);                         /* call 0x13D2 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x10)); /* add sp, 0x10 */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x2), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x2], ax */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x2)), 0xD); /* cmp word ss:[bp+-0x2], 0xD */

@@ -10,6 +10,12 @@ gameplay tweak.
   the symbol so every call site still links, put the contract in a small C
   file, and delete the body in `src/recomp/gen/`. `longmath.h` is the pattern.
   `make test` covers the logic with no window and no game image.
+- Replace a lifted game function the same way once its job is known. The
+  dispatch key stays the linear address. The C name changes when the reads,
+  the writes, and the callers agree on the job. The readable body replaces
+  the lifted one in that commit only when the registers, the stack, and the
+  return match. A guessed name stays off the tree: an address is better than
+  a wrong word.
 - A gameplay tweak should have a name. Cash, admission, and attendance should
   not require a hunt through an address-named function.
 - Port behavior stays behind Options and defaults to on: music, sound effects,
@@ -20,6 +26,34 @@ gameplay tweak.
   install directory.
 - Each slice is tested, committed, and pushed on its own. A diagnostic does
   not ride along with a fix.
+
+## How a function leaves gen
+
+A name and a body are separate commits.
+
+The name commit changes the C function, its prototype in `recomp_all.h`,
+the pointer in `recomp_dispatch.c`, the `RECOMP_ENTER` string, and every
+call written as that name. The dispatch key stays the linear address. The
+definition carries that address in a comment. Labels `L_fn_XXXXX_*` stay,
+and so does the lifted body. `make -j8 bin/dinopark`. The game should
+behave the same.
+
+The body commit comes later, one function at a time. The lifted body is
+the spec for registers, stack, and return until the readable C matches.
+The address symbol can remain a one-line tail that calls the new function
+until every caller uses the new name. Borland helpers stay on the
+`longmath.h` track, with `make test`. A dialog or a screen uses
+`make -j8 bin/dinopark` and the path that calls it.
+
+A name is earned from a traced read, a traced write, or a caller.
+
+- `escape_menu` (`0x0D1FE`) builds the Escape dialog.
+- `escape_menu_callback` (`0x0CFCC`) is the far pointer that dialog stores
+  for the toolkit.
+- `park_frame` (`0x1C2A6`) is one pass of the park. `fn_13638` is the loop,
+  and it calls this with the scroll at `ds:0x3DEE`.
+- `text_edit` (`0x139AC`) edits the string in a type-7 text control
+  (`fn_125DA`). The save-name field is one of those controls.
 
 ## Done
 
@@ -104,9 +138,22 @@ gameplay tweak.
   host players. Enhancements, economy, and widescreen sit in the gap
   above the close button.
 
-- [x] Let the save-name editor read the keyboard. DOS AH=0x0B and AH=0x07
-  were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
-  buffer takes a new press, and those services read it.
+- [x] Name the first group. Bodies stay lifted. `escape_menu` is `0x0D1FE`,
+  `escape_menu_callback` is `0x0CFCC`, `park_frame` is `0x1C2A6`, `text_edit`
+  is `0x139AC`. Dispatch keys are those addresses. `L_fn_*` labels stay.
+
+- [ ] Name DGROUP fields the same way, in one header, and only after a read or
+  a write has been traced. First entries from that work: `0x3DEA` music,
+  `0x3DEB` sound effects, `0x3DFE` animation, `0x3DFF` music volume, `0x9AB3`
+  the scancode `park_frame` reads. Lifted code may keep the number until
+  the function that uses it is rewritten. New code uses the name.
+
+- [ ] Rewrite the dialog toolkit under the Escape menu, one function per
+  commit, after those names exist. `fn_129CD` runs a dialog, `fn_13712` sets
+  a control's value, `fn_115FC` is the checkbox. The address symbol stays as
+  a one-line tail until every caller uses the new name. `make -j8 bin/dinopark`
+  because these link into the game. A screen built on this toolkit waits
+  until these helpers have names.
 
 - [ ] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became

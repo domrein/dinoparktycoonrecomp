@@ -2233,10 +2233,12 @@ L_fn_0CF9D_000011:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_0CFCC(CPU *cpu)
+/* Linear 0x0CFCC. Far callback the Escape dialog stores for the toolkit.
+ * Body still lifted. */
+void escape_menu_callback(CPU *cpu)
 {
     cpu->cs = SEG_0C6A;
-    RECOMP_ENTER("fn_0CFCC");
+    RECOMP_ENTER("escape_menu_callback");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0xC)); /* sub sp, 0xC */
@@ -2505,10 +2507,12 @@ L_fn_0CFCC_00022A:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_0D1FE(CPU *cpu)
+/* Linear 0x0D1FE. Escape dialog: Music, Sound FX, Animation, Music Vol,
+ * Load Game, Save Game, Quit Game. Body still lifted. */
+void escape_menu(CPU *cpu)
 {
     cpu->cs = SEG_0C6A;
-    RECOMP_ENTER("fn_0D1FE");
+    RECOMP_ENTER("escape_menu");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x240)); /* sub sp, 0x240 */

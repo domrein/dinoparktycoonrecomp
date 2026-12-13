@@ -32,10 +32,10 @@ int  settings_mouse(int x, int y, int buttons);
 /* Returns 1 if the game should not see this scancode (bit 0x80 is a release). */
 int  settings_key(int scancode);
 
-/* fn_1C2A6 has run, so the hamburger may open its menu. */
+/* park_frame has run, so the hamburger may open its menu. */
 void settings_seen_park(void);
 
-/* fn_0D1FE (linear 0x0D1FE) is on screen. Host rows are drawn into the gap above its
+/* escape_menu (linear 0x0D1FE) is on screen. Host rows are drawn into the gap above its
  * close button. The game's Music and Sound FX flags are lined up with
  * the saved host choice before the dialog paints them. */
 void settings_menu_begin(struct CPU *cpu);
@@ -45,8 +45,8 @@ void settings_menu_end(void);
 void settings_note_music(int on);
 void settings_note_sfx(int on);
 
-/* fn_1C2A6: the hamburger was clicked and the title is not up.
- * Caller writes Escape into the key fn_1C2A6 already checks. */
+/* park_frame: the hamburger was clicked and the title is not up.
+ * Caller writes Escape into the key park_frame already checks. */
 int  settings_menu_requested(void);
 void settings_menu_taken(void);
 

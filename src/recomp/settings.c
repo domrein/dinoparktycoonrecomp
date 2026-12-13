@@ -1,7 +1,7 @@
 /*
  * settings.c - port options on the game's own menu.
  *
- * Escape during the park opens fn_0D1FE (linear 0x0D1FE: Music, Sound FX, Animation, Music
+ * Escape during the park opens escape_menu (linear 0x0D1FE: Music, Sound FX, Animation, Music
  * Vol, Load, Save, Quit). This file does not build a second menu. It draws
  * a hamburger that opens that one, and three extra rows in the gap the
  * dialog leaves above its close button: enhancements, economy, widescreen.
@@ -382,7 +382,7 @@ void settings_open_game_menu(CPU *cpu)
     int dir = cpu->dir, halted = cpu->halted;
     push16(cpu, cs);
     push16(cpu, 0xFFFF);
-    fn_0D1FE(cpu);
+    escape_menu(cpu);
     cpu->ax = ax; cpu->bx = bx; cpu->cx = cx; cpu->dx = dx;
     cpu->si = si; cpu->di = di; cpu->bp = bp; cpu->sp = sp;
     cpu->cs = cs; cpu->ds = ds; cpu->es = es; cpu->ss = ss;

@@ -2094,10 +2094,12 @@ L_fn_1C27D_00000B:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_1C2A6(CPU *cpu)
+/* Linear 0x1C2A6. One pass of the park. fn_13638 calls this with the scroll
+ * at ds:0x3DEE, and Escape here opens the menu. Body still lifted. */
+void park_frame(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("fn_1C2A6");
+    RECOMP_ENTER("park_frame");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x42)); /* sub sp, 0x42 */
@@ -2538,7 +2540,7 @@ L_fn_1C2A6_000430:;
     { uint16_t _r = cpu->ax | cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, ax */
     if (cc_ne(cpu)) goto L_fn_1C2A6_00044C;  /* jne 0x044C */
     push16(cpu, SEG_1B5D); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0D1FE(cpu);                       /* call 0C6A:0B5E */
+    escape_menu(cpu);                       /* call 0C6A:0B5E */
 L_fn_1C2A6_00044C:;
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */

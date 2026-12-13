@@ -82,7 +82,7 @@ L_fn_13638_000096:;
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE)); /* push word ds:[0x3DEE] */
     push16(cpu, SEG_10AE); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_1C2A6(cpu);                           /* call 1B5D:0CD6 */
+    park_frame(cpu);                        /* call 1B5D:0CD6 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
     push16(cpu, SEG_10AE); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0B4E7(cpu);                           /* call 0B29:0257 */
@@ -615,10 +615,12 @@ L_fn_13916_000089:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_139AC(CPU *cpu)
+/* Linear 0x139AC. Edits the string in a type-7 text control (fn_125DA).
+ * The save-name field is one of those controls. Body still lifted. */
+void text_edit(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_139AC");
+    RECOMP_ENTER("text_edit");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x10C)); /* sub sp, 0x10C */

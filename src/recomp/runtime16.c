@@ -1188,7 +1188,7 @@ static void key_tick(CPU *cpu)
 
     /* The title never enters the park loop, so it cannot turn a click
      * into Escape. Open the game's menu here, once the stack can hold
-     * it. The park takes the same click through fn_1C2A6 instead. */
+     * it. The park takes the same click through park_frame instead. */
     {
         uint16_t limit = mem_read16(cpu, g_dgroup, 0x3DE4);
         if ((uint16_t)(cpu->sp - limit) >= 0x400)
@@ -1503,7 +1503,7 @@ static void ail_register(CPU *cpu)
 /* ---- software interrupts ---------------------------------------------- */
 
 /* DOS console reads. AH=0x0B is kbhit, AH=0x07/08/01 are getch. The name
- * editor (fn_139AC) drains with 0x0B and then blocks in 0x07, and Borland
+ * editor (text_edit, linear 0x139AC) drains with 0x0B and then blocks in 0x07, and Borland
  * turns a 0 byte plus the following scancode into the arrow-key codes it
  * compares against. A stub that left AL untouched made that wait either
  * spin on a phantom key or never notice a real one. */
