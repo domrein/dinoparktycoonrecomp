@@ -2529,7 +2529,7 @@ L_fn_1C2A6_000430:;
           && mem_read16(cpu, cpu->ds, 0x429E) == 0
           && mem_read8(cpu, cpu->ds, 0x3DF2) == 0) {
           settings_menu_taken();
-          mem_write16(cpu, cpu->ds, 0x9AB3, (uint16_t)(0x1));
+          mem_write16(cpu, cpu->ds, DG_SCAN, (uint16_t)(0x1));
       } }
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x9AB3), 0x1); /* cmp word ds:[0x9AB3], 0x1 */
     if (cc_ne(cpu)) goto L_fn_1C2A6_00044C;  /* jne 0x044C */

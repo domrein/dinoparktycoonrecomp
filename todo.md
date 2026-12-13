@@ -142,11 +142,11 @@ A name is earned from a traced read, a traced write, or a caller.
   `escape_menu_callback` is `0x0CFCC`, `park_frame` is `0x1C2A6`, `text_edit`
   is `0x139AC`. Dispatch keys are those addresses. `L_fn_*` labels stay.
 
-- [ ] Name DGROUP fields the same way, in one header, and only after a read or
-  a write has been traced. First entries from that work: `0x3DEA` music,
-  `0x3DEB` sound effects, `0x3DFE` animation, `0x3DFF` music volume, `0x9AB3`
-  the scancode `park_frame` reads. Lifted code may keep the number until
-  the function that uses it is rewritten. New code uses the name.
+- [x] Name the first DGROUP fields in `dgroup.h`. `DG_MUSIC` is `0x3DEA`,
+  `DG_SFX` is `0x3DEB`, `DG_SFX_HW` is `0x3DEC`, `DG_MUSIC_HW` is `0x3DED`,
+  `DG_ANIM` is `0x3DFE`, `DG_MUSIC_VOL` is `0x3DFF`, `DG_SCAN` is `0x9AB3`.
+  Host code uses the names. Lifted code keeps the number until that
+  function is rewritten.
 
 - [ ] Rewrite the dialog toolkit under the Escape menu, one function per
   commit, after those names exist. `fn_129CD` runs a dialog, `fn_13712` sets

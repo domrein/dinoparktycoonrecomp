@@ -305,17 +305,17 @@ static void call_game(CPU *cpu, void (*fn)(CPU *))
 
 static void match_audio(CPU *cpu)
 {
-    int mus = mem_read8(cpu, cpu->ds, 0x3DEA) != 0;
-    int sfx = mem_read8(cpu, cpu->ds, 0x3DEB) != 0;
-    int hw_m = mem_read8(cpu, cpu->ds, 0x3DED) != 0;
-    int hw_s = mem_read8(cpu, cpu->ds, 0x3DEC) != 0;
+    int mus = mem_read8(cpu, cpu->ds, DG_MUSIC) != 0;
+    int sfx = mem_read8(cpu, cpu->ds, DG_SFX) != 0;
+    int hw_m = mem_read8(cpu, cpu->ds, DG_MUSIC_HW) != 0;
+    int hw_s = mem_read8(cpu, cpu->ds, DG_SFX_HW) != 0;
     if (mus != g_music && (g_music == 0 || hw_m)) {
-        mem_write8(cpu, cpu->ds, 0x3DEA, (uint8_t)g_music);
+        mem_write8(cpu, cpu->ds, DG_MUSIC, (uint8_t)g_music);
         if (g_music) call_game(cpu, fn_0B666);
         else call_game(cpu, fn_08A72);
     }
     if (sfx != g_sfx && (g_sfx == 0 || hw_s)) {
-        mem_write8(cpu, cpu->ds, 0x3DEB, (uint8_t)g_sfx);
+        mem_write8(cpu, cpu->ds, DG_SFX, (uint8_t)g_sfx);
         if (!g_sfx) call_game(cpu, fn_08C17);
     }
     music_sync();

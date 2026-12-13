@@ -2404,7 +2404,7 @@ L_fn_0CFCC_000150:;
     goto L_fn_0CFCC_00022A;                  /* jmp 0x022A */
 L_fn_0CFCC_00015A:;
     { uint8_t _r = mem_read8(cpu, cpu->ds, 0x3DEB) ^ 0x1; flags_logic8(cpu, _r); mem_write8(cpu, cpu->ds, 0x3DEB, (uint8_t)(_r)); } /* xor byte ds:[0x3DEB], 0x1 */
-    { extern void settings_note_sfx(int); settings_note_sfx(mem_read8(cpu, cpu->ds, 0x3DEB)); }
+    { extern void settings_note_sfx(int); settings_note_sfx(mem_read8(cpu, cpu->ds, DG_SFX)); }
     cpu->al = (uint8_t)(mem_read8(cpu, cpu->ds, 0x3DEB)); /* mov al, byte ds:[0x3DEB] */
     cpu->ah = (uint8_t)(0x0);                /* mov ah, 0x0 */
     cpu->dx = (cpu->ax & 0x8000) ? 0xFFFF : 0x0000; /* cwd */
@@ -2431,7 +2431,7 @@ L_fn_0CFCC_00018A:;
     goto L_fn_0CFCC_00022A;                  /* jmp 0x022A */
 L_fn_0CFCC_000194:;
     { uint8_t _r = mem_read8(cpu, cpu->ds, 0x3DEA) ^ 0x1; flags_logic8(cpu, _r); mem_write8(cpu, cpu->ds, 0x3DEA, (uint8_t)(_r)); } /* xor byte ds:[0x3DEA], 0x1 */
-    { extern void settings_note_music(int); settings_note_music(mem_read8(cpu, cpu->ds, 0x3DEA)); }
+    { extern void settings_note_music(int); settings_note_music(mem_read8(cpu, cpu->ds, DG_MUSIC)); }
     cpu->al = (uint8_t)(mem_read8(cpu, cpu->ds, 0x3DEA)); /* mov al, byte ds:[0x3DEA] */
     cpu->ah = (uint8_t)(0x0);                /* mov ah, 0x0 */
     cpu->dx = (cpu->ax & 0x8000) ? 0xFFFF : 0x0000; /* cwd */

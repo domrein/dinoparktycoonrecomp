@@ -2,6 +2,7 @@
 #define RECOMP_ALL_H
 #include "../cpu.h"
 #include "../runtime16.h"
+#include "../dgroup.h"
 
 #define SEG_0000 0x0000
 #define SEG_0693 0x0693
