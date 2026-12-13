@@ -20,6 +20,7 @@ SRC := src/boot.c \
        src/recomp/settings.c \
        src/recomp/economy.c \
        src/recomp/longmath.c \
+       src/recomp/vline.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -46,8 +47,13 @@ bin/longmath_test: src/recomp/longmath.c src/recomp/longmath_test.c src/recomp/l
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/longmath.c src/recomp/longmath_test.c
 
-test: bin/longmath_test
+bin/vline_test: src/recomp/vline_test.c src/recomp/vline.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/vline_test.c
+
+test: bin/longmath_test bin/vline_test
 	./bin/longmath_test
+	./bin/vline_test
 
 clean:
 	rm -rf bin
