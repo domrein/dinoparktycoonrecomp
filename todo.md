@@ -89,17 +89,23 @@ gameplay tweak.
   segment 1D0A and returned, so the `sub sp, 0x26` frame stayed live.
   The fix is the switch on `bx` (0, 2, 4, 6, 8, 10). Always on.
 
+- [x] Keep `fn_205B0`'s jump inside the function. In `recomp_012.c`,
+  `jmp word cs:[bx+0x4C4]` targets five bodies still in that function.
+  The table is in segment 202C, right after the retf. The lift read
+  segment 1D0A and returned, so the `push bp` frame stayed live. The
+  fix is the switch on `bx` (0, 2, 4, 6, 8). Always on.
+
 - [ ] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
   when the target is a label inside the caller. Sites still in that shape:
 
-  - `recomp_012.c`: `cs:[bx+0x4C4]`, `cs:[bx+0xFD]`
+  - `recomp_012.c`: `cs:[bx+0xFD]`
   - `recomp_013.c`: `cs:[bx+0x33C]`
   - `recomp_002.c`: `ds:[0x7B5A]` twice (one site is past a `retf`; the
     other is the body of `fn_02C4B`), `ds:[0x7918]` twice
 
-  Those are seven sites on five tables. They dispatch and return with no
+  Those are six sites on four tables. They dispatch and return with no
   switch. One table per commit. If the targets are bodies inside the same
   function, jump to them. If the target is a real other function, leave
   the dispatch. Always on.

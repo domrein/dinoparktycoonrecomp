@@ -345,7 +345,19 @@ L_fn_205B0_00000E:;
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
 L_fn_205B0_00001A:;
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_1D0A, mem_read16(cpu, SEG_1D0A, (uint16_t)(cpu->bx + 0x4C4))); return; /* jmp word cs:[bx+0x4C4] */
+    /* jmp word cs:[bx+0x4C4]. Table lives in segment 202C, right after this
+       function's retf, and every target is a body still in fn_205B0.
+       The lift read segment 1D0A and returned, so the push bp frame
+       stayed live and these five rows never ran. */
+    switch (cpu->bx) {
+    case 0:  goto L_fn_205B0_000021;
+    case 2:  goto L_fn_205B0_000060;
+    case 4:  goto L_fn_205B0_0000B7;
+    case 6:  goto L_fn_205B0_0000E5;
+    case 8:  goto L_fn_205B0_00010E;
+    default: goto L_fn_205B0_00013F;
+    }
+L_fn_205B0_000021:;
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0xBB08, (uint16_t)(flags_sub16(cpu, mem_read16(cpu, cpu->ds, 0xBB08), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec word ds:[0xBB08] */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBB08), 0x0); /* cmp word ds:[0xBB08], 0x0 */
     if (cc_e(cpu)) goto L_fn_205B0_00002F;   /* je 0x002F */
@@ -366,6 +378,7 @@ L_fn_205B0_00002F:;
     mem_write16(cpu, cpu->ds, 0xBADA, (uint16_t)(cpu->ax)); /* mov word ds:[0xBADA], ax */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
+L_fn_205B0_000060:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 0x4); /* cmp word ds:[0x6252], 0x4 */
     if (cc_ge(cpu)) goto L_fn_205B0_00006E;  /* jge 0x006E */
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x6252, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x6252] */
@@ -397,6 +410,7 @@ L_fn_205B0_0000AB:;
     mem_write16(cpu, cpu->ds, 0xBB08, (uint16_t)(0x8)); /* mov word ds:[0xBB08], 0x8 */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
+L_fn_205B0_0000B7:;
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 0x0); /* cmp word ds:[0x6252], 0x0 */
     if (cc_l(cpu)) goto L_fn_205B0_0000C4;   /* jl 0x00C4 */
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x6252, (uint16_t)(flags_sub16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec word ds:[0x6252] */
@@ -414,6 +428,7 @@ L_fn_205B0_0000C4:;
     fn_06939(cpu);                           /* call 0693:0009 */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
+L_fn_205B0_0000E5:;
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0xBB08, (uint16_t)(flags_sub16(cpu, mem_read16(cpu, cpu->ds, 0xBB08), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec word ds:[0xBB08] */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBB08), 0x0); /* cmp word ds:[0xBB08], 0x0 */
     if (cc_ne(cpu)) goto L_fn_205B0_00013F;  /* jne 0x013F */
@@ -430,6 +445,7 @@ L_fn_205B0_0000C4:;
     mem_write16(cpu, cpu->ds, 0x622E, (uint16_t)(0x2)); /* mov word ds:[0x622E], 0x2 */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
     goto L_fn_205B0_00013F;                  /* jmp 0x013F */
+L_fn_205B0_00010E:;
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x6252, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0x6252] */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6252), 0xA); /* cmp word ds:[0x6252], 0xA */
     if (cc_ne(cpu)) goto L_fn_205B0_00013F;  /* jne 0x013F */
