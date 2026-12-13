@@ -6362,7 +6362,22 @@ L_fn_23514_00003F:;
     flags_cmp16(cpu, cpu->bx, 0x8);          /* cmp bx, 0x8 */
     if (cc_a(cpu)) goto L_fn_23514_000074;   /* ja 0x0074 */
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_202C, mem_read16(cpu, SEG_202C, (uint16_t)(cpu->bx + 0xFD))); return; /* jmp word cs:[bx+0xFD] */
+    /* jmp word cs:[bx+0xFD]. The table is in segment 234B at offset 0xFD,
+       right after this function's retf, and every target is a mov si
+       still in fn_23514. The lift read segment 202C and returned, so the
+       push bp / push si frame stayed live and these nine rows never ran. */
+    switch (cpu->bx) {
+    case 0:  goto L_fn_23514_00006F;
+    case 2:
+    case 4:
+    case 6:
+    case 8:  goto L_fn_23514_000074;
+    case 10:
+    case 12:
+    case 14:
+    case 16: goto L_fn_23514_000065;
+    default: goto L_fn_23514_000074;
+    }
 L_fn_23514_00004F:;
     cpu->si = (uint16_t)(0x63);              /* mov si, 0x63 */
     goto L_fn_23514_000077;                  /* jmp 0x0077 */
@@ -6374,11 +6389,13 @@ L_fn_23514_000054:;
 L_fn_23514_000060:;
     cpu->si = (uint16_t)(0x5F);              /* mov si, 0x5F */
     goto L_fn_23514_000077;                  /* jmp 0x0077 */
+L_fn_23514_000065:;
     cpu->si = (uint16_t)(0x60);              /* mov si, 0x60 */
     goto L_fn_23514_000077;                  /* jmp 0x0077 */
 L_fn_23514_00006A:;
     cpu->si = (uint16_t)(0x61);              /* mov si, 0x61 */
     goto L_fn_23514_000077;                  /* jmp 0x0077 */
+L_fn_23514_00006F:;
     cpu->si = (uint16_t)(0x62);              /* mov si, 0x62 */
     goto L_fn_23514_000077;                  /* jmp 0x0077 */
 L_fn_23514_000074:;

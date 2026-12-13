@@ -129,6 +129,13 @@ A name is earned from a traced read, a traced write, or a caller.
   segment 1D0A and returned, so the `push bp` frame stayed live. The
   fix is the switch on `bx` (0, 2, 4, 6, 8). Always on.
 
+- [x] Keep `fn_23514`'s jump inside the function. In `recomp_012.c`,
+  `jmp word cs:[bx+0xFD]` targets three `mov si` bodies still in that
+  function (si 0x62, -1, and 0x60). The table is in segment 234B, right
+  after the retf. The lift read segment 202C and returned, so the
+  `push bp` / `push si` frame stayed live. The fix is the switch on
+  `bx` (0, then 2/4/6/8, then 10/12/14/16). Always on.
+
 - [x] Let the save-name editor read the keyboard. DOS AH=0x0B and AH=0x07
   were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
   buffer takes a new press, and those services read it.
@@ -160,12 +167,11 @@ A name is earned from a traced read, a traced write, or a caller.
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
   when the target is a label inside the caller. Sites still in that shape:
 
-  - `recomp_012.c`: `cs:[bx+0xFD]`
   - `recomp_013.c`: `cs:[bx+0x33C]`
   - `recomp_002.c`: `ds:[0x7B5A]` twice (one site is past a `retf`; the
     other is the body of `fn_02C4B`), `ds:[0x7918]` twice
 
-  Those are six sites on four tables. They dispatch and return with no
+  Those are five sites on three tables. They dispatch and return with no
   switch. One table per commit. If the targets are bodies inside the same
   function, jump to them. If the target is a real other function, leave
   the dispatch. Always on.
