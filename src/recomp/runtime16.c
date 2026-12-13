@@ -1027,11 +1027,55 @@ void port_out16(CPU *cpu, uint16_t port, uint16_t val)
  * DINO_KEYS is a comma-separated scancode script, e.g. `39,39,1` for two
  * spaces then escape; it defaults to space, which is what the intro wants. The
  * ASCII byte is filled in for the few keys the game is likely to read that
- * way. */
+ * way.
+ *
+ * Gameplay reads a ring of its own. DOS console input -- the save-name
+ * editor sits in kbhit/getch until Enter -- reads the BIOS buffer, which
+ * the game's poll then throws away. One pending word dropped every key but
+ * the last while that editor was up, and the services themselves were
+ * stubs, so the wait never saw a key at all. */
 static uint16_t g_key_script[64];
 static int g_key_n, g_key_i = -1;
-static uint16_t g_key_pending;
 static unsigned long g_key_last_tick;
+
+#define BIOS_KEY_MAX 16
+static uint16_t g_bios_keys[BIOS_KEY_MAX];
+static int g_bios_head, g_bios_tail;
+static int g_dos_scan_held;             /* next getch returns this scancode */
+static uint8_t g_dos_scan;
+
+static int bios_key_empty(void)
+{
+    return g_bios_head == g_bios_tail;
+}
+
+static void bios_key_push(uint16_t w)
+{
+    int next = (g_bios_tail + 1) & (BIOS_KEY_MAX - 1);
+    if (next == g_bios_head) return;
+    g_bios_keys[g_bios_tail] = w;
+    g_bios_tail = next;
+}
+
+static int bios_key_peek(uint16_t *w)
+{
+    if (bios_key_empty()) return 0;
+    *w = g_bios_keys[g_bios_head];
+    return 1;
+}
+
+static int bios_key_pop(uint16_t *w)
+{
+    if (!bios_key_peek(w)) return 0;
+    g_bios_head = (g_bios_head + 1) & (BIOS_KEY_MAX - 1);
+    return 1;
+}
+
+static void bios_key_flush(void)
+{
+    g_bios_head = g_bios_tail = 0;
+    g_dos_scan_held = 0;
+}
 
 #define KEY_PERIOD 9                       /* ticks: about half a second */
 
@@ -1091,20 +1135,35 @@ static uint16_t bios_key_word(uint8_t code)
     return (uint16_t)(code << 8);
 }
 
+/* Scancodes through 0x35 are the game's own ASCII tables: unshifted at
+ * DS:0xD2, shifted at DS:0x107, same shift keys fn_07A43 checks. Space and
+ * anything past that table come from the BIOS map. A zero ASCII is an
+ * extended key, which DOS hands back as 0 and then the scancode. */
+static uint16_t console_word(CPU *cpu, uint8_t scan)
+{
+    uint8_t ch = 0;
+    if (g_dgroup && scan >= 1 && scan <= 0x35) {
+        int shift = mem_read8(cpu, g_dgroup, (uint16_t)(0x158 + 0x2A))
+                 || mem_read8(cpu, g_dgroup, (uint16_t)(0x158 + 0x36));
+        ch = mem_read8(cpu, g_dgroup, (uint16_t)(scan + (shift ? 0x107 : 0xD2)));
+    } else {
+        ch = (uint8_t)bios_key_word(scan);
+    }
+    return (uint16_t)((scan << 8) | ch);
+}
+
 static void key_inject(CPU *cpu, uint8_t sc)
 {
     uint8_t code = sc & 0x7F;
-    /* Both destinations. The game reads its own ring for gameplay, but it also
-     * calls INT 16h -- nineteen thousand times in forty-five seconds during the
-     * attract sequence -- and that had nothing to give it, because nothing ever
-     * filled the pending word. */
-    if (!(sc & 0x80)) g_key_pending = bios_key_word(code);
     if (sc & 0x80) {                            /* release */
         mem_write8(cpu, g_dgroup, (uint16_t)(0x158 + code), 0);
         return;
     }
     if (mem_read8(cpu, g_dgroup, (uint16_t)(0x158 + code))) return;   /* held */
     mem_write8(cpu, g_dgroup, (uint16_t)(0x158 + code), 1);
+    /* After the held-flag update, so a shift key already down counts, and
+     * only for a new press: SDL repeats would otherwise fill the buffer. */
+    bios_key_push(console_word(cpu, code));
 
     uint16_t tail = mem_read16(cpu, g_dgroup, 0x144);
     uint16_t next = (uint16_t)((tail + 1) & 0xF);
@@ -1433,10 +1492,87 @@ static void ail_register(CPU *cpu)
 }
 
 /* ---- software interrupts ---------------------------------------------- */
+
+/* DOS console reads. AH=0x0B is kbhit, AH=0x07/08/01 are getch. The name
+ * editor (fn_139AC) drains with 0x0B and then blocks in 0x07, and Borland
+ * turns a 0 byte plus the following scancode into the arrow-key codes it
+ * compares against. A stub that left AL untouched made that wait either
+ * spin on a phantom key or never notice a real one. */
+static int dos_key_ready(void)
+{
+    uint16_t w;
+    return g_dos_scan_held || bios_key_peek(&w);
+}
+
+static uint8_t dos_key_take(void)
+{
+    if (g_dos_scan_held) {
+        g_dos_scan_held = 0;
+        return g_dos_scan;
+    }
+    uint16_t w = 0;
+    if (!bios_key_pop(&w)) return 0;
+    if (!(uint8_t)w) {
+        uint8_t scan = (uint8_t)(w >> 8);
+        if (scan) { g_dos_scan = scan; g_dos_scan_held = 1; }
+        return 0;
+    }
+    return (uint8_t)w;
+}
+
+static void dos_key_wait(CPU *cpu)
+{
+    while (!dos_key_ready() && !cpu->halted) {
+        vga_flush(cpu);          /* pumps the window, which is where keys arrive */
+        key_tick(cpu);
+        timer_tick(cpu);
+#ifdef _WIN32
+        Sleep(1);
+#else
+        usleep(1000);
+#endif
+    }
+}
+
+static void dos_console(CPU *cpu, uint8_t ah)
+{
+    switch (ah) {
+    case 0x01:                               /* input with echo */
+    case 0x07:                               /* direct input, no echo */
+    case 0x08:                               /* input, no echo, checks Ctrl-C */
+        dos_key_wait(cpu);
+        cpu->al = dos_key_ready() ? dos_key_take() : 0;
+        break;
+    case 0x06:                               /* DL=FF: non-blocking input */
+        if (cpu->dl != 0xFF) break;
+        if (!dos_key_ready()) {
+            cpu->al = 0;
+            cpu->flags |= FLAG_ZF;
+        } else {
+            cpu->al = dos_key_take();
+            cpu->flags &= ~FLAG_ZF;
+        }
+        break;
+    case 0x0B:                               /* stdin status. AL=FF if a key is waiting */
+        cpu->al = dos_key_ready() ? 0xFF : 0;
+        break;
+    case 0x0C:                               /* flush the buffer, then do AL */
+        bios_key_flush();
+        if (cpu->al == 0x01 || cpu->al == 0x06 || cpu->al == 0x07
+            || cpu->al == 0x08 || cpu->al == 0x0B)
+            dos_console(cpu, cpu->al);
+        break;
+    }
+    cpu->flags &= ~FLAG_CF;
+}
+
 static void int21(CPU *cpu) {
     uint8_t ah = cpu->ah;
     if (getenv("DINO_DBG")) fprintf(stderr, "[INT21] AH=%02X BX=%04X CX=%04X SS:SP=%04X:%04X BP=%04X\n", ah, cpu->bx, cpu->cx, cpu->ss, cpu->sp, cpu->bp);
     switch (ah) {
+        case 0x01: case 0x06: case 0x07: case 0x08: case 0x0B: case 0x0C:
+            dos_console(cpu, ah);
+            break;
         case 0x25:                                   /* set interrupt vector */
             trace("[INT21] set vector %02X -> %04X:%04X\n",
                   cpu->al, cpu->ds, cpu->dx);
@@ -2010,17 +2146,18 @@ void int_handler(CPU *cpu, int vec) {
                 default: trace("[INT10] AH=%02X AL=%02X (unhandled)\n", cpu->ah, cpu->al); break;
             }
             break;
-        case 0x16:                                  /* BIOS keyboard */
+        case 0x16: {                                /* BIOS keyboard */
             key_tick(cpu);
+            uint16_t w = 0;
             if (cpu->ah == 0x01 || cpu->ah == 0x11) {   /* is one waiting? */
-                if (g_key_pending) { cpu->ax = g_key_pending; cpu->flags &= ~FLAG_ZF; }
-                else                { cpu->ax = 0;          cpu->flags |= FLAG_ZF; }
+                if (bios_key_peek(&w)) { cpu->ax = w; cpu->flags &= ~FLAG_ZF; }
+                else                   { cpu->ax = 0; cpu->flags |= FLAG_ZF; }
             } else {                                     /* AH=0/0x10: take it */
-                cpu->ax = g_key_pending;
-                g_key_pending = 0;
+                cpu->ax = bios_key_pop(&w) ? w : 0;
                 cpu->flags &= ~FLAG_ZF;
             }
             break;
+        }
         case 0x33: mouse33(cpu); break;
         case 0x67: ems_int67(cpu); break;         /* expanded memory */
         case 0x66:                                  /* Miles Sound System AIL */

@@ -95,6 +95,10 @@ gameplay tweak.
   segment 1D0A and returned, so the `push bp` frame stayed live. The
   fix is the switch on `bx` (0, 2, 4, 6, 8). Always on.
 
+- [x] Let the save-name editor read the keyboard. DOS AH=0x0B and AH=0x07
+  were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
+  buffer takes a new press, and those services read it.
+
 - [ ] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
