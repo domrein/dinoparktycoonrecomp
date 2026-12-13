@@ -265,7 +265,10 @@ inked:
     for (int i = 0; i < 3; i++) {
         Box r = g_row[i];
         text(fb, r.x + 2, r.y + (r.h - 7) / 2, name[i], ink, face);
-        check(fb, r.x + r.w - 12, r.y + (r.h - 9) / 2, on[i], ink, face);
+        /* The row is the whole dialog width, so the box used to sit on the
+         * far edge, past the frame's right rule. It belongs next to the word. */
+        int label = 7 * (int)strlen(name[i]);
+        check(fb, r.x + 2 + label + 4, r.y + (r.h - 9) / 2, on[i], ink, face);
     }
 }
 
