@@ -1,19 +1,20 @@
 /*
- * settings.c - an Options plaque on the title screen.
+ * settings.c - port options on the game's own menu.
  *
- * The title's NEW / OLD / EXIT buttons are stone: a light top and left, a
- * dark bottom and right, a gray face, and light letters with a dark outline.
- * This draws the same way, in the indices those buttons are already using,
- * and only while those three buttons are on screen.
+ * Escape during the park opens fn_0D1FE (linear 0x0D1FE: Music, Sound FX, Animation, Music
+ * Vol, Load, Save, Quit). This file does not build a second menu. It draws
+ * a hamburger that opens that one, and three extra rows in the gap the
+ * dialog leaves above its close button: enhancements, economy, widescreen.
  *
  * Music and effects start from work/port.cfg, then from DINO_MUSIC, DINO_SFX,
  * DINO_ENHANCE, DINO_ECONOMY, and DINO_WIDE when those are set for this launch.
- * A click in the menu saves the file. Enhancements currently means a click on
+ * A click on a row saves the file. Enhancements currently means a click on
  * either publisher card goes to the title, and Exit to DOS leaves at once.
  * Economy selects the rebalanced visitor and ticket table. Wide fills the
  * display and keeps the picture at 4:3.
  */
 #include "settings.h"
+#include "gen/recomp_all.h"
 #include "economy.h"
 #include "video.h"
 #include "music.h"
@@ -61,12 +62,15 @@ static const uint8_t GLYPH[26][7] = {
 
 typedef struct { int x, y, w, h; } Box;
 
+static Box g_row[3];
+
 static int g_ready;
 static int g_music = 1, g_sfx = 1, g_enh = 1, g_econ = 1, g_wide = 1;
-static int g_title, g_open;
+static int g_title, g_park, g_menu, g_opening, g_open_req;
 static int g_mx, g_my, g_mb, g_was_down;
 static int g_cols;
-static uint8_t c_hi, c_mid, c_face, c_lo, c_edge;
+static uint8_t c_hi, c_edge;
+static int g_dx, g_dy, g_dw, g_band_y, g_band_h;
 
 static void ensure(void)
 {
@@ -126,13 +130,6 @@ static void stamp(uint8_t *fb, int x, int y, const uint8_t *g, uint8_t c)
             if (g[row] & (0x10 >> col)) put(fb, x + col, y + row, c);
 }
 
-static int text_w(const char *s)
-{
-    int n = 0;
-    for (const char *p = s; *p; p++) if (*p >= 'A' && *p <= 'Z') n++;
-    return n ? n * 7 - 2 : 0;
-}
-
 static void text(uint8_t *fb, int x, int y, const char *s, uint8_t fill, uint8_t edge)
 {
     static const int d[8][2] = {
@@ -152,63 +149,27 @@ static void hline(uint8_t *fb, int x, int y, int w, uint8_t c)
     for (int i = 0; i < w; i++) put(fb, x + i, y, c);
 }
 
-static void vline(uint8_t *fb, int x, int y, int h, uint8_t c)
-{
-    for (int i = 0; i < h; i++) put(fb, x, y + i, c);
-}
-
-/* Raised stone, the same arrangement as NEW / OLD / EXIT. */
-static void stone(uint8_t *fb, Box b, int down)
-{
-    uint8_t top = down ? c_lo : c_hi;
-    uint8_t side = down ? c_hi : c_lo;
-    uint8_t tl = down ? c_lo : c_mid;
-    uint8_t br = down ? c_mid : c_lo;
-    for (int yy = 0; yy < b.h; yy++)
-        for (int xx = 0; xx < b.w; xx++)
-            put(fb, b.x + xx, b.y + yy, c_face);
-    hline(fb, b.x, b.y, b.w, top);
-    hline(fb, b.x, b.y + b.h - 1, b.w, top);
-    vline(fb, b.x, b.y, b.h, top);
-    vline(fb, b.x + b.w - 1, b.y, b.h, side);
-    if (b.w < 6 || b.h < 6) return;
-    hline(fb, b.x + 1, b.y + 1, b.w - 3, tl);
-    vline(fb, b.x + 1, b.y + 1, b.h - 3, tl);
-    hline(fb, b.x + 2, b.y + b.h - 2, b.w - 3, br);
-    vline(fb, b.x + b.w - 2, b.y + 2, b.h - 3, br);
-    if (b.h < 28 || b.w < 48) return;
-    hline(fb, b.x + 2, b.y + 2, b.w - 5, tl);
-    vline(fb, b.x + 2, b.y + 2, b.h - 5, tl);
-    hline(fb, b.x + 3, b.y + b.h - 3, b.w - 5, br);
-    vline(fb, b.x + b.w - 3, b.y + 3, b.h - 5, br);
-}
-
-static void label(uint8_t *fb, Box b, const char *s)
-{
-    int tw = text_w(s);
-    text(fb, b.x + (b.w - tw) / 2, b.y + (b.h - 7) / 2, s, c_hi, c_edge);
-}
-
 static int inside(Box b, int x, int y)
 {
     return x >= b.x && y >= b.y && x < b.x + b.w && y < b.y + b.h;
 }
 
-static Box opt_btn(void) { return (Box){232, 4, 84, 30}; }
+/* Top-right corner, clear of the title plaques. */
+static Box ham_btn(void) { return (Box){294, 3, 20, 16}; }
 
-static void layout(Box *panel, Box *music, Box *sfx, Box *enh, Box *econ,
-                    Box *wide, Box *done)
+static void place_rows(void)
 {
-    *panel = (Box){36, 24, 248, 112};
-    int bx = panel->x + panel->w - 54;
-    int y0 = panel->y + 16;
-    int step = 13, bh = 12;
-    *music = (Box){bx, y0, 44, bh};
-    *sfx   = (Box){bx, y0 + step, 44, bh};
-    *enh   = (Box){bx, y0 + step * 2, 44, bh};
-    *econ  = (Box){bx, y0 + step * 3, 44, bh};
-    *wide  = (Box){bx, y0 + step * 4, 44, bh};
-    *done  = (Box){panel->x + (panel->w - 56) / 2, panel->y + panel->h - 16, 56, 14};
+    if (g_band_h < 24 || g_dw < 40) {
+        for (int i = 0; i < 3; i++) g_row[i] = (Box){0, 0, 0, 0};
+        return;
+    }
+    int rh = g_band_h / 3;
+    if (rh > 14) rh = 14;
+    if (rh < 8) rh = 8;
+    int y = g_band_y + (g_band_h - rh * 3) / 2;
+    if (y < g_band_y) y = g_band_y;
+    for (int i = 0; i < 3; i++)
+        g_row[i] = (Box){g_dx + 6, y + i * rh, g_dw - 12, rh};
 }
 
 /* The three title plaques: a light bar across each top, gray face below. */
@@ -231,56 +192,204 @@ static int title_up(const uint8_t *fb)
 static void grab(const uint8_t *fb)
 {
     uint8_t hi = fb[142 * W + 70];
-    uint8_t mid = fb[143 * W + 70];
     uint8_t face = fb[178 * W + 160];
     uint8_t lo = fb[181 * W + 250];
     uint8_t edge = fb[149 * W + 234];
     if (hi == face || face == lo || edge == face || edge == hi) return;
-    c_hi = hi; c_mid = mid; c_face = face; c_lo = lo; c_edge = edge;
+    c_hi = hi; c_edge = edge;
     g_cols = 1;
+}
+
+static void hamburger(uint8_t *fb, Box b, int down)
+{
+    uint8_t ink = g_cols ? c_edge : 0;
+    uint8_t hi = g_cols ? c_hi : 15;
+    int x = b.x + 3;
+    int y = b.y + (down ? 4 : 3);
+    for (int i = 0; i < 3; i++) {
+        hline(fb, x + 1, y + i * 4 + 1, 12, hi);
+        hline(fb, x, y + i * 4, 12, ink);
+    }
+}
+
+static void check(uint8_t *fb, int x, int y, int on, uint8_t ink, uint8_t face)
+{
+    for (int yy = 0; yy < 9; yy++)
+        for (int xx = 0; xx < 9; xx++) {
+            int edge = xx == 0 || yy == 0 || xx == 8 || yy == 8;
+            put(fb, x + xx, y + yy, edge ? ink : face);
+        }
+    if (!on) return;
+    for (int i = 2; i <= 6; i++) {
+        put(fb, x + i, y + i, ink);
+        put(fb, x + 8 - i, y + i, ink);
+    }
+}
+
+static void rows(uint8_t *fb)
+{
+    static const char *name[3] = {"ENHANCEMENTS", "ECONOMY", "WIDESCREEN"};
+    if (!g_menu || g_band_h < 24 || g_dw < 40) return;
+    place_rows();
+    int on[3] = {g_enh, g_econ, g_wide};
+    int sy = g_dy + 8;
+    int sx = g_dx + 8;
+    if (sy < 0 || sy >= H || sx < 0 || sx >= W) return;
+    uint8_t face = fb[sy * W + sx];
+    uint8_t ink = face;
+    for (int yy = g_dy + 4; yy < g_dy + 36 && yy < H; yy++) {
+        if (yy < 0) continue;
+        for (int xx = g_dx + 4; xx < g_dx + g_dw - 4 && xx < W; xx++) {
+            if (xx < 0) continue;
+            uint8_t p = fb[yy * W + xx];
+            if (p != face) { ink = p; goto inked; }
+        }
+    }
+    ink = face < 8 ? 15 : 0;
+inked:
+    for (int i = 0; i < 3; i++) {
+        Box r = g_row[i];
+        text(fb, r.x + 2, r.y + (r.h - 7) / 2, name[i], ink, face);
+        check(fb, r.x + r.w - 12, r.y + (r.h - 9) / 2, on[i], ink, face);
+    }
 }
 
 void settings_paint(uint8_t *fb)
 {
     ensure();
     g_title = title_up(fb);
-    if (!g_title) { g_open = 0; return; }
-    grab(fb);
-    if (!g_cols) return;
-
-    Box opt = opt_btn();
-    int down = (g_mb & 1) && inside(opt, g_mx, g_my) && !g_open;
-    stone(fb, opt, down);
-    label(fb, opt, "OPTIONS");
-    if (!g_open) return;
-
-    Box panel, music, sfx, enh, econ, wide, done;
-    layout(&panel, &music, &sfx, &enh, &econ, &wide, &done);
-    stone(fb, panel, 0);
-    text(fb, panel.x + (panel.w - text_w("OPTIONS")) / 2, panel.y + 4,
-         "OPTIONS", c_hi, c_edge);
-
-    struct { Box *b; const char *name; int on; } row[5] = {
-        {&music, "MUSIC", g_music},
-        {&sfx, "EFFECTS", g_sfx},
-        {&enh, "ENHANCEMENTS", g_enh},
-        {&econ, "ECONOMY", g_econ},
-        {&wide, "WIDESCREEN", g_wide},
-    };
-    for (int i = 0; i < 5; i++) {
-        text(fb, panel.x + 8, row[i].b->y + 2, row[i].name, c_hi, c_edge);
-        int pressed = (g_mb & 1) && inside(*row[i].b, g_mx, g_my);
-        stone(fb, *row[i].b, pressed);
-        label(fb, *row[i].b, row[i].on ? "ON" : "OFF");
+    if (g_title) grab(fb);
+    if ((g_title || g_park) && !g_menu) {
+        Box h = ham_btn();
+        int down = (g_mb & 1) && inside(h, g_mx, g_my);
+        hamburger(fb, h, down);
     }
-    int done_down = (g_mb & 1) && inside(done, g_mx, g_my);
-    stone(fb, done, done_down);
-    label(fb, done, "DONE");
+    rows(fb);
 }
 
-static void apply_music(void)
+void settings_note_music(int on)
 {
+    ensure();
+    g_music = on != 0;
+    save();
     music_sync();
+}
+
+void settings_note_sfx(int on)
+{
+    ensure();
+    g_sfx = on != 0;
+    save();
+    if (!g_sfx) digi_stop();
+}
+
+/* Far-call a lifted function and put the caller's registers back.
+ * The menu is already on this stack; these calls are the game's own
+ * music start and stop, which the checkbox path makes too. */
+static void call_game(CPU *cpu, void (*fn)(CPU *))
+{
+    uint16_t ax = cpu->ax, bx = cpu->bx, cx = cpu->cx, dx = cpu->dx;
+    uint16_t si = cpu->si, di = cpu->di, bp = cpu->bp, sp = cpu->sp;
+    uint16_t cs = cpu->cs, ds = cpu->ds, es = cpu->es, ss = cpu->ss;
+    uint16_t fs = cpu->fs, gs = cpu->gs, ip = cpu->ip, fl = cpu->flags;
+    int dir = cpu->dir;
+    push16(cpu, cs);
+    push16(cpu, 0xFFFF);
+    fn(cpu);
+    cpu->ax = ax; cpu->bx = bx; cpu->cx = cx; cpu->dx = dx;
+    cpu->si = si; cpu->di = di; cpu->bp = bp; cpu->sp = sp;
+    cpu->cs = cs; cpu->ds = ds; cpu->es = es; cpu->ss = ss;
+    cpu->fs = fs; cpu->gs = gs; cpu->ip = ip; cpu->flags = fl;
+    cpu->dir = dir;
+}
+
+static void match_audio(CPU *cpu)
+{
+    int mus = mem_read8(cpu, cpu->ds, 0x3DEA) != 0;
+    int sfx = mem_read8(cpu, cpu->ds, 0x3DEB) != 0;
+    int hw_m = mem_read8(cpu, cpu->ds, 0x3DED) != 0;
+    int hw_s = mem_read8(cpu, cpu->ds, 0x3DEC) != 0;
+    if (mus != g_music && (g_music == 0 || hw_m)) {
+        mem_write8(cpu, cpu->ds, 0x3DEA, (uint8_t)g_music);
+        if (g_music) call_game(cpu, fn_0B666);
+        else call_game(cpu, fn_08A72);
+    }
+    if (sfx != g_sfx && (g_sfx == 0 || hw_s)) {
+        mem_write8(cpu, cpu->ds, 0x3DEB, (uint8_t)g_sfx);
+        if (!g_sfx) call_game(cpu, fn_08C17);
+    }
+    music_sync();
+}
+
+static int s16(uint16_t v) { return (int16_t)v; }
+
+void settings_menu_begin(CPU *cpu)
+{
+    g_menu = 1;
+    uint16_t bp = cpu->bp, ss = cpu->ss;
+    g_dx = s16(mem_read16(cpu, ss, (uint16_t)(bp - 0x1D6)));
+    g_dy = s16(mem_read16(cpu, ss, (uint16_t)(bp - 0x1D4)));
+    g_dw = s16(mem_read16(cpu, ss, (uint16_t)(bp - 0x1D2)));
+    int n = s16(mem_read16(cpu, ss, (uint16_t)(bp - 0x1DC)));
+    if (n < 1) n = 1;
+    if (n > 12) n = 12;
+    uint16_t base = (uint16_t)(bp - 0x1CE);
+    int close_i = 0, close_y = -32768;
+    for (int i = 0; i < n; i++) {
+        int wy = s16(mem_read16(cpu, ss, (uint16_t)(base + i * 0x16 + 6)));
+        if (wy > close_y) { close_y = wy; close_i = i; }
+    }
+    int content = g_dy;
+    for (int i = 0; i < n; i++) {
+        if (i == close_i) continue;
+        int bot = s16(mem_read16(cpu, ss, (uint16_t)(base + i * 0x16 + 6)))
+                + s16(mem_read16(cpu, ss, (uint16_t)(base + i * 0x16 + 0xA)));
+        if (bot > content) content = bot;
+    }
+    g_band_y = content + 3;
+    g_band_h = close_y - g_band_y - 2;
+    place_rows();
+    match_audio(cpu);
+}
+
+void settings_menu_end(void)
+{
+    g_menu = 0;
+    g_band_h = 0;
+}
+
+void settings_seen_park(void) { g_park = 1; }
+
+int settings_menu_requested(void)
+{
+    return g_open_req && !g_title && !g_menu;
+}
+
+void settings_menu_taken(void)
+{
+    if (!g_title) g_open_req = 0;
+}
+
+void settings_open_game_menu(CPU *cpu)
+{
+    if (g_opening || g_menu || !g_open_req || !g_title) return;
+    g_opening = 1;
+    g_open_req = 0;
+    uint16_t ax = cpu->ax, bx = cpu->bx, cx = cpu->cx, dx = cpu->dx;
+    uint16_t si = cpu->si, di = cpu->di, bp = cpu->bp, sp = cpu->sp;
+    uint16_t cs = cpu->cs, ds = cpu->ds, es = cpu->es, ss = cpu->ss;
+    uint16_t fs = cpu->fs, gs = cpu->gs, ip = cpu->ip, fl = cpu->flags;
+    int dir = cpu->dir, halted = cpu->halted;
+    push16(cpu, cs);
+    push16(cpu, 0xFFFF);
+    fn_0D1FE(cpu);
+    cpu->ax = ax; cpu->bx = bx; cpu->cx = cx; cpu->dx = dx;
+    cpu->si = si; cpu->di = di; cpu->bp = bp; cpu->sp = sp;
+    cpu->cs = cs; cpu->ds = ds; cpu->es = es; cpu->ss = ss;
+    cpu->fs = fs; cpu->gs = gs; cpu->ip = ip; cpu->flags = fl;
+    cpu->dir = dir; cpu->halted = halted;
+    g_opening = 0;
+    g_menu = 0;
 }
 
 int settings_mouse(int x, int y, int buttons)
@@ -290,48 +399,26 @@ int settings_mouse(int x, int y, int buttons)
     int down = buttons & 1;
     int pressed = down && !g_was_down;
     g_was_down = down;
-    if (!g_title) return buttons;
 
-    if (!g_open) {
-        if (pressed && inside(opt_btn(), x, y)) {
-            g_open = 1;
-            return buttons & ~1;
-        }
-        return buttons;
+    if (g_menu && pressed) {
+        if (inside(g_row[0], x, y)) { g_enh = !g_enh; save(); }
+        else if (inside(g_row[1], x, y)) {
+            g_econ = !g_econ; save(); economy_refresh();
+        } else if (inside(g_row[2], x, y)) {
+            g_wide = !g_wide; save(); vga_apply_layout();
+        } else return buttons;
+        return buttons & ~1;
     }
 
-    if (pressed) {
-        Box panel, music, sfx, enh, econ, wide, done;
-        layout(&panel, &music, &sfx, &enh, &econ, &wide, &done);
-        if (inside(music, x, y)) {
-            g_music = !g_music;
-            save();
-            apply_music();
-        } else if (inside(sfx, x, y)) {
-            g_sfx = !g_sfx;
-            save();
-            if (!g_sfx) digi_stop();
-        } else if (inside(enh, x, y)) {
-            g_enh = !g_enh;
-            save();
-        } else if (inside(econ, x, y)) {
-            g_econ = !g_econ;
-            save();
-            economy_refresh();
-        } else if (inside(wide, x, y)) {
-            g_wide = !g_wide;
-            save();
-            vga_apply_layout();
-        } else if (inside(done, x, y)) {
-            g_open = 0;
-        }
+    if ((g_title || g_park) && !g_menu && pressed && inside(ham_btn(), x, y)) {
+        g_open_req = 1;
+        return buttons & ~1;
     }
-    return 0;
+    return buttons;
 }
 
 int settings_key(int scancode)
 {
-    if (!g_open) return 0;
-    if (!(scancode & 0x80) && (scancode & 0x7F) == 0x01) g_open = 0;
-    return 1;
+    (void)scancode;
+    return 0;
 }

@@ -2109,6 +2109,7 @@ void fn_1C2A6(CPU *cpu)
     push16(cpu, SEG_1B5D); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_1C2A6_000016:;
+    { extern void settings_seen_park(void); settings_seen_park(); }
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x6), (uint16_t)(0x0)); /* mov word ss:[bp+-0x6], 0x0 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x591F), 0x0); /* cmp word ds:[0x591F], 0x0 */
     if (cc_ne(cpu)) goto L_fn_1C2A6_000025;  /* jne 0x0025 */
@@ -2518,6 +2519,16 @@ L_fn_1C2A6_000401:;
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 L_fn_1C2A6_000430:;
+    /* The corner hamburger asks for this same menu. Only swallow the
+     * request when the gates below would let Escape through. */
+    { extern int settings_menu_requested(void);
+      extern void settings_menu_taken(void);
+      if (settings_menu_requested()
+          && mem_read16(cpu, cpu->ds, 0x429E) == 0
+          && mem_read8(cpu, cpu->ds, 0x3DF2) == 0) {
+          settings_menu_taken();
+          mem_write16(cpu, cpu->ds, 0x9AB3, (uint16_t)(0x1));
+      } }
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x9AB3), 0x1); /* cmp word ds:[0x9AB3], 0x1 */
     if (cc_ne(cpu)) goto L_fn_1C2A6_00044C;  /* jne 0x044C */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x429E), 0x0); /* cmp word ds:[0x429E], 0x0 */
@@ -2527,7 +2538,7 @@ L_fn_1C2A6_000430:;
     { uint16_t _r = cpu->ax | cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, ax */
     if (cc_ne(cpu)) goto L_fn_1C2A6_00044C;  /* jne 0x044C */
     push16(cpu, SEG_1B5D); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0D1FE(cpu);                           /* call 0C6A:0B5E */
+    fn_0D1FE(cpu);                       /* call 0C6A:0B5E */
 L_fn_1C2A6_00044C:;
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */

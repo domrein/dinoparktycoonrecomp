@@ -1186,6 +1186,15 @@ static void key_tick(CPU *cpu)
     key_init();
     if (!g_dgroup) return;
 
+    /* The title never enters the park loop, so it cannot turn a click
+     * into Escape. Open the game's menu here, once the stack can hold
+     * it. The park takes the same click through fn_1C2A6 instead. */
+    {
+        uint16_t limit = mem_read16(cpu, g_dgroup, 0x3DE4);
+        if ((uint16_t)(cpu->sp - limit) >= 0x400)
+            settings_open_game_menu(cpu);
+    }
+
     for (int k; (k = vga_window_key()) >= 0; ) {
         if (settings_key(k)) continue;
         key_inject(cpu, (uint8_t)k);

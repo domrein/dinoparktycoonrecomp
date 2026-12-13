@@ -99,6 +99,15 @@ gameplay tweak.
   were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
   buffer takes a new press, and those services read it.
 
+- [x] Put the port rows on the game's Escape menu. The title plaque is
+  gone. A hamburger opens that menu. Music and Sound FX there drive the
+  host players. Enhancements, economy, and widescreen sit in the gap
+  above the close button.
+
+- [x] Let the save-name editor read the keyboard. DOS AH=0x0B and AH=0x07
+  were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
+  buffer takes a new press, and those services read it.
+
 - [ ] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
@@ -145,9 +154,8 @@ gameplay tweak.
   (low) and `ds:0xBAD6` (high). Comment those two where they stand. Do not
   rewrite the surrounding screen to get there.
 
-- [ ] Correct the widescreen sentence in `settings.h`. It still says the
-  row fills a 16:9 display. The window fills the usable display and keeps
-  the 4:3 picture centered. `video.h` already says that.
+- [x] Correct the widescreen sentence in `settings.h`. The window fills
+  the usable display and keeps the 4:3 picture centered.
 
 - [ ] Show every dinosaur in a pen. A pen that holds more than one still
   draws a single dinosaur. Draw one for each dinosaur in that pen.
