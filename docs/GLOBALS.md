@@ -1,0 +1,99 @@
+# Global and struct field mappings
+
+The running map of what fixed memory locations mean. Each entry says how sure
+we are. A name goes into `src/recomp/dgroup.h` only when it is **traced**: at
+least one read and one write found, or a caller that proves the use
+(DECOMP_STRATEGY.md principle 3). Everything else stays here as
+**likely** or **uncertain** until it is traced. Lifted code keeps the
+number; new code uses the `DG_*` name once one exists.
+
+Confidence:
+- **traced**: reads and writes (or a proving caller) found and cited. In `dgroup.h`.
+- **likely**: strong evidence from the asm, not fully traced. Not in `dgroup.h` yet.
+- **uncertain**: one observation, or a guess from context. Do not build on it without checking.
+
+How to add an entry: give the location, the proposed name, the type/width,
+the evidence as `file:line` of a read and a write (or the caller), the
+confidence, and who added it. When an entry moves to **traced**, add the
+`DG_*` define in the same commit (playbook 3, step 10).
+
+## DGROUP (DS = 0x3020 in the graphics library prologue; the game's data segment)
+
+| Offset | Name | Width | Meaning | Evidence | Confidence |
+|---|---|---|---|---|---|
+| 0x3DEA | `DG_MUSIC` | byte | music on/off toggled by the Escape dialog | dgroup.h | traced |
+| 0x3DEB | `DG_SFX` | byte | sound effects on/off | dgroup.h | traced |
+| 0x3DEC | `DG_SFX_HW` | byte | set while sound starts; toggle is a no-op while 0 | dgroup.h | traced |
+| 0x3DED | `DG_MUSIC_HW` | byte | as above, music | dgroup.h | traced |
+| 0x3DFE | `DG_ANIM` | byte | Animation checkbox | dgroup.h | traced |
+| 0x3DFF | `DG_MUSIC_VOL` | byte | music volume 0..0xB | dgroup.h | traced |
+| 0x9AB3 | `DG_SCAN` | word | key park_frame reads for Escape (1) and slash (0x35) | dgroup.h | traced |
+| 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
+| 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
+| 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
+| 0x3DEE | `DG_SCROLL` | word | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
+| 0x3C58 | (scroll target / mirror) | word | written together with 0x3DEE at every "set scroll = 0x140" site; fn_17C46 adds ds:0x97DD to it and clamps it to 0x140 (recomp_009.c:8504-8506) | survey | likely |
+| 0x97DD | (scroll step) | word | set to 0x10 in fn_17C46 (recomp_009.c:8440) and added to 0x3C58 | survey | uncertain |
+| 0x97F9 | `DG_FONT` | far ptr | current font (fn_0DBF1). Title code reads `es:[bx]` of it as a width | dgroup.h | traced |
+| 0x9AAB | `DG_FONT_ID` | word | font id checkbox passes to fn_0DC3F | dgroup.h | traced |
+| 0x42A4 | `DG_PAINTING` | word | 1 while run_dialog walks its controls | dgroup.h | traced |
+| 0x429E | `DG_IN_DIALOG` | word | 1 while inside a dialog | dgroup.h | traced |
+| 0x42A6 | `DG_RESULT` | word | control id run_dialog returns | dgroup.h | traced |
+| 0x7BBA / 0x7BBC | (mouse x / y) | word, word | cursor position in screen pixels. fn_071BA stores its args here; fn_17C46 compares 0x7BBA with 0xA0 (left/right half); park_frame compares scroll+0x140 with it. The mouse driver range is 0..639 in doubled units (fn_07488), so the stored x is halved | survey | likely |
+| 0x7BC6, 0x7BC8, 0x7BCA, 0x7BCC | (cursor rectangle) | 4 words | written only by fn_0765B (recomp_004.c:5206-5213) from args [bp+8], [bp+6], [bp+0xC], [bp+0xA]. Callers push 0,0,0x140,0xC8 (fn_0B198, fn_0B299, fn_20A2A, fn_20A85) or 0,0,0x145,0xC8 (fn_2220C). So 0x7BC8 = left x, 0x7BC6 = top y, 0x7BCC = right x (320), 0x7BCA = bottom y (200). 0x7BCC is the right bound the cursor save/restore routines clip against | survey | likely (left/top labels uncertain) |
+| 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6 | survey | likely |
+| 0xA240 / 0xA242 | (offscreen buffer far ptr) | far ptr | fn_0EC68 adds 0xFA00 (64000) + 4 to it; fn_0F033 pushes it as a far pointer argument and then stores a new dx:ax into it | survey; recomp_007.c fn_0F033 | uncertain |
+| 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
+| 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5 | survey | uncertain |
+| 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
+| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
+| 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
+| 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
+| 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
+| 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
+| 0xBAD4 / 0xBAD6 | (cash, long) | dword | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
+
+## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)
+
+| Location | Proposed name | Meaning | Evidence | Confidence |
+|---|---|---|---|---|
+| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header | traced (vline.c documents it) |
+| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2 | survey; vline.c header | traced |
+| cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
+| cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
+| cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits | survey | uncertain |
+
+## Graphics driver table slots (ds:[slot] -> target)
+
+Installed by fn_0F033 in the mode-1 (Mode X) branch; targets checked against
+the §mov word ds:[slot], off§ / §ds:[slot+2], seg§ pairs (linear = seg x 16 + off).
+Many primitives have no direct callers and are reached only through these.
+The meanings are "likely" at best; confirm when you clean one.
+
+| Slot | Target | What it seems to do |
+|---|---|---|
+| 0xA254 | 0x09626 fn_09626 | Mode X vertical line (host body in vline.c) |
+| 0xA258 | 0x09570 | ? |
+| 0xA25C | 0x09C8E | ? (sprite blit family) |
+| 0xA28A | 0x0A172 | Mode X getpixel (x >> 2, y x stride) |
+| 0xA28E | 0x0AF6F | ? |
+| 0xA292 | 0x0A561 | ? |
+| 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
+| 0xA29A | 0x09ACB | sprite blit, clips bottom to 199 |
+| 0xA29E | 0x0995A | ? |
+| 0xA2A2 | 0x09848 | ? |
+| 0xA2A6 | 0x09501 | ? |
+| 0xA2AA | 0x101F0 | ? |
+| 0xA2AE | 0x0ABE8 | ? (called with a buffer pointer and 640x200 / 320x200; buffer setup?) |
+| 0xA2B2 | 0x0F0B9 | ? |
+| 0xA2B6 | 0x0A648 | sprite/copy, clips bottom to 199, A000 path |
+| 0xA2BA | 0x0AC38 | ? |
+| 0xA2BE | 0x0EB09 (seg 0D88) | ? |
+| 0xA2C2 | 0x09283 | copy screen -> buffer (Mode X), used by cursor save |
+| 0xA2C6 | 0x0920E | copy buffer -> screen (Mode X), used by cursor restore |
+
+## Segments
+
+- 0x3020: DGROUP (`mov ax,0x3020; mov ds,ax` opens many graphics routines, 58 sites).
+- 0xA000: VGA. Mode X, unchained (fn_09078).
+- 0xB800: text mode (fn_00B8E, fn_00C4F; 160-byte rows, 80x25).

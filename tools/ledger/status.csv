@@ -1,0 +1,7 @@
+address,status,name,note
+0x00AEA,named,far_strlen,cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim
+0x017DD,named,long_shr,cleaned-verified (PR #8); name inferred from behavior; fn_017DD is the shim
+0x01AFF,named,huge_ptr_cmp,cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim
+0x01DD7,named,near_strlen,cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim
+0x05EE3,named,far_strlen_or_zero,cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim
+0x04801,lifted,,worked example only (docs/examples/fn_04801.md); the cleaned copy in src/recomp/examples/ is not applied to the tree
