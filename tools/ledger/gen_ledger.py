@@ -19,7 +19,7 @@ GEN = os.path.join(ROOT, 'src', 'recomp', 'gen')
 HOST = os.path.join(ROOT, 'src', 'recomp')
 HERE = os.path.dirname(os.path.abspath(__file__))
 STACK_CHECK = 'fn_031FF'   # prologue stack-overflow check; ignored for leaf and depth
-STATUSES = ['lifted', 'cleaned-verified', 'named', 'native', 'blocked', 'host']
+STATUSES = ['lifted', 'cleaned-verified', 'named', 'native', 'blocked', 'host-recheck', 'host']
 
 DEF_RE = re.compile(r'^void\s+(\w+)\s*\(\s*(?:struct\s+)?CPU\s*\*\s*cpu\s*\)\s*(\{.*)?$')
 ASM_RE = re.compile(r'/\*\s*(.*?)\s*\*/\s*$')
@@ -170,7 +170,8 @@ def main():
         gen_defs = [d for d in r['defs'] if d[0] == 'gen']
         host_defs = [d for d in r['defs'] if d[0] == 'host']
         where = '; '.join('%s:%d' % (d[1], d[2]) for d in (gen_defs + host_defs))
-        status = 'lifted' if gen_defs or not host_defs else 'host'
+        # a body that exists only outside gen/ predates the playbook and must be re-checked
+        status = 'lifted' if gen_defs or not host_defs else 'host-recheck'
         note = 'name only; body still lifted' if (name and gen_defs) else ''
         o = over.get(a)
         if o:
@@ -222,7 +223,7 @@ def main():
           '| Widescreen-relevant (survey) | %d |' % nws,
           '| Max depth | %d |' % max(x['depth'] for x in rows), '',
           '## Columns', '',
-          '- `status`: lifted, cleaned-verified, named, native, blocked (playbook 2.2). `host` = body hand-written in `src/recomp/*.c` before the playbook (`longmath.c`, `vline.c`, `dialog.c`, `dino_impl.c`); not verified under it.',
+          '- `status`: lifted, cleaned-verified, named, native, blocked (playbook section 2). `host-recheck` = body hand-written in `src/recomp/*.c` before the playbook (`longmath.c`, `vline.c`, `dialog.c`, `dino_impl.c`); to be re-checked against the current standard: a fidelity test of observable behavior against the lifted asm, deviations documented (playbook section 9, decision 4). `host` = such a body after a re-check that fits no other status.',
           '- `order`: suggested work order among `lifted` rows: depth first; inside a depth, widescreen top-10 rank, then other widescreen rows, then smallest first.',
           '- `depth`: 0 = calls nothing but the stack check `%s`; otherwise 1 + the deepest direct callee. Functions in a recursive cycle share a depth. Indirect calls and jumps are not followed; they are counted in `indirect` (`dispatch_far`, and `recomp_dispatch` other than the far-return check), and such a function is never a `leaf`.' % STACK_CHECK,
           '- `callees` / `callers`: distinct direct calls written as `name(cpu)` in the bodies (lifted and host). Callers through the driver table (`ds:0xA240..0xA2C8`) or `recomp_dispatch` are not counted, so 0 callers does not mean dead code. `host_callers` lists host files that call it.',

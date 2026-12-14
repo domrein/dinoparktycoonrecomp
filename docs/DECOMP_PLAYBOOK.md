@@ -18,7 +18,7 @@ to end; read one before your first function:
 | [fn_05EE3](examples/fn_05EE3.md) `far_strlen_or_zero` | null check, two exit paths |
 | [fn_01AFF](examples/fn_01AFF.md) `huge_ptr_cmp` | result only in flags (a caller reads them) |
 | [fn_017DD](examples/fn_017DD.md) `long_shr` | register-only result (DX:AX), a body that runs past `retf` |
-| [fn_04801](examples/fn_04801.md) | a worked example whose cleaned copy is *not* applied to the tree |
+| [fn_04801](examples/fn_04801.md) `is_path_separator` | the first worked example; its cleaned body is in the game and it stays the example (decision 5) |
 
 Status: guidance. Nothing in this document changes game code.
 
@@ -45,7 +45,8 @@ behavior**, not exact machine state (strategy principles 1, 4, 7, 8).
 - **Old code still goes commented above** the cleaned body in the tree, and
   **tests are still required**, written test-first where the test states
   intended behavior. Cleaned and readable versions may converge into one;
-  separate `_plain` readability experiments are optional now.
+  separate `_plain` readability experiments are no longer written
+  (decision 3).
 - The six examples were done under the stricter full-CPU rule. They stay
   valid; you do not need to redo them.
 
@@ -68,6 +69,15 @@ The ledger computes this for you:
 
 **Picking the next function:**
 
+0. **First, the host re-check** (decision 4): the 15 hand-written `host`
+   bodies that predate this playbook (longmath, vline, dino_impl, dialog) are
+   re-checked against the current standard before new leaves are taken on.
+   For each: find the lifted original in git history (the body was removed
+   from `gen/` when the host body landed), write a fidelity test with a
+   verbatim lifted copy that compares observable behavior (section 0), run it,
+   and put any deviation on a docs page under "Deviations from original".
+   These rows carry the status `host-recheck` until done; then each becomes
+   `cleaned-verified` (or `named` if it already has a name). Batches of 1-5.
 1. Open `docs/LEDGER.md`, "Next 40 by order". Take the first row whose status
    is `lifted` and that nobody has an open PR or branch for
    (`gh pr list --state open`, `git branch -r`).
@@ -105,7 +115,7 @@ comments, callees/callers from direct `fn_XXXXX(` calls, indirect sites from
 flags from `mem_write*` / `stos` / `movs` and `in` / `out` / `int` (or a port/int host hook) in the body.
 
 **Statuses** (in `status.csv`; anything not listed is `lifted` or, for a
-hand-written body outside `gen/`, `host`):
+hand-written body outside `gen/`, `host-recheck`):
 
 | Status | Meaning | Who sets it |
 |---|---|---|
@@ -114,7 +124,8 @@ hand-written body outside `gen/`, `host`):
 | `named` | cleaned-verified *and* renamed; `fn_XXXXX` is now a one-line shim to the name | the name PR |
 | `native` | Phase 2: real C arguments and return, no `CPU *` in its signature; a CPU-ABI shim remains only for lifted callers and the dispatch table | the native PR |
 | `blocked` | stopped on a guardrail (section 7); the note says why and what is needed | whoever stopped |
-| `host` | hand-written host body that predates this playbook (longmath, vline, dino_impl, dialog). Treat as cleaned but not fidelity-tested to this standard | generator |
+| `host-recheck` | hand-written host body that predates this playbook (longmath, vline, dino_impl, dialog). It must be re-checked against the current standard: a fidelity test of observable behavior against the lifted asm, with any deviations documented (decision 4, work order step 0) | default for a host-only body |
+| `host` | a pre-playbook host body that has been re-checked, for one that does not fit `cleaned-verified` or `named`; today no row uses it | after the re-check |
 
 A name on a `lifted` row (escape_menu, park_frame, text_edit,
 escape_menu_callback) means the symbol was renamed before cleaning; the body is
@@ -178,9 +189,10 @@ Commits, in order:
    [GLOBALS.md](GLOBALS.md) (`dgroup.h` only for traced ones).
 10. **Ledger:** edit `tools/ledger/status.csv`, `make ledger`, commit.
 11. **PR:** `gh pr create` with the summary, callers checked, deviations,
-    what was exercised, and anything for Paul.
-12. **Merge** with `gh pr merge --merge` once `make test` is green and, if the
-    PR needs one (section 7), the reviewer has approved. Add a
+    what was exercised, and anything for the reviewer or Paul.
+12. **Review and merge** (decision 6): request a review from a reviewer bot.
+    Merge with `gh pr merge --merge` after it approves and `make test` is
+    green. A PR that is a stop-and-ask case (section 7) goes to Paul instead. Add a
     `cleanup-log.md` entry.
 
 ## 4. Test harness patterns
@@ -241,15 +253,15 @@ As they landed in PR #9 (merged 1831557):
 - **Names are earned** from traced reads, writes or callers (strategy
   principle 3). The docs page lists the evidence (file:line of the reads and
   writes, or the callers and what they do with the result).
-- **Inferred names** (from what the function does, without a proving caller)
-  are allowed only when marked *inferred* in the source comment, the docs page
-  and the log. Paul authorized inferred names for the five helpers
-  (`near_strlen`, `far_strlen`, `far_strlen_or_zero`, `huge_ptr_cmp`,
-  `long_shr`).
-- **Proposal, needs Paul's confirmation:** make inferred-marked names standard
-  practice for every function, so the tree gets readable faster. Until Paul
-  confirms, propose the inferred name on the docs page and in the PR and land
-  it only when he approves that PR (or the policy).
+- **Inferred names** (from what the function does, without a proving caller,
+  symbol or debug info) are **standard practice** for every function
+  (decision 1, Paul 2026-12-14). Mark them "inferred" in a source comment,
+  on the docs page, and in [GLOBALS.md](GLOBALS.md) where the name is a
+  global. The five helpers (`near_strlen`, `far_strlen`,
+  `far_strlen_or_zero`, `huge_ptr_cmp`, `long_shr`) and
+  `is_path_separator` (fn_04801) carry the mark.
+- **Traced names** (from symbols, debug info, or callers that prove the use)
+  do not need the mark.
 - Globals follow the same rule: [GLOBALS.md](GLOBALS.md) holds likely and
   uncertain names; `src/recomp/dgroup.h` gets `DG_*` defines only for traced
   ones.
@@ -308,11 +320,15 @@ the emulated stack and memory. Phase 2 removes the CPU from signatures.
     (section 0);
   - **any widescreen behavior change**: those belong to the implementing
     agent and need Paul's go-ahead (see the widescreen guide).
-- **Ask a reviewer** (Paul, or a reviewer bot if Paul sets one up) for:
-  every PR with a deviation, every name that is inferred, any change to the
-  test harness, the Makefile, or `runtime16.c`, and any `blocked` decision.
-  A pure cleaned-verified body with no deviations and a passing test may
-  merge on green.
+- **Reviewer bot for routine PRs** (decision 6). Routine means anything that
+  is not a stop-and-ask case: cleaned bodies, names (inferred names are
+  standard practice), declared deviations, test harness and Makefile
+  additions, host re-checks, ledger updates. Flow: open the PR with
+  `gh pr create`, request a review from a reviewer bot, and merge with
+  `gh pr merge --merge` after it approves and `make test` passes.
+- **Paul reviews only the stop-and-ask cases:** behavior changes, widescreen
+  behavior changes, anything untestable, and policy changes. A `blocked`
+  decision also goes to Paul. Until he answers, the row stays `blocked`.
 - **Never commit game files:** no `DINOPARK.EXE`, data files, Ghidra
   exports, screenshots or captured frames. Check `git status` before every
   commit; `.gitignore` covers `bin/`, `work/`, `original` and the game's data
@@ -339,11 +355,13 @@ the emulated stack and memory. Phase 2 removes the CPU from signatures.
 - ledger row updated; game builds and boots headless; PR merged; log entry.
 
 **Per function (Phase 2):** native signature, native test passing, shim only
-where lifted callers or dispatch still need it, regression run unchanged.
+where lifted callers or dispatch still need it, regression run unchanged; the
+old-code comment block is removed from the tree (git history and
+`docs/examples/` keep the original; decision 2).
 
 **Project:**
-- every ledger row `named` or `native` (none `lifted`, every `blocked`
-  resolved);
+- every ledger row `named` or `native` (none `lifted` or `host-recheck`,
+  every `blocked` resolved);
 - `src/recomp/gen/` empty; the dispatch table only holds shims that real
   indirect callers need;
 - GLOBALS.md covers every DGROUP offset the code touches, mapped to structs;
@@ -351,15 +369,33 @@ where lifted callers or dispatch still need it, regression run unchanged.
 - the widescreen work (guide) implemented by its owner on top of the cleaned
   code, behind one config point.
 
-## 9. Open items for Paul
+## 9. Decisions (2026-12-14)
 
-- Make inferred-marked names standard practice (section 5)?
-- Does the old-code comment block stay in the tree after Phase 2, or go
-  once a function is native?
-- Keep writing separate `_plain` readability experiments, or drop them now
-  that cleaned and readable can converge?
-- The `host` status: re-verify the pre-playbook host bodies (longmath, vline,
-  dino_impl, dialog) under this standard, or leave them?
-- fn_04801 has a worked example but its cleaned copy is not applied; land it
-  as the next PR or leave it as an example?
-- Who reviews: Paul only, or a reviewer bot for routine PRs?
+Paul answered the six open items on 2026-12-14. They are policy now; the
+sections above follow them.
+
+1. **Inferred names are standard practice.** Names inferred from behavior are
+   allowed and must be marked "inferred" in a source comment, the docs page
+   and GLOBALS.md where relevant. Names traced from symbols or callers do not
+   need the mark. (Section 5.)
+2. **Phase 2 drops the old-code comment.** When a function goes native C, its
+   old-code comment block is removed from the tree. Git history and the
+   `docs/examples/` pages keep the original. Until then it stays commented
+   above the cleaned body. (Strategy 5.5.)
+3. **Separate `_plain` readability experiments are dropped** going forward
+   and are no longer part of the loop. The existing experiment files
+   (`src/recomp/examples/*_readable.c`, their `*_plain_test.c` tests, and
+   `is_path_separator_test.c`) stay as history and keep running in
+   `make test`; they are not deleted.
+4. **The 15 `host` bodies are re-checked** against the current standard: a
+   fidelity test of observable behavior against the lifted asm, with any
+   deviations documented. This is the first work item (section 1, step 0);
+   the ledger marks them `host-recheck`.
+5. **fn_04801's cleaned version goes into the game and remains the worked
+   example.** It is named `is_path_separator` (inferred). The readability
+   experiment that used that symbol is renamed `is_path_separator_plain`
+   when it lands.
+6. **A reviewer bot handles routine PRs.** Paul reviews only stop-and-ask
+   cases: behavior changes, widescreen behavior changes, anything untestable,
+   and policy changes. Flow: open the PR, request a review from a reviewer
+   bot, merge after approval and a passing `make test`. (Section 7.)

@@ -9,20 +9,21 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 927 |
+| Status `lifted` | 926 |
 | Status `cleaned-verified` | 0 |
-| Status `named` | 5 |
+| Status `named` | 6 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host` | 15 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (265 still lifted) |
+| Status `host-recheck` | 15 |
+| Status `host` | 0 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
 
 ## Columns
 
-- `status`: lifted, cleaned-verified, named, native, blocked (playbook 2.2). `host` = body hand-written in `src/recomp/*.c` before the playbook (`longmath.c`, `vline.c`, `dialog.c`, `dino_impl.c`); not verified under it.
+- `status`: lifted, cleaned-verified, named, native, blocked (playbook section 2). `host-recheck` = body hand-written in `src/recomp/*.c` before the playbook (`longmath.c`, `vline.c`, `dialog.c`, `dino_impl.c`); to be re-checked against the current standard: a fidelity test of observable behavior against the lifted asm, deviations documented (playbook section 9, decision 4). `host` = such a body after a re-check that fits no other status.
 - `order`: suggested work order among `lifted` rows: depth first; inside a depth, widescreen top-10 rank, then other widescreen rows, then smallest first.
 - `depth`: 0 = calls nothing but the stack check `fn_031FF`; otherwise 1 + the deepest direct callee. Functions in a recursive cycle share a depth. Indirect calls and jumps are not followed; they are counted in `indirect` (`dispatch_far`, and `recomp_dispatch` other than the far-return check), and such a function is never a `leaf`.
 - `callees` / `callers`: distinct direct calls written as `name(cpu)` in the bodies (lifted and host). Callers through the driver table (`ds:0xA240..0xA2C8`) or `recomp_dispatch` are not counted, so 0 callers does not mean dead code. `host_callers` lists host files that call it.
@@ -83,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | lifted | 2 | 0 | yes | 109 | 4 | A |
 | 3 | 0x0765B | lifted | 3 | 0 | yes | 15 | 5 | B |
 | 4 | 0x0FDC1 | lifted | 4 | 0 | no | 128 | 0 | B |
-| 5 | 0x17C46 | lifted | 735 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 734 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | lifted | 5 | 0 | yes | 25 | 0 | A |
 | 7 | 0x06A12 | lifted | 6 | 0 | no | 43 | 12 | B |
 | 8 | 0x09078 | lifted | 7 | 0 | yes | 50 | 2 | A |
@@ -94,28 +95,28 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | address | name | status | file | note |
 |---|---|---|---|---|
-| 0x00419 |  | host | dino_impl.c:165 |  |
-| 0x005E0 |  | host | dino_impl.c:174 |  |
+| 0x00419 |  | host-recheck | dino_impl.c:165 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x005E0 |  | host-recheck | dino_impl.c:174 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x00AEA | far_strlen | named | far_strlen.c:85; far_strlen.c:126 | cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim |
-| 0x0163F |  | host | longmath.c:21 |  |
-| 0x0172F |  | host | longmath.c:52 |  |
-| 0x01736 |  | host | longmath.c:53 |  |
-| 0x0173E |  | host | longmath.c:54 |  |
+| 0x0163F |  | host-recheck | longmath.c:21 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x0172F |  | host-recheck | longmath.c:52 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x01736 |  | host-recheck | longmath.c:53 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x0173E |  | host-recheck | longmath.c:54 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x017DD | long_shr | named | long_shr.c:82; long_shr.c:142 | cleaned-verified (PR #8); name inferred from behavior; fn_017DD is the shim |
-| 0x01AE8 |  | host | longmath.c:22 |  |
+| 0x01AE8 |  | host-recheck | longmath.c:22 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x01AFF | huge_ptr_cmp | named | huge_ptr_cmp.c:50; huge_ptr_cmp.c:90 | cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim |
 | 0x01DD7 | near_strlen | named | near_strlen.c:66; near_strlen.c:95 | cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim |
-| 0x02A04 |  | host | dino_impl.c:241 |  |
-| 0x02A35 |  | host | dino_impl.c:240 |  |
-| 0x02FA6 |  | host | dino_impl.c:145 |  |
-| 0x04801 |  | lifted | recomp_003.c:2871 | worked example only (docs/examples/fn_04801.md); the cleaned copy in src/recomp/examples/ is not applied to the tree |
-| 0x05BE8 |  | host | dino_impl.c:42 |  |
+| 0x02A04 |  | host-recheck | dino_impl.c:241 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02A35 |  | host-recheck | dino_impl.c:240 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02FA6 |  | host-recheck | dino_impl.c:145 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
+| 0x05BE8 |  | host-recheck | dino_impl.c:42 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x05EE3 | far_strlen_or_zero | named | far_strlen_or_zero.c:90; far_strlen_or_zero.c:142 | cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim |
-| 0x09626 |  | host | vline.c:16 |  |
+| 0x09626 |  | host-recheck | vline.c:16 | pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2238 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2512 | name only; body still lifted |
-| 0x115FC | checkbox | host | dialog.c:336 |  |
-| 0x129CD | run_dialog | host | dialog.c:605 |  |
-| 0x13712 | set_control | host | dialog.c:45 |  |
+| 0x115FC | checkbox | host-recheck | dialog.c:336 | pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x129CD | run_dialog | host-recheck | dialog.c:605 | pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x13712 | set_control | host-recheck | dialog.c:45 | pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x1C2A6 | park_frame | lifted | recomp_011.c:2099 | name only; body still lifted |

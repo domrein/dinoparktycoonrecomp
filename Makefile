@@ -38,6 +38,7 @@ SRC := src/boot.c \
        src/recomp/far_strlen_or_zero.c \
        src/recomp/far_strlen.c \
        src/recomp/near_strlen.c \
+       src/recomp/is_path_separator.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -68,9 +69,9 @@ bin/vline_test: src/recomp/vline_test.c src/recomp/vline.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/vline_test.c
 
-bin/fn_04801_test: src/recomp/fn_04801_test.c src/recomp/examples/fn_04801_clean.c src/recomp/examples/fn_04801_clean.h src/recomp/cpu.h
+bin/fn_04801_test: src/recomp/fn_04801_test.c src/recomp/is_path_separator.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_04801_clean.c src/recomp/fn_04801_test.c
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/is_path_separator.c src/recomp/fn_04801_test.c
 
 bin/is_path_separator_test: src/recomp/is_path_separator_test.c src/recomp/examples/fn_04801_readable.c
 	mkdir -p bin

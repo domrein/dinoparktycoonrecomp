@@ -12,6 +12,10 @@ Confidence:
 - **likely**: strong evidence from the asm, not fully traced. Not in `dgroup.h` yet.
 - **uncertain**: one observation, or a guess from context. Do not build on it without checking.
 
+Names: a name inferred from behavior is allowed and is marked "inferred"
+in this file (and in the source comment and docs page); a name traced from
+symbols or callers needs no mark (playbook section 9, decision 1).
+
 How to add an entry: give the location, the proposed name, the type/width,
 the evidence as `file:line` of a read and a write (or the caller), the
 confidence, and who added it. When an entry moves to **traced**, add the

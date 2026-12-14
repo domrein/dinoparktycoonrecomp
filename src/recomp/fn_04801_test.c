@@ -1,8 +1,9 @@
 /*
- * Exhaustive test for the readable fn_04801 (linear 0x04801).
+ * Exhaustive test for fn_04801 (linear 0x04801), the in-game cleaned body
+ * in src/recomp/fn_04801.c.
  *
  * Build: gcc -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o /tmp/fn_04801_test \
- *          src/recomp/examples/fn_04801_clean.c src/recomp/fn_04801_test.c
+ *          src/recomp/fn_04801.c src/recomp/fn_04801_test.c
  * No window, no game image, no SDL.
  *
  * fn_04801_lifted below is the lifted body copied verbatim from
@@ -12,7 +13,6 @@
  * CPU and the stack neighbourhood are compared afterwards.
  */
 #include "gen/recomp_all.h"
-#include "examples/fn_04801_clean.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,7 +102,7 @@ int main(void)
                 mem_write8(&b, SS_SEG, o, mem_read8(&a, SS_SEG, o));
 
             fn_04801_lifted(&a);
-            fn_04801_clean(&b);
+            fn_04801(&b);
             cases++;
 
             int bad = !same_regs(&a, &b);
@@ -117,8 +117,7 @@ int main(void)
             /* contract checks against the lifted result */
             uint16_t want = (w == 0x5C || w == 0x2F) ? 1 : 0;
             if (a.ax != want) { if (g_failed < 10) fprintf(stderr, "FAIL lifted ax for %04X\n", w); g_failed++; }
-            if (fn_04801_word((uint16_t)w) != want) { g_failed++; }
-            if ((uint16_t)(a.sp - SP_IN) != 4) { if (g_failed < 10) fprintf(stderr, "FAIL sp delta\n"); g_failed++; }
+                        if ((uint16_t)(a.sp - SP_IN) != 4) { if (g_failed < 10) fprintf(stderr, "FAIL sp delta\n"); g_failed++; }
             if (want) ones++;
         }
     }

@@ -227,7 +227,7 @@ static const DispEntry g_disp[947] = {
   {0x0461F, fn_0461F},
   {0x046A1, fn_046A1},
   {0x04721, fn_04721},
-  {0x04801, fn_04801},
+  {0x04801, is_path_separator},
   {0x0481C, fn_0481C},
   {0x04A5F, fn_04A5F},
   {0x04AEA, fn_04AEA},
