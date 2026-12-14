@@ -21,6 +21,7 @@ SRC := src/boot.c \
        src/recomp/economy.c \
        src/recomp/longmath.c \
        src/recomp/vline.c \
+       src/recomp/dialog.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
