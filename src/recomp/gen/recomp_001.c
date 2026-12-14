@@ -2464,30 +2464,6 @@ L_fn_01A8F_000090:;
 
 /* fn_01AE8 is the near 32-bit multiply. The body is longmath.c. */
 
-void fn_01AFF(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01AFF");
-    push16(cpu, cpu->cx);                    /* push cx */
-    cpu->ch = (uint8_t)(cpu->al);            /* mov ch, al */
-    cpu->cl = (uint8_t)(0x4);                /* mov cl, 0x4 */
-    { uint16_t _v = cpu->ax; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->ax = (uint16_t)(_r); } } /* shr ax, cl */
-    cpu->dx = (uint16_t)(flags_add16(cpu, cpu->dx, cpu->ax)); /* add dx, ax */
-    cpu->al = (uint8_t)(cpu->ch);            /* mov al, ch */
-    cpu->ah = (uint8_t)(cpu->bl);            /* mov ah, bl */
-    { uint16_t _v = cpu->bx; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shr bx, cl */
-    cpu->cx = (uint16_t)(pop16(cpu));        /* pop cx */
-    cpu->cx = (uint16_t)(flags_add16(cpu, cpu->cx, cpu->bx)); /* add cx, bx */
-    cpu->bl = (uint8_t)(cpu->ah);            /* mov bl, ah */
-    { uint16_t _r = cpu->ax & 0xF; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* and ax, 0xF */
-    { uint16_t _r = cpu->bx & 0xF; flags_logic16(cpu, _r); cpu->bx = (uint16_t)(_r); } /* and bx, 0xF */
-    flags_cmp16(cpu, cpu->dx, cpu->cx);      /* cmp dx, cx */
-    if (cc_ne(cpu)) goto L_fn_01AFF_000020;  /* jne 0x0020 */
-    flags_cmp16(cpu, cpu->ax, cpu->bx);      /* cmp ax, bx */
-L_fn_01AFF_000020:;
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_01B20(CPU *cpu)
 {
     cpu->cs = SEG_0000;

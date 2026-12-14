@@ -119,7 +119,7 @@ static const DispEntry g_disp[947] = {
   {0x01A32, fn_01A32},
   {0x01A8F, fn_01A8F},
   {0x01AE8, fn_01AE8},
-  {0x01AFF, fn_01AFF},
+  {0x01AFF, huge_ptr_cmp},
   {0x01B20, fn_01B20},
   {0x01B3C, fn_01B3C},
   {0x01B4D, fn_01B4D},
