@@ -9,7 +9,8 @@
  * Music and effects start from work/port.cfg, then from DINO_MUSIC, DINO_SFX,
  * DINO_ENHANCE, DINO_ECONOMY, and DINO_WIDE when those are set for this launch.
  * A click on a row saves the file. Enhancements means a click on either
- * publisher card goes to the title. Exit to DOS leaves at once either way.
+ * publisher card goes to the title, and Exit to DOS leaves at once.
+ * Off, Exit plays those cards again.
  * Economy selects the rebalanced visitor and ticket table. Wide fills the
  * display and keeps the picture at 4:3.
  */

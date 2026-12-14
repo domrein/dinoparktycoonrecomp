@@ -71,9 +71,8 @@ A name is earned from a traced read, a traced write, or a caller.
   stay. `e370d81`.
 - [x] Music and sound effects play through the system MIDI synth and SDL.
   `31dd100`.
-- [x] Exit to DOS quits. `32d4c6e` left at once only while enhancements
-  were on. The click now leaves either way, and does not replay the
-  MECC or Manley cards.
+- [x] Exit to DOS quits. `32d4c6e`. Enhancements off plays the publisher
+  cards again. That switch is the Options item below.
 
 ## To do
 
@@ -97,10 +96,10 @@ A name is earned from a traced read, a traced write, or a caller.
 - [x] Land Options. `settings.c` and `settings.h` draw the plaque and keep
   `work/port.cfg`. Music and effects honor their rows (`music.c`, `digi.c`).
   Enhancements on: a click on the MECC card or the Manley card goes to the
-  title (`recomp_007.c`, `recomp_009.c`). Enhancements off: those cards
-  ignore the mouse. Exit to DOS calls `dino_quit()` (`recomp_010.c`) either
-  way. Defaults on. `DINO_MUSIC`, `DINO_SFX`, `DINO_ENHANCE`. The Makefile
-  and the README go with this slice.
+  title (`recomp_007.c`, `recomp_009.c`), and Exit to DOS calls `dino_quit()`
+  (`recomp_010.c`). Enhancements off: those cards ignore the mouse, and Exit
+  plays them before it leaves. Defaults on. `DINO_MUSIC`, `DINO_SFX`,
+  `DINO_ENHANCE`. The Makefile and the README go with this slice.
 
 - [x] Land the economy switch. `economy.c` rewrites the guest copy of the
   vars table after a successful load (`fn_28FF0` in `recomp_013.c`,
@@ -228,8 +227,7 @@ not stretched.
 
 - [x] Title. The picture stays centered at 4:3 with black bars on the
   sides. New Game opens the loan. Old Game shows "There are no saved
-  games to choose from." Exit to DOS leaves, and does not replay the
-  publisher cards.
+  games to choose from." Exit to DOS leaves.
 
 - [ ] Publisher cards, with enhancements off. The MECC card, then the
   Manley card. Enhancements on still skips them.
