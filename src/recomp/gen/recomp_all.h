@@ -560,7 +560,7 @@ void fn_11049(CPU *cpu);
 void fn_1127F(CPU *cpu);
 void fn_113FA(CPU *cpu);
 void fn_11493(CPU *cpu);
-void fn_115FC(CPU *cpu);
+void checkbox(CPU *cpu);            /* linear 0x115FC */
 void fn_11856(CPU *cpu);
 void fn_11C1D(CPU *cpu);
 void fn_122E6(CPU *cpu);

@@ -529,7 +529,7 @@ static const DispEntry g_disp[947] = {
   {0x1127F, fn_1127F},
   {0x113FA, fn_113FA},
   {0x11493, fn_11493},
-  {0x115FC, fn_115FC},
+  {0x115FC, checkbox},
   {0x11856, fn_11856},
   {0x11C1D, fn_11C1D},
   {0x122E6, fn_122E6},

@@ -3902,10 +3902,13 @@ L_fn_11493_000162:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_115FC(CPU *cpu)
+/* Linear 0x115FC. Type-2 control, the Music, Sound FX, and Animation
+ * rows. A nonzero value draws glyph 0x4C; zero draws 0x4B.
+ * Body still lifted. */
+void checkbox(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_115FC");
+    RECOMP_ENTER("checkbox");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     push16(cpu, cpu->si);                    /* push si */
