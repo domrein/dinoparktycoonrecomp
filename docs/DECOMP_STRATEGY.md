@@ -26,7 +26,9 @@ Status: guidance. Nothing in this document changes game code.
 - **The original game stays out of the repo.** Do not commit `original/`,
   `bin/`, `work/`, art, music, saves, or anything from the install
   directory. This also applies to Ghidra exports: they contain game code.
-  Keep them local, and paste only the few lines a review needs.
+  Keep them local, and paste only the few lines a review needs. The one
+  standing exception is the short pseudocode of the worked examples in
+  `docs/examples/` (section (b) of each); do not commit anything more.
 
 ## 2. What the lifted code looks like
 
@@ -262,11 +264,44 @@ Each step is one checklist item. Do not skip the log.
 ## 6. Where Ghidra fits
 
 The original executable is not in this repo, so Ghidra exports live outside
-it. Paul pastes the export for an address when we start a function; the
-write-up says "Ghidra pseudocode: not provided" until then rather than
-reconstructing it. Use Ghidra for: variable types, struct layouts for
-DGROUP offsets, and spotting the C-level shape of a loop. Do not use it to
-decide behavior.
+it. Use Ghidra for: variable types, struct layouts for DGROUP offsets, and
+spotting the C-level shape of a loop. Do not use it to decide behavior: it
+drops results that live only in flags or in registers it does not see
+(see the six examples, section (b) of each, for what it lost).
+
+### Ghidra exports
+
+A full Ghidra pseudocode export for every recomp function is generated
+locally and stays **out of the repo** (it is decompiled game code):
+
+- Export: `/workspace/dino-park-tycoon/ghidra-export/` on the box. One file
+  `fn_XXXXX.c` per function, named by the recomp linear address and headed
+  by its Ghidra `segment:offset`; `index.md` (address, Ghidra name, status
+  ok / partial / failed); `all.c`.
+- Ghidra project: `/workspace/dino-park-tycoon/ghidra-project/`
+  (program `DINOPARK.EXE`, already analyzed).
+- Regenerate: `tools/ghidra/run.sh`. It runs Ghidra 12.x headless (needs
+  JDK 25) in two passes: `DinoCreateFunctions.java` imports the EXE with the
+  Old-style DOS Executable (MZ) loader, language `x86:LE:16:Real Mode`, creates a
+  function at every `fn_XXXXX` in `src/recomp/gen/recomp_all.h` that analysis
+  would not find, and auto-analyzes; `DinoExport.java` decompiles every
+  function and writes the files. Paths are overridable by environment
+  variables (see the header of the script).
+- Address mapping: recomp linear address L = Ghidra address `1000:0000 + L`,
+  that is physical `0x10000 + L`. The MZ loader puts the load image at
+  segment 0x1000, and the recomp addresses are offsets into the load image
+  (EXE file offset minus the 0x4800-byte header). Ghidra's MZ loader makes one
+  block per code segment, so the same byte can be shown as `1000:4801` or,
+  for later blocks, as e.g. `1693:0009` (= `1000:6939`). The segments in
+  `recomp_all.h` (`SEG_0693`) correspond to Ghidra's `1693` (+0x1000).
+  Relocated segment words differ by 0x1000 from the file bytes.
+- Not everything decompiles: some functions are partial (the decompiler hit
+  bad instruction data, an indirect jump, or a stack it could not track) and
+  a few fail. `index.md` lists each status.
+
+Paul supplies or regenerates exports as needed; the write-up of a function
+pastes only that function's pseudocode, verbatim, and notes where it
+disagrees with the verified behavior.
 
 ## 7. Commit and PR hygiene
 

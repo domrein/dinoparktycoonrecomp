@@ -52,10 +52,38 @@ The function ends at the `retf` at 0x17FA. Both paths end in a `retf` (0x17F1 an
 
 ## (b) Ghidra pseudocode
 
-**Unavailable.** No Ghidra export exists on this machine, so none is shown and
-none has been reconstructed. Paul: paste the export for linear address
-`0x017DD` here if you want a second opinion on types and shape; the lifted
-body stays the spec.
+Ghidra 12.2 decompiler output for `DINOPARK.EXE` (Old-style DOS Executable (MZ) loader, x86:LE:16:Real Mode, default auto-analysis), function at Ghidra `1000:17dd` = linear 0x017DD. Pasted verbatim from the local export `ghidra-export/fn_017DD.c` (not committed). See "Ghidra exports" in `docs/DECOMP_STRATEGY.md` for how it was generated and the address mapping.
+
+```c
+uint __cdecl16far fn_017DD(void)
+
+{
+  uint in_AX;
+  byte in_CL;
+  uint in_DX;
+  
+  if (in_CL < 0x10) {
+    return in_AX >> (in_CL & 0x1f) | in_DX << (0x10 - in_CL & 0x1f);
+  }
+  return in_DX >> (in_CL - 0x10 & 0x1f);
+}
+```
+
+### Ghidra vs the verified behavior
+
+**Ghidra agrees with the shift formulas, including the 5-bit count mask, and drops half of the result.**
+
+- The count < 16 branch `in_AX >> (in_CL & 0x1f) | in_DX << (0x10 - in_CL & 0x1f)` is the lift's AX out (`shr ax, cl` with the DX bits ORed in through `shl bx, cl`). For CL = 0 the left shift is by 16, so it adds 0, as in the cleaned C.
+- The count >= 16 branch `in_DX >> (in_CL - 0x10 & 0x1f)` is the lift's AX out for that path. Ghidra's x86 model masks shift counts to 5 bits, same as the lift, so counts 48 to 63 behave as the verified code does, not as an 8086 would.
+
+Differences:
+
+- **DX out is not returned.** The function declares `uint` (one register) and drops the high word of the result: DX >> count (count < 16) or 0 (count >= 16).
+- **BX and CL out are not shown** (BX holds the DX bits shifted left in the short path; CL ends as 16 - count or count - 16).
+- **Flags** (`or ax, bx` flags; the `shr` flags on the long path) and the `retf` (SP + 4) are not shown.
+- The three bytes after the second `retf` (0x17FB to 0x17FD) are not part of Ghidra's function, which agrees with the cleaned C dropping them.
+
+The inputs are the unaffected registers AX, DX and CL, so the argument roles (a 32-bit value in DX:AX, count in CL) are recoverable from this output; the output roles are not.
 
 ## (c) Lifted recomp code, verbatim
 
@@ -151,6 +179,6 @@ cleaned body: `make -j8 bin/dinopark` builds on Linux.
 
 ## Open questions
 
-- Ghidra pseudocode for 0x017DD not provided.
+- Ghidra pseudocode is now in section (b); where it disagrees with the verified behavior is listed there. The lift stays the spec.
 - Real-mode 8086 does not mask shift counts; the lift (and this code) does. With the one caller passing CL = 2 it makes no difference today.
 - What `fn_017FE` and its 3-byte prefix at 0x17FB are (it looks like an entry stub) was not traced; it is outside this function.

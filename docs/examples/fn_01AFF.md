@@ -45,10 +45,27 @@ Every instruction matches the trailing asm comments in the lifted code.
 
 ## (b) Ghidra pseudocode
 
-**Unavailable.** No Ghidra export exists on this machine, so none is shown and
-none has been reconstructed. Paul: paste the export for linear address
-`0x01AFF` here if you want a second opinion on types and shape; the lifted
-body stays the spec.
+Ghidra 12.2 decompiler output for `DINOPARK.EXE` (Old-style DOS Executable (MZ) loader, x86:LE:16:Real Mode, default auto-analysis), function at Ghidra `1000:1aff` = linear 0x01AFF. Pasted verbatim from the local export `ghidra-export/fn_01AFF.c` (not committed). See "Ghidra exports" in `docs/DECOMP_STRATEGY.md` for how it was generated and the address mapping.
+
+```c
+uint __cdecl16near fn_01AFF(void)
+
+{
+  uint in_AX;
+  
+  return in_AX & 0xf;
+}
+```
+
+### Ghidra vs the verified behavior
+
+**Ghidra misses the point of this function.** The verified result is the *flags* of a comparison of two normalized pointers (DX:AX against CX:BX), plus the normalized values left in DX, CX, AX and BX. Ghidra reports `return in_AX & 0xf`, which is only one of those side values:
+
+- **The comparison is gone.** The `add dx, ax` / `add cx, bx` and the final `cmp dx, cx` / `jne` / `cmp ax, bx` only affect flags, and Ghidra drops results that live only in the flags. So it shows nothing about "first pointer below, equal, or above the second". The only caller (`fn_0501F`) branches on CF straight after the call.
+- **Inputs are not shown.** DX, BX and CX are never mentioned; only AX appears (as `in_AX`).
+- **Output registers are not shown.** DX out (`DX + (AX >> 4)`), CX out (`CX + (BX >> 4)`) and BX out (`BX & 0xF`) are missing; only the AX out (`AX & 0xF`) is visible.
+
+Use this output only as a confirmation of the AX half. The lift and the asm in (a) are the spec; do not infer the function's purpose from this pseudocode.
 
 ## (c) Lifted recomp code, verbatim
 
@@ -142,5 +159,5 @@ None. The result is only in the flags, so a plain-C reading would be a different
 
 ## Open questions
 
-- Ghidra pseudocode for 0x01AFF not provided.
+- Ghidra pseudocode is now in section (b); where it disagrees with the verified behavior is listed there. The lift stays the spec.
 - The segment add wraps at 16 bits (no carry into a 21st address bit); that is preserved, and whether any caller passes pointers where it matters was not checked.
