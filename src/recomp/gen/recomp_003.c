@@ -2868,27 +2868,6 @@ L_fn_04721_0000DC:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_04801(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_04801");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x4))); /* mov ax, word ss:[bp+0x4] */
-    flags_cmp16(cpu, cpu->ax, 0x5C);         /* cmp ax, 0x5C */
-    if (cc_e(cpu)) goto L_fn_04801_000010;   /* je 0x0010 */
-    flags_cmp16(cpu, cpu->ax, 0x2F);         /* cmp ax, 0x2F */
-    if (cc_ne(cpu)) goto L_fn_04801_000015;  /* jne 0x0015 */
-L_fn_04801_000010:;
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    goto L_fn_04801_000017;                  /* jmp 0x0017 */
-L_fn_04801_000015:;
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-L_fn_04801_000017:;
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    cpu->sp += 0x4; return;                  /* ret 0x2 */
-}
-
 void fn_0481C(CPU *cpu)
 {
     cpu->cs = SEG_0000;
