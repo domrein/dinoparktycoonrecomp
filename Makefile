@@ -67,10 +67,15 @@ bin/fn_04801_test: src/recomp/fn_04801_test.c src/recomp/examples/fn_04801_clean
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_04801_clean.c src/recomp/fn_04801_test.c
 
-test: bin/longmath_test bin/vline_test bin/fn_04801_test
+bin/is_path_separator_test: src/recomp/is_path_separator_test.c src/recomp/examples/fn_04801_readable.c
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_04801_readable.c src/recomp/is_path_separator_test.c
+
+test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test
 	./bin/longmath_test
 	./bin/vline_test
 	./bin/fn_04801_test
+	./bin/is_path_separator_test
 
 clean:
 	rm -rf bin
