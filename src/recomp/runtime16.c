@@ -22,6 +22,10 @@
 #include <glob.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#if !defined(_WIN32) && !defined(__APPLE__)
+#include <dirent.h>
+#include <strings.h>
+#endif
 #endif
 
 #define LOADSEG  0x0000   /* image loaded so seg:off matches lift (image space) */
@@ -52,9 +56,84 @@ static void read_fname(CPU *cpu, uint16_t seg, uint16_t off, char *out, int n) {
  * floppy it shipped on. They live in original/ here, so try the working
  * directory first and fall back to there. DOS paths are backslashed and may
  * carry a drive letter; strip both. */
+#if !defined(_WIN32) && !defined(__APPLE__)
+/* DOS names are case-blind and so are the Windows and Mac file systems the
+ * port grew up on: the game asks for 'product.pf' and the floppy has
+ * PRODUCT.PF. Linux is not, so when a name does not exist as written, look in
+ * its directory for the one entry that matches it ignoring case. Only the
+ * last component is folded; the directories the host adds (original/) are
+ * spelled right already. */
+static int resolve_case(const char *path, char *out, size_t n)
+{
+    const char *slash = strrchr(path, '/');
+    char dir[256];
+    const char *base = path;
+    if (slash) {
+        size_t dl = (size_t)(slash - path);
+        if (dl == 0) dl = 1;                       /* keep "/" for a root path */
+        if (dl >= sizeof dir) return 0;
+        memcpy(dir, path, dl);
+        dir[dl] = 0;
+        base = slash + 1;
+    } else {
+        strcpy(dir, ".");
+    }
+    if (!*base) return 0;
+
+    DIR *d = opendir(dir);
+    if (!d) return 0;
+    int found = 0;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL) {
+        if (strcasecmp(e->d_name, base) == 0) {
+            if (slash) snprintf(out, n, "%s/%s", dir, e->d_name);
+            else       snprintf(out, n, "%s", e->d_name);
+            found = 1;
+            break;
+        }
+    }
+    closedir(d);
+    return found;
+}
+
+/* fopen that finds an existing file whatever its case, the way the game's own
+ * file system would. A name with no match at all is opened as written, so a
+ * create still makes the file under the name the game asked for. */
+static FILE *host_fopen(const char *path, const char *mode)
+{
+    if (access(path, F_OK) != 0) {
+        char real[512];
+        if (resolve_case(path, real, sizeof real)) return fopen(real, mode);
+    }
+    return fopen(path, mode);
+}
+
+/* The same for a find-first pattern: each letter becomes a [xX] class, so
+ * glob matches the way DOS (and the Mac) would. DOS wildcards are only * and
+ * ?, which pass through untouched. */
+static void fold_glob(const char *in, char *out, size_t n)
+{
+    size_t o = 0;
+    for (; *in && o + 5 < n; in++) {
+        unsigned char c = (unsigned char)*in;
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            out[o++] = '[';
+            out[o++] = (char)(c | 0x20);
+            out[o++] = (char)(c & ~0x20);
+            out[o++] = ']';
+        } else {
+            out[o++] = (char)c;
+        }
+    }
+    out[o] = 0;
+}
+#else
+#define host_fopen fopen
+#endif
+
 static FILE *open_game_file(const char *name, const char *mode)
 {
-    FILE *f = fopen(name, mode);
+    FILE *f = host_fopen(name, mode);
     if (f) return f;
 
     const char *base = name;
@@ -64,7 +143,7 @@ static FILE *open_game_file(const char *name, const char *mode)
 
     char path[256];
     snprintf(path, sizeof path, "original/%s", base);
-    return fopen(path, mode);
+    return host_fopen(path, mode);
 }
 
 /* ---- VGA register state (modelled minimally) --------------------------- */
@@ -1372,7 +1451,13 @@ static void find_first(CPU *cpu)
     norm[n] = 0;
 
     memset(&g_find[slot], 0, sizeof g_find[slot]);
-    int opened = glob(norm, GLOB_NOESCAPE, NULL, &g_find[slot]) == 0
+#if !defined(__APPLE__)
+    char gpat[1024];
+    fold_glob(norm, gpat, sizeof gpat);
+#else
+    const char *gpat = norm;
+#endif
+    int opened = glob(gpat, GLOB_NOESCAPE, NULL, &g_find[slot]) == 0
                  && g_find[slot].gl_pathc > 0;
     if (!opened) {
         globfree(&g_find[slot]);
@@ -1382,7 +1467,13 @@ static void find_first(CPU *cpu)
         char alt[300];
         snprintf(alt, sizeof alt, "original/%s", base);
         memset(&g_find[slot], 0, sizeof g_find[slot]);
-        opened = glob(alt, GLOB_NOESCAPE, NULL, &g_find[slot]) == 0
+#if !defined(__APPLE__)
+        char galt[1200];
+        fold_glob(alt, galt, sizeof galt);
+#else
+        const char *galt = alt;
+#endif
+        opened = glob(galt, GLOB_NOESCAPE, NULL, &g_find[slot]) == 0
                  && g_find[slot].gl_pathc > 0;
         if (!opened) globfree(&g_find[slot]);
     }
