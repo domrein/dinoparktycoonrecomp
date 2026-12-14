@@ -213,14 +213,70 @@ A name is earned from a traced read, a traced write, or a caller.
 - [ ] Show every dinosaur in a pen. A pen that holds more than one still
   draws a single dinosaur. Draw one for each dinosaur in that pen.
 
-- [ ] Draw the park wider when widescreen is on. The window already fills
-  the display, and the picture in it is still the 320×200 frame, so the
-  sides are black. The park clips and scrolls by `0x140` (`ds:0x3DEE` in
-  `recomp_011.c`). A wide view draws that same park past column 320 into
-  a wider frame and maps the mouse across it. Where an asset stops at the
-  old edge, generate the missing strip so it continues. The town view
-  tiles outward, and generated art fills the gaps. Title cards and the
-  other 320-wide pictures stay centered. Do not stretch the 320×200 frame.
+Widescreen, one scene at a time. The window already fills the display,
+and the picture in it is still the 320×200 frame, so the sides are black.
+Each scene below is its own pass. A 320×200 picture stays centered, the
+mouse hits the same buttons, and a message dialog stays on that picture.
+The park is the scene that draws past column 320. The 320×200 frame is
+not stretched.
+
+- [x] Title. New Game, Old Game, and Exit to DOS. The picture stays
+  centered at 4:3 with black bars on the sides, and New Game still
+  opens the loan.
+
+- [ ] Publisher cards, with enhancements off. The MECC card, then the
+  Manley card. Enhancements on still skips them.
+
+- [ ] Bank. The opening loan, and a later visit to borrow or pay it off.
+  The dialog sits on the office picture.
+
+- [ ] Office. The desk in `office.pic`: the ledger, the calendar, the
+  guide, tickets, and the ways out to the mall and the park.
+
+- [ ] General ledger. The open book.
+
+- [ ] Calendar. The month page, and a quarter-end.
+
+- [ ] Guide to Dinosaurs. Its menu, then `about.pic`, `whatare.pic`,
+  `types.pic`, `sizes.pic`, `ages.pic`, `evol.pic`, `theories.pic`, and
+  `recons.pic`.
+
+- [ ] Park. Draw past column 320. The scroll is `ds:0x3DEE` and stops at
+  `0x140` (`recomp_011.c`). A wide view draws that same park past the old
+  edge and maps the mouse across it. Where a picture stops, the strip
+  continues: the view tiles outward, and generated art fills the gaps.
+
+- [ ] Mall. `mall.pic`, the way into the shops.
+
+- [ ] Real estate. `realest.pic`, choosing the land.
+
+- [ ] Blueprint. `blueprnt.pic`, buying the pens.
+
+- [ ] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
+  pen. The view pans when the cursor reaches the side of the picture.
+
+- [ ] Diner. `diner.pic`. Meat, plants, and seeds.
+
+- [ ] General store. `store.pic`. Fences, concessions, and advertising.
+
+- [ ] Window shopping. `winshop.pic`.
+
+- [ ] Employees. `empoff.pic`. Hire and fire.
+
+- [ ] Auction. `auction.pic`. Bidding, then placing the dinosaur.
+
+- [ ] Top ten. `topten.pic`.
+
+- [ ] Foreclosure. `nicetry.pic`.
+
+- [ ] Ending picture `bapa.pic`. One 320×200 picture, stored beside
+  `nicetry.pic`. Its title is not in the strings.
+
+- [ ] Load and save. The name list and the save-name field, from Old Game
+  and from the Escape menu.
+
+- [ ] Escape menu. Over the office and over the park, including the port
+  rows. The hamburger opens it.
 
 - [ ] Tighten the economy. With the switch on, admission is 500 and the
   three off-season attendance slots are 50, and the game is now very easy.
