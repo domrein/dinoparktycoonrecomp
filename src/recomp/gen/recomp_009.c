@@ -98,10 +98,12 @@ L_fn_13638_000096:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_13712(CPU *cpu)
+/* Linear 0x13712. Gives one control a new value, looked up by id
+ * in the dialog run_dialog is showing. Body still lifted. */
+void set_control(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_13712");
+    RECOMP_ENTER("set_control");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x8)); /* sub sp, 0x8 */

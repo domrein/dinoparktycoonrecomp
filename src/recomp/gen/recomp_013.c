@@ -7037,7 +7037,7 @@ L_fn_2954F_000180:;
     cpu->ax = (uint16_t)(0x67);              /* mov ax, 0x67 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13712(cpu);                           /* call 10AE:2C32 */
+    set_control(cpu);                           /* call 10AE:2C32 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0xBF34)); /* mov ax, word ds:[0xBF34] */
     cpu->dx = (cpu->ax & 0x8000) ? 0xFFFF : 0x0000; /* cwd */
@@ -7077,7 +7077,7 @@ L_fn_2954F_0001CF:;
     cpu->ax = (uint16_t)(0x68);              /* mov ax, 0x68 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13712(cpu);                           /* call 10AE:2C32 */
+    set_control(cpu);                           /* call 10AE:2C32 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBF3C), 0x0); /* cmp word ds:[0xBF3C], 0x0 */
     if (cc_e(cpu)) goto L_fn_2954F_0001F2;   /* je 0x01F2 */
@@ -7095,7 +7095,7 @@ L_fn_2954F_0001F5:;
     cpu->ax = (uint16_t)(0x69);              /* mov ax, 0x69 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13712(cpu);                           /* call 10AE:2C32 */
+    set_control(cpu);                           /* call 10AE:2C32 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBF3C), 0x0); /* cmp word ds:[0xBF3C], 0x0 */
     if (cc_e(cpu)) goto L_fn_2954F_000218;   /* je 0x0218 */
@@ -7113,7 +7113,7 @@ L_fn_2954F_00021B:;
     cpu->ax = (uint16_t)(0x6A);              /* mov ax, 0x6A */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13712(cpu);                           /* call 10AE:2C32 */
+    set_control(cpu);                           /* call 10AE:2C32 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
     mem_write16(cpu, cpu->ds, 0x9ABB, (uint16_t)(0x0)); /* mov word ds:[0x9ABB], 0x0 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6FCD), 0x0); /* cmp word ds:[0x6FCD], 0x0 */
@@ -7295,7 +7295,7 @@ L_fn_2954F_0003B4:;
     cpu->ax = (uint16_t)(0x66);              /* mov ax, 0x66 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13712(cpu);                           /* call 10AE:2C32 */
+    set_control(cpu);                           /* call 10AE:2C32 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x9ABB), 0x1); /* cmp word ds:[0x9ABB], 0x1 */
     if (cc_le(cpu)) goto L_fn_2954F_0003F6;  /* jle 0x03F6 */

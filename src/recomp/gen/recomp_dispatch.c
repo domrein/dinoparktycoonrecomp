@@ -555,7 +555,7 @@ static const DispEntry g_disp[947] = {
   {0x135BA, fn_135BA},
   {0x13622, fn_13622},
   {0x13638, fn_13638},
-  {0x13712, fn_13712},
+  {0x13712, set_control},
   {0x13780, fn_13780},
   {0x13898, fn_13898},
   {0x138F1, fn_138F1},

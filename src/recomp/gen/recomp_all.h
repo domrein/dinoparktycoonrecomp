@@ -586,7 +586,7 @@ void fn_135AA(CPU *cpu);
 void fn_135BA(CPU *cpu);
 void fn_13622(CPU *cpu);
 void fn_13638(CPU *cpu);
-void fn_13712(CPU *cpu);
+void set_control(CPU *cpu);         /* linear 0x13712 */
 void fn_13780(CPU *cpu);
 void fn_13898(CPU *cpu);
 void fn_138F1(CPU *cpu);
