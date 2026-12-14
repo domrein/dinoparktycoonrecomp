@@ -43,7 +43,7 @@ SRC := src/boot.c \
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
 DEP := $(OBJ:.o=.d)
 
-.PHONY: all run clean test
+.PHONY: all run clean test ledger
 all: bin/dinopark
 
 bin/dinopark: $(OBJ)
@@ -126,6 +126,10 @@ test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_t
 	./bin/fn_01AFF_test
 	./bin/long_shr_plain_test
 	./bin/fn_017DD_test
+
+# Regenerate docs/ledger.csv and docs/LEDGER.md (see docs/DECOMP_PLAYBOOK.md).
+ledger:
+	python3 tools/ledger/gen_ledger.py
 
 clean:
 	rm -rf bin

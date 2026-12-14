@@ -142,7 +142,8 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
 ## 4. Picking the next function
 
 Work bottom-up, so every function is understood before the function that
-calls it.
+calls it. The ledger (`docs/LEDGER.md`, `make ledger`) computes this order
+for every function; how to use it is in `docs/DECOMP_PLAYBOOK.md` section 1.
 
 1. **Leaves first.** A function with no `fn_*(cpu)` calls, no `int`, no
    `dispatch_far`, no `port_*`. Short ones are the cheapest wins. To list
@@ -258,9 +259,11 @@ Each step is one checklist item. Do not skip the log.
 
 18. During review, show the old lifted code in a comment block directly above
     the new code, with each change numbered and justified from the asm
-    comment (`docs/examples/` is where such a write-up lives). The tree
-    commit that lands the body drops the comment block; git history keeps the
-    lifted code. *(This split is a proposal; confirm with Paul.)*
+    comment (`docs/examples/` is where such a write-up lives). The old code
+    also stays commented above the cleaned body **in the tree** when the body
+    lands (Paul's request for the five helpers; standard since the 2026-12-14
+    fidelity update). Whether it goes once a function is native (Phase 2) is
+    open (section 9).
 
 ### 5.6 Verify
 
@@ -346,6 +349,9 @@ disagrees with the verified behavior.
 
 ## 8. Widescreen (guidance only)
 
+The full guide is `docs/WIDESCREEN_GUIDE.md` (with the survey in
+`docs/widescreen-survey.md`); this section is the short version.
+
 Widescreen already exists as a port option: with it on, the window fills the
 display and the 4:3 picture stays centered with black bars (README,
 `video.c`). The scene-by-scene "draw past column 320" work in todo.md is
@@ -383,8 +389,8 @@ grep -nE "cmp.*(0x140|0xC8|0x13F|0xC7)" src/recomp/gen/recomp_*.c | head -200
 
 ## 9. Open items for this strategy
 
-- Confirm whether review-form comment blocks (5.5) should ever land in the
-  tree or only in `docs/examples/`.
+- Whether the old-code comment block (5.5) is dropped once a function is
+  native (Phase 2). The playbook (section 9) lists the other open items.
 - Decide where `make test` additions for decomp slices should live as the
   number of tests grows (one binary per file today).
 - Linux has no music backend yet (silent stub); FluidSynth or the ALSA
