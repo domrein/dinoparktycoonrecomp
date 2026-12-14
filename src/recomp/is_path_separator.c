@@ -1,5 +1,6 @@
 /*
- * fn_04801.c - cleaned body of fn_04801 (linear 0x04801).
+ * is_path_separator.c - cleaned body of fn_04801 (linear 0x04801), named
+ * is_path_separator.
  *
  * Near call with one word argument, callee-popped. Returns 1 in AX if the
  * argument is 0x5C ('\\') or 0x2F ('/'), else 0. BP is saved and restored;
@@ -13,6 +14,12 @@
  * of 2026-12-14; it stays the worked example in docs/examples/fn_04801.md.
  * Each change from the lift is justified there. src/recomp/fn_04801_test.c runs
  * a verbatim copy of the lifted body beside it.
+ *
+ * The name is_path_separator is inferred from behavior (it returns 1 for the
+ * backslash 0x5C or the forward slash 0x2F); the game has no symbols or debug
+ * info. Inferred names are standard practice since Paul's decision of
+ * 2026-12-14. fn_04801 stays as a one-line shim for the existing call sites;
+ * the dispatch entry for 0x04801 points at is_path_separator.
  */
 #include "gen/recomp_all.h"
 
@@ -45,10 +52,10 @@ uint16_t is_path_separator_word(uint16_t word)
     return (word == 0x5C || word == 0x2F) ? 1 : 0;
 }
 
-void fn_04801(CPU *cpu)
+void is_path_separator(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_04801");
+    RECOMP_ENTER("is_path_separator");
 
     /* push bp / mov bp, sp. Kept: the push writes the caller's BP into the
      * stack word below the return address, and that byte pair stays there. */
@@ -79,3 +86,6 @@ void fn_04801(CPU *cpu)
     /* ret 0x2: drops the return word and the one argument word. */
     cpu->sp = (uint16_t)(cpu->sp + 0x4);
 }
+
+/* 0x04801: the address symbol, a one-line shim for the existing call sites. */
+void fn_04801(CPU *cpu) { is_path_separator(cpu); }

@@ -263,6 +263,7 @@ void fn_0461F(CPU *cpu);
 void fn_046A1(CPU *cpu);
 void fn_04721(CPU *cpu);
 void fn_04801(CPU *cpu);
+void is_path_separator(CPU *cpu);  /* 0x04801; name inferred from behavior, fn_04801 is its shim */
 void fn_0481C(CPU *cpu);
 void fn_04A5F(CPU *cpu);
 void fn_04AEA(CPU *cpu);

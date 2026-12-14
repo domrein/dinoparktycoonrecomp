@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 927 |
+| Status `lifted` | 926 |
 | Status `cleaned-verified` | 0 |
-| Status `named` | 5 |
+| Status `named` | 6 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 15 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (265 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | lifted | 2 | 0 | yes | 109 | 4 | A |
 | 3 | 0x0765B | lifted | 3 | 0 | yes | 15 | 5 | B |
 | 4 | 0x0FDC1 | lifted | 4 | 0 | no | 128 | 0 | B |
-| 5 | 0x17C46 | lifted | 735 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 734 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | lifted | 5 | 0 | yes | 25 | 0 | A |
 | 7 | 0x06A12 | lifted | 6 | 0 | no | 43 | 12 | B |
 | 8 | 0x09078 | lifted | 7 | 0 | yes | 50 | 2 | A |
@@ -109,7 +109,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x02A04 |  | host-recheck | dino_impl.c:241 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x02A35 |  | host-recheck | dino_impl.c:240 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x02FA6 |  | host-recheck | dino_impl.c:145 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x04801 |  | lifted | recomp_003.c:2871 | worked example (docs/examples/fn_04801.md); Paul decided 2026-12-14 that the cleaned copy goes into the game as is_path_separator (landing in the next commit) |
+| 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
 | 0x05BE8 |  | host-recheck | dino_impl.c:42 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x05EE3 | far_strlen_or_zero | named | far_strlen_or_zero.c:90; far_strlen_or_zero.c:142 | cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim |
 | 0x09626 |  | host-recheck | vline.c:16 | pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
