@@ -225,9 +225,9 @@ mouse hits the same buttons, and a message dialog stays on that picture.
 The park is the scene that draws past column 320. The 320×200 frame is
 not stretched.
 
-- [x] Title. New Game, Old Game, and Exit to DOS. The picture stays
-  centered at 4:3 with black bars on the sides, and New Game still
-  opens the loan.
+- [x] Title. The picture stays centered at 4:3 with black bars on the
+  sides. New Game opens the loan. Old Game shows "There are no saved
+  games to choose from." Exit to DOS leaves.
 
 - [ ] Publisher cards, with enhancements off. The MECC card, then the
   Manley card. Enhancements on still skips them.
