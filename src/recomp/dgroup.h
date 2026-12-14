@@ -15,6 +15,13 @@
  * pointer of the dialog run_dialog is showing (segment at the next
  * word). DG_CTRLS is the far-pointer table of control handlers,
  * indexed by the control's type.
+ *
+ * DG_SCROLL is the park's horizontal scroll. A checkbox hit rectangle
+ * adds it to x. DG_FONT is the far pointer of the font fn_0DBF1
+ * selected (segment at the next word). DG_FONT_ID is the id checkbox
+ * passes to fn_0DC3F so that font is current. DG_PAINTING is 1 while
+ * run_dialog walks its controls; checkbox skips the cursor restore
+ * while that word is set.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -29,5 +36,9 @@
 #define DG_STACK_LIM 0x3DE4
 #define DG_DIALOG    0xA2D6
 #define DG_CTRLS     0x42A8
+#define DG_SCROLL    0x3DEE
+#define DG_FONT      0x97F9
+#define DG_FONT_ID   0x9AAB
+#define DG_PAINTING  0x42A4
 
 #endif

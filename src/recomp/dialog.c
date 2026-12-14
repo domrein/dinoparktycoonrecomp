@@ -112,3 +112,280 @@ void set_control(CPU *cpu)
     cpu->bp = pop16(cpu);
     dialog_retf(cpu);
 }
+
+/*
+ * checkbox (linear 0x115FC), control type 2.
+ *
+ * Far call. The frame the handler table pushed is:
+ *   sp+0 return IP, sp+2 return CS,
+ *   sp+4 control offset, sp+6 control segment,
+ *   sp+8 message, sp+10 value low, sp+12 value high.
+ * SI, DI, and BP come back. AX:DX is 0 on every path. Nothing was
+ * subtracted from SP, so the exit pops DI, SI, and BP and does not
+ * reload SP from BP.
+ *
+ * Message 3 forwards the value, the message, and the control id to
+ * the dialog callback. Message 0x32 sizes the label, records the hit
+ * rectangle, and paints the glyph. Message 0x35 paints the glyph
+ * only, which is how set_control shows a new value. Any other message
+ * returns without drawing.
+ *
+ * The low two bits of the control's flags word place the label.
+ * 0 centers a wide label over the box and leaves a narrow one at the
+ * control's x. 1, the placement escape_menu writes for Music, Sound
+ * FX, and Animation, puts the label to the left of the box. 2 and 3
+ * leave the label at the control's x and y. A missing label skips
+ * that and still records the hit rectangle.
+ *
+ * The glyph is 0x4B when the value dword is zero and 0x4C when it is
+ * not. The box around it is that check glyph's own width and height,
+ * in color 0xF5. While run_dialog is walking controls, ds:DG_PAINTING
+ * is set and the cursor restore is skipped.
+ */
+
+#define MSG_DRAW 0x32
+
+#define CTRL_ID    0x2
+#define CTRL_X     0x4
+#define CTRL_Y     0x6
+#define CTRL_W     0x8
+#define CTRL_H     0xA
+#define CTRL_FLAGS 0xC
+#define CTRL_LABEL 0x12
+
+#define GLYPH_EMPTY  0x4B
+#define GLYPH_CHECK  0x4C
+#define GLYPH_STRIDE 0x19
+
+static uint16_t frame_arg(CPU *cpu, uint16_t off)
+{
+    return mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + off));
+}
+
+static uint16_t ctrl_get(CPU *cpu, uint16_t field)
+{
+    uint16_t off = frame_arg(cpu, 6);
+    uint16_t seg = frame_arg(cpu, 8);
+    return mem_read16(cpu, seg, (uint16_t)(off + field));
+}
+
+static void ctrl_set(CPU *cpu, uint16_t field, uint16_t value)
+{
+    uint16_t off = frame_arg(cpu, 6);
+    uint16_t seg = frame_arg(cpu, 8);
+    mem_write16(cpu, seg, (uint16_t)(off + field), value);
+}
+
+static void call10(CPU *cpu, void (*fn)(CPU *))
+{
+    push16(cpu, SEG_10AE);
+    push16(cpu, 0xFFFF);
+    fn(cpu);
+}
+
+static void drop_sp(CPU *cpu, uint16_t bytes)
+{
+    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, bytes));
+}
+
+/* cwd, then sub ax,dx, then sar ax,1. Halves a positive width. */
+static uint16_t half_toward_zero(uint16_t v)
+{
+    return (uint16_t)((int16_t)v / 2);
+}
+
+static uint16_t font_word(CPU *cpu, uint16_t at)
+{
+    uint16_t off = mem_read16(cpu, cpu->ds, DG_FONT);
+    uint16_t seg = mem_read16(cpu, cpu->ds, (uint16_t)(DG_FONT + 2));
+    return mem_read16(cpu, seg, (uint16_t)(off + at));
+}
+
+static uint16_t font_byte(CPU *cpu, uint16_t at)
+{
+    uint16_t off = mem_read16(cpu, cpu->ds, DG_FONT);
+    uint16_t seg = mem_read16(cpu, cpu->ds, (uint16_t)(DG_FONT + 2));
+    return mem_read8(cpu, seg, (uint16_t)(off + at));
+}
+
+static uint16_t label_len(CPU *cpu)
+{
+    push16(cpu, ctrl_get(cpu, (uint16_t)(CTRL_LABEL + 2)));
+    push16(cpu, ctrl_get(cpu, CTRL_LABEL));
+    call10(cpu, fn_10FD9);
+    drop_sp(cpu, 4);
+    return cpu->ax;
+}
+
+static void at_least_10(CPU *cpu, uint16_t field)
+{
+    uint16_t v = ctrl_get(cpu, field);
+    if ((int16_t)v < 10)
+        ctrl_set(cpu, field, 0xA);
+}
+
+/* Flags 0. A label wider than the check glyph shifts left by half
+ * the difference. A narrower one stays on the control's x. The label
+ * moves up by the line size plus two. */
+static void place_over(CPU *cpu)
+{
+    uint16_t n = label_len(cpu);
+    uint16_t w = ctrl_get(cpu, CTRL_W);
+    if ((int16_t)n <= (int16_t)w)
+        n = w;
+    else
+        n = label_len(cpu);
+    ctrl_set(cpu, CTRL_W, n);
+
+    call10(cpu, fn_10F4A);
+    uint16_t box = (uint16_t)(GLYPH_CHECK * GLYPH_STRIDE);
+    uint16_t h = (uint16_t)(cpu->ax + font_byte(cpu, (uint16_t)(box + 2)) + 2);
+    ctrl_set(cpu, CTRL_H, h);
+
+    uint16_t x = ctrl_get(cpu, CTRL_X);
+    uint16_t shifted = (uint16_t)(x + (font_word(cpu, box) >> 1) - half_toward_zero(n));
+    cpu->di = shifted < x ? shifted : x;
+
+    call10(cpu, fn_10F4A);
+    cpu->si = (uint16_t)(cpu->si - (uint16_t)(cpu->ax + 2));
+}
+
+/* Flags 1. The label sits to the left of the box. The hit width
+ * grows by the check glyph so the rectangle covers both. */
+static void place_left(CPU *cpu)
+{
+    cpu->si = ctrl_get(cpu, CTRL_Y);
+    uint16_t n = (uint16_t)(label_len(cpu) + 4);
+    ctrl_set(cpu, CTRL_W, n);
+    cpu->di = (uint16_t)(ctrl_get(cpu, CTRL_X) - n);
+
+    uint16_t box = (uint16_t)(GLYPH_CHECK * GLYPH_STRIDE);
+    ctrl_set(cpu, CTRL_W, (uint16_t)(n + font_word(cpu, box)));
+    call10(cpu, fn_10F4A);
+    ctrl_set(cpu, CTRL_H, (uint16_t)(cpu->ax + 2));
+}
+
+static void draw_label(CPU *cpu)
+{
+    push16(cpu, 0);
+    push16(cpu, 0);
+    push16(cpu, (uint16_t)(cpu->si + 1));
+    push16(cpu, cpu->di);
+    push16(cpu, ctrl_get(cpu, (uint16_t)(CTRL_LABEL + 2)));
+    push16(cpu, ctrl_get(cpu, CTRL_LABEL));
+    call10(cpu, fn_1101A);
+    drop_sp(cpu, 0xC);
+}
+
+static void record_hit(CPU *cpu)
+{
+    uint16_t scroll = mem_read16(cpu, cpu->ds, DG_SCROLL);
+    push16(cpu, 0);
+    push16(cpu, 0);
+    push16(cpu, ctrl_get(cpu, CTRL_ID));
+    push16(cpu, (uint16_t)(cpu->si + ctrl_get(cpu, CTRL_H)));
+    push16(cpu, (uint16_t)(cpu->di + ctrl_get(cpu, CTRL_W) + scroll));
+    push16(cpu, cpu->si);
+    push16(cpu, (uint16_t)(cpu->di + scroll));
+    call10(cpu, fn_0B977);
+    drop_sp(cpu, 0xE);
+}
+
+static void paint_glyph(CPU *cpu)
+{
+    call10(cpu, fn_06A12);
+    push16(cpu, mem_read16(cpu, cpu->ds, DG_FONT_ID));
+    call10(cpu, fn_0DC3F);
+    drop_sp(cpu, 2);
+
+    uint16_t box = (uint16_t)(GLYPH_CHECK * GLYPH_STRIDE);
+    push16(cpu, 0xF5);
+    push16(cpu, font_byte(cpu, (uint16_t)(box + 2)));
+    push16(cpu, font_word(cpu, box));
+    push16(cpu, ctrl_get(cpu, CTRL_Y));
+    push16(cpu, ctrl_get(cpu, CTRL_X));
+    push16(cpu, 0);
+    call10(cpu, fn_0FA1E);
+    drop_sp(cpu, 0xC);
+
+    uint16_t value = (uint16_t)(frame_arg(cpu, 0xC) | frame_arg(cpu, 0xE));
+    push16(cpu, 0);
+    push16(cpu, ctrl_get(cpu, CTRL_Y));
+    push16(cpu, ctrl_get(cpu, CTRL_X));
+    push16(cpu, 0);
+    push16(cpu, (uint16_t)(GLYPH_EMPTY + (value != 0)));
+    call10(cpu, fn_10224);
+    drop_sp(cpu, 0xA);
+
+    call10(cpu, fn_0DC76);
+    if (mem_read16(cpu, cpu->ds, DG_PAINTING) == 0)
+        call10(cpu, fn_06939);
+}
+
+static void checkbox_ret(CPU *cpu)
+{
+    cpu->dx = 0;
+    cpu->ax = 0;
+    flags_logic16(cpu, 0);
+    cpu->di = pop16(cpu);
+    cpu->si = pop16(cpu);
+    cpu->bp = pop16(cpu);
+    dialog_retf(cpu);
+}
+
+void checkbox(CPU *cpu)
+{
+    cpu->cs = SEG_10AE;
+    RECOMP_ENTER("checkbox");
+
+    push16(cpu, cpu->bp);
+    cpu->bp = cpu->sp;
+    push16(cpu, cpu->si);
+    push16(cpu, cpu->di);
+
+    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
+    if (!cc_a(cpu)) {
+        push16(cpu, SEG_10AE);
+        push16(cpu, 0xFFFF);
+        fn_031FF(cpu);
+    }
+
+    cpu->si = ctrl_get(cpu, CTRL_Y);
+    cpu->di = ctrl_get(cpu, CTRL_X);
+    uint16_t msg = frame_arg(cpu, 0xA);
+
+    if (msg == 3) {
+        push16(cpu, frame_arg(cpu, 0xE));
+        push16(cpu, frame_arg(cpu, 0xC));
+        push16(cpu, frame_arg(cpu, 0xA));
+        push16(cpu, ctrl_get(cpu, CTRL_ID));
+        call10(cpu, fn_127BB);
+        drop_sp(cpu, 8);
+        checkbox_ret(cpu);
+        return;
+    }
+
+    if (msg != MSG_DRAW && msg != MSG_SET) {
+        checkbox_ret(cpu);
+        return;
+    }
+
+    if (msg == MSG_DRAW) {
+        at_least_10(cpu, CTRL_H);
+        at_least_10(cpu, CTRL_W);
+
+        uint16_t label = (uint16_t)(ctrl_get(cpu, CTRL_LABEL) | ctrl_get(cpu, (uint16_t)(CTRL_LABEL + 2)));
+        if (label != 0) {
+            uint16_t place = (uint16_t)(ctrl_get(cpu, CTRL_FLAGS) & 3);
+            if (place == 0)
+                place_over(cpu);
+            else if (place == 1)
+                place_left(cpu);
+            draw_label(cpu);
+        }
+        record_hit(cpu);
+    }
+
+    paint_glyph(cpu);
+    checkbox_ret(cpu);
+}
