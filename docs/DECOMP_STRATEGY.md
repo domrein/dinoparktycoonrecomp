@@ -92,6 +92,14 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
    name inferred from observed behavior rather than a symbol, debug info, or
    a traced caller is marked as inferred in that comment and in the log, and
    it does not count as earning the name for the address symbol.
+8. **Tests: which comes first depends on the kind of code.**
+   - *Readability experiments* are test-driven: write the test first, stating
+     the intended behavior, and only then write the plain-C implementation
+     that makes it pass.
+   - *Verified, behavior-preserving cleaned functions* get a test derived from
+     the lifted code (a verbatim copy of the lifted body run side by side with
+     the cleaned one, as `src/recomp/fn_04801_test.c` does). That test checks
+     fidelity to the assembly; it does not drive the design.
 
 ## 4. Picking the next function
 

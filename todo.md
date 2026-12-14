@@ -300,6 +300,10 @@ not stretched.
   `fn_04801`), get their own tracked example in `src/recomp/examples/` with a
   test in `make test`. A name inferred from behavior is marked as inferred
   and does not rename the address symbol.
+- TDD for readability experiments: write the test for the intended behavior
+  first, then the implementation. For verified cleaned functions, derive the
+  test from the lifted code to check fidelity to the assembly; it does not
+  drive the design.
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
   changes.
 - Commit with a one-shot author. Do not change git config. Do not force-push.
