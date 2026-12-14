@@ -1,5 +1,5 @@
 /*
- * fn_01DD7.c - cleaned body of fn_01DD7 (linear 0x01DD7).
+ * near_strlen.c - cleaned body of fn_01DD7 (linear 0x01DD7), named near_strlen.
  *
  * Near call. Counts the bytes before the first 0 in the string at ES:DI and
  * returns the count in CX (0xFFFE when none of the 65535 bytes it looks at is
@@ -11,6 +11,11 @@
  * writes, and its memory reads in order. Each change from the lift is
  * justified in the comments below and in docs/examples/fn_01DD7.md.
  * src/recomp/fn_01DD7_test.c runs a verbatim copy of the lifted body beside it.
+ *
+ * The name near_strlen is inferred from behavior (what the code computes); the
+ * game has no symbols or debug info. Paul authorized naming it on 2026-12-14.
+ * fn_01DD7 stays as a one-line shim for the existing call sites; the dispatch
+ * entry for 0x01DD7 points at near_strlen.
  */
 #include "gen/recomp_all.h"
 
@@ -58,10 +63,10 @@ static uint16_t dec16(CPU *cpu, uint16_t value)
     return result;
 }
 
-void fn_01DD7(CPU *cpu)
+void near_strlen(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01DD7");
+    RECOMP_ENTER("near_strlen");
 
     /* push di. DI comes back from the pop below; the pushed word stays in the
      * stack below the return address, as in the original. */
@@ -85,3 +90,6 @@ void fn_01DD7(CPU *cpu)
     cpu->di = pop16(cpu);       /* pop di */
     cpu->sp += 2;               /* ret: the near return word */
 }
+
+/* 0x01DD7: the address symbol, a one-line shim for the existing call sites. */
+void fn_01DD7(CPU *cpu) { near_strlen(cpu); }

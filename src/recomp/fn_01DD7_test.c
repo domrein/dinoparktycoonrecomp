@@ -1,9 +1,9 @@
 /*
  * fn_01DD7_test.c - fidelity test for fn_01DD7 (linear 0x01DD7), the cleaned body in
- * src/recomp/fn_01DD7.c.
+ * src/recomp/near_strlen.c.
  *
  * Build: clang -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o bin/fn_01DD7_test \
- *          src/recomp/fn_01DD7.c src/recomp/fn_01DD7_test.c
+ *          src/recomp/near_strlen.c src/recomp/fn_01DD7_test.c
  * No window, no game image, no SDL.
  *
  * fn_01DD7_lifted below is the lifted body copied verbatim from

@@ -169,6 +169,7 @@ void fn_01DAC(CPU *cpu);
 void fn_01DB5(CPU *cpu);
 void fn_01DBD(CPU *cpu);
 void fn_01DD7(CPU *cpu);
+void near_strlen(CPU *cpu);  /* 0x01DD7; name inferred from behavior, fn_01DD7 is its shim */
 void fn_01DE4(CPU *cpu);
 void fn_01DED(CPU *cpu);
 void fn_02280(CPU *cpu);
