@@ -2722,10 +2722,9 @@ void fn_19509(CPU *cpu)
     RECOMP_ENTER("fn_19509");
     /* State 0x13, Exit to DOS. What follows replays the MECC card (fn_17E58)
      * and the Manley card (fn_180AF) and only then reaches INT 21h AH=4C.
-     * Leaving immediately is the port's enhancement. With that switch off,
-     * Exit plays the cards and then terminates, which is what the game did. */
-    { extern int settings_enhanced(void);
-      if (settings_enhanced()) dino_quit(); }
+     * The port leaves here, with enhancements on or off. dino_quit does
+     * not return, so that replay does not run. */
+    dino_quit();
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
     if (cc_a(cpu)) goto L_fn_19509_00000B;   /* ja 0x000B */
     push16(cpu, SEG_17E5); push16(cpu, 0xFFFF); /* far call return addr */
