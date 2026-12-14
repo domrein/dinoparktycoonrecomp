@@ -1983,35 +1983,6 @@ L_fn_05EA2_000039:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_05EE3(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_05EE3");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    push16(cpu, cpu->di);                    /* push di */
-    { uint16_t _o = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6)); uint16_t _s = mem_read16(cpu, cpu->ss, (uint16_t)((uint16_t)(cpu->bp + 0x6) + 2)); cpu->di = _o; cpu->es = _s; } /* les di, word ss:[bp+0x6] */
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    flags_cmp16(cpu, cpu->ax, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x8))); /* cmp ax, word ss:[bp+0x8] */
-    if (cc_ne(cpu)) goto L_fn_05EE3_000012;  /* jne 0x0012 */
-    flags_cmp16(cpu, cpu->ax, cpu->di);      /* cmp ax, di */
-    if (cc_e(cpu)) goto L_fn_05EE3_00001C;   /* je 0x001C */
-L_fn_05EE3_000012:;
-    cpu->flags &= ~FLAG_DF;                  /* cld */
-    cpu->cx = (uint16_t)(0xFFFF);            /* mov cx, 0xFFFF */
-    while (cpu->cx != 0) { cpu->cx--;        /* repnz scasb */
-        flags_cmp8(cpu, cpu->al, mem_read8(cpu, cpu->es, cpu->di)); cpu->di += df(cpu) ? -1 : 1; /* scasb */
-        if (zf(cpu)) break;
-    }
-    { uint16_t _t = cpu->ax; cpu->ax = (uint16_t)(cpu->cx); cpu->cx = (uint16_t)(_t); } /* xchg ax, cx */
-    cpu->ax = (uint16_t)(~cpu->ax);          /* not ax */
-    { int _cf = cf(cpu); cpu->ax = (uint16_t)(flags_sub16(cpu, cpu->ax, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec ax */
-L_fn_05EE3_00001C:;
-    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_05F02(CPU *cpu)
 {
     cpu->cs = SEG_0000;

@@ -33,6 +33,7 @@ SRC := src/boot.c \
        src/recomp/longmath.c \
        src/recomp/vline.c \
        src/recomp/dialog.c \
+       src/recomp/fn_05EE3.c \
        src/recomp/far_strlen.c \
        src/recomp/near_strlen.c \
        $(wildcard src/recomp/gen/recomp_*.c)
@@ -93,7 +94,11 @@ bin/far_strlen_or_zero_plain_test: src/recomp/examples/fn_05EE3_readable.c src/r
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_05EE3_readable.c src/recomp/far_strlen_or_zero_plain_test.c
 
-test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test
+bin/fn_05EE3_test: src/recomp/fn_05EE3.c src/recomp/fn_05EE3_test.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fn_05EE3.c src/recomp/fn_05EE3_test.c
+
+test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test
 	./bin/longmath_test
 	./bin/vline_test
 	./bin/fn_04801_test
@@ -103,6 +108,7 @@ test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_t
 	./bin/far_strlen_plain_test
 	./bin/fn_00AEA_test
 	./bin/far_strlen_or_zero_plain_test
+	./bin/fn_05EE3_test
 
 clean:
 	rm -rf bin
