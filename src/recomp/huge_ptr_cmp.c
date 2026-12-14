@@ -1,5 +1,5 @@
 /*
- * fn_01AFF.c - cleaned body of fn_01AFF (linear 0x01AFF).
+ * huge_ptr_cmp.c - cleaned body of fn_01AFF (linear 0x01AFF), named huge_ptr_cmp.
  *
  * Near call, register arguments: two far pointers, DX:AX and CX:BX
  * (segment:offset). Each is normalized (segment + offset/16, offset & 0xF) and
@@ -12,6 +12,11 @@
  * writes, and its memory reads in order. Each change from the lift is
  * justified in the comments below and in docs/examples/fn_01AFF.md.
  * src/recomp/fn_01AFF_test.c runs a verbatim copy of the lifted body beside it.
+ *
+ * The name huge_ptr_cmp is inferred from behavior (what the code computes); the
+ * game has no symbols or debug info. Paul authorized naming it on 2026-12-14.
+ * fn_01AFF stays as a one-line shim for the existing call sites; the dispatch
+ * entry for 0x01AFF points at huge_ptr_cmp.
  */
 #include "gen/recomp_all.h"
 
@@ -42,10 +47,10 @@
 // }
 
 
-void fn_01AFF(CPU *cpu)
+void huge_ptr_cmp(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01AFF");
+    RECOMP_ENTER("huge_ptr_cmp");
 
     /* push cx. CX is popped back before it is used; the pushed word stays in
      * the stack below the return address, as in the original. */
@@ -80,3 +85,6 @@ void fn_01AFF(CPU *cpu)
 
     cpu->sp += 2;               /* ret: the near return word */
 }
+
+/* 0x01AFF: the address symbol, a one-line shim for the existing call sites. */
+void fn_01AFF(CPU *cpu) { huge_ptr_cmp(cpu); }

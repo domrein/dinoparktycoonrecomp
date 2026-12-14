@@ -1,9 +1,9 @@
 /*
  * fn_01AFF_test.c - fidelity test for fn_01AFF (linear 0x01AFF), the cleaned
- * body in src/recomp/fn_01AFF.c.
+ * body in src/recomp/huge_ptr_cmp.c.
  *
  * Build: clang -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o bin/fn_01AFF_test \
- *          src/recomp/fn_01AFF.c src/recomp/fn_01AFF_test.c
+ *          src/recomp/huge_ptr_cmp.c src/recomp/fn_01AFF_test.c
  * No window, no game image, no SDL.
  *
  * fn_01AFF_lifted below is the lifted body copied verbatim from

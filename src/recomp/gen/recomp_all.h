@@ -152,6 +152,7 @@ void fn_01A32(CPU *cpu);
 void fn_01A8F(CPU *cpu);
 void fn_01AE8(CPU *cpu);
 void fn_01AFF(CPU *cpu);
+void huge_ptr_cmp(CPU *cpu);  /* 0x01AFF; name inferred from behavior, fn_01AFF is its shim */
 void fn_01B20(CPU *cpu);
 void fn_01B3C(CPU *cpu);
 void fn_01B4D(CPU *cpu);
