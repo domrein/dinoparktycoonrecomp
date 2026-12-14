@@ -298,17 +298,33 @@ not stretched.
 
 ## Working rules
 
+- Fidelity (2026-12-14, Paul: "we don't need to be purists"): preserve
+  observable game behavior, not exact machine state. Tests compare what
+  callers consume: return values, out-params, memory and global writes,
+  port I/O, SP, and the screen or frame. Scratch registers and flags no
+  caller reads are not compared; a flag a caller reads still is. Check the
+  callers before narrowing, and write the reasoning down. Quirks and bugs
+  may be dropped or fixed, each called out in the commit message, the PR,
+  and the function's docs page under "Deviations from original". The six
+  existing examples used the stricter full-state rule and stay as they are.
+- Handoff docs: `docs/DECOMP_PLAYBOOK.md` (how to work),
+  `docs/LEDGER.md` / `docs/ledger.csv` (what is next; `make ledger`),
+  `docs/GLOBALS.md` (field mappings), `docs/WIDESCREEN_GUIDE.md` and
+  `docs/widescreen-survey.md` (widescreen).
+
 - Docs first: update the documentation and instructions (this file,
   `docs/DECOMP_STRATEGY.md`, the README, example write-ups) before any code
   change.
-- Readability experiments, such as `is_path_separator` (the plain reading of
-  `fn_04801`), get their own tracked example in `src/recomp/examples/` with a
-  test in `make test`. A name inferred from behavior is marked as inferred
-  and does not rename the address symbol.
-- TDD for readability experiments: write the test for the intended behavior
-  first, then the implementation. For verified cleaned functions, derive the
-  test from the lifted code to check fidelity to the assembly; it does not
-  drive the design.
+- Readable native C is the goal, so the cleaned function and the readable
+  reading may be the same code. A separate `_plain` readability experiment
+  in `src/recomp/examples/` (like `is_path_separator`, the plain reading of
+  `fn_04801`) is optional. A name inferred from behavior is marked as
+  inferred (see the playbook's naming policy).
+- Tests are required. TDD for readability code: write the test for the
+  intended behavior first, then the implementation. For verified cleaned
+  functions, derive the test from the lifted code to check the observable
+  behavior; it does not drive the design. The old lifted code stays
+  commented above the cleaned body.
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
   changes.
 - Commit with a one-shot author. Do not change git config. Do not force-push.
