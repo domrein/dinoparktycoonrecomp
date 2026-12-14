@@ -22,6 +22,10 @@
  * passes to fn_0DC3F so that font is current. DG_PAINTING is 1 while
  * run_dialog walks its controls; checkbox skips the cursor restore
  * while that word is set.
+ *
+ * DG_IN_DIALOG is 1 while run_dialog is inside a dialog. A second
+ * call returns 0 in AX without entering. DG_RESULT is the control id
+ * run_dialog returns in AX when the dialog closes.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -40,5 +44,7 @@
 #define DG_FONT      0x97F9
 #define DG_FONT_ID   0x9AAB
 #define DG_PAINTING  0x42A4
+#define DG_IN_DIALOG 0x429E
+#define DG_RESULT    0x42A6
 
 #endif

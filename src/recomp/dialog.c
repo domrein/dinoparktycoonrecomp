@@ -389,3 +389,339 @@ void checkbox(CPU *cpu)
     paint_glyph(cpu);
     checkbox_ret(cpu);
 }
+
+/*
+ * run_dialog (linear 0x129CD).
+ *
+ * Far call. The frame is:
+ *   sp+0 return IP, sp+2 return CS,
+ *   sp+4 dialog offset, sp+6 dialog segment.
+ * The caller drops those four argument bytes.
+ *
+ * SI, DI, and BP come back. AX is the chosen control id, the word at
+ * ds:DG_RESULT. A call that arrives while ds:DG_IN_DIALOG is already
+ * set returns AX 0 and leaves that word set. The sixteen-byte frame
+ * stays allocated the whole time: fn_01D09 writes a record through
+ * bp-0xC, and the park loop runs nested inside this frame.
+ *
+ * The dialog record is count, a title far pointer, then x, y, width,
+ * and height. Controls start at byte 0xE, stride 0x16. Each one gets
+ * message 0x32 with a zero value. After the last control, the dialog
+ * callback gets that same message with id 0xFFFF. fn_13638 then runs
+ * the park until a control sets DG_RESULT.
+ */
+
+#define DLG_COUNT 0x0
+#define DLG_TITLE 0x2
+#define DLG_X     0x6
+#define DLG_Y     0x8
+#define DLG_W     0xA
+#define DLG_H     0xC
+
+static uint16_t dlg_get(CPU *cpu, uint16_t field)
+{
+    uint16_t off = frame_arg(cpu, 6);
+    uint16_t seg = frame_arg(cpu, 8);
+    return mem_read16(cpu, seg, (uint16_t)(off + field));
+}
+
+static void dlg_set(CPU *cpu, uint16_t field, uint16_t value)
+{
+    uint16_t off = frame_arg(cpu, 6);
+    uint16_t seg = frame_arg(cpu, 8);
+    mem_write16(cpu, seg, (uint16_t)(off + field), value);
+}
+
+static void put_far(CPU *cpu, uint16_t at, uint16_t off, uint16_t seg)
+{
+    mem_write16(cpu, cpu->ds, at, off);
+    mem_write16(cpu, cpu->ds, (uint16_t)(at + 2), seg);
+}
+
+static void dialog_leave(CPU *cpu)
+{
+    cpu->di = pop16(cpu);
+    cpu->si = pop16(cpu);
+    cpu->sp = cpu->bp;
+    cpu->bp = pop16(cpu);
+    dialog_retf(cpu);
+}
+
+/* A title wider than the dialog grows the width to strlen + 6. */
+static void fit_title(CPU *cpu)
+{
+    uint16_t off = dlg_get(cpu, DLG_TITLE);
+    uint16_t seg = dlg_get(cpu, (uint16_t)(DLG_TITLE + 2));
+    if ((uint16_t)(off | seg) == 0)
+        return;
+
+    push16(cpu, seg);
+    push16(cpu, off);
+    call10(cpu, fn_10FD9);
+    drop_sp(cpu, 4);
+
+    uint16_t need = (uint16_t)(cpu->ax + 6);
+    if ((int16_t)dlg_get(cpu, DLG_W) < (int16_t)need)
+        dlg_set(cpu, DLG_W, need);
+}
+
+/* fn_01B4D returns a non-negative random word. Glyphs land on
+ * 0x3F..0x49. A record whose words at +6 and +8 are 0x19 and 0xB
+ * uses 0x4A instead. */
+static void pick_mark(CPU *cpu)
+{
+    push16(cpu, cpu->ss);
+    push16(cpu, (uint16_t)(cpu->bp - 0xC));
+    call10(cpu, fn_01D09);
+    drop_sp(cpu, 4);
+
+    push16(cpu, cpu->ss);
+    push16(cpu, (uint16_t)(cpu->bp - 0xC));
+    call10(cpu, fn_037A4);
+    drop_sp(cpu, 4);
+
+    uint16_t rec = cpu->ax;
+    uint16_t rec_seg = cpu->dx;
+    uint16_t at6 = mem_read16(cpu, rec_seg, (uint16_t)(rec + 6));
+    uint16_t at8 = mem_read16(cpu, rec_seg, (uint16_t)(rec + 8));
+    if (at8 == 0xB && at6 == 0x19) {
+        cpu->di = 0x4A;
+        return;
+    }
+
+    call10(cpu, fn_01B4D);
+    cpu->di = (uint16_t)((int16_t)cpu->ax % 11 + 0x3F);
+}
+
+/* Glyph 0x43 is a 10-by-10 hit target, id 0x41A, which fn_1280E
+ * handles. The string at ds:0x42D9 becomes the pointer at ds:0xA2D2. */
+static void place_mark_hit(CPU *cpu)
+{
+    uint16_t x = dlg_get(cpu, DLG_X);
+    uint16_t y = dlg_get(cpu, DLG_Y);
+    uint16_t w = dlg_get(cpu, DLG_W);
+    uint16_t scroll = mem_read16(cpu, cpu->ds, DG_SCROLL);
+    uint16_t x1 = (uint16_t)(scroll + x + half_toward_zero(w));
+
+    push16(cpu, 0);
+    push16(cpu, 0);
+    push16(cpu, 0x41A);
+    push16(cpu, (uint16_t)(y - 14));
+    push16(cpu, (uint16_t)(x1 + 10));
+    push16(cpu, (uint16_t)(y - 24));
+    push16(cpu, x1);
+    call10(cpu, fn_0B977);
+    drop_sp(cpu, 0xE);
+
+    push16(cpu, cpu->ds);
+    push16(cpu, 0x42D9);
+    call10(cpu, fn_08DB7);
+    drop_sp(cpu, 4);
+    mem_write16(cpu, cpu->ds, 0xA2D4, cpu->dx);
+    mem_write16(cpu, cpu->ds, 0xA2D2, cpu->ax);
+}
+
+static void draw_title(CPU *cpu)
+{
+    uint16_t off = dlg_get(cpu, DLG_TITLE);
+    uint16_t seg = dlg_get(cpu, (uint16_t)(DLG_TITLE + 2));
+    if ((uint16_t)(off | seg) == 0)
+        return;
+
+    push16(cpu, seg);
+    push16(cpu, off);
+    call10(cpu, fn_10FD9);
+    drop_sp(cpu, 4);
+    uint16_t half_text = half_toward_zero(cpu->ax);
+
+    uint16_t x = dlg_get(cpu, DLG_X);
+    uint16_t y = dlg_get(cpu, DLG_Y);
+    uint16_t tx = (uint16_t)(x + half_toward_zero(dlg_get(cpu, DLG_W)) - half_text);
+
+    push16(cpu, 0);
+    push16(cpu, 0);
+    push16(cpu, (uint16_t)(y - 9));
+    push16(cpu, tx);
+    push16(cpu, seg);
+    push16(cpu, off);
+    call10(cpu, fn_1101A);
+    drop_sp(cpu, 0xC);
+}
+
+static void draw_mark(CPU *cpu)
+{
+    uint16_t x = dlg_get(cpu, DLG_X);
+    uint16_t y = dlg_get(cpu, DLG_Y);
+    uint16_t w = dlg_get(cpu, DLG_W);
+    uint16_t gw = font_word(cpu, (uint16_t)(cpu->di * GLYPH_STRIDE));
+    uint16_t mx = (uint16_t)(x + half_toward_zero(w) - (uint16_t)(gw >> 1));
+    uint16_t my = (uint16_t)(y - 46);
+
+    push16(cpu, 0);
+    push16(cpu, my);
+    push16(cpu, mx);
+    push16(cpu, 0);
+    push16(cpu, cpu->di);
+    call10(cpu, fn_10224);
+    drop_sp(cpu, 0xA);
+}
+
+static void paint_controls(CPU *cpu)
+{
+    cpu->si = 0;
+    for (;;) {
+        flags_cmp16(cpu, dlg_get(cpu, DLG_COUNT), cpu->si);
+        RECOMP_TICK(cpu);
+        if (!cc_g(cpu))
+            break;
+
+        uint16_t seg = frame_arg(cpu, 8);
+        uint16_t off = frame_arg(cpu, 6);
+        off = (uint16_t)(off + (uint16_t)(cpu->si * 0x16) + 0x0E);
+        mem_write16(cpu, cpu->ds, DG_SCAN, 0);
+
+        push16(cpu, 0);
+        push16(cpu, 0);
+        cpu->ax = MSG_DRAW;
+        push16(cpu, cpu->ax);
+        push16(cpu, seg);
+        push16(cpu, off);
+
+        cpu->es = seg;
+        cpu->bx = mem_read16(cpu, cpu->es, off);
+        cpu->cl = 2;
+        cpu->bx = shl2(cpu, cpu->bx);
+        uint16_t slot = (uint16_t)(cpu->bx + DG_CTRLS);
+        push16(cpu, SEG_10AE);
+        push16(cpu, 0xFFFF);
+        dispatch_far(cpu,
+            mem_read16(cpu, cpu->ds, (uint16_t)(slot + 2)),
+            mem_read16(cpu, cpu->ds, slot));
+        drop_sp(cpu, 0xA);
+        cpu->si = (uint16_t)(cpu->si + 1);
+    }
+}
+
+void run_dialog(CPU *cpu)
+{
+    cpu->cs = SEG_10AE;
+    RECOMP_ENTER("run_dialog");
+
+    push16(cpu, cpu->bp);
+    cpu->bp = cpu->sp;
+    cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x10));
+    push16(cpu, cpu->si);
+    push16(cpu, cpu->di);
+
+    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
+    if (!cc_a(cpu)) {
+        push16(cpu, SEG_10AE);
+        push16(cpu, 0xFFFF);
+        fn_031FF(cpu);
+    }
+
+    if (mem_read16(cpu, cpu->ds, DG_IN_DIALOG) != 0) {
+        cpu->ax = 0;
+        flags_logic16(cpu, 0);
+        dialog_leave(cpu);
+        return;
+    }
+
+    call10(cpu, fn_0BEEA);
+    mem_write16(cpu, cpu->ds, 0x98, 0);
+    mem_write16(cpu, cpu->ds, DG_IN_DIALOG, 1);
+    cpu->ax = frame_arg(cpu, 8);
+    cpu->dx = frame_arg(cpu, 6);
+    mem_write16(cpu, cpu->ds, (uint16_t)(DG_DIALOG + 2), cpu->ax);
+    mem_write16(cpu, cpu->ds, DG_DIALOG, cpu->dx);
+    mem_write16(cpu, cpu->ds, 0x42C8, 0xFFFF);
+
+    call10(cpu, fn_06A12);
+    call10(cpu, fn_0C1F6);
+    push16(cpu, 3);
+    call10(cpu, fn_0B6CD);
+    drop_sp(cpu, 2);
+
+    /* 0 becomes 1 and any other byte becomes 0. */
+    uint8_t flipped = mem_read8(cpu, cpu->ds, 0x4292);
+    mem_write8(cpu, cpu->ds, 0x4292, (uint8_t)(flipped ? 0 : 1));
+
+    call10(cpu, fn_0C0D9);
+    push16(cpu, 0);
+    call10(cpu, fn_0B354);
+    drop_sp(cpu, 2);
+    call10(cpu, fn_0BB0B);
+
+    put_far(cpu, 0xA2D2, 0, 0);
+    put_far(cpu, 0x97E3, 0x2ACA, SEG_10AE); /* fn_135AA */
+    put_far(cpu, 0x97DF, 0x4112, SEG_13C5); /* fn_17D62 */
+    put_far(cpu, 0x97E7, 0x0CD6, SEG_1B5D); /* park_frame */
+    put_far(cpu, 0x97EB, 0x1D2E, SEG_10AE); /* fn_1280E */
+    put_far(cpu, 0x97EF, 0x1D0A, SEG_10AE); /* fn_127EA */
+    put_far(cpu, 0x97F3, 0, 0);
+
+    push16(cpu, 0xF9);
+    call10(cpu, fn_10D19);
+    drop_sp(cpu, 2);
+
+    fit_title(cpu);
+    pick_mark(cpu);
+
+    push16(cpu, mem_read16(cpu, cpu->ds, DG_FONT_ID));
+    call10(cpu, fn_0DC3F);
+    drop_sp(cpu, 2);
+
+    if (cpu->di == 0x41)
+        cpu->di = 0x42;
+    if (cpu->di == 0x43)
+        place_mark_hit(cpu);
+
+    push16(cpu, dlg_get(cpu, DLG_H));
+    push16(cpu, dlg_get(cpu, DLG_W));
+    push16(cpu, dlg_get(cpu, DLG_Y));
+    push16(cpu, dlg_get(cpu, DLG_X));
+    call10(cpu, fn_12F32);
+    drop_sp(cpu, 8);
+
+    draw_title(cpu);
+    draw_mark(cpu);
+
+    mem_write16(cpu, cpu->ds, DG_PAINTING, 1);
+    mem_write16(cpu, cpu->ds, 0x95F9,
+        (uint16_t)(dlg_get(cpu, DLG_Y) + dlg_get(cpu, DLG_H) - 4));
+    paint_controls(cpu);
+
+    push16(cpu, 0);
+    push16(cpu, 0);
+    push16(cpu, MSG_DRAW);
+    push16(cpu, 0xFFFF);
+    call10(cpu, fn_127BB);
+    drop_sp(cpu, 8);
+
+    mem_write16(cpu, cpu->ds, DG_PAINTING, 0);
+    call10(cpu, fn_0DC76);
+    call10(cpu, fn_13780);
+    call10(cpu, fn_13638);
+
+    uint16_t mark = mem_read16(cpu, cpu->ds, 0xA2D2);
+    uint16_t mark_seg = mem_read16(cpu, cpu->ds, 0xA2D4);
+    if ((uint16_t)(mark | mark_seg) != 0) {
+        push16(cpu, mark_seg);
+        push16(cpu, mark);
+        call10(cpu, fn_08D01);
+        drop_sp(cpu, 4);
+    }
+
+    call10(cpu, fn_0C2EF);
+    call10(cpu, fn_13898);
+    call10(cpu, fn_0C15D);
+    mem_write16(cpu, cpu->ds, DG_IN_DIALOG, 0);
+    call10(cpu, fn_0C1F6);
+    push16(cpu, 3);
+    call10(cpu, fn_0B6CD);
+    drop_sp(cpu, 2);
+    call10(cpu, fn_06939);
+
+    cpu->ax = mem_read16(cpu, cpu->ds, DG_RESULT);
+    dialog_leave(cpu);
+}
