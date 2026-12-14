@@ -1,5 +1,5 @@
 /*
- * fn_017DD.c - cleaned body of fn_017DD (linear 0x017DD).
+ * long_shr.c - cleaned body of fn_017DD (linear 0x017DD), named long_shr.
  *
  * Far call, register arguments: DX:AX shifted right (logically) by CL,
  * result in DX:AX. CH is not read. CL < 16 also leaves BX = the bits that
@@ -16,6 +16,11 @@
  * writes, and its memory reads in order. Each change from the lift is
  * justified in the comments below and in docs/examples/fn_017DD.md.
  * src/recomp/fn_017DD_test.c runs a verbatim copy of the lifted body beside it.
+ *
+ * The name long_shr is inferred from behavior (what the code computes); the
+ * game has no symbols or debug info. Paul authorized naming it on 2026-12-14.
+ * fn_017DD stays as a one-line shim for the existing call sites; the dispatch
+ * entry for 0x017DD points at long_shr.
  */
 #include "gen/recomp_all.h"
 
@@ -74,10 +79,10 @@ static void retf(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_017DD(CPU *cpu)
+void long_shr(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_017DD");
+    RECOMP_ENTER("long_shr");
 
     uint8_t count = cpu->cl;
 
@@ -132,3 +137,6 @@ void fn_017DD(CPU *cpu)
      * In the original it is the three bytes at 0x17FB..0x17FD, after the retf
      * at 0x17FA, in front of fn_017FE; nothing in fn_017DD reaches them. */
 }
+
+/* 0x017DD: the address symbol, a one-line shim for the existing call sites. */
+void fn_017DD(CPU *cpu) { long_shr(cpu); }

@@ -1,9 +1,9 @@
 /*
  * fn_017DD_test.c - fidelity test for fn_017DD (linear 0x017DD), the cleaned
- * body in src/recomp/fn_017DD.c.
+ * body in src/recomp/long_shr.c.
  *
  * Build: clang -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o bin/fn_017DD_test \
- *          src/recomp/fn_017DD.c src/recomp/fn_017DD_test.c
+ *          src/recomp/long_shr.c src/recomp/fn_017DD_test.c
  * No window, no game image, no SDL.
  *
  * fn_017DD_lifted below is the lifted body copied verbatim from
