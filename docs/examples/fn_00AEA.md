@@ -44,10 +44,40 @@ b03:  cb               retf
 
 ## (b) Ghidra pseudocode
 
-**Unavailable.** No Ghidra export exists on this machine, so none is shown and
-none has been reconstructed. Paul: paste the export for linear address
-`0x00AEA` here if you want a second opinion on types and shape; the lifted
-body stays the spec.
+Ghidra 12.2 decompiler output for `DINOPARK.EXE` (Old-style DOS Executable (MZ) loader, x86:LE:16:Real Mode, default auto-analysis), function at Ghidra `1000:0aea` = linear 0x00AEA. Pasted verbatim from the local export `ghidra-export/fn_00AEA.c` (not committed). See "Ghidra exports" in `docs/DECOMP_STRATEGY.md` for how it was generated and the address mapping.
+
+```c
+int __cdecl16far fn_00AEA(char *param_1)
+
+{
+  char *pcVar1;
+  uint uVar2;
+  char *pcVar3;
+  
+  pcVar3 = (char *)param_1;
+  uVar2 = 0xffff;
+  do {
+    if (uVar2 == 0) break;
+    uVar2 = uVar2 - 1;
+    pcVar1 = pcVar3;
+    pcVar3 = pcVar3 + 1;
+  } while (*pcVar1 != '\0');
+  return ~uVar2 - 1;
+}
+```
+
+### Ghidra vs the verified behavior
+
+**Agrees with the verified behavior for the value in AX.** `~uVar2 - 1` with `uVar2` counting down from 0xFFFF equals the lift's `not cx` / `mov ax, cx` / `dec ax`, including the 0xFFFE result when no 0 byte is found within 65535 bytes.
+
+Differences:
+
+- Ghidra shows the far pointer as one `char *param_1` (it has no real-mode far pointer type here); the `les di, [bp+6]` segment and offset halves are not separated.
+- **Not shown:** CX out (= AX + 1, the `not cx` value), the flags from `dec ax` (CF kept from the last compare), and the `retf` that pops four bytes of caller arguments (SP + 4).
+- **ES and DI** are saved and restored by the function; Ghidra correctly shows no side effect for them.
+- Like `fn_01DD7`, Ghidra assumes DF is clear; the lift reads DF (no `cld`).
+
+No contradiction of the verified behavior.
 
 ## (c) Lifted recomp code, verbatim
 
@@ -145,5 +175,5 @@ cleaned body: `make -j8 bin/dinopark` builds on Linux.
 
 ## Open questions
 
-- Ghidra pseudocode for 0x00AEA not provided.
+- Ghidra pseudocode is now in section (b); where it disagrees with the verified behavior is listed there. The lift stays the spec.
 - No static caller found. Whether anything reaches it through dispatch at run time is unknown.

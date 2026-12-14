@@ -46,10 +46,46 @@ Every instruction matches the trailing asm comments in the lifted code.
 
 ## (b) Ghidra pseudocode
 
-**Unavailable.** No Ghidra export exists on this machine, so none is shown and
-none has been reconstructed. Paul: paste the export for linear address
-`0x05EE3` here if you want a second opinion on types and shape; the lifted
-body stays the spec.
+Ghidra 12.2 decompiler output for `DINOPARK.EXE` (Old-style DOS Executable (MZ) loader, x86:LE:16:Real Mode, default auto-analysis), function at Ghidra `1000:5ee3` = linear 0x05EE3. Pasted verbatim from the local export `ghidra-export/fn_05EE3.c` (not committed). See "Ghidra exports" in `docs/DECOMP_STRATEGY.md` for how it was generated and the address mapping.
+
+```c
+int __cdecl16far fn_05EE3(char *param_1)
+
+{
+  char *pcVar1;
+  int iVar2;
+  uint uVar3;
+  char *pcVar4;
+  int iVar5;
+  
+  iVar5 = (int)((ulong)param_1 >> 0x10);
+  pcVar4 = (char *)param_1;
+  iVar2 = 0;
+  if ((iVar5 != 0) || (pcVar4 != (char *)0x0)) {
+    uVar3 = 0xffff;
+    do {
+      if (uVar3 == 0) break;
+      uVar3 = uVar3 - 1;
+      pcVar1 = pcVar4;
+      pcVar4 = pcVar4 + 1;
+    } while (*pcVar1 != '\0');
+    iVar2 = ~uVar3 - 1;
+  }
+  return iVar2;
+}
+```
+
+### Ghidra vs the verified behavior
+
+**Agrees with the verified behavior for AX, including the null test.** `iVar5` is the segment word and `pcVar4` the offset; both zero returns 0, otherwise the length with the same 0xFFFE for an unterminated 65535 bytes. The pointer check only treats 0000:0000 as null, which Ghidra's condition `(iVar5 != 0) || (pcVar4 != 0)` also shows.
+
+What Ghidra misses, all of which the cleaned C preserves:
+
+- **ES is left clobbered.** `les di, [bp+6]` loads ES with the pointer's segment and the function never restores it (only DI and BP are pushed). Ghidra does not show an ES side effect at all, and the cleaned C keeps it. This is the exact "ES clobbering" case; a reader of the Ghidra output would assume ES is unchanged.
+- **CX out:** 0 for a non-null pointer (`xchg cx, ax` with AX = 0), unchanged for null. Not shown.
+- **DF:** the function executes `cld` on the non-null path; Ghidra's code does not mention it. (Unlike the two functions above, this one does not depend on the caller's DF.)
+- **Flags** (null path: the `cmp` equal flags; otherwise `dec ax` with CF kept) and the `retf` argument pop (SP + 4) are not shown.
+- The far pointer is one `char *param_1`, split by casts (`(ulong)param_1 >> 0x10`).
 
 ## (c) Lifted recomp code, verbatim
 
@@ -149,5 +185,5 @@ cleaned body: `make -j8 bin/dinopark` builds on Linux.
 
 ## Open questions
 
-- Ghidra pseudocode for 0x05EE3 not provided.
+- Ghidra pseudocode is now in section (b); where it disagrees with the verified behavior is listed there. The lift stays the spec.
 - Callers were spot-checked, not all 50; the cleaned code keeps every register and flag, so this does not change the result.

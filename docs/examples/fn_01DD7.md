@@ -37,10 +37,41 @@ Every instruction matches the trailing asm comments in the lifted code.
 
 ## (b) Ghidra pseudocode
 
-**Unavailable.** No Ghidra export exists on this machine, so none is shown and
-none has been reconstructed. Paul: paste the export for linear address
-`0x01DD7` here if you want a second opinion on types and shape; the lifted
-body stays the spec.
+Ghidra 12.2 decompiler output for `DINOPARK.EXE` (Old-style DOS Executable (MZ) loader, x86:LE:16:Real Mode, default auto-analysis), function at Ghidra `1000:1dd7` = linear 0x01DD7. Pasted verbatim from the local export `ghidra-export/fn_01DD7.c` (not committed). See "Ghidra exports" in `docs/DECOMP_STRATEGY.md` for how it was generated and the address mapping.
+
+```c
+void __cdecl16near fn_01DD7(void)
+
+{
+  char *pcVar1;
+  int iVar2;
+  char *unaff_DI;
+  undefined2 unaff_ES;
+  
+  iVar2 = -1;
+  do {
+    if (iVar2 == 0) {
+      return;
+    }
+    iVar2 = iVar2 + -1;
+    pcVar1 = unaff_DI;
+    unaff_DI = unaff_DI + 1;
+  } while (*pcVar1 != '\0');
+  return;
+}
+```
+
+### Ghidra vs the verified behavior
+
+**Ghidra gets the loop right and loses the result.** The loop is `repnz scasb` against 0 over ES:DI with a 0xFFFF count, as in the lift. Differences from the verified behavior:
+
+- **No return value.** Ghidra declares `void` and drops the whole result: the string length is left in **CX** (`not cx` / `dec cx`), and Ghidra's final `iVar2` is never returned. The two `return` statements are the `cx == 0` exit and the byte-found exit; they are the same `ret`, with different CX values that Ghidra does not expose.
+- **Inputs are shown as "unaffected" registers.** The string pointer appears as `unaff_DI` and `unaff_ES` (ES is never read in the C, although the scan reads `es:[di]`). The source of the string (ES:DI) is not visible as a parameter.
+- **Flags dropped.** The CF/ZF/SF/OF/PF/AF left by `dec cx` (CF from the last compare) are not represented; the cleaned C keeps them exact.
+- **DF.** Ghidra assumes the direction flag is clear (it steps `DI + 1`). The lift reads DF and steps down when it is set. The asm has no `cld`, so the verified behavior depends on the caller's DF.
+- **DI restore** (`push di` / `pop di`) is correctly folded away: the net DI is the same.
+
+So the verified contract (length in CX, not AX) is the thing to take from the lift, not from this output.
 
 ## (c) Lifted recomp code, verbatim
 
@@ -128,6 +159,6 @@ cleaned body: `make -j8 bin/dinopark` builds on Linux.
 
 ## Open questions
 
-- Ghidra pseudocode for 0x01DD7 not provided.
+- Ghidra pseudocode is now in section (b); where it disagrees with the verified behavior is listed there. The lift stays the spec.
 - Six lifted call sites in `fn_01DBD` and `fn_01DED` versus three `E8` calls found in the image: whether those two lifted functions overlap the same code was not traced.
 - What the string at DS-relative 0x7858 (the callers' DI) is.
