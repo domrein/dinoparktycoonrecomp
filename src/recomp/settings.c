@@ -117,8 +117,17 @@ int settings_enhanced(void) { ensure(); return g_enh; }
 int settings_economy(void) { ensure(); return g_econ; }
 int settings_wide(void) { ensure(); return g_wide; }
 
+/* Set while the hamburger is going into the VGA buffer the cursor
+ * blits. put() then uses vga_plot, because the park is Mode X and a
+ * store at A0000 never reaches the planes the picture is built from. */
+static struct CPU *g_vis;
+
 static void put(uint8_t *fb, int x, int y, uint8_t c)
 {
+    if (g_vis) {
+        vga_plot(g_vis, x, y, c);
+        return;
+    }
     if ((unsigned)x >= W || (unsigned)y >= H) return;
     fb[y * W + x] = c;
 }
@@ -295,8 +304,7 @@ void settings_paint(uint8_t *fb)
 }
 
 /* fn_072B0 is about to draw the game cursor. Put the button in the
- * VGA buffer first so the sprite lands on top of it. Mode 13h is
- * chained, so this is the same memory the cursor blit writes. */
+ * buffer that blit writes, so the sprite lands on top of it. */
 void settings_paint_under_cursor(struct CPU *cpu)
 {
     ensure();
@@ -304,7 +312,9 @@ void settings_paint_under_cursor(struct CPU *cpu)
     uint8_t *fb = cpu->mem + 0xA0000u;
     g_title = title_up(fb);
     if (g_title) grab(fb);
+    g_vis = cpu;
     paint_ham(fb);
+    g_vis = NULL;
 }
 
 /* Park hover uses cursor id 0 (hotspot 5,0). Id 1, hotspot 0,0, is the

@@ -27,8 +27,8 @@ int  settings_wide(void);
  * the game cursor, so this copy must not paint it again. */
 void settings_paint(uint8_t *fb);
 
-/* Draw the hamburger into chained VGA, under the game cursor.
- * Called before a cursor blit and before the cursor background is saved. */
+/* Draw the hamburger under the game cursor, into the buffer that
+ * cursor blit writes. Called before the blit and before its background save. */
 void settings_paint_under_cursor(struct CPU *cpu);
 
 /* Pointer is on the hamburger, which is showing. Park hover cursor is id 0. */

@@ -49,6 +49,10 @@ unsigned long vga_ticks(void);   /* BIOS 18.2 Hz tick count */
 void vga_flush(CPU *cpu);
 void vga_flush_paced(CPU *cpu);
 const uint8_t *vga_compose_frame(CPU *cpu);   /* the composed screen */
+/* One screen pixel in whichever buffer vga_frame will present. Chained
+ * mode stores it at A0000. Mode X stores it in plane x&3 at the CRTC
+ * offset, which is the buffer the park cursor is drawn into. */
+void vga_plot(CPU *cpu, int x, int y, uint8_t color);
 void vga_sample(CPU *cpu);       /* remember the richest frame shown */
 void vga_best_dump(const char *path);
 void vga_plane_report(void);     /* per-plane occupancy */

@@ -596,6 +596,20 @@ static const uint8_t *vga_frame(CPU *cpu)
     return g_compose;
 }
 
+void vga_plot(CPU *cpu, int x, int y, uint8_t color)
+{
+    if (!cpu || !cpu->mem) return;
+    if ((unsigned)x >= VGA_W || (unsigned)y >= VGA_H) return;
+    if (g_chain4) {
+        cpu->mem[VGA_BASE + (unsigned)y * VGA_W + (unsigned)x] = color;
+        return;
+    }
+    unsigned start = ((unsigned)g_crtc[0x0C] << 8) | g_crtc[0x0D];
+    unsigned row   = g_crtc[0x13] ? (unsigned)g_crtc[0x13] * 2 : VGA_W / 4;
+    unsigned off   = (start + (unsigned)y * row + (unsigned)(x >> 2)) & 0xFFFF;
+    g_plane[x & 3][off] = color;
+}
+
 /* Keep the most picture-like frame the game ever shows.
  *
  * Sampling only at exit catches whatever the last clear left behind -- a solid
