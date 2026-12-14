@@ -573,7 +573,7 @@ void fn_127BB(CPU *cpu);
 void fn_127EA(CPU *cpu);
 void fn_127F8(CPU *cpu);
 void fn_1280E(CPU *cpu);
-void fn_129CD(CPU *cpu);
+void run_dialog(CPU *cpu);          /* linear 0x129CD */
 void fn_12D38(CPU *cpu);
 void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);

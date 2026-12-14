@@ -7909,7 +7909,7 @@ L_fn_29A05_00054F:;
     cpu->ax = (uint16_t)((uint16_t)(cpu->bp - 0x1F0)); /* lea ax, word ss:[bp+-0x1F0] */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_28FF); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_129CD(cpu);                           /* call 10AE:1EED */
+    run_dialog(cpu);                           /* call 10AE:1EED */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
     cpu->di = (uint16_t)(cpu->ax);           /* mov di, ax */
     { uint16_t _r = cpu->di | cpu->di; flags_logic16(cpu, _r); cpu->di = (uint16_t)(_r); } /* or di, di */

@@ -6296,10 +6296,12 @@ L_fn_1280E_0001B7:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_129CD(CPU *cpu)
+/* Linear 0x129CD. Shows one dialog and returns the chosen control id in AX.
+ * Stays out while ds:0x429E is already set. Body still lifted. */
+void run_dialog(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_129CD");
+    RECOMP_ENTER("run_dialog");
     push16(cpu, cpu->bp);                    /* push bp */
     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
     cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x10)); /* sub sp, 0x10 */
@@ -7376,7 +7378,7 @@ L_fn_130A0_00014E:;
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_10AE);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_129CD(cpu);                           /* call 0xF92D */
+    run_dialog(cpu);                           /* call 0xF92D */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xC), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0xC], ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
@@ -7669,7 +7671,7 @@ L_fn_13336_000217:;
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_10AE);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_129CD(cpu);                           /* call 0xF697 */
+    run_dialog(cpu);                           /* call 0xF697 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
     mem_write16(cpu, cpu->ds, 0x42A6, (uint16_t)(cpu->ax)); /* mov word ds:[0x42A6], ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
