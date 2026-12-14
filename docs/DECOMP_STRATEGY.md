@@ -11,7 +11,7 @@ Status: guidance. Nothing in this document changes game code.
 
 - **Platforms.** The port targets SDL2 on **macOS and Linux**. The macOS build
   is the one that works today (the `Makefile` uses `clang`, `pkg-config
-  sdl2`, and `-framework AudioToolbox`). **The Linux build is in progress.**
+  sdl2`, and `-framework AudioToolbox`). **Linux builds too** (PR #2, merged into main as 8b235b7): `make -j8 bin/dinopark` and `make test` work on Linux with clang and SDL2; music is silent there for now.
   Until it lands, keep new readable code free of macOS-only APIs, and keep
   pure logic in files that build with plain
   `gcc -std=c17 -O1 -Wall -Wextra -Isrc/recomp` and no SDL, so it tests on
@@ -215,8 +215,8 @@ Each step is one checklist item. Do not skip the log.
     Add the test to the `test:` target in the `Makefile` in the same
     commit as the body.
 20. **Screen and dialog code** cannot be unit-tested without the game image.
-    Build the game (`make -j8 bin/dinopark` on macOS; the Linux build is in
-    progress) and exercise the path that calls it, from a replay if one
+    Build the game (`make -j8 bin/dinopark` on macOS or Linux; Linux landed in
+    PR #2) and exercise the path that calls it, from a replay if one
     exists (`sweep` / `monkey` / fixed click lists in `runtime16.c`).
     Check that the screen paints, controls respond, and the dialog returns
     the same control id. The commit message says what was exercised.
@@ -292,5 +292,5 @@ grep -nE "cmp.*(0x140|0xC8|0x13F|0xC7)" src/recomp/gen/recomp_*.c | head -200
   tree or only in `docs/examples/`.
 - Decide where `make test` additions for decomp slices should live as the
   number of tests grows (one binary per file today).
-- The Linux build: when it works, replace the "in progress" notes here and
-  in the README with the real build and test commands.
+- Linux has no music backend yet (silent stub); FluidSynth or the ALSA
+  sequencer would plug into the same three music functions.

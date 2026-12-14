@@ -63,9 +63,14 @@ bin/vline_test: src/recomp/vline_test.c src/recomp/vline.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/vline_test.c
 
-test: bin/longmath_test bin/vline_test
+bin/fn_04801_test: src/recomp/fn_04801_test.c src/recomp/examples/fn_04801_clean.c src/recomp/examples/fn_04801_clean.h src/recomp/cpu.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_04801_clean.c src/recomp/fn_04801_test.c
+
+test: bin/longmath_test bin/vline_test bin/fn_04801_test
 	./bin/longmath_test
 	./bin/vline_test
+	./bin/fn_04801_test
 
 clean:
 	rm -rf bin
