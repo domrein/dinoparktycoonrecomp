@@ -316,15 +316,30 @@ not stretched.
   `docs/DECOMP_STRATEGY.md`, the README, example write-ups) before any code
   change.
 - Readable native C is the goal, so the cleaned function and the readable
-  reading may be the same code. A separate `_plain` readability experiment
-  in `src/recomp/examples/` (like `is_path_separator`, the plain reading of
-  `fn_04801`) is optional. A name inferred from behavior is marked as
-  inferred (see the playbook's naming policy).
-- Tests are required. TDD for readability code: write the test for the
-  intended behavior first, then the implementation. For verified cleaned
+  reading may be the same code. Separate `_plain` readability experiments
+  are dropped going forward and are no longer part of the loop (decision
+  2026-12-14). The existing experiment files in `src/recomp/examples/` and
+  their tests stay as history and keep running in `make test`.
+- Decisions (2026-12-14, Paul; playbook section 9):
+  - A name inferred from behavior is allowed as standard practice and is
+    marked "inferred" in a source comment, the docs page and GLOBALS.md
+    where relevant. Names traced from symbols or callers need no mark.
+  - The old lifted code stays commented above the cleaned body until the
+    function goes native C in Phase 2; then it is removed (git history and
+    `docs/examples/` keep it).
+  - The 15 pre-playbook host bodies (ledger status `host-recheck`) are
+    re-checked against the current standard first: a fidelity test of
+    observable behavior against the lifted asm, deviations documented.
+  - fn_04801 (`is_path_separator`, inferred) goes into the game and stays
+    the worked example.
+  - A reviewer bot reviews routine PRs: open the PR, request its review,
+    merge after approval and a passing `make test`. Paul reviews only
+    stop-and-ask cases: behavior changes, widescreen behavior changes,
+    anything untestable, and policy changes.
+- Tests are required. For cleaned
   functions, derive the test from the lifted code to check the observable
   behavior; it does not drive the design. The old lifted code stays
-  commented above the cleaned body.
+  commented above the cleaned body until the function goes native.
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
   changes.
 - Commit with a one-shot author. Do not change git config. Do not force-push.

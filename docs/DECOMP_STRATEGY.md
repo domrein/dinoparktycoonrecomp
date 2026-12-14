@@ -21,6 +21,14 @@ preserve *observable game behavior*, not exact machine state. See principles
 `docs/examples/` were done under the earlier, stricter rule (full CPU state).
 They stay as they are and remain valid.
 
+**Decisions (2026-12-14, Paul):** inferred names are standard practice;
+the old-code comment block is removed when a function goes native;
+separate `_plain` readability experiments are dropped going forward; the 15
+pre-playbook host bodies are re-checked against the current standard;
+fn_04801's cleaned body goes into the game and stays the worked example; a
+reviewer bot reviews routine PRs and Paul only the stop-and-ask cases. See
+`docs/DECOMP_PLAYBOOK.md` section 9.
+
 ## 1. Target and goal
 
 - **Platforms.** The port targets SDL2 on **macOS and Linux**. The macOS build
@@ -108,36 +116,36 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
    diagnostic does not ride along with a fix.
 6. **Port behavior stays behind Options** and defaults on (todo.md). Decomp
    slices add no new switches.
-7. **Readability experiments are optional.** Readable native C is the goal,
-   so the cleaned function and the readable reading can now be the same
-   code. A separate `_plain` experiment is optional, not required.
-   Earlier practice, kept for the existing examples: **readability
-   experiments are tracked examples, not decomp.** A plain-C
-   reading that drops flag, stack, or segment fidelity (for example
-   `is_path_separator` in `src/recomp/examples/fn_04801_readable.c`, the
-   plain reading of `fn_04801`) lives in `src/recomp/examples/` with its own
-   test under `make test`, a header comment saying it is not
-   behavior-preserving, and nothing in the dispatch table points at it. A
-   name inferred from observed behavior rather than a symbol, debug info, or
-   a traced caller is marked as inferred in that comment and in the log, and
-   it does not count as earning the name for the address symbol.
-   Exception, 2026-12-14: Paul authorized names inferred from behavior for
-   five helpers once their verified bodies passed the fidelity test
-   (`near_strlen` 0x01DD7, `far_strlen` 0x00AEA, `far_strlen_or_zero`
-   0x05EE3, `huge_ptr_cmp` 0x01AFF, `long_shr` 0x017DD). Each name is
-   marked inferred in its source comment, its write-up in `docs/examples/`,
-   and the log. For these the old lifted code stays in a comment above the
-   cleaned body in the tree, as Paul asked (see 5.5).
+7. **Readability experiments are dropped going forward** (decision
+   2026-12-14). Readable native C is the goal, so the cleaned function and
+   the readable reading can be the same code. No new separate `_plain`
+   experiment is written; it is no longer part of the loop. The existing
+   experiment files (`src/recomp/examples/*_readable.c`, their
+   `*_plain_test.c` tests, and `is_path_separator_test.c`) stay as history,
+   not decomp, and keep running under `make test`; they are not deleted.
+   They keep their header comment saying they are not behavior-preserving,
+   and nothing in the dispatch table points at them. (The fn_04801
+   experiment's symbol is renamed `is_path_separator_plain` so the in-game
+   `is_path_separator` can use the name.)
+   **Names** (decision 2026-12-14): a name inferred from observed behavior
+   rather than a symbol, debug info, or a traced caller is allowed as
+   standard practice, marked "inferred" in a source comment, on its docs
+   page in `docs/examples/`, in the log, and in `docs/GLOBALS.md` where it
+   names a global. Names traced from symbols or callers do not need the
+   mark. The five helpers (`near_strlen` 0x01DD7, `far_strlen` 0x00AEA,
+   `far_strlen_or_zero` 0x05EE3, `huge_ptr_cmp` 0x01AFF, `long_shr`
+   0x017DD) and `is_path_separator` (fn_04801) carry the mark. For cleaned
+   bodies the old lifted code stays in a comment above the cleaned body in
+   the tree until the function goes native (see 5.5).
 8. **Tests: which comes first depends on the kind of code.**
-   - *Readability experiments* are test-driven: write the test first, stating
-     the intended behavior, and only then write the plain-C implementation
-     that makes it pass.
+   - *Readability experiments* were test-driven. No new ones are written
+     (principle 7); the existing ones keep their tests.
    - *Verified, behavior-preserving cleaned functions* get a test derived from
      the lifted code (a verbatim copy of the lifted body run side by side with
      the cleaned one, as `src/recomp/fn_04801_test.c` does). That test checks
      the observable behavior (principle 1); it does not drive the design.
      Tests are always required. The old lifted code stays commented above
-     the cleaned body.
+     the cleaned body until the function goes native (5.5).
 
 ## 4. Picking the next function
 
@@ -262,8 +270,9 @@ Each step is one checklist item. Do not skip the log.
     comment (`docs/examples/` is where such a write-up lives). The old code
     also stays commented above the cleaned body **in the tree** when the body
     lands (Paul's request for the five helpers; standard since the 2026-12-14
-    fidelity update). Whether it goes once a function is native (Phase 2) is
-    open (section 9).
+    fidelity update). When the function goes native C in Phase 2, the comment
+    block is removed from the tree; git history and the `docs/examples/`
+    page keep the original (decision 2026-12-14).
 
 ### 5.6 Verify
 
@@ -341,6 +350,11 @@ disagrees with the verified behavior.
 ## 7. Commit and PR hygiene
 
 - One slice per commit; a name and a body are two commits (todo.md).
+- Review (decision 2026-12-14): open the PR, request a review from a
+  reviewer bot, and merge with `gh pr merge --merge` after it approves and
+  `make test` passes. Paul reviews only stop-and-ask cases: behavior
+  changes, widescreen behavior changes, anything untestable, and policy
+  changes (playbook section 7).
 - Commit with a one-shot author. Do not change git config. Do not force-push.
 - Run `make test` for logic. Run `make -j8 bin/dinopark` when a file the
   game links changes.
@@ -389,8 +403,8 @@ grep -nE "cmp.*(0x140|0xC8|0x13F|0xC7)" src/recomp/gen/recomp_*.c | head -200
 
 ## 9. Open items for this strategy
 
-- Whether the old-code comment block (5.5) is dropped once a function is
-  native (Phase 2). The playbook (section 9) lists the other open items.
+- The review and Phase 2 comment questions are decided (see the decisions
+  at the top and `docs/DECOMP_PLAYBOOK.md` section 9).
 - Decide where `make test` additions for decomp slices should live as the
   number of tests grows (one binary per file today).
 - Linux has no music backend yet (silent stub); FluidSynth or the ALSA

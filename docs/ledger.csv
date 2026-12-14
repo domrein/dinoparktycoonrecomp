@@ -22,7 +22,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0038D,,lifted,96,0,yes,no,11,0,0,0,,no,yes,no,,,,recomp_000.c:737,
 0x003A2,,lifted,463,2,no,no,46,2,0,0,,yes,yes,no,,,,recomp_000.c:754,
 0x003B5,,lifted,367,1,no,no,36,1,0,2,,yes,yes,no,,,,recomp_000.c:833,
-0x00419,,host,,0,yes,no,,0,0,3,,no,no,no,,,,dino_impl.c:165,
+0x00419,,host-recheck,,0,yes,no,,0,0,3,,no,no,no,,,,dino_impl.c:165,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x004C9,,lifted,562,4,no,yes,9,1,1,2,,yes,no,no,,,,recomp_000.c:901,
 0x004F3,,lifted,67,0,yes,no,8,0,0,1,,no,yes,no,,,,recomp_000.c:921,
 0x00502,,lifted,73,0,yes,no,9,0,0,0,,no,yes,no,,,,recomp_000.c:935,
@@ -33,7 +33,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0059C,,lifted,74,0,yes,no,9,0,0,1,,no,yes,no,,,,recomp_000.c:1108,
 0x005AE,,lifted,75,0,yes,no,9,0,0,1,,no,yes,no,,,,recomp_000.c:1123,
 0x005C0,,lifted,326,1,no,no,17,1,0,0,,yes,yes,no,,,,recomp_000.c:1138,
-0x005E0,,host,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:174,
+0x005E0,,host-recheck,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:174,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x00690,,lifted,563,4,no,yes,9,1,1,2,,yes,no,no,,,,recomp_000.c:1161,
 0x006BA,,lifted,157,0,yes,no,20,0,0,1,,no,yes,no,,,,recomp_000.c:1181,
 0x006DB,,lifted,247,0,yes,no,50,0,0,0,,yes,yes,no,,,,recomp_000.c:1207,
@@ -83,7 +83,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x015AD,,lifted,457,2,no,no,34,4,4,2,,yes,no,no,,,,recomp_001.c:1337,
 0x01604,,lifted,513,3,no,no,9,1,0,5,,no,no,no,,,,recomp_001.c:1391,
 0x01613,,lifted,530,3,no,no,40,1,0,4,,no,no,no,,,,recomp_001.c:1407,
-0x0163F,,host,,0,yes,no,,0,0,27,,no,no,no,,,,longmath.c:21,
+0x0163F,,host-recheck,,0,yes,no,,0,0,27,,no,no,no,,,,longmath.c:21,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x01656,,lifted,327,1,no,no,17,1,0,1,,no,yes,no,,,,recomp_001.c:1460,
 0x01673,,lifted,76,0,yes,no,9,0,0,3,,yes,yes,no,,,,recomp_001.c:1486,
 0x01686,,lifted,77,0,yes,no,9,0,0,3,,yes,yes,no,,,,recomp_001.c:1501,
@@ -95,10 +95,10 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0170C,,lifted,78,0,yes,no,9,0,0,0,,no,yes,no,,,,recomp_001.c:1618,
 0x0171B,,lifted,285,0,yes,no,249,0,0,2,,yes,yes,no,,,,recomp_001.c:1633,
 0x0172C,,lifted,297,1,no,no,4,1,0,2,,no,no,no,,,,recomp_001.c:1912,
-0x0172F,,host,,0,yes,no,,0,0,17,,no,no,no,,,,longmath.c:52,
-0x01736,,host,,0,yes,no,,0,0,9,,no,no,no,,,,longmath.c:53,
+0x0172F,,host-recheck,,0,yes,no,,0,0,17,,no,no,no,,,,longmath.c:52,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x01736,,host-recheck,,0,yes,no,,0,0,9,,no,no,no,,,,longmath.c:53,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x0173B,,lifted,298,1,no,no,4,1,0,2,,no,no,no,,,,recomp_001.c:1926,
-0x0173E,,host,,0,yes,no,,0,0,4,,no,no,no,,,,longmath.c:54,
+0x0173E,,host-recheck,,0,yes,no,,0,0,4,,no,no,no,,,,longmath.c:54,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x017DD,long_shr,named,,0,yes,no,,0,0,1,,no,no,no,,,,long_shr.c:82; long_shr.c:142,cleaned-verified (PR #8); name inferred from behavior; fn_017DD is the shim
 0x017FE,,lifted,257,0,yes,no,61,0,0,2,,yes,no,no,,,,recomp_001.c:1940,
 0x01883,,lifted,299,1,no,no,4,1,0,2,,no,no,no,,,,recomp_001.c:2012,
@@ -112,7 +112,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x01A09,,lifted,328,1,no,no,18,1,0,7,,yes,yes,no,,,,recomp_001.c:2275,
 0x01A32,,lifted,458,2,no,no,38,3,0,2,,yes,no,no,,,,recomp_001.c:2302,
 0x01A8F,,lifted,534,3,no,no,69,2,0,0,,yes,no,no,,,,recomp_001.c:2354,
-0x01AE8,,host,,0,yes,no,,0,0,8,,no,no,no,,,,longmath.c:22,
+0x01AE8,,host-recheck,,0,yes,no,,0,0,8,,no,no,no,,,,longmath.c:22,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x01AFF,huge_ptr_cmp,named,,0,yes,no,,0,0,1,,no,no,no,,,,huge_ptr_cmp.c:50; huge_ptr_cmp.c:90,cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim
 0x01B20,,lifted,154,0,yes,no,19,0,0,1,,yes,no,no,,,,recomp_001.c:2441,
 0x01B3C,,lifted,333,1,no,no,20,1,0,4,,yes,no,no,,,,recomp_001.c:2468,
@@ -162,8 +162,8 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0295E,,lifted,330,1,no,no,18,1,0,0,,yes,no,no,,,,recomp_002.c:2949,
 0x0298A,,lifted,159,0,yes,no,20,0,0,1,,no,no,no,,,,recomp_002.c:2975,
 0x029A5,,lifted,384,1,no,no,49,1,0,1,,yes,no,no,,,,recomp_002.c:3003,
-0x02A04,,host,,0,yes,no,,0,0,6,,no,no,no,,,,dino_impl.c:241,
-0x02A35,,host,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:240,
+0x02A04,,host-recheck,,0,yes,no,,0,0,6,,no,no,no,,,,dino_impl.c:241,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x02A35,,host-recheck,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:240,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x02ACE,,lifted,443,2,no,no,23,2,0,1,,no,no,no,,,,recomp_002.c:3066,
 0x02AFC,,lifted,382,1,no,no,48,1,0,1,,yes,yes,no,,,,recomp_002.c:3098,
 0x02B5C,,lifted,353,1,no,no,28,1,0,1,,no,yes,no,,,,recomp_002.c:3154,
@@ -178,7 +178,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x02DC1,,lifted,231,0,yes,no,40,0,0,3,,no,no,no,,,,recomp_002.c:3534,
 0x02E16,,lifted,117,0,yes,no,14,0,0,1,,yes,no,no,,,,recomp_002.c:3582,
 0x02E38,,lifted,637,5,no,no,336,8,3,3,,yes,no,no,,,,recomp_002.c:3605,
-0x02FA6,,host,,0,yes,no,,0,0,0,,no,no,no,,,,dino_impl.c:145,
+0x02FA6,,host-recheck,,0,yes,no,,0,0,0,,no,no,no,,,,dino_impl.c:145,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x03039,,lifted,259,0,no,no,62,0,2,1,,yes,no,no,,,,recomp_002.c:4004,
 0x030CF,,lifted,617,5,no,no,41,2,1,0,,yes,no,no,,,,recomp_002.c:4084,
 0x0312B,,lifted,595,4,no,no,105,2,4,3,,yes,yes,no,,,,recomp_002.c:4140,
@@ -221,7 +221,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0461F,,lifted,253,0,yes,no,54,0,0,2,,yes,no,no,,,,recomp_003.c:2622,
 0x046A1,,lifted,586,4,no,no,51,3,0,3,,yes,no,no,,,,recomp_003.c:2691,
 0x04721,,lifted,482,2,no,no,92,2,0,0,,yes,no,no,,,,recomp_003.c:2757,
-0x04801,,lifted,109,0,yes,no,12,0,0,1,,no,no,no,,,,recomp_003.c:2871,worked example only (docs/examples/fn_04801.md); the cleaned copy in src/recomp/examples/ is not applied to the tree
+0x04801,,lifted,109,0,yes,no,12,0,0,1,,no,no,no,,,,recomp_003.c:2871,worked example (docs/examples/fn_04801.md); Paul decided 2026-12-14 that the cleaned copy goes into the game as is_path_separator (landing in the next commit)
 0x0481C,,lifted,670,6,no,no,224,9,0,1,,yes,no,no,,,,recomp_003.c:2892,
 0x04A5F,,lifted,688,7,no,no,61,3,0,2,,yes,no,no,,,,recomp_003.c:3173,
 0x04AEA,,lifted,575,4,no,no,28,1,0,2,,yes,no,no,,,,recomp_003.c:3252,
@@ -260,7 +260,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x05988,,lifted,499,2,no,yes,195,5,1,2,,yes,yes,no,,,,recomp_004.c:1208,
 0x05B7E,,lifted,435,2,no,yes,17,1,0,2,,no,no,no,,,,recomp_004.c:1467,
 0x05BA8,,lifted,354,1,no,no,28,1,0,0,,yes,no,no,,,,recomp_004.c:1491,
-0x05BE8,,host,,0,yes,no,,0,0,52,,no,no,no,,,,dino_impl.c:42,
+0x05BE8,,host-recheck,,0,yes,no,,0,0,52,,no,no,no,,,,dino_impl.c:42,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x05C0A,,lifted,610,5,no,no,15,1,0,0,,yes,no,no,,,,recomp_004.c:1527,
 0x05C2B,,lifted,692,7,no,no,188,5,0,1,,yes,yes,no,,,,recomp_004.c:1549,
 0x05DCD,,lifted,232,0,yes,no,40,0,0,9,,yes,no,no,,,,recomp_004.c:1769,
@@ -366,7 +366,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x09429,,lifted,2,0,yes,no,109,0,0,4,,yes,yes,yes,A,7,2,recomp_005.c:4091,
 0x09501,,lifted,255,0,yes,no,56,0,0,0,,yes,yes,no,,,,recomp_005.c:4211,
 0x09570,,lifted,27,0,yes,no,85,0,0,0,,yes,yes,yes,A,1,,recomp_005.c:4285,
-0x09626,,host,,0,no,no,,0,1,0,,yes,yes,no,,,,vline.c:16,
+0x09626,,host-recheck,,0,no,no,,0,1,0,,yes,yes,no,,,,vline.c:16,pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x096C6,,lifted,18,0,yes,no,52,0,0,0,,yes,yes,yes,A,2,,recomp_006.c:3,
 0x09729,,lifted,32,0,yes,no,139,0,0,2,,yes,yes,yes,A,1,,recomp_006.c:65,
 0x09848,,lifted,31,0,yes,no,133,0,0,0,,yes,yes,yes,A,1,,recomp_006.c:238,
@@ -523,7 +523,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x1127F,,lifted,420,2,no,no,148,3,0,4,,yes,no,yes,BC,2,,recomp_008.c:3474,
 0x113FA,,lifted,650,6,no,no,59,3,0,0,,yes,no,no,,,,recomp_008.c:3658,
 0x11493,,lifted,730,10,no,no,144,9,0,0,,no,no,no,,,,recomp_008.c:3732,
-0x115FC,checkbox,host,,0,yes,no,,1,0,0,,no,no,no,,,,dialog.c:336,
+0x115FC,checkbox,host-recheck,,0,yes,no,,1,0,0,,no,no,no,,,,dialog.c:336,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x11856,,lifted,733,10,no,no,397,11,0,0,,yes,no,no,,,,recomp_008.c:3907,
 0x11C1D,,lifted,734,10,no,no,683,14,0,0,,yes,no,no,,,,recomp_008.c:4360,
 0x122E6,,lifted,571,4,no,no,21,2,0,0,,no,no,no,,,,recomp_008.c:5152,
@@ -536,7 +536,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x127EA,,lifted,47,0,yes,no,5,1,0,0,,no,no,no,,,,recomp_008.c:5794,
 0x127F8,,lifted,85,0,yes,no,9,1,0,2,,yes,no,no,,,,recomp_008.c:5806,
 0x1280E,,lifted,667,6,no,no,179,7,0,0,,yes,no,no,,,,recomp_008.c:5823,
-0x129CD,run_dialog,host,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:605,
+0x129CD,run_dialog,host-recheck,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:605,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x12D38,,lifted,568,4,no,no,16,2,0,3,,no,no,no,,,,recomp_008.c:6048,
 0x12D5F,,lifted,509,3,no,no,147,5,0,4,,no,no,yes,A,2,,recomp_008.c:6074,
 0x12E9A,,lifted,539,3,no,no,77,4,0,3,,no,no,no,,,,recomp_008.c:6242,
@@ -549,7 +549,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x135BA,,lifted,371,1,no,no,41,2,1,4,,yes,no,no,,,,recomp_008.c:7085,
 0x13622,,lifted,86,0,yes,no,9,1,0,5,,yes,no,no,,,,recomp_008.c:7136,
 0x13638,,lifted,926,24,no,no,69,13,0,0,,yes,no,no,,,,recomp_009.c:3,
-0x13712,set_control,host,,1,no,no,,2,1,2,,yes,no,no,,,,dialog.c:45,
+0x13712,set_control,host-recheck,,1,no,no,,2,1,2,,yes,no,no,,,,dialog.c:45,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x13780,,lifted,597,4,no,no,117,4,1,0,,yes,no,no,,,,recomp_009.c:103,
 0x13898,,lifted,454,2,no,no,30,4,1,0,,no,no,no,,,,recomp_009.c:236,
 0x138F1,,lifted,710,9,no,no,14,2,0,2,,no,no,no,,,,recomp_009.c:277,
