@@ -1,5 +1,5 @@
 /*
- * fn_00AEA.c - cleaned body of fn_00AEA (linear 0x00AEA).
+ * far_strlen.c - cleaned body of fn_00AEA (linear 0x00AEA), named far_strlen.
  *
  * Far call, one far pointer argument at [bp+6] (offset, then segment).
  * Returns in AX the number of bytes before the first 0 (0xFFFE when none of
@@ -12,6 +12,11 @@
  * writes, and its memory reads in order. Each change from the lift is
  * justified in the comments below and in docs/examples/fn_00AEA.md.
  * src/recomp/fn_00AEA_test.c runs a verbatim copy of the lifted body beside it.
+ *
+ * The name far_strlen is inferred from behavior (what the code computes); the
+ * game has no symbols or debug info. Paul authorized naming it on 2026-12-14.
+ * fn_00AEA stays as a one-line shim for the existing call sites; the dispatch
+ * entry for 0x00AEA points at far_strlen.
  */
 #include "gen/recomp_all.h"
 
@@ -77,10 +82,10 @@ static void retf(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_00AEA(CPU *cpu)
+void far_strlen(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_00AEA");
+    RECOMP_ENTER("far_strlen");
 
     /* push bp / mov bp, sp / push es / push di. All three come back from the
      * pops below; the pushed words stay in the stack, as in the original. */
@@ -116,3 +121,6 @@ void fn_00AEA(CPU *cpu)
     cpu->bp = pop16(cpu);       /* pop bp */
     retf(cpu);                  /* retf: SP += 4 */
 }
+
+/* 0x00AEA: the address symbol, a one-line shim for the existing call sites. */
+void fn_00AEA(CPU *cpu) { far_strlen(cpu); }

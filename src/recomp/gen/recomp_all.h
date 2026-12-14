@@ -89,6 +89,7 @@ void fn_00A69(CPU *cpu);
 void fn_00AA0(CPU *cpu);
 void fn_00ACE(CPU *cpu);
 void fn_00AEA(CPU *cpu);
+void far_strlen(CPU *cpu);  /* 0x00AEA; name inferred from behavior, fn_00AEA is its shim */
 void fn_00B04(CPU *cpu);
 void fn_00B3C(CPU *cpu);
 void fn_00B6A(CPU *cpu);

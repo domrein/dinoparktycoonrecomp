@@ -1,9 +1,9 @@
 /*
  * fn_00AEA_test.c - fidelity test for fn_00AEA (linear 0x00AEA), the cleaned body in
- * src/recomp/fn_00AEA.c.
+ * src/recomp/far_strlen.c.
  *
  * Build: clang -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o bin/fn_00AEA_test \
- *          src/recomp/fn_00AEA.c src/recomp/fn_00AEA_test.c
+ *          src/recomp/far_strlen.c src/recomp/fn_00AEA_test.c
  * No window, no game image, no SDL.
  *
  * fn_00AEA_lifted below is the lifted body copied verbatim from
