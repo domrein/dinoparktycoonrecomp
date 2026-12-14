@@ -984,23 +984,6 @@ L_fn_01DBD_0004B7:;
     fn_02280(cpu); return;                   /* fallthrough 0x002280 */
 }
 
-void fn_01DD7(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01DD7");
-    push16(cpu, cpu->di);                    /* push di */
-    cpu->cx = (uint16_t)(0xFFFF);            /* mov cx, 0xFFFF */
-    { uint8_t _r = cpu->al ^ cpu->al; flags_logic8(cpu, _r); cpu->al = (uint8_t)(_r); } /* xor al, al */
-    while (cpu->cx != 0) { cpu->cx--;        /* repnz scasb */
-        flags_cmp8(cpu, cpu->al, mem_read8(cpu, cpu->es, cpu->di)); cpu->di += df(cpu) ? -1 : 1; /* scasb */
-        if (zf(cpu)) break;
-    }
-    cpu->cx = (uint16_t)(~cpu->cx);          /* not cx */
-    { int _cf = cf(cpu); cpu->cx = (uint16_t)(flags_sub16(cpu, cpu->cx, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec cx */
-    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_01DE4(CPU *cpu)
 {
     cpu->cs = SEG_0000;
