@@ -57,6 +57,7 @@ A name is earned from a traced read, a traced write, or a caller.
 
 ## Done
 
+- [x] `near_strlen` (`0x01DD7`): the length of the 0-terminated string at ES:DI in CX, near call. Cleaned body in `src/recomp/near_strlen.c`; the name is inferred from behavior. `fn_01DD7` stays as a one-line shim. Fidelity test `fn_01DD7_test`, 44736 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_01DD7.md`.
 - [x] The 5% cash step divides again. `fn_01736` had been returning the
   product, so the step was ×5250. `f550bc9`.
 - [x] The signed remainder follows the dividend and pops the far frame.

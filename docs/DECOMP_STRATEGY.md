@@ -92,6 +92,13 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
    name inferred from observed behavior rather than a symbol, debug info, or
    a traced caller is marked as inferred in that comment and in the log, and
    it does not count as earning the name for the address symbol.
+   Exception, 2026-12-14: Paul authorized names inferred from behavior for
+   five helpers once their verified bodies passed the fidelity test
+   (`near_strlen` 0x01DD7, `far_strlen` 0x00AEA, `far_strlen_or_zero`
+   0x05EE3, `huge_ptr_cmp` 0x01AFF, `long_shr` 0x017DD). Each name is
+   marked inferred in its source comment, its write-up in `docs/examples/`,
+   and the log. For these the old lifted code stays in a comment above the
+   cleaned body in the tree, as Paul asked (see 5.5).
 8. **Tests: which comes first depends on the kind of code.**
    - *Readability experiments* are test-driven: write the test first, stating
      the intended behavior, and only then write the plain-C implementation
