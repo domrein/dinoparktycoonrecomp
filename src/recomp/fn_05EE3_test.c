@@ -1,9 +1,9 @@
 /*
  * fn_05EE3_test.c - fidelity test for fn_05EE3 (linear 0x05EE3), the cleaned body in
- * src/recomp/fn_05EE3.c.
+ * src/recomp/far_strlen_or_zero.c.
  *
  * Build: clang -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o bin/fn_05EE3_test \
- *          src/recomp/fn_05EE3.c src/recomp/fn_05EE3_test.c
+ *          src/recomp/far_strlen_or_zero.c src/recomp/fn_05EE3_test.c
  * No window, no game image, no SDL.
  *
  * fn_05EE3_lifted below is the lifted body copied verbatim from

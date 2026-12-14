@@ -308,6 +308,7 @@ void fn_05E49(CPU *cpu);
 void fn_05E79(CPU *cpu);
 void fn_05EA2(CPU *cpu);
 void fn_05EE3(CPU *cpu);
+void far_strlen_or_zero(CPU *cpu);  /* 0x05EE3; name inferred from behavior, fn_05EE3 is its shim */
 void fn_05F02(CPU *cpu);
 void fn_05F65(CPU *cpu);
 void fn_05F9D(CPU *cpu);

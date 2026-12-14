@@ -1,5 +1,5 @@
 /*
- * fn_05EE3.c - cleaned body of fn_05EE3 (linear 0x05EE3).
+ * far_strlen_or_zero.c - cleaned body of fn_05EE3 (linear 0x05EE3), named far_strlen_or_zero.
  *
  * Far call, one far pointer argument at [bp+6] (offset, then segment).
  * A null pointer (segment 0 and offset 0) returns AX = 0 without reading the
@@ -13,6 +13,11 @@
  * writes, and its memory reads in order. Each change from the lift is
  * justified in the comments below and in docs/examples/fn_05EE3.md.
  * src/recomp/fn_05EE3_test.c runs a verbatim copy of the lifted body beside it.
+ *
+ * The name far_strlen_or_zero is inferred from behavior (what the code computes); the
+ * game has no symbols or debug info. Paul authorized naming it on 2026-12-14.
+ * fn_05EE3 stays as a one-line shim for the existing call sites; the dispatch
+ * entry for 0x05EE3 points at far_strlen_or_zero.
  */
 #include "gen/recomp_all.h"
 
@@ -82,10 +87,10 @@ static void retf(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_05EE3(CPU *cpu)
+void far_strlen_or_zero(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_05EE3");
+    RECOMP_ENTER("far_strlen_or_zero");
 
     /* push bp / mov bp, sp / push di. Both come back from the pops below; the
      * pushed words stay in the stack, as in the original. */
@@ -132,3 +137,6 @@ void fn_05EE3(CPU *cpu)
     cpu->bp = pop16(cpu);       /* pop bp */
     retf(cpu);                  /* retf: SP += 4 */
 }
+
+/* 0x05EE3: the address symbol, a one-line shim for the existing call sites. */
+void fn_05EE3(CPU *cpu) { far_strlen_or_zero(cpu); }
