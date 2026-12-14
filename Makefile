@@ -1,13 +1,24 @@
-# macOS build. The lifted C is the game; SDL2 is the window.
+# macOS and Linux build. The lifted C is the game; SDL2 is the window.
 # Run from this directory so original/ and work/ resolve.
 # Each translation unit is its own object, so a host edit does not rebuild
 # the generated game.
 
+UNAME_S := $(shell uname -s)
+
 CC      := clang
 CFLAGS  := -std=c17 -O1 -w -DRECOMP_MEM_HOOK -DSDL_MAIN_HANDLED \
            -Isrc -Isrc/recomp $(shell pkg-config --cflags sdl2) -pthread
-LDFLAGS := $(filter-out -lSDL2main,$(shell pkg-config --libs sdl2)) -pthread \
-           -framework AudioToolbox
+LDFLAGS := $(filter-out -lSDL2main,$(shell pkg-config --libs sdl2)) -pthread
+
+# Music on the Mac goes out of the system General MIDI synth, so only the Mac
+# links AudioToolbox. Linux has no synth built in: music.c compiles a silent
+# backend there. glibc hides usleep under -std=c17 unless asked for it.
+ifeq ($(UNAME_S),Darwin)
+LDFLAGS += -framework AudioToolbox
+endif
+ifeq ($(UNAME_S),Linux)
+CFLAGS  += -D_DEFAULT_SOURCE
+endif
 
 SRC := src/boot.c \
        src/recomp/cpu.c \
