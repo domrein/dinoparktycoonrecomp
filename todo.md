@@ -57,6 +57,7 @@ A name is earned from a traced read, a traced write, or a caller.
 
 ## Done
 
+- [x] `long_shr` (`0x017DD`): DX:AX logical shift right by CL, far call. Cleaned body in `src/recomp/long_shr.c`; the name is inferred from behavior. `fn_017DD` stays as a one-line shim. Fidelity test `fn_017DD_test`, 33554432 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_017DD.md`.
 - [x] `huge_ptr_cmp` (`0x01AFF`): compares normalized far pointers DX:AX and CX:BX, result in the flags. Cleaned body in `src/recomp/huge_ptr_cmp.c`; the name is inferred from behavior. `fn_01AFF` stays as a one-line shim. Fidelity test `fn_01AFF_test`, 9453568 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_01AFF.md`.
 - [x] `far_strlen_or_zero` (`0x05EE3`): as `far_strlen`, but 0 for a null pointer; leaves ES = the pointer's segment. Cleaned body in `src/recomp/far_strlen_or_zero.c`; the name is inferred from behavior. `fn_05EE3` stays as a one-line shim. Fidelity test `fn_05EE3_test`, 44736 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_05EE3.md`.
 - [x] `far_strlen` (`0x00AEA`): the length of the 0-terminated string at a far pointer argument in AX, far call. Cleaned body in `src/recomp/far_strlen.c`; the name is inferred from behavior. `fn_00AEA` stays as a one-line shim. Fidelity test `fn_00AEA_test`, 44736 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_00AEA.md`.

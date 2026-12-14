@@ -138,6 +138,7 @@ void fn_01736(CPU *cpu);
 void fn_0173B(CPU *cpu);
 void fn_0173E(CPU *cpu);
 void fn_017DD(CPU *cpu);
+void long_shr(CPU *cpu);  /* 0x017DD; name inferred from behavior, fn_017DD is its shim */
 void fn_017FE(CPU *cpu);
 void fn_01883(CPU *cpu);
 void fn_01886(CPU *cpu);
