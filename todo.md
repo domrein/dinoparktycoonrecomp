@@ -293,6 +293,13 @@ not stretched.
 
 ## Working rules
 
+- Docs first: update the documentation and instructions (this file,
+  `docs/DECOMP_STRATEGY.md`, the README, example write-ups) before any code
+  change.
+- Readability experiments, such as `is_path_separator` (the plain reading of
+  `fn_04801`), get their own tracked example in `src/recomp/examples/` with a
+  test in `make test`. A name inferred from behavior is marked as inferred
+  and does not rename the address symbol.
 - `make test` for logic. `make -j8 bin/dinopark` when a file the game links
   changes.
 - Commit with a one-shot author. Do not change git config. Do not force-push.

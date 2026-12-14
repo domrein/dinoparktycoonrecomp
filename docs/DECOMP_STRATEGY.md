@@ -59,6 +59,10 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
 
 ## 3. Principles
 
+0. **Docs first.** Updating the documentation and instructions (this doc,
+   `todo.md`, the README, the example write-ups) is always the first step,
+   before any code change. A slice that changes how we work lands its doc
+   change first, then the code.
 1. **The lifted body is the spec** until the readable C matches it for
    registers, stack, flags a caller can observe, memory, and return
    (todo.md).
@@ -79,6 +83,15 @@ Knowing the shape makes the rewrite mechanical. From `src/recomp/gen/`:
    diagnostic does not ride along with a fix.
 6. **Port behavior stays behind Options** and defaults on (todo.md). Decomp
    slices add no new switches.
+7. **Readability experiments are tracked examples, not decomp.** A plain-C
+   reading that drops flag, stack, or segment fidelity (for example
+   `is_path_separator` in `src/recomp/examples/fn_04801_readable.c`, the
+   plain reading of `fn_04801`) lives in `src/recomp/examples/` with its own
+   test under `make test`, a header comment saying it is not
+   behavior-preserving, and nothing in the dispatch table points at it. A
+   name inferred from observed behavior rather than a symbol, debug info, or
+   a traced caller is marked as inferred in that comment and in the log, and
+   it does not count as earning the name for the address symbol.
 
 ## 4. Picking the next function
 
