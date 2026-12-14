@@ -243,7 +243,7 @@ void music_sync(void)
     if (!g_thread && g_keep) music_play_xmi(g_keep, g_keep_len);
 }
 
-#else   /* Mac: the same events, out of the system General MIDI synth */
+#elif defined(__APPLE__)   /* Mac: the same events, out of the system General MIDI synth */
 
 #include <AudioToolbox/AudioToolbox.h>
 #include <pthread.h>
@@ -390,6 +390,32 @@ void music_sync(void)
 {
     if (!settings_music()) { music_stop(); return; }
     if (!g_live && g_keep) music_play_xmi(g_keep, g_keep_len);
+}
+
+#else   /* Linux and other SDL hosts: no MIDI synth yet, so no music */
+
+/* The game still hands over every XMI, and it is still kept so a later
+ * backend can replay it from music_sync(). Nothing is played: the calls
+ * return what the other hosts return when no synth can be opened. */
+
+void music_stop(void)
+{
+}
+
+int music_play_xmi(const uint8_t *data, size_t len)
+{
+    static int warned;
+    remember_xmi(data, len);
+    if (!settings_music()) return 0;
+    if (!warned) {
+        fprintf(stderr, "[music] no MIDI backend on this platform; music is silent\n");
+        warned = 1;
+    }
+    return 0;
+}
+
+void music_sync(void)
+{
 }
 
 #endif
