@@ -57,6 +57,7 @@ A name is earned from a traced read, a traced write, or a caller.
 
 ## Done
 
+- [x] `far_strlen` (`0x00AEA`): the length of the 0-terminated string at a far pointer argument in AX, far call. Cleaned body in `src/recomp/far_strlen.c`; the name is inferred from behavior. `fn_00AEA` stays as a one-line shim. Fidelity test `fn_00AEA_test`, 44736 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_00AEA.md`.
 - [x] `near_strlen` (`0x01DD7`): the length of the 0-terminated string at ES:DI in CX, near call. Cleaned body in `src/recomp/near_strlen.c`; the name is inferred from behavior. `fn_01DD7` stays as a one-line shim. Fidelity test `fn_01DD7_test`, 44736 cases against a verbatim copy of the lifted body, in `make test`. Write-up: `docs/examples/fn_01DD7.md`.
 - [x] The 5% cash step divides again. `fn_01736` had been returning the
   product, so the step was ×5250. `f550bc9`.

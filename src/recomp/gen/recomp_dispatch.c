@@ -57,7 +57,7 @@ static const DispEntry g_disp[947] = {
   {0x00A69, fn_00A69},
   {0x00AA0, fn_00AA0},
   {0x00ACE, fn_00ACE},
-  {0x00AEA, fn_00AEA},
+  {0x00AEA, far_strlen},
   {0x00B04, fn_00B04},
   {0x00B3C, fn_00B3C},
   {0x00B6A, fn_00B6A},
