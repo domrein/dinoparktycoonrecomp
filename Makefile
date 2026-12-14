@@ -80,13 +80,18 @@ bin/fn_01DD7_test: src/recomp/near_strlen.c src/recomp/fn_01DD7_test.c src/recom
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/near_strlen.c src/recomp/fn_01DD7_test.c
 
-test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test
+bin/far_strlen_plain_test: src/recomp/examples/fn_00AEA_readable.c src/recomp/far_strlen_plain_test.c
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/examples/fn_00AEA_readable.c src/recomp/far_strlen_plain_test.c
+
+test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test
 	./bin/longmath_test
 	./bin/vline_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
 	./bin/near_strlen_plain_test
 	./bin/fn_01DD7_test
+	./bin/far_strlen_plain_test
 
 clean:
 	rm -rf bin
