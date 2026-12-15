@@ -1,9 +1,12 @@
 /*
- * fn_2744B.c - cleaned body of fn_2744B (linear 0x2744B).
+ * empty_checked_return.c - cleaned body of fn_2744B (linear 0x2744B).
  *
  * Far, SEG_2619, no argument. push bp runs before the stack check, so
  * the compare sees entry SP minus 2. pop bp restores the caller's BP.
  * Nothing else is written.
+ *
+ * The name empty_checked_return is inferred from behavior.
+ * fn_2744B is a one-line shim.
  *
  * src/recomp/fn_2744B_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_2744B(CPU *cpu)
+void empty_checked_return(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_2744B");
+    RECOMP_ENTER("empty_checked_return");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     stack_check(cpu);
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_2744B(CPU *cpu) { empty_checked_return(cpu); }

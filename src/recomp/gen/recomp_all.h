@@ -916,6 +916,7 @@ void fn_2709F(CPU *cpu);
 void fn_2710D(CPU *cpu);
 void fn_271F1(CPU *cpu);
 void fn_2742F(CPU *cpu);
+void empty_checked_return(CPU *cpu); /* 0x2744B; name inferred from behavior, fn_2744B is its shim */
 void fn_2744B(CPU *cpu);
 void fn_2745B(CPU *cpu);
 void fn_274F1(CPU *cpu);

@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2744B
+#define CLEANED empty_checked_return
 
 static void lifted_fn_2744B(CPU *cpu)
 {
