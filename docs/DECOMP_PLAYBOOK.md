@@ -64,8 +64,9 @@ The ledger computes this for you:
   the strongly connected components of the call graph (mutual recursion
   collapses to one level; `recursive=yes` marks those).
 - `order` sorts by depth, then widescreen-relevant first, then the widescreen
-  top-10 rank, then size (smallest first). Order 1 is the next function to
-  take if nothing else is going on.
+  top-10 rank, then balance-relevant, then the balance top-10 rank, then size
+  (smallest first). Order 1 is the next function to take if nothing else is
+  going on.
 
 **Picking the next function:**
 
@@ -90,6 +91,17 @@ The ledger computes this for you:
 4. Widescreen top 10 come first even when they are not leaves:
    fn_17C46 (rank 5) is at depth 11 because it calls fn_071EF; take it with
    fn_071EF stubbed (section 4) rather than waiting.
+
+5. **Balance functions come right after the widescreen-relevant ones**
+   (Paul, 2026-12-15: users want widescreen and play balance at the top of
+   the list). [balance-survey.md](balance-survey.md) lists them (ledger
+   columns `balance`, `bal_category`, `bal_rank`, from
+   `tools/ledger/balance.csv`). Once the widescreen slices are done, work
+   the frozen list `/workspace/dino-park-tycoon/balance-slices.csv`, rank
+   order first, like the widescreen top 10: a deep ranked function such as
+   fn_2DC93 is taken with its callees left as shims. Name each VARS.DAT
+   read (index enum plus an accessor over `ds:0xBFC7`) as you clean it.
+   Balance *changes* stay separate PRs behind the Options economy switch.
 
 Hot spots worth knowing up front: `fn_0B099` (stride setter, 32 callers),
 `fn_09429` (Mode X window setup), `fn_0765B` (cursor rectangle, 15

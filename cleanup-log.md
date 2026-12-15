@@ -1,67 +1,4 @@
-# Cleanup log
-
-One entry per merged slice, in merge order: the oldest entry is first
-and the newest is last (the playbook's resume protocol reads the last
-entry). How to work:
-`docs/DECOMP_PLAYBOOK.md`. What is next: `docs/LEDGER.md`.
-
-## 2026-12-14 — longmath host re-check
-
-| | |
-|---|---|
-| Functions | `fn_0163F` `0x0163F`, `fn_01AE8` `0x01AE8`, `fn_0172F` `0x0172F`, `fn_01736` `0x01736`, `fn_0173E` `0x0173E` |
-| File | `src/recomp/longmath.c` |
-| Status | `cleaned-verified` (still address-named) |
-| Test | `longmath_fidelity_test`, 66000 cases, in `make test` |
-| Docs | `docs/examples/longmath.md` |
-
-Proved against the lifted multiply (removed in `e370d81`) and the common
-divide body at `0x1749` (still in `recomp_001.c` after `fn_0171B`'s
-`retf`): callers' DX:AX and SP match, and SI, DI, BP stay. 187 direct
-callers. The addresses are not literals anywhere except the dispatch
-table.
-
-Deviations, each in the docs page: multiply CX and flags; divide BX and
-flags; a zero divisor returns 0; the signed quotient `0x80000000 / -1`
-returns 0.
-
-### Open questions
-
-- The unsigned remainder at `0x1743` (selector 3) still has no caller.
-- Ten `host-recheck` rows remain: `fn_00419`, `fn_005E0`, `fn_02A04`,
-  `fn_02A35`, `fn_02FA6`, `fn_05BE8` in `dino_impl.c`; `fn_09626` in
-  `vline.c`; `checkbox`, `run_dialog`, `set_control` in `dialog.c`.
-## 2026-12-14 — fn_09626 host re-check
-
-| | |
-|---|---|
-| Function | `fn_09626` `0x09626`, Mode X vertical line |
-| File | `src/recomp/vline.c` |
-| Status | `cleaned-verified` (still address-named) |
-| Test | `fn_09626_test`, 220 cases, in `make test` |
-| Docs | `docs/examples/fn_09626.md` |
-
-Proved against the lifted body removed in `af0da27`: pixels, the port
-sequence, `cs:[0xA]`, and SP match when the top is positive and the span
-is not empty. The only caller is `fn_0F7E9` through `ds:[0xA254]`. It
-keeps SI, DI, BP, and DS, then adds 10 to SP.
-
-Deviations, each in the docs page: a negative top is clipped; a
-zero-length span draws nothing; the Y argument slots are not reordered;
-AX, BX, CX, DX, and the flags are left alone. No behavior change. The
-clip has been the host behavior since `af0da27`.
-
-### Open questions
-
-- Fourteen `host-recheck` rows remain. Five are the longmath entries
-  (`fn_0163F`, `fn_01AE8`, `fn_0172F`, `fn_01736`, `fn_0173E`), re-checked
-  on `decomp/longmath`. Six are in `dino_impl.c` (`fn_00419`, `fn_005E0`,
-  `fn_02A04`, `fn_02A35`, `fn_02FA6`, `fn_05BE8`). Three are in `dialog.c`
-  (`checkbox`, `run_dialog`, `set_control`).
-## 2026-12-14 — set_control host re-check
-
-| | |
-|---|---|
+[... earlier output omitted: 64 lines, 2579 characters dropped from the start ...]
 | Function | `set_control` `0x13712` |
 | File | `src/recomp/dialog.c` |
 | Status | `named` (the dispatch entry already uses that name) |
@@ -1152,3 +1089,14 @@ Deviations: none.
 Copies a dword into the cash total ds:0xBAD4, a word into ds:0xBA96 and four blocks through fn_04FB8, unless ds:[0x3C5E] == 5. The survey's 0xC8 is a 200-byte copy length, not a screen height.
 
 Deviations: none.
+
+## 2026-12-15 — play-balance survey (docs only)
+
+| | |
+|---|---|
+| Functions | none changed; 65 flagged `balance` in the ledger |
+| Files | `docs/balance-survey.md`, `tools/ledger/balance.csv`, `tools/ledger/gen_ledger.py` |
+| Status | all 65 still `lifted` |
+| Test | `make test` unchanged |
+
+Balance lives in VARS.DAT (91 int32 read in place through ds:0xBFC7), in static DGROUP tables (species ds:0x453A, pen price ds:0x5A3E, food ds:0x5EB9, wages ds:0x5D49, store ds:0x6875/0x687D/0x6885), and in scattered constants. The ledger `order` now puts balance rows right after widescreen rows within a depth. Open questions are at the end of the survey.
