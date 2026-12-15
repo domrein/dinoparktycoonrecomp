@@ -18,8 +18,10 @@
  *
  * DG_SCROLL is the park's horizontal scroll. A checkbox hit rectangle
  * adds it to x. DG_FONT is the far pointer of the font fn_0DBF1
- * selected (segment at the next word). DG_FONT_ID is the id checkbox
- * passes to fn_0DC3F so that font is current. DG_PAINTING is 1 while
+ * selected (segment at the next word). DG_TEXT_FONT is the far
+ * pointer of the font fn_10F17 stores (segment at the next word).
+ * fn_10F4A reads the word at offset 0x10 of that record.
+ * DG_FONT_ID is the id checkbox passes to fn_0DC3F so that font is current. DG_PAINTING is 1 while
  * run_dialog walks its controls; checkbox skips the cursor restore
  * while that word is set.
  *
@@ -47,6 +49,7 @@
 #define DG_CTRLS     0x42A8
 #define DG_SCROLL    0x3DEE
 #define DG_FONT      0x97F9
+#define DG_TEXT_FONT 0xA2DA
 #define DG_FONT_ID   0x9AAB
 #define DG_PAINTING  0x42A4
 #define DG_IN_DIALOG 0x429E
