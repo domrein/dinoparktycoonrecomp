@@ -410,6 +410,7 @@ void fn_09429(CPU *cpu);
 void fn_09501(CPU *cpu);
 void fn_09570(CPU *cpu);
 void fn_09626(CPU *cpu);
+void clear_mode_x_rows(CPU *cpu);  /* 0x096C6; name inferred from behavior, fn_096C6 is its shim */
 void fn_096C6(CPU *cpu);
 void fn_09729(CPU *cpu);
 void fn_09848(CPU *cpu);

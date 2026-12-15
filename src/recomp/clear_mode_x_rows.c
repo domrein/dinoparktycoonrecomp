@@ -26,8 +26,7 @@
  * src/recomp/fn_096C6_test.c runs a verbatim lifted copy beside this body.
  *
  * The name clear_mode_x_rows is inferred from clearing that span in the
- * window segment. fn_096C6 stays as a one-line shim once the name lands;
- * until then this file still defines fn_096C6.
+ * window segment. fn_096C6 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -71,13 +70,13 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_096C6(CPU *cpu)
+void clear_mode_x_rows(CPU *cpu)
 {
     uint8_t masked;
     uint16_t swapped;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_096C6");
+    RECOMP_ENTER("clear_mode_x_rows");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -142,3 +141,6 @@ void fn_096C6(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+/* 0x096C6: the address symbol, a one-line shim for the existing call sites. */
+void fn_096C6(CPU *cpu) { clear_mode_x_rows(cpu); }
