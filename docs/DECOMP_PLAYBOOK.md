@@ -170,7 +170,7 @@ Commits, in order:
 5. **Fidelity test** commit (test-first): `src/recomp/fn_XXXXX_test.c` with a
    *verbatim* copy of the lifted body (renamed `lifted_fn_XXXXX`), and the
    harness from section 4. Make it compile and pass against the lifted copy
-   alone; add it to the `test:` target.
+   alone; add it to `TESTS` in the Makefile.
 6. **Clean** commit: the readable body. Rules from strategy 5.3: implicit
    prologue/epilogue, real locals with names, jump tables as `switch`, loops
    as loops, the stack check kept as a call (or deleted only as a declared
@@ -233,17 +233,16 @@ catch-up had to land 35 such branches one at a time.
 
 **`make test` count check.** A Makefile mix-up once left `make test`
 building the tests without running them (fixed in PR #23). `make test`
-does not check this itself, so after `make test` confirm that the number
-of `./bin/..._test` lines it ran equals the number of `./bin/..._test`
-lines in the `test:` recipe, for example:
-
-```sh
-make test > /tmp/test.log 2>&1 || tail -20 /tmp/test.log
-grep -c '^\./bin' /tmp/test.log
-awk '/^test:/{p=1;next} /^[^\t]/{p=0} p' Makefile | grep -c '\./bin'
-```
-
-The two numbers must be equal and non-zero.
+now does this check itself. Every test binary is listed once, in the
+`TESTS` variable in the Makefile. `make test` builds those binaries and
+runs exactly that list in one shell loop, so `make -j` cannot change what
+runs or the order it is counted in. Each test that is started leaves a
+marker file in `bin/test-ran/` (cleared at the start of the run). At the
+end, `make test` counts the marker files and compares that with the
+number of binaries in `TESTS`. It prints `make test: N/M tests ran` and
+fails if the two differ, if `TESTS` is empty, or if any test failed. A
+new test is added by adding its binary to `TESTS` (plus its build rule);
+there is no separate list of run lines to keep in sync.
 
 ## 4. Test harness patterns
 
@@ -460,7 +459,8 @@ sections above follow them.
    Conflicts: regenerate the ledger files with `make ledger` instead of
    hand-merging them; in `GLOBALS.md` keep both sides' notes, never just
    one side. After `make test`, confirm the number of tests run matches
-   the number listed in the recipe. Stop-and-ask cases still go to Paul
+   the number listed in `TESTS`; `make test` checks this itself and
+   fails on a mismatch. Stop-and-ask cases still go to Paul
    (decision 6). (Section 3, "Branches, PRs and merges".)
 8. **Status of a re-checked host body** (clarification, 2026-12-15, recorded
    while catching up the overnight branches): after the host

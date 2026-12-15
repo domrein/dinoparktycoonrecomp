@@ -277,56 +277,18 @@ bin/fn_0016A_test: src/recomp/fn_0016A_test.c src/recomp/empty_far_proc.c src/re
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/empty_far_proc.c src/recomp/fn_0016A_test.c
 
-test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test bin/fn_0016A_test
-	./bin/longmath_test
-	./bin/longmath_fidelity_test
-	./bin/vline_test
-	./bin/fn_09626_test
-	./bin/set_control_test
-	./bin/checkbox_test
-	./bin/run_dialog_test
-	./bin/fn_05BE8_test
-	./bin/fn_00419_test
-	./bin/fn_02FA6_test
-	./bin/fn_02A04_test
-	./bin/fn_0B099_test
-	./bin/fn_09429_test
-	./bin/fn_0765B_test
-	./bin/fn_0FDC1_test
-	./bin/fn_0A34C_test
-	./bin/fn_06A12_test
-	./bin/fn_09078_test
-	./bin/fn_0A4C0_test
-	./bin/fn_0C434_test
-	./bin/fn_27075_test
-	./bin/fn_18952_test
-	./bin/fn_18C2B_test
-	./bin/fn_18E2B_test
-	./bin/fn_0A1C5_test
-	./bin/fn_092F8_test
-	./bin/fn_0933A_test
-	./bin/fn_0A172_test
-	./bin/fn_096C6_test
-	./bin/fn_0FD31_test
-	./bin/fn_0920E_test
-	./bin/fn_09283_test
-	./bin/fn_0A2D2_test
-	./bin/fn_0A41E_test
-	./bin/fn_0A379_test
-	./bin/fn_0995A_test
-	./bin/fn_09A10_test
-	./bin/fn_04801_test
-	./bin/is_path_separator_test
-	./bin/near_strlen_plain_test
-	./bin/fn_01DD7_test
-	./bin/far_strlen_plain_test
-	./bin/fn_00AEA_test
-	./bin/far_strlen_or_zero_plain_test
-	./bin/fn_05EE3_test
-	./bin/fn_01AFF_test
-	./bin/long_shr_plain_test
-	./bin/fn_017DD_test
-	./bin/fn_0016A_test
+# Every logic test binary. `make test` builds and runs exactly this list, and
+# then fails unless the number of tests that ran equals the number listed here.
+# Add a new test by adding its binary here (and its build rule above).
+TESTS := bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test bin/fn_0016A_test
+
+test: $(TESTS)
+	@rm -rf bin/test-ran && mkdir -p bin/test-ran
+	@rc=0; for t in $(TESTS); do echo "./$$t"; touch "bin/test-ran/$$(basename $$t)"; if ./$$t; then :; else echo "make test: $$t FAILED"; rc=1; fi; done; \
+	ran=$$(find bin/test-ran -type f | wc -l | tr -d " "); listed=$$(echo $(TESTS) | wc -w | tr -d " "); \
+	echo "make test: $$ran/$$listed tests ran"; \
+	if [ "$$listed" -eq 0 ] || [ "$$ran" -ne "$$listed" ]; then echo "make test: count mismatch: $$ran of $$listed listed tests ran"; rc=1; fi; \
+	exit $$rc
 
 # Regenerate docs/ledger.csv and docs/LEDGER.md (see docs/DECOMP_PLAYBOOK.md).
 ledger:
