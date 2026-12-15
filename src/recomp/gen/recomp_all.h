@@ -662,6 +662,7 @@ void fn_18952(CPU *cpu);
 void fn_1898A(CPU *cpu);
 void fn_189BD(CPU *cpu);
 void fn_18B26(CPU *cpu);
+void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior, fn_18C2B is its shim */
 void fn_18C2B(CPU *cpu);
 void fn_18C63(CPU *cpu);
 void fn_18C96(CPU *cpu);
