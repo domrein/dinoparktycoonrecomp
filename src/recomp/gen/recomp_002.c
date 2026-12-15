@@ -3185,22 +3185,6 @@ L_fn_02B5C_00003A:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_02B85(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_02B85");
-    flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x7910), 0x0); /* cmp byte ds:[0x7910], 0x0 */
-    if (cc_e(cpu)) goto L_fn_02B85_00000C;   /* je 0x000C */
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    goto L_fn_02B85_000011;                  /* jmp 0x0011 */
-L_fn_02B85_00000C:;
-    cpu->ah = (uint8_t)(0xB);                /* mov ah, 0xB */
-    dos_int21(cpu);                          /* int 0x21 */
-    cpu->ax = (uint16_t)(int16_t)(int8_t)cpu->al; /* cbw */
-L_fn_02B85_000011:;
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_02B97(CPU *cpu)
 {
     cpu->cs = SEG_0000;

@@ -31,6 +31,9 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_UNGET_FLAG is the byte fn_02B85 tests. Non-zero means a character
+ * was pushed back; fn_02B85 returns AX=1 without calling DOS.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +59,6 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_UNGET_FLAG   0x7910
 
 #endif

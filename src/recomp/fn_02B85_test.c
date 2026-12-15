@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_02B85
+#define CLEANED fn_02B85
 
 void dos_int21(CPU *cpu) { int_handler(cpu, 0x21); }
 
