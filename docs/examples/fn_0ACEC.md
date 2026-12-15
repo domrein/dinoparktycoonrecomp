@@ -3,8 +3,8 @@
 Loads a run of VGA palette entries during vertical retrace. `[bp+6]`
 is the first DAC index. `[bp+8]` is the number of colours. The far
 pointer at `[bp+0xA]` is the RGB bytes, three per colour. The name
-`load_palette_retrace` is inferred from that. `fn_0ACEC` stays the
-address symbol until the name commit.
+`load_palette_retrace` is inferred from that. `fn_0ACEC` is a
+one-line shim. Dispatch calls `load_palette_retrace`.
 
 ## Why this function
 
@@ -61,6 +61,16 @@ write AL to `0x3C9`. `lodsb` steps SI by 1, or by -1 when DF is set.
 
 `sti`. Pops DS, DI, SI, ES, BP, then `retf`. `retf` does not write
 `cpu->cs` or `cpu->ip`. SP ends at entry plus 4. Exit IF is set.
+
+## Test
+
+`src/recomp/fn_0ACEC_test.c`, 113 cases. The cleaned body matches the
+image routine on the full CPU, the full memory image, and the port
+and dispatch log. The cases cover DF, a DAC index whose high byte is
+not written, colour counts 1, 2, 3, and 8, entry IF set and clear,
+and a return IP of 0, 0xFFFF, and 0x1234. Status reads are port
+`0x3DA`. The index byte is written to `0x3C8`. Each following byte is
+written to `0x3C9`.
 
 ## Deviations from original
 
