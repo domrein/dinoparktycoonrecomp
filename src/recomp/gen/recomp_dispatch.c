@@ -386,7 +386,7 @@ static const DispEntry g_disp[947] = {
   {0x0A207, fn_0A207},
   {0x0A2D2, linear_blit},
   {0x0A34C, linear_getpixel},
-  {0x0A379, fn_0A379},
+  {0x0A379, draw_hline},
   {0x0A41E, xor_hline},
   {0x0A4C0, linear_vline},
   {0x0A561, fn_0A561},
