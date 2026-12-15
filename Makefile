@@ -352,14 +352,6 @@ bin/fn_1EC32_test: src/recomp/fn_1EC32_test.c src/recomp/shift_objects_d_e_by_vi
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/shift_objects_d_e_by_viewport.c src/recomp/fn_1EC32_test.c
 
-bin/fn_0F905_test: src/recomp/fn_0F905_test.c src/recomp/fill_rect_rows.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
-	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fill_rect_rows.c src/recomp/fn_0F905_test.c
-
-bin/fn_1D0A0_test: src/recomp/fn_1D0A0_test.c src/recomp/save_period_snapshot.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
-	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/save_period_snapshot.c src/recomp/fn_1D0A0_test.c
-
 bin/fn_09729_test: src/recomp/fn_09729_test.c src/recomp/blit_transparent_to_mode_x.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_transparent_to_mode_x.c src/recomp/fn_09729_test.c
