@@ -1,6 +1,8 @@
 # Cleanup log
 
-One entry per merged slice. The newest entry is first. How to work:
+One entry per merged slice, in merge order: the oldest entry is first
+and the newest is last (the playbook's resume protocol reads the last
+entry). How to work:
 `docs/DECOMP_PLAYBOOK.md`. What is next: `docs/LEDGER.md`.
 
 ## 2026-12-14 — longmath host re-check
@@ -700,6 +702,294 @@ compare matched. An unreachable nop between the high-word test and the
 DS bump is omitted; both branches jump over it.
 ES bump is omitted; both branches jump over it.
 
+## 2026-12-15 — fn_0016A empty_far_proc
+
+| | |
+|---|---|
+| Functions | `fn_0016A` `0x0016A`, named `empty_far_proc` |
+| File | `src/recomp/empty_far_proc.c` |
+| Status | `named` |
+| Test | `fn_0016A_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0016A.md` |
+
+A lone retf. fn_015AD reaches it with push cs / call 0xEBBD and reads
+nothing back. This PR also adds the shared fidelity harness
+src/recomp/test/harness.h (recording port, int, dispatch and far-slot
+stubs, an optional fn_031FF stub, random seeding of two CPUs and two
+memory images, and a full compare that reports the first difference).
+
+Deviations: none.
+
+## 2026-12-15 — fn_026B9 io_delay
+
+| | |
+|---|---|
+| Functions | `fn_026B9` `0x026B9`, named `io_delay` |
+| File | `src/recomp/io_delay.c` |
+| Status | `named` |
+| Test | `fn_026B9_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_026B9.md` |
+
+A lone near ret. fn_025D8 and fn_026BA call it between PIT accesses
+(out 0x43 / in 0x40), the I/O-delay idiom. The call sites are unchanged.
+
+Deviations: none.
+
+## 2026-12-15 — fn_02C4B jump_via_7B5A
+
+| | |
+|---|---|
+| Functions | `fn_02C4B` `0x02C4B`, named `jump_via_7B5A` |
+| File | `src/recomp/jump_via_7B5A.c` |
+| Status | `named` |
+| Test | `fn_02C4B_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_02C4B.md` |
+
+A tail jump through the near pointer at ds:[0x7B5A]. Callers fn_01DBD
+and fn_01DED build a string at [bp-0x45] after it. Open question: what
+installs ds:[0x7B5A].
+
+Deviations: none.
+
+## 2026-12-15 — fn_002B5 ail_call_0689
+
+| | |
+|---|---|
+| Functions | `fn_002B5` `0x002B5`, named `ail_call_0689` |
+| File | `src/recomp/ail_call_0689.c` |
+| Status | `named` |
+| Test | `fn_002B5_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_002B5.md` |
+
+AIL thunk: mov ax, 0x0689 / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0033A ail_call_068F
+
+| | |
+|---|---|
+| Functions | `fn_0033A` `0x0033A`, named `ail_call_068F` |
+| File | `src/recomp/ail_call_068F.c` |
+| Status | `named` |
+| Test | `fn_0033A_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0033A.md` |
+
+AIL thunk: mov ax, 0x068F / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
+## 2026-12-15 — fn_00530 ail_call_0705
+
+| | |
+|---|---|
+| Functions | `fn_00530` `0x00530`, named `ail_call_0705` |
+| File | `src/recomp/ail_call_0705.c` |
+| Status | `named` |
+| Test | `fn_00530_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_00530.md` |
+
+AIL thunk: mov ax, 0x0705 / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
+## 2026-12-15 — fn_09848 blit_bitmap_to_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09848` `0x09848`, named `blit_bitmap_to_mode_x` |
+| File | `src/recomp/blit_bitmap_to_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09848_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_09848.md` |
+
+Slot ds:[0xA2A2] blit: a rectangle of a width-prefixed linear bitmap into
+a Mode X window, plane by plane. Destination rows step by the stride
+copied from cs:[0x2C] to cs:[0x2A]; no 320/200 constant. Adds
+src/recomp/x86ops.h, flag-exact one-instruction helpers for cleaned bodies.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0A648 draw_rle_sprite
+
+| | |
+|---|---|
+| Functions | `fn_0A648` `0x0A648`, named `draw_rle_sprite` |
+| File | `src/recomp/draw_rle_sprite.c` |
+| Status | `named` |
+| Test | `fn_0A648_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0A648.md` |
+
+Clipped, optionally mirrored RLE sprite draw into a linear buffer or the
+screen (segment 0 = A000 with the plane stride). The bottom clip is the
+hardcoded row 0xC7 (199), kept. The early exits inline the pops in
+fn_09ACB; when the stream ends during the top-row skip they are one word
+off, as in the image.
+## 2026-12-15 — fn_0AF6F blit_sprite_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_0AF6F` `0x0AF6F`, named `blit_sprite_mode_x` |
+| File | `src/recomp/blit_sprite_mode_x.c` |
+| Status | `named` |
+| Test | `fn_0AF6F_test`, 600 cases, in `make test` |
+| Docs | `docs/examples/fn_0AF6F.md` |
+
+Mode X sprite blit: per row, four planes from 1 << (dest_x & 3), Map
+Mask per plane, every fourth source byte, zero bytes skipped or stored
+by flags bit 1, recolor by flags bit 0. Row step is the global plane
+stride cs:[0x2C] (copied to cs:[0x2A]). No screen constants.
+
+Deviations: none.
+
+## 2026-12-15 — fn_1EC32 shift_objects_d_e_by_viewport
+
+| | |
+|---|---|
+| Functions | `fn_1EC32` `0x1EC32`, named `shift_objects_d_e_by_viewport` |
+| File | `src/recomp/shift_objects_d_e_by_viewport.c` |
+| Status | `named` |
+| Test | `fn_1EC32_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1EC32.md` |
+
+Objects 0xD and 0xE (looked up with fn_0BACC) moved by one viewport:
+flag set and x > 0x140 -> x, x2 -= 0x140; flag clear and x - DG_SCROLL
+< 0x140 -> x, x2 += 0x140. The 0x140 viewport width is kept
+(VIEWPORT_W).
+## 2026-12-15 — fn_0F905 fill_rect_rows
+
+| | |
+|---|---|
+| Functions | `fn_0F905` `0x0F905`, named `fill_rect_rows` |
+| File | `src/recomp/fill_rect_rows.c` |
+| Status | `named` |
+| Test | `fn_0F905_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0F905.md` |
+
+Rectangle fill as ds:[0x4293] horizontal lines: the Mode X slot
+ds:[0xA258] when ds:[0xA27E] is set, else draw_hline into a far buffer
+picked by the mode byte. Mode 2 sets the stride to 0x280 (640) before and
+0x140 (320) after; both kept. Adds FID_FAR_STUB to the test harness.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0FB30 blit_rect_to_window
+
+| | |
+|---|---|
+| Functions | `fn_0FB30` `0x0FB30`, named `blit_rect_to_window` |
+| File | `src/recomp/blit_rect_to_window.c` |
+| Status | `named` |
+| Test | `fn_0FB30_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0FB30.md` |
+
+Routes a bitmap-rectangle blit by a mode byte: Mode X slot ds:[0xA2A2]
+with a window index from the cs:[0x0BC5] jump table (mode 2 sets the
+stride to 0x280 before and 0x140 after), or the buffer slot ds:[0xA2B2].
+The lifted body ran past its last retf into the jump-table bytes and the
+bodies of fn_0FC7D and fn_0FD31; that unreachable tail is not repeated.
+
+Deviations: none.
+
+## 2026-12-15 — fn_09ACB draw_rle_sprite_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09ACB` `0x09ACB`, named `draw_rle_sprite_mode_x` |
+| File | `src/recomp/draw_rle_sprite_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09ACB_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_09ACB.md` |
+
+Mode X RLE sprite: run stream (bit 7 row start, bit 6 draw count, else
+skip), row skip, left/right column clip, mirror, bottom clip
+min(y + height, 0xC7). Spans go to fn_09DC7. Test masks AF (undefined
+after OR AL,AL at the exit).
+## 2026-12-15 — fn_06B67 restore_cursor_flip
+
+| | |
+|---|---|
+| Functions | `fn_06B67` `0x06B67`, named `restore_cursor_flip` |
+| File | `src/recomp/restore_cursor_flip.c` |
+| Status | `named` |
+| Test | `fn_06B67_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_06B67.md` |
+
+Cursor restore with page alternation: height cut at 0xC8 (200, kept);
+Mode X restores through slot ds:[0xA2C2] and swaps ds:[0x7B86]/[0x7B88];
+otherwise slot ds:[0xA244] when ds:[0x4295] is 0. Then takes the pending
+rectangle 0xB1..0xB5 and recomputes ds:[0x4295] through fn_07A43.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0F7E9 fill_rect_cols
+
+| | |
+|---|---|
+| Functions | `fn_0F7E9` `0x0F7E9`, named `fill_rect_cols` |
+| File | `src/recomp/fill_rect_cols.c` |
+| Status | `named` |
+| Test | `fn_0F7E9_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0F7E9.md` |
+
+Rectangle fill as ds:[0x4293] vertical lines: the Mode X slot
+ds:[0xA254] when ds:[0xA27E] is set (window from the cs:[0x084D] jump
+table, now a switch), else linear_vline into a far buffer picked by the
+mode byte. Mode 2 sets the stride to 0x280 (640) before and 0x140 (320)
+after; both kept.
+## 2026-12-15 — fn_17D62 redraw_dirty_tile
+
+| | |
+|---|---|
+| Functions | `fn_17D62` `0x17D62`, named `redraw_dirty_tile` |
+| File | `src/recomp/redraw_dirty_tile.c` |
+| Status | `named` |
+| Test | `fn_17D62_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_17D62.md` |
+
+Dirty tile redraw: flag at 0x91DB + map*0x208 + row*0x28 + col; if set,
+clear and copy the 16x16 tile from the wide buffer at (col*16 -
+DG_SCROLL, row*16), clipped left at 0 and right at 0x140.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0BCB4 layout_bottom_icon_bar
+
+| | |
+|---|---|
+| Functions | `fn_0BCB4` `0x0BCB4`, named `layout_bottom_icon_bar` |
+| File | `src/recomp/layout_bottom_icon_bar.c` |
+| Status | `named` |
+| Test | `fn_0BCB4_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0BCB4.md` |
+
+Bottom icon bar: panel at y = 0xC8 - ds:[0x95F5] - 1, a
+0xFFFF-terminated word list passed to fn_0BBF0, then icons centered on
+x 0xA0 (+ DG_SCROLL) placed with fn_0BA53. Screen height 0xC8 and
+center 0xA0 kept.
+
+Deviations: none.
+
+## 2026-12-15 — fn_290BC reset_park_session_state
+
+| | |
+|---|---|
+| Functions | `fn_290BC` `0x290BC`, named `reset_park_session_state` |
+| File | `src/recomp/reset_park_session_state.c` |
+| Status | `named` |
+| Test | `fn_290BC_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_290BC.md` |
+
+Park session reset: words to 0/0xFFFF, 22 memset clears plus
+memset(ds:0xBB24, 1, 0x14), dword copies from the record at far
+ds:[0xBFC7], the 20-byte records at ds:0x438E, a 200-byte fn_04FB8
+copy, and fn_0C596. The survey's 0xC8 is that copy length.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
@@ -917,3 +1207,142 @@ The image copy is 203 bytes at file offset 0xEA07, one copy, previous byte the `
 
 - `decomp/fn_09570` is already pushed and is still lifted on this branch (Next-40 order 1).
 - The first Next-40 row with no branch is `0x0B0C3` (order 2, 98 insns, 0 callers, widescreen A). It is a separate slice, branched from main. A widescreen behavior change still stops for Paul.
+## 2026-12-15 — playbook PR rule and old-code comments restored
+
+Docs and comments only; no behavior change.
+
+- Playbook: new "Branches, PRs and merges" rule in section 3 and decision 7
+  (2026-12-15, Paul): one branch per function, rebase on `origin/main`,
+  `make ledger`, `make test`, open a PR, merge it yourself. Conflict rules
+  for the generated ledger and for GLOBALS.md (keep both sides' notes).
+  Decision 8 records the status rule for re-checked host bodies: `named`
+  if the body already has a name, otherwise `cleaned-verified`.
+- Restored the commented old lifted code above 19 cleaned bodies: the 18
+  listed plus `linear_vline`, which was also missing it.
+- `cleanup-log.md` header now says oldest first, newest last, matching the
+  playbook's "read the last entry".
+- `dino_impl.c` comment now points at `src/recomp/fn_05BE8_test.c`.
+
+## 2026-12-15 — fn_0B0C3 blit_transparent_to_bitmap
+
+| | |
+|---|---|
+| Functions | `fn_0B0C3` `0x0B0C3`, named `blit_transparent_to_bitmap` |
+| File | `src/recomp/blit_transparent_to_bitmap.c` |
+| Status | `named` |
+| Test | `fn_0B0C3_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0B0C3.md` |
+
+Transparent blit (source byte 0 skipped) into a bitmap addressed with the plane stride cs:[0x2C], with a mirror flag. Leaf, reached only through dispatch. No screen-size constant; stride read three times.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0A905 draw_rle_sprite_unclipped
+
+| | |
+|---|---|
+| Functions | `fn_0A905` `0x0A905`, named `draw_rle_sprite_unclipped` |
+| File | `src/recomp/draw_rle_sprite_unclipped.c` |
+| Status | `named` |
+| Test | `fn_0A905_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0A905.md` |
+
+Run-length sprite decoder into a bitmap or the screen (literal segment 0xA000, row width = stride copy cs:[0x2A]). Top-row skip and mirror flag. The unbalanced exit when the stream ends inside the skip is kept.
+
+Deviations: none.
+
+## 2026-12-15 — fn_1D0A0 save_period_snapshot
+
+| | |
+|---|---|
+| Functions | `fn_1D0A0` `0x1D0A0`, named `save_period_snapshot` |
+| File | `src/recomp/save_period_snapshot.c` |
+| Status | `named` |
+| Test | `fn_1D0A0_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1D0A0.md` |
+
+Copies a dword into the cash total ds:0xBAD4, a word into ds:0xBA96 and four blocks through fn_04FB8, unless ds:[0x3C5E] == 5. The survey's 0xC8 is a 200-byte copy length, not a screen height.
+
+Deviations: none.
+
+## 2026-12-15 — fn_07488 init_mouse
+
+| | |
+|---|---|
+| Functions | `fn_07488` `0x07488`, named `init_mouse` |
+| File | `src/recomp/init_mouse.c` |
+| Status | `named` |
+| Test | `fn_07488_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_07488.md` |
+
+int 33h mouse setup through int86/int86x: range 0..0x27F x 0..0xC7, position (0x140, 0x64), sensitivity; mouse-present flag ds:[0x7BAC] returned in AX. Widescreen: mouse x range and centre are tied to 320 px here. The dead tail past the retf is fn_075AA/fn_075D2 (separate entries).
+
+Deviations: none.
+
+
+## 2026-12-15 — play-balance survey (docs only)
+
+| | |
+|---|---|
+| Functions | none changed; 65 flagged `balance` in the ledger |
+| Files | `docs/balance-survey.md`, `tools/ledger/balance.csv`, `tools/ledger/gen_ledger.py` |
+| Status | 64 still `lifted`; fn_1D0A0 is already `named` (save_period_snapshot) |
+| Test | `make test` unchanged |
+
+Balance lives in VARS.DAT (91 int32 read in place through ds:0xBFC7), in static DGROUP tables (species ds:0x453A, pen price ds:0x5A3E, food ds:0x5EB9, wages ds:0x5D49, store ds:0x6875/0x687D/0x6885), and in scattered constants. The ledger `order` now puts balance rows right after widescreen rows within a depth. Open questions are at the end of the survey.
+
+## 2026-12-15 — fn_0B299 flush_keys_reset_cursor
+
+| | |
+|---|---|
+| Functions | `fn_0B299` `0x0B299`, named `flush_keys_reset_cursor` |
+| File | `src/recomp/flush_keys_reset_cursor.c` |
+| Status | `named` |
+| Test | `fn_0B299_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0B299.md` |
+
+Polls fn_07BA2 until the key queue is empty, then fn_071BA(160, 100) and set_cursor_rect(0, 0, 320, 200). Widescreen: centre and screen size are literal 320x200 values.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0FA1E fill_rect_on_page
+
+| | |
+|---|---|
+| Functions | `fn_0FA1E` `0x0FA1E`, named `fill_rect_on_page` |
+| File | `src/recomp/fill_rect_on_page.c` |
+| Status | `named` |
+| Test | `fn_0FA1E_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0FA1E.md` |
+
+Filled rectangle on a page: Mode X draws one ds:[0xA258] hline per row (page 2 under stride 0x280, then forced back to 0x140); linear mode calls fn_0F7A8 with the screen, ds:[0xA0BF] or ds:[0xA0C3]. Widescreen: the 0x140 restore is a literal.
+
+Deviations: none.
+
+## 2026-12-15 — fn_1127F wrap_text_lines
+
+| | |
+|---|---|
+| Functions | `fn_1127F` `0x1127F`, named `wrap_text_lines` |
+| File | `src/recomp/wrap_text_lines.c` |
+| Status | `named` |
+| Test | `fn_1127F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1127F.md` |
+
+In-place word wrap against a pixel width (default and hard limit 0xC8 = 200 px, a text width, not the screen height). Dead tail past the final retf (0x113E9, no entry anywhere) dropped as a declared deviation.
+
+Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable jmps), no observable effect.
+
+## 2026-12-15 — fn_12D5F draw_bevel_panel
+
+| | |
+|---|---|
+| Functions | `fn_12D5F` `0x12D5F`, named `draw_bevel_panel` |
+| File | `src/recomp/draw_bevel_panel.c` |
+| Status | `named` |
+| Test | `fn_12D5F_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_12D5F.md` |
+
+Raised panel: fill_rect_on_page (0xF7) plus two-pixel dark (0xF8) right/bottom and light (0xF6) left/top edges. Page 2 under stride 0x280, then forced to 0x140.
+
+Deviations: none.

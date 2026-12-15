@@ -35,6 +35,32 @@
  */
 #include "gen/recomp_all.h"
 
+// Old lifted code (src/recomp/gen/recomp_010.c), kept for review:
+//
+// void fn_18E2B(CPU *cpu)
+// {
+//     cpu->cs = SEG_17E5;
+//     RECOMP_ENTER("fn_18E2B");
+//     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
+//     if (cc_a(cpu)) goto L_fn_18E2B_00000B;   /* ja 0x000B */
+//     push16(cpu, SEG_17E5); push16(cpu, 0xFFFF); /* far call return addr */
+//     fn_031FF(cpu);                           /* call 0000:31FF */
+// L_fn_18E2B_00000B:;
+//     mem_write16(cpu, cpu->ds, 0xBB42, (uint16_t)(0x168)); /* mov word ds:[0xBB42], 0x168 */
+//     mem_write16(cpu, cpu->ds, 0xBA92, (uint16_t)(0x0)); /* mov word ds:[0xBA92], 0x0 */
+//     { uint16_t _o = mem_read16(cpu, cpu->ds, 0x97F9); uint16_t _s = mem_read16(cpu, cpu->ds, (uint16_t)(0x97F9 + 2)); cpu->bx = _o; cpu->es = _s; } /* les bx, word ds:[0x97F9] */
+//     cpu->ax = (uint16_t)(0x140);             /* mov ax, 0x140 */
+//     cpu->ax = (uint16_t)(flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->es, cpu->bx))); /* sub ax, word es:[bx] */
+//     { uint16_t _v = cpu->ax; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->ax = (uint16_t)(_r); } } /* shr ax, 0x1 */
+//     mem_write16(cpu, cpu->ds, 0xBE54, (uint16_t)(cpu->ax)); /* mov word ds:[0xBE54], ax */
+//     mem_write16(cpu, cpu->ds, 0xBE52, (uint16_t)(0x32)); /* mov word ds:[0xBE52], 0x32 */
+//     mem_write16(cpu, cpu->ds, 0x5850, (uint16_t)(cpu->ax)); /* mov word ds:[0x5850], ax */
+//     mem_write16(cpu, cpu->ds, 0xBE58, (uint16_t)(0xFFFF)); /* mov word ds:[0xBE58], 0xFFFF */
+//     mem_write16(cpu, cpu->ds, 0xBE4E, (uint16_t)(0x0)); /* mov word ds:[0xBE4E], 0x0 */
+//     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
+//     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+// }
+
 static void shr_ax_1(CPU *cpu)
 {
     uint16_t v = cpu->ax;

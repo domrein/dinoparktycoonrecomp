@@ -66,6 +66,36 @@ SRC := src/boot.c \
        src/recomp/copy_mode_x_rect.c \
        src/recomp/copy_wide_to_mode_x.c \
        src/recomp/blit_bitmap_clipped.c \
+       src/recomp/empty_far_proc.c \
+       src/recomp/io_delay.c \
+       src/recomp/jump_via_7B5A.c \
+       src/recomp/ail_call_0689.c \
+       src/recomp/ail_call_068F.c \
+       src/recomp/ail_call_0705.c \
+       src/recomp/blit_bitmap_to_mode_x.c \
+       src/recomp/blit_transparent_to_bitmap.c \
+       src/recomp/draw_rle_sprite.c \
+       src/recomp/blit_sprite_mode_x.c \
+       src/recomp/draw_rle_sprite_unclipped.c \
+       src/recomp/blit_rect_to_window.c \
+       src/recomp/shift_objects_d_e_by_viewport.c \
+       src/recomp/fill_rect_rows.c \
+       src/recomp/save_period_snapshot.c \
+       src/recomp/blit_transparent_to_mode_x.c \
+       src/recomp/copy_wide_rect_to_screen.c \
+       src/recomp/init_mouse.c \
+       src/recomp/draw_sheet_cell.c \
+       src/recomp/draw_rle_sprite_mode_x.c \
+       src/recomp/restore_cursor_flip.c \
+       src/recomp/flush_keys_reset_cursor.c \
+       src/recomp/fill_rect_cols.c \
+       src/recomp/redraw_dirty_tile.c \
+       src/recomp/fill_rect_on_page.c \
+       src/recomp/redraw_dirty_tile_world.c \
+       src/recomp/layout_bottom_icon_bar.c \
+       src/recomp/wrap_text_lines.c \
+       src/recomp/draw_bevel_panel.c \
+       src/recomp/reset_park_session_state.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -327,6 +357,140 @@ test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_t
 	./bin/fn_01AFF_test
 	./bin/long_shr_plain_test
 	./bin/fn_017DD_test
+
+bin/fn_0016A_test: src/recomp/fn_0016A_test.c src/recomp/empty_far_proc.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/empty_far_proc.c src/recomp/fn_0016A_test.c
+
+bin/fn_026B9_test: src/recomp/fn_026B9_test.c src/recomp/io_delay.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/io_delay.c src/recomp/fn_026B9_test.c
+
+bin/fn_02C4B_test: src/recomp/fn_02C4B_test.c src/recomp/jump_via_7B5A.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/jump_via_7B5A.c src/recomp/fn_02C4B_test.c
+
+bin/fn_002B5_test: src/recomp/fn_002B5_test.c src/recomp/ail_call_0689.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/ail_call_0689.c src/recomp/fn_002B5_test.c
+
+bin/fn_0033A_test: src/recomp/fn_0033A_test.c src/recomp/ail_call_068F.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/ail_call_068F.c src/recomp/fn_0033A_test.c
+
+bin/fn_00530_test: src/recomp/fn_00530_test.c src/recomp/ail_call_0705.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/ail_call_0705.c src/recomp/fn_00530_test.c
+
+bin/fn_0A648_test: src/recomp/fn_0A648_test.c src/recomp/draw_rle_sprite.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_rle_sprite.c src/recomp/fn_0A648_test.c
+
+bin/fn_0F905_test: src/recomp/fn_0F905_test.c src/recomp/fill_rect_rows.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fill_rect_rows.c src/recomp/fn_0F905_test.c
+
+bin/fn_0FB30_test: src/recomp/fn_0FB30_test.c src/recomp/blit_rect_to_window.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_rect_to_window.c src/recomp/fn_0FB30_test.c
+
+bin/fn_06B67_test: src/recomp/fn_06B67_test.c src/recomp/restore_cursor_flip.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/restore_cursor_flip.c src/recomp/fn_06B67_test.c
+
+bin/fn_0F7E9_test: src/recomp/fn_0F7E9_test.c src/recomp/fill_rect_cols.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fill_rect_cols.c src/recomp/fn_0F7E9_test.c
+
+# Every logic test binary. `make test` builds and runs exactly this list, and
+# then fails unless the number of tests that ran equals the number listed here.
+# Add a new test by adding its binary here (and its build rule above).
+bin/fn_09848_test: src/recomp/fn_09848_test.c src/recomp/blit_bitmap_to_mode_x.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_bitmap_to_mode_x.c src/recomp/fn_09848_test.c
+
+bin/fn_0B0C3_test: src/recomp/fn_0B0C3_test.c src/recomp/blit_transparent_to_bitmap.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_transparent_to_bitmap.c src/recomp/fn_0B0C3_test.c
+
+bin/fn_0B299_test: src/recomp/fn_0B299_test.c src/recomp/flush_keys_reset_cursor.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/flush_keys_reset_cursor.c src/recomp/fn_0B299_test.c
+
+bin/fn_07488_test: src/recomp/fn_07488_test.c src/recomp/init_mouse.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/init_mouse.c src/recomp/fn_07488_test.c
+
+bin/fn_09ACB_test: src/recomp/fn_09ACB_test.c src/recomp/draw_rle_sprite_mode_x.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_rle_sprite_mode_x.c src/recomp/fn_09ACB_test.c
+
+bin/fn_17D62_test: src/recomp/fn_17D62_test.c src/recomp/redraw_dirty_tile.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/redraw_dirty_tile.c src/recomp/fn_17D62_test.c
+
+bin/fn_0FA1E_test: src/recomp/fn_0FA1E_test.c src/recomp/fill_rect_on_page.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fill_rect_on_page.c src/recomp/fn_0FA1E_test.c
+
+bin/fn_0BCB4_test: src/recomp/fn_0BCB4_test.c src/recomp/layout_bottom_icon_bar.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/layout_bottom_icon_bar.c src/recomp/fn_0BCB4_test.c
+
+bin/fn_1127F_test: src/recomp/fn_1127F_test.c src/recomp/wrap_text_lines.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/wrap_text_lines.c src/recomp/fn_1127F_test.c
+
+bin/fn_12D5F_test: src/recomp/fn_12D5F_test.c src/recomp/draw_bevel_panel.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_bevel_panel.c src/recomp/fn_12D5F_test.c
+
+bin/fn_290BC_test: src/recomp/fn_290BC_test.c src/recomp/reset_park_session_state.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/reset_park_session_state.c src/recomp/fn_290BC_test.c
+
+bin/fn_1D0A0_test: src/recomp/fn_1D0A0_test.c src/recomp/save_period_snapshot.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/save_period_snapshot.c src/recomp/fn_1D0A0_test.c
+
+bin/fn_0AF6F_test: src/recomp/fn_0AF6F_test.c src/recomp/blit_sprite_mode_x.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_sprite_mode_x.c src/recomp/fn_0AF6F_test.c
+
+bin/fn_0A905_test: src/recomp/fn_0A905_test.c src/recomp/draw_rle_sprite_unclipped.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_rle_sprite_unclipped.c src/recomp/fn_0A905_test.c
+
+bin/fn_1EC32_test: src/recomp/fn_1EC32_test.c src/recomp/shift_objects_d_e_by_viewport.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/shift_objects_d_e_by_viewport.c src/recomp/fn_1EC32_test.c
+
+bin/fn_09729_test: src/recomp/fn_09729_test.c src/recomp/blit_transparent_to_mode_x.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/blit_transparent_to_mode_x.c src/recomp/fn_09729_test.c
+
+
+bin/fn_10176_test: src/recomp/fn_10176_test.c src/recomp/copy_wide_rect_to_screen.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/copy_wide_rect_to_screen.c src/recomp/fn_10176_test.c
+
+bin/fn_0AE54_test: src/recomp/fn_0AE54_test.c src/recomp/draw_sheet_cell.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_sheet_cell.c src/recomp/fn_0AE54_test.c
+
+bin/fn_1C1DC_test: src/recomp/fn_1C1DC_test.c src/recomp/redraw_dirty_tile_world.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/redraw_dirty_tile_world.c src/recomp/fn_1C1DC_test.c
+
+test: $(TESTS)
+	@rm -rf bin/test-ran && mkdir -p bin/test-ran
+	@rc=0; for t in $(TESTS); do echo "./$$t"; touch "bin/test-ran/$$(basename $$t)"; if ./$$t; then :; else echo "make test: $$t FAILED"; rc=1; fi; done; \
+	ran=$$(find bin/test-ran -type f | wc -l | tr -d " "); listed=$$(echo $(TESTS) | wc -w | tr -d " "); \
+	echo "make test: $$ran/$$listed tests ran"; \
+	if [ "$$listed" -eq 0 ] || [ "$$ran" -ne "$$listed" ]; then echo "make test: count mismatch: $$ran of $$listed listed tests ran"; rc=1; fi; \
+	exit $$rc
+
+TESTS := bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test bin/fn_0016A_test bin/fn_026B9_test bin/fn_02C4B_test bin/fn_002B5_test bin/fn_0033A_test bin/fn_00530_test bin/fn_09848_test bin/fn_0B0C3_test bin/fn_0A648_test bin/fn_0F905_test bin/fn_0AF6F_test bin/fn_0A905_test bin/fn_0FB30_test bin/fn_1D0A0_test bin/fn_09729_test bin/fn_1EC32_test bin/fn_06B67_test bin/fn_07488_test bin/fn_10176_test bin/fn_0B299_test bin/fn_0F7E9_test bin/fn_0AE54_test bin/fn_09ACB_test bin/fn_0FA1E_test bin/fn_17D62_test bin/fn_1C1DC_test bin/fn_0BCB4_test bin/fn_1127F_test bin/fn_12D5F_test bin/fn_290BC_test
 
 # Regenerate docs/ledger.csv and docs/LEDGER.md (see docs/DECOMP_PLAYBOOK.md).
 ledger:

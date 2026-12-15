@@ -64,8 +64,9 @@ The ledger computes this for you:
   the strongly connected components of the call graph (mutual recursion
   collapses to one level; `recursive=yes` marks those).
 - `order` sorts by depth, then widescreen-relevant first, then the widescreen
-  top-10 rank, then size (smallest first). Order 1 is the next function to
-  take if nothing else is going on.
+  top-10 rank, then balance-relevant, then the balance top-10 rank, then size
+  (smallest first). Order 1 is the next function to take if nothing else is
+  going on.
 
 **Picking the next function:**
 
@@ -77,7 +78,8 @@ The ledger computes this for you:
    verbatim lifted copy that compares observable behavior (section 0), run it,
    and put any deviation on a docs page under "Deviations from original".
    These rows carry the status `host-recheck` until done; then each becomes
-   `cleaned-verified` (or `named` if it already has a name). Batches of 1-5.
+   `cleaned-verified` (or `named` if it already has a name; section 9,
+   decision 8). Batches of 1-5.
 1. Open `docs/LEDGER.md`, "Next 40 by order". Take the first row whose status
    is `lifted` and that nobody has an open PR or branch for
    (`gh pr list --state open`, `git branch -r`).
@@ -89,6 +91,17 @@ The ledger computes this for you:
 4. Widescreen top 10 come first even when they are not leaves:
    fn_17C46 (rank 5) is at depth 11 because it calls fn_071EF; take it with
    fn_071EF stubbed (section 4) rather than waiting.
+
+5. **Balance functions come right after the widescreen-relevant ones**
+   (Paul, 2026-12-15: users want widescreen and play balance at the top of
+   the list). [balance-survey.md](balance-survey.md) lists them (ledger
+   columns `balance`, `bal_category`, `bal_rank`, from
+   `tools/ledger/balance.csv`). Once the widescreen slices are done, work
+   the frozen list `/workspace/dino-park-tycoon/balance-slices.csv`, rank
+   order first, like the widescreen top 10: a deep ranked function such as
+   fn_2DC93 is taken with its callees left as shims. Name each VARS.DAT
+   read (index enum plus an accessor over `ds:0xBFC7`) as you clean it.
+   Balance *changes* stay separate PRs behind the Options economy switch.
 
 Hot spots worth knowing up front: `fn_0B099` (stride setter, 32 callers),
 `fn_09429` (Mode X window setup), `fn_0765B` (cursor rectangle, 15
@@ -169,7 +182,7 @@ Commits, in order:
 5. **Fidelity test** commit (test-first): `src/recomp/fn_XXXXX_test.c` with a
    *verbatim* copy of the lifted body (renamed `lifted_fn_XXXXX`), and the
    harness from section 4. Make it compile and pass against the lifted copy
-   alone; add it to the `test:` target.
+   alone; add it to `TESTS` in the Makefile.
 6. **Clean** commit: the readable body. Rules from strategy 5.3: implicit
    prologue/epilogue, real locals with names, jump tables as `switch`, loops
    as loops, the stack check kept as a call (or deleted only as a declared
@@ -195,6 +208,54 @@ Commits, in order:
     green. A PR that is a stop-and-ask case (section 7) goes to Paul instead. Add a
     `cleanup-log.md` entry.
 
+### Branches, PRs and merges (Paul, 2026-12-15)
+
+Every agent lands its own work. For each function (or batch of up to five):
+
+1. Work on **one branch per function** (or per batch), `decomp/fn_XXXXX`,
+   branched from `origin/main`.
+2. Before opening the PR, and again right before merging, **rebase on
+   `origin/main`** (`git fetch && git rebase origin/main`).
+3. Run **`make ledger`** (commit any regenerated ledger files) and
+   **`make test`**, and check that every listed test actually ran (below).
+4. **Open a PR** (`gh pr create`). A pushed branch without a PR does not
+   count as delivered: nobody reviews it, and it is left for someone else
+   to find and land.
+5. Once the checks pass, **merge it yourself** with `gh pr merge --merge`
+   (decision 6: routine PRs are reviewed by a reviewer bot; stop-and-ask
+   cases still go to Paul and are not merged before he answers). Then add
+   the `cleanup-log.md` entry.
+
+Do not push branches without a PR, and do not leave finished work on a
+branch or an unmerged PR for someone else to catch up on. On 2026-12-15 a
+catch-up had to land 35 such branches one at a time.
+
+**Conflicts when rebasing:**
+
+- `docs/ledger.csv` and `docs/LEDGER.md` are generated. Never hand-merge
+  them: take either side, make sure `tools/ledger/status.csv` keeps every
+  row from both sides (it is hand-maintained; a conflict there is resolved
+  by keeping all rows, one per address), then run `make ledger` and commit
+  the regenerated files.
+- `docs/GLOBALS.md`: when rows conflict, **keep both sides' notes**, never
+  just one side. Merge the text of both versions into the row (drop only
+  exact duplicates). An earlier catch-up merge kept one side and dropped
+  notes; they had to be restored in PRs #47 and #49.
+- Other files: resolve by hand, keeping both sides' intended changes.
+
+**`make test` count check.** A Makefile mix-up once left `make test`
+building the tests without running them (fixed in PR #23). `make test`
+now does this check itself. Every test binary is listed once, in the
+`TESTS` variable in the Makefile. `make test` builds those binaries and
+runs exactly that list in one shell loop, so `make -j` cannot change what
+runs or the order it is counted in. Each test that is started leaves a
+marker file in `bin/test-ran/` (cleared at the start of the run). At the
+end, `make test` counts the marker files and compares that with the
+number of binaries in `TESTS`. It prints `make test: N/M tests ran` and
+fails if the two differ, if `TESTS` is empty, or if any test failed. A
+new test is added by adding its binary to `TESTS` (plus its build rule);
+there is no separate list of run lines to keep in sync.
+
 ## 4. Test harness patterns
 
 What exists today (copy from `src/recomp/fn_01DD7_test.c` or
@@ -212,7 +273,7 @@ What exists today (copy from `src/recomp/fn_01DD7_test.c` or
 
 Patterns for the harder cases. **Built** means an example exists in the tree;
 **to build** means nobody has written it yet. Build each once as a shared
-header (proposed: `src/recomp/test/harness.h`) the first time a function needs
+header (`src/recomp/test/harness.h`, added with fn_0016A: recording port/int/dispatch/far-slot stubs, an optional fn_031FF stub, two seeded CPUs and images, full compare) the first time a function needs
 it, and reuse it.
 
 | Case | Pattern | State |
@@ -399,3 +460,26 @@ sections above follow them.
    cases: behavior changes, widescreen behavior changes, anything untestable,
    and policy changes. Flow: open the PR, request a review from a reviewer
    bot, merge after approval and a passing `make test`. (Section 7.)
+
+### Decisions (2026-12-15)
+
+7. **Every agent opens and merges its own PRs** (Paul, 2026-12-15). One
+   branch per function, rebased on `origin/main`, `make ledger` and
+   `make test` run, a PR opened, and merged by the same agent with
+   `gh pr merge --merge` once the checks pass. No pushing branches without
+   a PR, and no leaving merged-ready work for someone else to catch up on.
+   Conflicts: regenerate the ledger files with `make ledger` instead of
+   hand-merging them; in `GLOBALS.md` keep both sides' notes, never just
+   one side. After `make test`, confirm the number of tests run matches
+   the number listed in `TESTS`; `make test` checks this itself and
+   fails on a mismatch. Stop-and-ask cases still go to Paul
+   (decision 6). (Section 3, "Branches, PRs and merges".)
+8. **Status of a re-checked host body** (clarification, 2026-12-15, recorded
+   while catching up the overnight branches): after the host
+   re-check (decision 4), the row becomes `named` if the body already has a
+   name in the tree (today `set_control`, `checkbox` and `run_dialog` in
+   `dialog.c`, whose dispatch entries already use those names), and
+   `cleaned-verified` otherwise (today the other 12: longmath, `vline.c`
+   and `dino_impl.c`, which keep their `fn_XXXXX` names). Do not invent a
+   name just to reach `named`; a later name commit moves it to `named`
+   as usual. `status.csv` already follows this, so no row changes.
