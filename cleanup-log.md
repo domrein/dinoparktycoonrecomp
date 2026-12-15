@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_01DB5 store_hex_digit
+
+| | |
+|---|---|
+| Functions | `fn_01DB5` `0x01DB5`, named `store_hex_digit` |
+| File | `src/recomp/store_hex_digit.c` |
+| Status | `named` |
+| Test | `fn_01DB5_test`, 611 cases, in `make test` |
+| Docs | `docs/examples/fn_01DB5.md` |
+
+add/daa/adc/daa turns AL into one ASCII hex digit and stosb stores it at ES:DI. fn_01DAC stores both nibbles of a byte (aam 0x10). fn_01DA5 does that for DX. fn_01D8D's C body still contains these bytes after its retf.
+
+Deviations: none.
