@@ -56,5 +56,11 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+/* fn_0BB0B zeros the 16-byte object-record count (records at ds:0x95FD). */
+#define DG_OBJ_COUNT  0x3C54
+/* fn_0BB0B zeros the 10-byte icon-record count (records at ds:0x9139). */
+#define DG_ICON_COUNT 0x3C56
+/* fn_0BB0B sets this to 0xFFFF: no current object group. */
+#define DG_OBJ_GROUP  0x95F3
 
 #endif

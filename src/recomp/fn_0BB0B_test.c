@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_0BB0B
+#define CLEANED fn_0BB0B
 
 static void lifted_fn_0BB0B(CPU *cpu)
 {
