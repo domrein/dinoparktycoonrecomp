@@ -1075,3 +1075,17 @@ Docs and comments only; no behavior change.
 Transparent blit (source byte 0 skipped) into a bitmap addressed with the plane stride cs:[0x2C], with a mirror flag. Leaf, reached only through dispatch. No screen-size constant; stride read three times.
 
 Deviations: none.
+
+## 2026-12-15 — fn_0A905 draw_rle_sprite_unclipped
+
+| | |
+|---|---|
+| Functions | `fn_0A905` `0x0A905`, named `draw_rle_sprite_unclipped` |
+| File | `src/recomp/draw_rle_sprite_unclipped.c` |
+| Status | `named` |
+| Test | `fn_0A905_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0A905.md` |
+
+Run-length sprite decoder into a bitmap or the screen (literal segment 0xA000, row width = stride copy cs:[0x2A]). Top-row skip and mirror flag. The unbalanced exit when the stream ends inside the skip is kept.
+
+Deviations: none.
