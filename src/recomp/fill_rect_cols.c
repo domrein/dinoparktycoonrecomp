@@ -23,6 +23,9 @@
  * retf (imul / test / jb) are the start of fill_rect_rows, which the lift
  * also decoded here; they are unreachable and dropped.
  *
+ * The name fill_rect_cols is inferred from behavior (no symbols or debug info).
+ * fn_0F7E9 is a one-line shim.
+ *
  * src/recomp/fn_0F7E9_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -248,12 +251,12 @@ static void finish(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_0F7E9(CPU *cpu)
+void fill_rect_cols(CPU *cpu)
 {
     uint16_t mode_at, target;
 
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0F7E9");
+    RECOMP_ENTER("fill_rect_cols");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 4);     /* locals: far buffer [bp-4] */
@@ -356,3 +359,5 @@ void fn_0F7E9(CPU *cpu)
 #undef MODE
     finish(cpu);
 }
+
+void fn_0F7E9(CPU *cpu) { fill_rect_cols(cpu); }

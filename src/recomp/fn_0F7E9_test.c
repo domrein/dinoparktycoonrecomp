@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0F7E9
+#define CLEANED fill_rect_cols
 
 static void fn_0F7E9_lifted(CPU *cpu)
 {
