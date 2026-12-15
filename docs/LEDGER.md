@@ -10,11 +10,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 926 |
-| Status `cleaned-verified` | 5 |
+| Status `cleaned-verified` | 6 |
 | Status `named` | 6 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 10 |
+| Status `host-recheck` | 9 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
@@ -112,7 +112,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
 | 0x05BE8 |  | host-recheck | dino_impl.c:42 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x05EE3 | far_strlen_or_zero | named | far_strlen_or_zero.c:90; far_strlen_or_zero.c:142 | cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim |
-| 0x09626 |  | host-recheck | vline.c:16 | pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x09626 |  | cleaned-verified | vline.c:19 | host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2238 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2512 | name only; body still lifted |
 | 0x115FC | checkbox | host-recheck | dialog.c:336 | pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |

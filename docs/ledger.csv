@@ -366,7 +366,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x09429,,lifted,2,0,yes,no,109,0,0,4,,yes,yes,yes,A,7,2,recomp_005.c:4091,
 0x09501,,lifted,254,0,yes,no,56,0,0,0,,yes,yes,no,,,,recomp_005.c:4211,
 0x09570,,lifted,27,0,yes,no,85,0,0,0,,yes,yes,yes,A,1,,recomp_005.c:4285,
-0x09626,,host-recheck,,0,no,no,,0,1,0,,yes,yes,no,,,,vline.c:16,pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x09626,,cleaned-verified,,0,no,no,,0,1,0,,yes,yes,no,,,,vline.c:19,host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md
 0x096C6,,lifted,18,0,yes,no,52,0,0,0,,yes,yes,yes,A,2,,recomp_006.c:3,
 0x09729,,lifted,32,0,yes,no,139,0,0,2,,yes,yes,yes,A,1,,recomp_006.c:65,
 0x09848,,lifted,31,0,yes,no,133,0,0,0,,yes,yes,yes,A,1,,recomp_006.c:238,
