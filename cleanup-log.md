@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2768D empty_frame_return
+
+| | |
+|---|---|
+| Functions | `fn_2768D` `0x2768D`, named `empty_frame_return` |
+| File | `src/recomp/empty_frame_return.c` |
+| Status | `named` |
+| Test | `fn_2768D_test`, 145 cases, in `make test` |
+| Docs | `docs/examples/fn_2768D.md` |
+
+Empty far frame in SEG_2619. push bp runs before the stack check, so the compare sees entry SP minus 2. IP 0x14FD does not occur in the image. The same 16 bytes also begin fn_0B332, fn_135AA, fn_26290, fn_262A0, and fn_2744B; those stay.
+
+Deviations: none.
