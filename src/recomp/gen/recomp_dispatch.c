@@ -21,7 +21,7 @@ static const DispEntry g_disp[947] = {
   {0x002E1, fn_002E1},
   {0x002FA, fn_002FA},
   {0x00328, fn_00328},
-  {0x0033A, fn_0033A},
+  {0x0033A, ail_call_068F},
   {0x00340, fn_00340},
   {0x00365, fn_00365},
   {0x0037E, fn_0037E},

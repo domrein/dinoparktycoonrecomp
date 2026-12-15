@@ -766,6 +766,21 @@ number until there is an AIL function table.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0033A ail_call_068F
+
+| | |
+|---|---|
+| Functions | `fn_0033A` `0x0033A`, named `ail_call_068F` |
+| File | `src/recomp/ail_call_068F.c` |
+| Status | `named` |
+| Test | `fn_0033A_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0033A.md` |
+
+AIL thunk: mov ax, 0x068F / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
