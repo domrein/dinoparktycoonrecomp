@@ -47,3 +47,21 @@ The dword `CA 2A AE 10` does not occur. The slot `ds:[0x97E3]` is also called fr
 ## Plan
 
 Verbatim lifted copy against itself. Directed cases cover the stack check both ways (the compare sees entry SP minus 2), DS `0x2000` / `0` / `0xFFFF`, the unread argument `0` / `1` / `0xFFFF`, return IP `0` / `0xFFFF` / a real address, entry `AX` `0xABCD`, entry `BP` restored, and entry SP `0` / `2` / `0xFFFE`. Then a cleaned body that keeps the push, the `BP` assignment, the stack check, the pop, and the same `retf`. Intended deviations: none.
+
+## Results
+
+`src/recomp/empty_window_draw.c`: `empty_window_draw` at line 45, `push bp` at 49, `BP = SP` at 50, the stack check at 51, `pop bp` at 52, `far_return` at 53, and the `fn_135AA` shim at 56. `src/recomp/fn_135AA_test.c`: 199 cases (99 directed, 100 random). Full CPU, full memory, and the event log match the lifted copy. `make test`: 86/86 tests ran.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`empty_window_draw`, inferred from behavior. `run_dialog` installs this body at `ds:[0x97E3]`, the far slot `fn_0B6CD` and `fn_0B73A` call with one window word. Another occupant, `fn_1446A`, paints a screen. This body returns without painting. `fn_135AA` is a one-line shim. The dispatch key stays `0x135AA`.
+
+## Open questions
+
+- What the other occupants of `ds:[0x97E3]` draw. `fn_1446A` paints; the rest of the stored offsets are not traced here.
+- The same 16 image bytes also begin `fn_0B332`, `fn_26290`, `fn_262A0`, `fn_2744B`, and `fn_2768D`. Each stays until its own slice.
+- Whether the real `fn_031FF` reads the `BP` this prologue sets. The body sets it either way.
