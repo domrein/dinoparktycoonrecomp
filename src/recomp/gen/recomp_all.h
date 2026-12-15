@@ -1027,6 +1027,7 @@ void fn_2F9A6(CPU *cpu);
 void fn_2F9C0(CPU *cpu);
 void fn_2F9E2(CPU *cpu);
 void fn_2FA1A(CPU *cpu);
+void ems_free_handle(CPU *cpu); /* 0x2FA52; name inferred from behavior, fn_2FA52 is its shim */
 void fn_2FA52(CPU *cpu);
 void fn_2FA5B(CPU *cpu);
 void fn_2FAC1(CPU *cpu);

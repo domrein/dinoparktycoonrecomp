@@ -9,7 +9,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2FA52
+#define CLEANED ems_free_handle
 
 #define HANDLE_OFF 0x7467
 #define ENTRY_IP   0x0C42

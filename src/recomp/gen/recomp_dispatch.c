@@ -928,7 +928,7 @@ static const DispEntry g_disp[947] = {
   {0x2F9C0, fn_2F9C0},
   {0x2F9E2, fn_2F9E2},
   {0x2FA1A, fn_2FA1A},
-  {0x2FA52, fn_2FA52},
+  {0x2FA52, ems_free_handle},
   {0x2FA5B, fn_2FA5B},
   {0x2FAC1, fn_2FAC1},
   {0x2FB1A, fn_2FB1A},
