@@ -1,4 +1,5 @@
 address,status,name,note
+0x13336,named,show_message_box,cleaned body in show_message_box.c; name inferred (wrap + centre on 0xA0/0x64 + buttons + run_dialog; result in ds:[0x42A6]); fn_13336 is the shim; fidelity fn_13336_test 3000 cases; deviations: none
 0x290BC,named,reset_park_session_state,cleaned body in reset_park_session_state.c; name inferred (resets session globals, 23 memsets, 200-byte copy); fn_290BC is the shim; fidelity fn_290BC_test 3000 cases; deviations: none; widescreen: 0xC8 is a copy length, not a screen value
 0x12D5F,named,draw_bevel_panel,cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none
 0x1127F,named,wrap_text_lines,cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps)

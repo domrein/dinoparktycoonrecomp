@@ -1330,3 +1330,17 @@ Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable 
 Raised panel: fill_rect_on_page (0xF7) plus two-pixel dark (0xF8) right/bottom and light (0xF6) left/top edges. Page 2 under stride 0x280, then forced to 0x140.
 
 Deviations: none.
+
+## 2026-12-15 — fn_13336 show_message_box
+
+| | |
+|---|---|
+| Functions | `fn_13336` `0x13336`, named `show_message_box` |
+| File | `src/recomp/show_message_box.c` |
+| Status | `named` |
+| Test | `fn_13336_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_13336.md` |
+
+Message box: copy, wrap (wrap_text_lines), centre the box, lines and buttons on (0xA0, 0x64), run_dialog, result in ds:[0x42A6]. Widescreen: all centring uses literal 160/100.
+
+Deviations: none.
