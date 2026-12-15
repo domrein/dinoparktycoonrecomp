@@ -173,7 +173,7 @@ static const DispEntry g_disp[947] = {
   {0x02ACE, fn_02ACE},
   {0x02AFC, fn_02AFC},
   {0x02B5C, fn_02B5C},
-  {0x02B85, fn_02B85},
+  {0x02B85, kbhit},
   {0x02B97, fn_02B97},
   {0x02C34, fn_02C34},
   {0x02C4B, jump_via_7B5A},

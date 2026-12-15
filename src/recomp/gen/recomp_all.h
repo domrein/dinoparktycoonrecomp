@@ -213,6 +213,7 @@ void fn_02A35(CPU *cpu);
 void fn_02ACE(CPU *cpu);
 void fn_02AFC(CPU *cpu);
 void fn_02B5C(CPU *cpu);
+void kbhit(CPU *cpu); /* 0x02B85; name inferred from behavior, fn_02B85 is its shim */
 void fn_02B85(CPU *cpu);
 void fn_02B97(CPU *cpu);
 void fn_02C34(CPU *cpu);
