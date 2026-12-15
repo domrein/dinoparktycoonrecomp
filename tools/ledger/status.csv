@@ -12,8 +12,8 @@ address,status,name,note
 0x01736,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x0173E,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x01AE8,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x02A04,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x02A35,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x02A04,cleaned-verified,,host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md
+0x02A35,cleaned-verified,,host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md
 0x02FA6,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x05BE8,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x09626,host-recheck,,pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)

@@ -162,8 +162,8 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0295E,,lifted,329,1,no,no,18,1,0,0,,yes,no,no,,,,recomp_002.c:2949,
 0x0298A,,lifted,158,0,yes,no,20,0,0,1,,no,no,no,,,,recomp_002.c:2975,
 0x029A5,,lifted,383,1,no,no,49,1,0,1,,yes,no,no,,,,recomp_002.c:3003,
-0x02A04,,host-recheck,,0,yes,no,,0,0,6,,no,no,no,,,,dino_impl.c:241,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
-0x02A35,,host-recheck,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:240,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x02A04,,cleaned-verified,,0,yes,no,,0,0,6,,no,no,no,,,,dino_impl.c:248,host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md
+0x02A35,,cleaned-verified,,0,yes,no,,0,0,2,,no,no,no,,,,dino_impl.c:247,host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md
 0x02ACE,,lifted,442,2,no,no,23,2,0,1,,no,no,no,,,,recomp_002.c:3066,
 0x02AFC,,lifted,381,1,no,no,48,1,0,1,,yes,yes,no,,,,recomp_002.c:3098,
 0x02B5C,,lifted,352,1,no,no,28,1,0,1,,no,yes,no,,,,recomp_002.c:3154,
