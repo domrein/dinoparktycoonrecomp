@@ -12,6 +12,9 @@
  * Behavior: one word read at ds:0x7B5A, one dispatch. No register, flag or
  * other memory change here.
  *
+ * The name jump_via_7B5A is inferred from behavior (no symbols or debug info).
+ * fn_02C4B is a one-line shim.
+ *
  * src/recomp/fn_02C4B_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -25,12 +28,14 @@
 //     recomp_dispatch(cpu, SEG_0000, mem_read16(cpu, cpu->ds, 0x7B5A)); return; /* jmp word ds:[0x7B5A] */
 // }
 
-void fn_02C4B(CPU *cpu)
+void jump_via_7B5A(CPU *cpu)
 {
     uint16_t target;
 
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_02C4B");
+    RECOMP_ENTER("jump_via_7B5A");
     target = mem_read16(cpu, cpu->ds, 0x7B5A);
     recomp_dispatch(cpu, SEG_0000, target);
 }
+
+void fn_02C4B(CPU *cpu) { jump_via_7B5A(cpu); }

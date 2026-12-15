@@ -213,6 +213,7 @@ void fn_02B5C(CPU *cpu);
 void fn_02B85(CPU *cpu);
 void fn_02B97(CPU *cpu);
 void fn_02C34(CPU *cpu);
+void jump_via_7B5A(CPU *cpu); /* 0x02C4B; name inferred from behavior, fn_02C4B is its shim */
 void fn_02C4B(CPU *cpu);
 void fn_02C4F(CPU *cpu);
 void fn_02C87(CPU *cpu);

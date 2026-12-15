@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_02C4B
+#define CLEANED jump_via_7B5A
 
 static void fn_02C4B_lifted(CPU *cpu)
 {
