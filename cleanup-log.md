@@ -1167,6 +1167,7 @@ int 33h mouse setup through int86/int86x: range 0..0x27F x 0..0xC7, position (0x
 
 Deviations: none.
 
+
 ## 2026-12-15 — play-balance survey (docs only)
 
 | | |
