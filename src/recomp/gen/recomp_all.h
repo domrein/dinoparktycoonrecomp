@@ -921,6 +921,7 @@ void fn_2745B(CPU *cpu);
 void fn_274F1(CPU *cpu);
 void fn_275D2(CPU *cpu);
 void fn_2763E(CPU *cpu);
+void empty_frame_return(CPU *cpu); /* 0x2768D; name inferred from behavior, fn_2768D is its shim */
 void fn_2768D(CPU *cpu);
 void fn_2769D(CPU *cpu);
 void fn_27764(CPU *cpu);

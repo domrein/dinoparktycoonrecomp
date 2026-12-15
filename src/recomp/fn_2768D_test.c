@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2768D
+#define CLEANED empty_frame_return
 
 static void lifted_fn_2768D(CPU *cpu)
 {

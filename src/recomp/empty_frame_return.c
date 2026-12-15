@@ -1,9 +1,12 @@
 /*
- * fn_2768D.c - cleaned body of fn_2768D (linear 0x2768D).
+ * empty_frame_return.c - cleaned body of fn_2768D (linear 0x2768D).
  *
  * Far, SEG_2619, no argument. push bp runs before the stack check, so
  * the compare sees entry SP minus 2. pop bp restores the caller's BP.
  * Nothing else is written.
+ *
+ * The name empty_frame_return is inferred from behavior.
+ * fn_2768D is a one-line shim.
  *
  * src/recomp/fn_2768D_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_2768D(CPU *cpu)
+void empty_frame_return(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_2768D");
+    RECOMP_ENTER("empty_frame_return");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     stack_check(cpu);
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_2768D(CPU *cpu) { empty_frame_return(cpu); }
