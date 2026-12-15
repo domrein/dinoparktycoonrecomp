@@ -99,5 +99,5 @@ The meanings are "likely" at best; confirm when you clean one.
 ## Segments
 
 - 0x3020: DGROUP (`mov ax,0x3020; mov ds,ax` opens many graphics routines, 58 sites).
-- 0xA000: VGA. Mode X, unchained (fn_09078).
+- 0xA000: VGA. Mode X, unchained (fn_09078): mode 13h, then the sequencer, graphics, and CRTC masks, then 64K cleared at A000:0.
 - 0xB800: text mode (fn_00B8E, fn_00C4F; 160-byte rows, 80x25).
