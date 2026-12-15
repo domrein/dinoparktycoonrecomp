@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_127EA return_zero
+
+| | |
+|---|---|
+| Functions | `fn_127EA` `0x127EA`, named `return_zero` |
+| File | `src/recomp/return_zero.c` |
+| Status | `named` |
+| Test | `fn_127EA_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_127EA.md` |
+
+Stack check, then xor ax, ax, then retf. AX is 0. No image caller. fn_127BB's C body still contains these bytes after its retf (case b).
+
+Deviations: none.
