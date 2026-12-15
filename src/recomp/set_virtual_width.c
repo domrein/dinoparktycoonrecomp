@@ -18,8 +18,11 @@
  *
  * The formula is unchanged. See docs/examples/fn_09429.md.
  *
- * The readable body keeps the address name in this commit. The name
- * set_virtual_width (inferred) is a separate commit.
+ * The name set_virtual_width is inferred from behavior (it writes the plane
+ * stride at cs:[0x2C], programs CRTC offset 0x13, and fills the window
+ * table at cs:[0x2E]); the game has no symbol for this address. fn_09429
+ * stays a one-line shim for the four call sites. The dispatch entry for
+ * 0x09429 points at set_virtual_width.
  */
 #include "gen/recomp_all.h"
 
@@ -299,12 +302,12 @@ static void program_line_compare(CPU *cpu, uint16_t height)
     port_out8(cpu, cpu->dx, cpu->al);
 }
 
-void fn_09429(CPU *cpu)
+void set_virtual_width(CPU *cpu)
 {
     uint16_t width, height, windows, stride, base;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09429");
+    RECOMP_ENTER("set_virtual_width");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->di);
@@ -370,3 +373,5 @@ void fn_09429(CPU *cpu)
     cpu->bp = (uint16_t)pop16(cpu);
     retf(cpu);
 }
+
+void fn_09429(CPU *cpu) { set_virtual_width(cpu); }
