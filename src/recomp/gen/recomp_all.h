@@ -58,6 +58,7 @@ void ail_call_068F(CPU *cpu); /* 0x0033A; name inferred from behavior, fn_0033A 
 void fn_0033A(CPU *cpu);
 void fn_00340(CPU *cpu);
 void fn_00365(CPU *cpu);
+void ail_call_0697(CPU *cpu); /* 0x0037E; name inferred from behavior, fn_0037E is its shim */
 void fn_0037E(CPU *cpu);
 void fn_0038D(CPU *cpu);
 void fn_003A2(CPU *cpu);
