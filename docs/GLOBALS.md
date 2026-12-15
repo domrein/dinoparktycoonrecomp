@@ -79,6 +79,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
 | cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
 | cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits. fn_0A4C0's nonzero-segment path stores the inclusive unsigned row count here and reads it back as the loop CX; the segment-0 path does not write it | survey; fn_0A4C0 image | traced for fn_0A4C0 |
+| cs:[0x1E] | (row count scratch) | fn_0995A stores the row-count argument. The packed path multiplies it by the stride. The row path decrements it | fn_0995A | traced |
 
 ## Graphics driver table slots (ds:[slot] -> target)
 
