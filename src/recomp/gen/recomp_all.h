@@ -522,6 +522,7 @@ void draw_centred_image3(CPU *cpu); /* 0x0C4EE; name inferred from behavior, fn_
 void fn_0C4EE(CPU *cpu);
 void fn_0C596(CPU *cpu);
 void fn_0C5AC(CPU *cpu);
+void park_update_held(CPU *cpu); /* 0x0C5D0; name inferred from behavior, fn_0C5D0 is its shim */
 void fn_0C5D0(CPU *cpu);
 void fn_0C5DF(CPU *cpu);
 void fn_0C607(CPU *cpu);

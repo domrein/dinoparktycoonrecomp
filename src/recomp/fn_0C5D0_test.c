@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0C5D0
+#define CLEANED park_update_held
 
 #define HOLD_OFF 0x3C60
 
