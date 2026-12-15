@@ -925,6 +925,21 @@ rectangle 0xB1..0xB5 and recomputes ds:[0x4295] through fn_07A43.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0F7E9 fill_rect_cols
+
+| | |
+|---|---|
+| Functions | `fn_0F7E9` `0x0F7E9`, named `fill_rect_cols` |
+| File | `src/recomp/fill_rect_cols.c` |
+| Status | `named` |
+| Test | `fn_0F7E9_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0F7E9.md` |
+
+Rectangle fill as ds:[0x4293] vertical lines: the Mode X slot
+ds:[0xA254] when ds:[0xA27E] is set (window from the cs:[0x084D] jump
+table, now a switch), else linear_vline into a far buffer picked by the
+mode byte. Mode 2 sets the stride to 0x280 (640) before and 0x140 (320)
+after; both kept.
 ## 2026-12-15 — fn_17D62 redraw_dirty_tile
 
 | | |

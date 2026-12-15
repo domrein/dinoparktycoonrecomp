@@ -568,6 +568,7 @@ void fn_0F659(CPU *cpu);
 void fn_0F6A4(CPU *cpu);
 void fn_0F732(CPU *cpu);
 void fn_0F7A8(CPU *cpu);
+void fill_rect_cols(CPU *cpu); /* 0x0F7E9; name inferred from behavior, fn_0F7E9 is its shim */
 void fn_0F7E9(CPU *cpu);
 void fill_rect_rows(CPU *cpu); /* 0x0F905; name inferred from behavior, fn_0F905 is its shim */
 void fn_0F905(CPU *cpu);
