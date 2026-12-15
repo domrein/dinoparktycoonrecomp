@@ -60,7 +60,9 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x91DB / 0x93E3 | (dirty tiles) | 40 by 13 bytes, two maps | fn_0C434 stores 1 at `ds:[bx+0x91DB]`. The index is the map word times 0x208, plus the row times 40, plus the column. Columns stop at 40 and rows at 13. A rectangle is rejected when the clamped x is signed >= 0x280 or the clamped y is signed >= 0xC8 | fn_0C434 | traced |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
-| 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
+| 0x5850 | (slide position) | word | fn_18952 sets it to 0xE. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_title_logo.c | uncertain |
+| 0xBB1A | ? | word | fn_18952 sets it to 0. Other title-screen code stores constants and increments it | recomp_010.c | uncertain |
+| 0xBB42 | ? | word | fn_18952 sets it to 0x1E. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
 
