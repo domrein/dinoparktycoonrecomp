@@ -608,6 +608,7 @@ void fn_10FD9(CPU *cpu);
 void fn_10FFA(CPU *cpu);
 void fn_1101A(CPU *cpu);
 void fn_11049(CPU *cpu);
+void wrap_text_lines(CPU *cpu); /* 0x1127F; name inferred from behavior, fn_1127F is its shim */
 void fn_1127F(CPU *cpu);
 void fn_113FA(CPU *cpu);
 void fn_11493(CPU *cpu);
