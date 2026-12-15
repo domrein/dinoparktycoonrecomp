@@ -720,6 +720,37 @@ memory images, and a full compare that reports the first difference).
 
 Deviations: none.
 
+## 2026-12-15 — fn_026B9 io_delay
+
+| | |
+|---|---|
+| Functions | `fn_026B9` `0x026B9`, named `io_delay` |
+| File | `src/recomp/io_delay.c` |
+| Status | `named` |
+| Test | `fn_026B9_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_026B9.md` |
+
+A lone near ret. fn_025D8 and fn_026BA call it between PIT accesses
+(out 0x43 / in 0x40), the I/O-delay idiom. The call sites are unchanged.
+
+Deviations: none.
+
+## 2026-12-15 — fn_02C4B jump_via_7B5A
+
+| | |
+|---|---|
+| Functions | `fn_02C4B` `0x02C4B`, named `jump_via_7B5A` |
+| File | `src/recomp/jump_via_7B5A.c` |
+| Status | `named` |
+| Test | `fn_02C4B_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_02C4B.md` |
+
+A tail jump through the near pointer at ds:[0x7B5A]. Callers fn_01DBD
+and fn_01DED build a string at [bp-0x45] after it. Open question: what
+installs ds:[0x7B5A].
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
