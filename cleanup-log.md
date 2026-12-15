@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2FB90 close_file_handle
+
+| | |
+|---|---|
+| Functions | `fn_2FB90` `0x2FB90`, named `close_file_handle` |
+| File | `src/recomp/close_file_handle.c` |
+| Status | `named` |
+| Test | `fn_2FB90_test`, 138 cases, in `make test` |
+| Docs | `docs/examples/fn_2FB90.md` |
+
+DOS close of the handle at ds:[DG_FILE_HANDLE]. AH is 0x3E. BX is saved and restored. fn_2FC9C stores the open handle there. fn_2FC6C seeks with it. No image call of 2EE1:0D80. fn_2FB80 returns at its own ret.
+
+Deviations: none.
