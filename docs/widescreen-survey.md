@@ -278,3 +278,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | Function | Name | File | Finding | Changed |
 |---|---|---|---|---|
 | fn_0B0C3 | blit_transparent_to_bitmap | src/recomp/blit_transparent_to_bitmap.c | no screen constant; reads the plane stride cs:[0x2C] for y * stride (MUL) and for the per-row step (ADC, carry bumps ES by 0x1000). Follows the stride setter | no |
+| fn_0A648 | draw_rle_sprite | bottom clip: last row = min(y + height, 0xC7) (draw_rle_sprite.c, SCREEN_BOTTOM_CLIP); screen path rows step by cs:[0x2C]; row offset folded into ES at 0x7000 | the 0xC7 clip is a hardcoded screen height; a taller mode needs it from a config point |

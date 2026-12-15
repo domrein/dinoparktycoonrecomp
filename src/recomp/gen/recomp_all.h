@@ -452,6 +452,7 @@ void fn_0A41E(CPU *cpu);
 void linear_vline(CPU *cpu);  /* 0x0A4C0; name inferred from behavior, fn_0A4C0 is its shim */
 void fn_0A4C0(CPU *cpu);
 void fn_0A561(CPU *cpu);
+void draw_rle_sprite(CPU *cpu); /* 0x0A648; name inferred from behavior, fn_0A648 is its shim */
 void fn_0A648(CPU *cpu);
 void fn_0A905(CPU *cpu);
 void fn_0AA8F(CPU *cpu);

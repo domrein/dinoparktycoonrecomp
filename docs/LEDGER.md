@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 892 |
+| Status `lifted` | 891 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 43 |
+| Status `named` | 44 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (234 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (233 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -41,40 +41,40 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 4 | 0x09729 |  | 0 | 139 | 2 | yes | yes | A |
 | 5 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
 | 6 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
-| 7 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
-| 8 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 9 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 10 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 11 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 12 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
-| 13 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
-| 14 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 15 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 16 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 17 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
-| 18 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
-| 19 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 20 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 21 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 22 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 23 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 24 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 25 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
-| 26 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
-| 27 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
-| 28 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 29 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 30 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 31 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 32 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 33 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 34 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 35 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 36 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 37 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
-| 38 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 39 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 40 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 7 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 8 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 9 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 10 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 11 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
+| 12 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
+| 13 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 14 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 15 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 16 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 17 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
+| 18 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
+| 19 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 20 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 21 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 22 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 23 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 24 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
+| 25 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
+| 26 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
+| 27 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 28 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 29 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 30 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 31 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 32 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 33 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
+| 34 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 35 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 36 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
+| 37 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 38 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 39 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 40 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 700 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 699 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -138,6 +138,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0A379 | draw_hline | named | draw_hline.c:200; draw_hline.c:281 | cleaned body in draw_hline.c; name inferred from painting a horizontal span; fn_0A379 is the shim; fidelity fn_0A379_test 302 cases; deviations: none |
 | 0x0A41E | xor_hline | named | xor_hline.c:217; xor_hline.c:284 | cleaned body in xor_hline.c; name inferred from XORing a horizontal span; fn_0A41E is the shim; fidelity fn_0A41E_test 300 cases; deviations: none |
 | 0x0A4C0 | linear_vline | named | linear_vline.c:179; linear_vline.c:259 | cleaned body in linear_vline.c; name inferred from the stosb column and the 0x140 or bitmap-width step; fn_0A4C0 is the shim; fidelity fn_0A4C0_test 1761 cases; deviations: none |
+| 0x0A648 | draw_rle_sprite | named | draw_rle_sprite.c:442; draw_rle_sprite.c:700 | cleaned body in draw_rle_sprite.c; name inferred (clipped mirrored RLE sprite draw); fn_0A648 is the shim; fidelity fn_0A648_test 3000 cases; deviations: none; bottom clip 0xC7 hardcoded |
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |
 | 0x0B0C3 | blit_transparent_to_bitmap | named | blit_transparent_to_bitmap.c:218; blit_transparent_to_bitmap.c:305 | cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
