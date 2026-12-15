@@ -401,6 +401,7 @@ void fn_090C9(CPU *cpu);
 void fn_090E4(CPU *cpu);
 void fn_0912E(CPU *cpu);
 void fn_0920E(CPU *cpu);
+void copy_vga_to_window(CPU *cpu); /* 0x09283; name inferred from behavior, fn_09283 is its shim */
 void fn_09283(CPU *cpu);
 void fn_092F8(CPU *cpu);
 void fn_0933A(CPU *cpu);
