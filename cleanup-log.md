@@ -1195,3 +1195,17 @@ Deviations: none.
 | Test | `make test` unchanged |
 
 Balance lives in VARS.DAT (91 int32 read in place through ds:0xBFC7), in static DGROUP tables (species ds:0x453A, pen price ds:0x5A3E, food ds:0x5EB9, wages ds:0x5D49, store ds:0x6875/0x687D/0x6885), and in scattered constants. The ledger `order` now puts balance rows right after widescreen rows within a depth. Open questions are at the end of the survey.
+
+## 2026-12-15 — fn_0B299 flush_keys_reset_cursor
+
+| | |
+|---|---|
+| Functions | `fn_0B299` `0x0B299`, named `flush_keys_reset_cursor` |
+| File | `src/recomp/flush_keys_reset_cursor.c` |
+| Status | `named` |
+| Test | `fn_0B299_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0B299.md` |
+
+Polls fn_07BA2 until the key queue is empty, then fn_071BA(160, 100) and set_cursor_rect(0, 0, 320, 200). Widescreen: centre and screen size are literal 320x200 values.
+
+Deviations: none.
