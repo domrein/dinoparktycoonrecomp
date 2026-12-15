@@ -219,10 +219,10 @@ static void retf_no_cs(CPU *cpu)
 
 enum { WINDOW = -0x6, PTR_SEG = -0x2, PTR_OFF = -0x4 };
 
-void fn_0FA1E(CPU *cpu)
+void fill_rect_on_page(CPU *cpu)
 {
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0FA1E");
+    RECOMP_ENTER("fill_rect_on_page");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -323,3 +323,5 @@ void fn_0FA1E(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0FA1E(CPU *cpu) { fill_rect_on_page(cpu); }
