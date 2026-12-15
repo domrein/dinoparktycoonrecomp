@@ -92,7 +92,9 @@ body. Hand-checked cases cover an unclipped blit, a width trim to
 not trimmed, an `x` of -1 that is kept, and the two rejects at x = 320
 and y = 200.
 
-Deviations: none.
+## Deviations from original
+
+None.
 
 ## Name
 
