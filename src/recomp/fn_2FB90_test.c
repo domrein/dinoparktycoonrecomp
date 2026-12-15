@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2FB90
+#define CLEANED close_file_handle
 
 #define HANDLE_OFF 0x7482
 

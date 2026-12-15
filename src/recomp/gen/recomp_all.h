@@ -1034,6 +1034,7 @@ void fn_2FAC1(CPU *cpu);
 void fn_2FB1A(CPU *cpu);
 void fn_2FB3E(CPU *cpu);
 void fn_2FB80(CPU *cpu);
+void close_file_handle(CPU *cpu); /* 0x2FB90; name inferred from behavior, fn_2FB90 is its shim */
 void fn_2FB90(CPU *cpu);
 void fn_2FB9B(CPU *cpu);
 void fn_2FC0D(CPU *cpu);
