@@ -294,6 +294,21 @@ in AX. Only the low 16 bits of the multiply are added to x. The stride
 is the immediate 0x140, not cs:[0x2C], and that formula was not changed.
 The image loads DS and ES with 0x3020 and replaces both before any read;
 those two moves are omitted. Exit state matches the lift.
+## 2026-12-14 — fn_06A12 restore_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06A12` `0x06A12`, named `restore_cursor` |
+| File | `src/recomp/restore_cursor.c` |
+| Status | `named` |
+| Test | `fn_06A12_test`, 2320 cases, in `make test` |
+| Docs | `docs/examples/fn_06A12.md` |
+
+Clears ds:0xAF when a cursor background is waiting and blits the
+rectangle fn_06939 saved at ds:0xA9, ds:0xAB, and ds:0xAD. The height
+byte ds:0x7BC3 is clipped with `cmp ax, 0xC8` / `jle`; a signed sum
+above 200 becomes `0xC8 - y`. That bound was not changed. Mode nonzero
+calls ds:[0xA2C2] with width+3. Mode 0 calls ds:[0xA248].
 
 Deviations: none.
 
@@ -339,3 +354,11 @@ Deviations: none.
 - Next unstarted widescreen row, once those branches are skipped, is
   `fn_06A12` (order 5 here, 43 insns, 12 callers, rank 7). It is a
   separate slice. A widescreen behavior change still stops for Paul.
+  `decomp/fn_0B099`, `decomp/fn_09429`, `decomp/fn_0765B`,
+  `decomp/fn_0FDC1`, `decomp/fn_0A34C`. Opening them needs `gh` auth.
+  This slice is branched from main, so it does not contain those ledger
+  rows. On this branch the ledger still lists those functions first.
+- Next unstarted widescreen row, once those branches are skipped, is
+  `fn_09078` (order 6 here, 50 insns, 2 callers, rank 8, port I/O).
+  It is a separate slice. A widescreen behavior change still stops
+  for Paul.
