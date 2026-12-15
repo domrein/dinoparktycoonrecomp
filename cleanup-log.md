@@ -1408,3 +1408,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2FA52 ems_free_handle
+
+| | |
+|---|---|
+| Functions | `fn_2FA52` `0x2FA52`, named `ems_free_handle` |
+| File | `src/recomp/ems_free_handle.c` |
+| Status | `named` |
+| Test | `fn_2FA52_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_2FA52.md` |
+
+Near EMS free: DX = ds:[0x7467] (DG_EMS_HANDLE), AH = 0x45, INT 67h, ret. The handle is the one fn_2FA1A stores after allocate (AH=0x43). No direct caller. Nine image bytes, then fn_2FA5B.
+
+Deviations: none.
