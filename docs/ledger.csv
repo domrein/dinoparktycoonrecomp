@@ -523,7 +523,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x1127F,,lifted,419,2,no,no,148,3,0,4,,yes,no,yes,BC,2,,recomp_008.c:3474,
 0x113FA,,lifted,649,6,no,no,59,3,0,0,,yes,no,no,,,,recomp_008.c:3658,
 0x11493,,lifted,729,10,no,no,144,9,0,0,,no,no,no,,,,recomp_008.c:3732,
-0x115FC,checkbox,host-recheck,,0,yes,no,,1,0,0,,no,no,no,,,,dialog.c:336,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x115FC,checkbox,host-recheck,,0,yes,no,,1,0,0,,no,no,no,,,,dialog.c:340,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x11856,,lifted,732,10,no,no,397,11,0,0,,yes,no,no,,,,recomp_008.c:3907,
 0x11C1D,,lifted,733,10,no,no,683,14,0,0,,yes,no,no,,,,recomp_008.c:4360,
 0x122E6,,lifted,570,4,no,no,21,2,0,0,,no,no,no,,,,recomp_008.c:5152,
@@ -536,7 +536,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x127EA,,lifted,47,0,yes,no,5,1,0,0,,no,no,no,,,,recomp_008.c:5794,
 0x127F8,,lifted,85,0,yes,no,9,1,0,2,,yes,no,no,,,,recomp_008.c:5806,
 0x1280E,,lifted,666,6,no,no,179,7,0,0,,yes,no,no,,,,recomp_008.c:5823,
-0x129CD,run_dialog,host-recheck,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:605,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x129CD,run_dialog,host-recheck,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:609,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
 0x12D38,,lifted,567,4,no,no,16,2,0,3,,no,no,no,,,,recomp_008.c:6048,
 0x12D5F,,lifted,508,3,no,no,147,5,0,4,,no,no,yes,A,2,,recomp_008.c:6074,
 0x12E9A,,lifted,538,3,no,no,77,4,0,3,,no,no,no,,,,recomp_008.c:6242,
@@ -549,7 +549,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x135BA,,lifted,370,1,no,no,41,2,1,4,,yes,no,no,,,,recomp_008.c:7085,
 0x13622,,lifted,86,0,yes,no,9,1,0,5,,yes,no,no,,,,recomp_008.c:7136,
 0x13638,,lifted,925,24,no,no,69,13,0,0,,yes,no,no,,,,recomp_009.c:3,
-0x13712,set_control,host-recheck,,1,no,no,,2,1,2,,yes,no,no,,,,dialog.c:45,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x13712,set_control,named,,1,no,no,,2,1,2,,yes,no,no,,,,dialog.c:49,host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md
 0x13780,,lifted,596,4,no,no,117,4,1,0,,yes,no,no,,,,recomp_009.c:103,
 0x13898,,lifted,453,2,no,no,30,4,1,0,,no,no,no,,,,recomp_009.c:236,
 0x138F1,,lifted,709,9,no,no,14,2,0,2,,no,no,no,,,,recomp_009.c:277,
