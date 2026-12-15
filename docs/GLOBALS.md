@@ -45,6 +45,9 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x42A6 | `DG_RESULT` | word | control id run_dialog returns | dgroup.h | traced |
 | 0x7BBA / 0x7BBC | (mouse x / y) | word, word | cursor position in screen pixels. fn_071BA stores its args here; fn_17C46 compares 0x7BBA with 0xA0 (left/right half); park_frame compares scroll+0x140 with it. The mouse driver range is 0..639 in doubled units (fn_07488), so the stored x is halved | survey | likely |
 | 0x7BC6, 0x7BC8, 0x7BCA, 0x7BCC | (cursor rectangle) | 4 words | written only by fn_0765B (recomp_004.c:5206-5213) from args [bp+8], [bp+6], [bp+0xC], [bp+0xA]. Callers push 0,0,0x140,0xC8 (fn_0B198, fn_0B299, fn_20A2A, fn_20A85) or 0,0,0x145,0xC8 (fn_2220C). So 0x7BC8 = left x, 0x7BC6 = top y, 0x7BCC = right x (320), 0x7BCA = bottom y (200). 0x7BCC is the right bound the cursor save/restore routines clip against | survey | likely (left/top labels uncertain) |
+| 0x7BC3 | `DG_CURSOR_H` | byte | cursor height. fn_071EF stores a font byte here (`mov byte ds:[0x7BC3], al`). fn_06A12 zero-extends it, adds the saved y, and if that signed sum is greater than 200 replaces the height with `0xC8 - y` | fn_071EF write, fn_06A12 read | traced |
+| 0xA9, 0xAB, 0xAD | `DG_CURSOR_X`, `DG_CURSOR_Y`, `DG_CURSOR_W` | words | saved cursor left, top, and width. fn_06939 stores them after drawing and then sets 0xAF to 1. fn_06A12 passes them to the restore blit | fn_06939 write, fn_06A12 read | traced |
+| 0xAF | `DG_CURSOR_SAVED` | word | nonzero when a cursor background is waiting. fn_06939 sets 1. fn_06A12 does nothing when it is 0; otherwise it stores 0 and blits. The 200 clip (`cmp ax, 0xC8`) stays as it is | fn_06939 write, fn_06A12 read and clear | traced |
 | 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6 | survey | likely |
 | 0xA240 / 0xA242 | (offscreen buffer far ptr) | far ptr | fn_0EC68 adds 0xFA00 (64000) + 4 to it; fn_0F033 pushes it as a far pointer argument and then stores a new dx:ax into it | survey; recomp_007.c fn_0F033 | uncertain |
 | 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
@@ -76,6 +79,7 @@ The meanings are "likely" at best; confirm when you clean one.
 
 | Slot | Target | What it seems to do |
 |---|---|---|
+| 0xA248 | (set outside fn_0F033) | mode-0 cursor restore. fn_06A12 calls it when ds:[0xA27E] is 0, passing the saved rectangle at DG_CURSOR_X/Y/W and the clipped height |
 | 0xA254 | 0x09626 fn_09626 | Mode X vertical line (host body in vline.c) |
 | 0xA258 | 0x09570 | ? |
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
@@ -93,7 +97,7 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA2B6 | 0x0A648 | sprite/copy, clips bottom to 199, A000 path |
 | 0xA2BA | 0x0AC38 | ? |
 | 0xA2BE | 0x0EB09 (seg 0D88) | ? |
-| 0xA2C2 | 0x09283 | copy screen -> buffer (Mode X), used by cursor save |
+| 0xA2C2 | 0x09283 | copy screen -> buffer (Mode X), used by cursor save. fn_06A12 calls it while clearing `DG_CURSOR_SAVED` (Mode X restore path) |
 | 0xA2C6 | 0x0920E | copy buffer -> screen (Mode X), used by cursor restore |
 
 ## Segments
