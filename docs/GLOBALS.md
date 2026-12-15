@@ -52,8 +52,13 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
 | 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
-| 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
-| 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
+| 0xBE54 | (centered text x) | word | fn_18E2B writes (0x140 - font width word) >> 1. The same formula appears in fn_18C96, fn_18D26, and fn_18E69 | survey; place_centered_text.c | uncertain |
+| 0x5850 | (slide position) | word | fn_18E2B copies that centered x here. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_centered_text.c | uncertain |
+| 0xBA92 | ? | word | fn_18E2B sets it to 0. fn_18E69 reads it | recomp_010.c | uncertain |
+| 0xBE52 | ? | word | fn_18E2B sets it to 0x32 | place_centered_text.c | uncertain |
+| 0xBE58 | ? | word | fn_18E2B sets it to 0xFFFF | place_centered_text.c | uncertain |
+| 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
+| 0xBB42 | ? | word | fn_18E2B sets it to 0x168. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
 
