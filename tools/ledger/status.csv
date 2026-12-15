@@ -1,4 +1,5 @@
 address,status,name,note
+0x026B9,named,io_delay,cleaned body in io_delay.c; name inferred (lone ret between PIT port accesses); fn_026B9 is the shim; fidelity fn_026B9_test 4000 cases; deviations: none
 0x0016A,named,empty_far_proc,cleaned body in empty_far_proc.c; name inferred (a lone retf); fn_0016A is the shim; fidelity fn_0016A_test 4000 cases; deviations: none
 0x00AEA,named,far_strlen,cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim
 0x017DD,named,long_shr,cleaned-verified (PR #8); name inferred from behavior; fn_017DD is the shim
