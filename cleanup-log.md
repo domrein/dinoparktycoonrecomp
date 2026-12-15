@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0C5D0 park_update_held
+
+| | |
+|---|---|
+| Functions | `fn_0C5D0` `0x0C5D0`, named `park_update_held` |
+| File | `src/recomp/park_update_held.c` |
+| Status | `named` |
+| Test | `fn_0C5D0_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_0C5D0.md` |
+
+Returns ds:[DG_UPDATE_HOLD] in AX. fn_0C596 stores 1 and increments ds:[0x3D17]; fn_0C5AC stores 0 when that counter hits 0. fn_0B73A skips fn_2DC93 while AX is nonzero.
+
+Deviations: none.
