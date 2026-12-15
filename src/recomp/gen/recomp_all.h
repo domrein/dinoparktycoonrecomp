@@ -464,6 +464,7 @@ void fn_0AE54(CPU *cpu);
 void fn_0AF6F(CPU *cpu);
 void fn_0B099(CPU *cpu);
 void set_plane_stride(CPU *cpu);  /* 0x0B099; name inferred from behavior, fn_0B099 is its shim */
+void blit_transparent_to_bitmap(CPU *cpu); /* 0x0B0C3; name inferred from behavior, fn_0B0C3 is its shim */
 void fn_0B0C3(CPU *cpu);
 void fn_0B198(CPU *cpu);
 void fn_0B299(CPU *cpu);
