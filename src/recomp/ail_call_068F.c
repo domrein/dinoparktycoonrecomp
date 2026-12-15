@@ -1,0 +1,47 @@
+/*
+ * ail_call_068F.c - cleaned body of fn_0033A (linear 0x0033A).
+ *
+ * Far. One of the game's little Miles Sound System (AIL) thunks:
+ * mov ax, 0x068F / int 0x66 / retf. runtime16.c handles int 0x66 as AIL.
+ * Arguments the driver reads are left on the caller's stack; the result
+ * comes back in the registers the driver sets.
+ *
+ * Callers: fn_08BDF and fn_08C17 (recomp_005.c) guard it with cmp byte ds:[DG_SFX], 0 / je, then push 0x45 for their next call; they do not read a register from this call.
+ *
+ * Behavior: AX = 0x068F, int 0x66, then retf (SP += 4, a real return
+ * address is dispatched).
+ *
+ * src/recomp/fn_0033A_test.c runs a verbatim lifted copy beside this body.
+ */
+#include "gen/recomp_all.h"
+
+// Old lifted code (src/recomp/gen/recomp_000.c), kept for review:
+//
+// void fn_0033A(CPU *cpu)
+// {
+//     cpu->cs = SEG_0000;
+//     RECOMP_ENTER("fn_0033A");
+//     cpu->ax = (uint16_t)(0x68F);             /* mov ax, 0x68F */
+//     int_handler(cpu, 0x66);                  /* int 0x66 */
+//     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+// }
+
+/* retf: pop IP, then CS. A real return address goes through
+ * recomp_dispatch; the 0xFFFF and 0 sentinels that lifted far calls push
+ * mean "return to the C caller". cpu->cs is not written, as in the lift. */
+static void far_return(CPU *cpu)
+{
+    uint16_t ip = pop16(cpu);
+    uint16_t cs = pop16(cpu);
+    if (ip != 0xFFFF && ip != 0)
+        recomp_dispatch(cpu, cs, ip);
+}
+
+void fn_0033A(CPU *cpu)
+{
+    cpu->cs = SEG_0000;
+    RECOMP_ENTER("fn_0033A");
+    cpu->ax = 0x068F;
+    int_handler(cpu, 0x66);
+    far_return(cpu);
+}
