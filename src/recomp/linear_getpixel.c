@@ -13,8 +13,9 @@
  * before any read. Those two moves are omitted. The pops still restore
  * the caller's DS and ES.
  *
- * The readable body keeps the address name in this commit. The name
- * linear_getpixel (inferred) is a separate commit.
+ * The name linear_getpixel is inferred from that byte read. There is no
+ * symbol. fn_0A34C stays as a one-line shim; the dispatch entry for
+ * 0x0A34C points at linear_getpixel.
  */
 #include "gen/recomp_all.h"
 
@@ -59,13 +60,13 @@ static void retf(CPU *cpu)
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_0A34C(CPU *cpu)
+void linear_getpixel(CPU *cpu)
 {
     uint16_t x, y;
     uint32_t prod;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A34C");
+    RECOMP_ENTER("linear_getpixel");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -97,3 +98,5 @@ void fn_0A34C(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf(cpu);
 }
+
+void fn_0A34C(CPU *cpu) { linear_getpixel(cpu); }
