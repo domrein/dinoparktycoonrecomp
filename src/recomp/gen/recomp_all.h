@@ -436,6 +436,7 @@ void copy_mode_x_rect(CPU *cpu); /* 0x0995A; name inferred from behavior, fn_099
 void fn_0995A(CPU *cpu);
 void copy_wide_to_mode_x(CPU *cpu); /* 0x09A10; name inferred from behavior, fn_09A10 is its shim */
 void fn_09A10(CPU *cpu);
+void draw_rle_sprite_mode_x(CPU *cpu); /* 0x09ACB; name inferred from behavior, fn_09ACB is its shim */
 void fn_09ACB(CPU *cpu);
 void fn_09C8E(CPU *cpu);
 void fn_09DC7(CPU *cpu);
@@ -465,6 +466,7 @@ void fn_0ABE8(CPU *cpu);
 void fn_0AC38(CPU *cpu);
 void fn_0ACC7(CPU *cpu);
 void fn_0ACEC(CPU *cpu);
+void draw_sheet_cell(CPU *cpu); /* 0x0AE54; name inferred from behavior, fn_0AE54 is its shim */
 void fn_0AE54(CPU *cpu);
 void blit_sprite_mode_x(CPU *cpu); /* 0x0AF6F; name inferred from behavior, fn_0AF6F is its shim */
 void fn_0AF6F(CPU *cpu);
