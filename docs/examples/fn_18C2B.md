@@ -52,4 +52,6 @@ copy on the full CPU, the full memory image, and the retf dispatch. The
 independent checks cover `0xA0` minus half the font width, the fixed y
 `0x34`, the slide word `0x2`, and both stack-check paths.
 
-Deviations: none.
+## Deviations from original
+
+None.
