@@ -33,3 +33,23 @@ recomp_008.c:4856 (push cs / near call), recomp_011.c:6751, recomp_012.c:1155 an
 ## Plan
 
 Test first with fn_031FF, fn_0B099, fn_0FA1E, fn_0F7E9 and fn_0F905 stubbed (all argument words recorded, scripted AX so AH varies). Clean body: helpers for the repeated push patterns, one commented block per edge.
+
+## Results
+
+src/recomp/fn_12D5F_test.c: 4000 cases pass (page 2, pages 0-3 and random; coordinates small and random). Full CPU, full memory and the event log (every call with all argument words and SP) match.
+
+## Widescreen
+
+Page 2 is drawn under set_plane_stride(0x280) (the 640-wide park buffer), and the stride is then forced to the literal 0x140 (320) rather than restored. Same pattern as fn_0FA1E. Must follow the screen width for widescreen. Unchanged.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`draw_bevel_panel`, inferred: face plus dark right/bottom and light left/top edges is the usual raised-panel look. No symbol.
+
+## Open questions
+
+- fn_0F7E9 / fn_0F905 are read as page-aware vline / hline from their argument order here; see their own docs pages.
