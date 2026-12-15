@@ -14,7 +14,7 @@ address,status,name,note
 0x01AE8,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md
 0x02A04,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x02A35,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x02FA6,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x02FA6,cleaned-verified,,host re-check; fidelity fn_02FA6_test; Deviations: does not build argv; SP hole; no jmp to saved IP; DF; ES; cs slot; AX; docs/examples/fn_02FA6.md
 0x05BE8,cleaned-verified,,host re-check; fidelity fn_05BE8_test; Deviations: formats here instead of calling fn_01DBD; ES; docs/examples/fn_05BE8.md
 0x09626,cleaned-verified,,host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md
 0x115FC,named,checkbox,host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md
