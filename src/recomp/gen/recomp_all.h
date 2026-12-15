@@ -771,6 +771,7 @@ void fn_1CA93(CPU *cpu);
 void fn_1CB77(CPU *cpu);
 void fn_1CD27(CPU *cpu);
 void fn_1CE0B(CPU *cpu);
+void save_period_snapshot(CPU *cpu); /* 0x1D0A0; name inferred from behavior, fn_1D0A0 is its shim */
 void fn_1D0A0(CPU *cpu);
 void fn_1D11F(CPU *cpu);
 void fn_1D14B(CPU *cpu);
