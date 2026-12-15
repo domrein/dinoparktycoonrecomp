@@ -33,7 +33,7 @@
  * fn_071EF stores from the font and fn_06A12 clips against 200.
  *
  * DG_SCREEN_ENTERED is the word screen-enter hooks store as 1.
- * fn_266F3 is the hook fn_26C68 and fn_26E05 install at ds:[0x97EF].
+ * mark_screen_entered (fn_266F3) is the hook fn_26C68 and fn_26E05 install at ds:[0x97EF].
  * fn_0B2D4 clears 0x40 bytes there, then calls that hook. fn_1CD27
  * and fn_1C6F8 skip their screen body while the word is 0.
  */
