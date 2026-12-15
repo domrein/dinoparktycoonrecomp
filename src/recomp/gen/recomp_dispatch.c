@@ -292,7 +292,7 @@ static const DispEntry g_disp[947] = {
   {0x068C4, fn_068C4},
   {0x06901, fn_06901},
   {0x06939, fn_06939},
-  {0x06A12, fn_06A12},
+  {0x06A12, restore_cursor},
   {0x06A8D, fn_06A8D},
   {0x06B67, fn_06B67},
   {0x06C43, fn_06C43},

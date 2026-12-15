@@ -5,6 +5,7 @@ address,status,name,note
 0x01DD7,named,near_strlen,cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim
 0x05EE3,named,far_strlen_or_zero,cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim
 0x04801,named,is_path_separator,cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim
+0x06A12,named,restore_cursor,cleaned body in restore_cursor.c; name inferred from clearing the saved-cursor flag and blitting that rectangle; fn_06A12 is the shim; fidelity fn_06A12_test 2320 cases; deviations: none
 0x0A34C,named,linear_getpixel,cleaned body in linear_getpixel.c; name inferred from the A000 byte read at y*0x140+x; fn_0A34C is the shim; fidelity fn_0A34C_test 2504 cases; deviations: none
 0x0FDC1,named,clip_screen_rect,cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none
 0x0765B,named,set_cursor_rect,cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none
