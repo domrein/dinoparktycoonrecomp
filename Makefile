@@ -46,6 +46,7 @@ SRC := src/boot.c \
        src/recomp/linear_getpixel.c \
        src/recomp/restore_cursor.c \
        src/recomp/set_mode_x.c \
+       src/recomp/linear_vline.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -177,7 +178,11 @@ bin/fn_09078_test: src/recomp/set_mode_x.c src/recomp/fn_09078_test.c src/recomp
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/set_mode_x.c src/recomp/fn_09078_test.c
 
-test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test
+bin/fn_0A4C0_test: src/recomp/linear_vline.c src/recomp/fn_0A4C0_test.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/linear_vline.c src/recomp/fn_0A4C0_test.c
+
+test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test
 	./bin/longmath_test
 	./bin/longmath_fidelity_test
 	./bin/vline_test
@@ -196,6 +201,7 @@ test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_t
 	./bin/fn_0A34C_test
 	./bin/fn_06A12_test
 	./bin/fn_09078_test
+	./bin/fn_0A4C0_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
 	./bin/near_strlen_plain_test
