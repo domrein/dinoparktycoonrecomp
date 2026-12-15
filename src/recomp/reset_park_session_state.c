@@ -24,6 +24,9 @@
  * Widescreen: the survey's 0xC8 hit here is the length of the fn_04FB8
  * copy (200 bytes), not a screen height. No screen constant.
  *
+ * The name reset_park_session_state is inferred from behavior (no symbols or debug info).
+ * fn_290BC is a one-line shim.
+ *
  * src/recomp/fn_290BC_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -474,12 +477,12 @@ static const uint16_t ZERO_WORDS_1[] = { 0xBF63, 0xBF61, 0xCCFA, 0xCCFC, 0xCCFE,
     0xBFDB, 0xBFDD, 0xBFE1, 0xBFDF, 0x6FCB, 0x6FC9 };
 static const uint16_t MINUS1_WORDS_2[] = { 0x6864, 0x6860, 0x6862, 0x5EE1 };
 
-void fn_290BC(CPU *cpu)
+void reset_park_session_state(CPU *cpu)
 {
     uint16_t far_off, far_seg;
 
     cpu->cs = SEG_28FF;
-    RECOMP_ENTER("fn_290BC");
+    RECOMP_ENTER("reset_park_session_state");
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_28FF);
 
@@ -598,3 +601,5 @@ void fn_290BC(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_290BC(CPU *cpu) { reset_park_session_state(cpu); }

@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_290BC
+#define CLEANED reset_park_session_state
 
 static void fn_290BC_lifted(CPU *cpu)
 {
