@@ -287,16 +287,6 @@ L_fn_2FCAB_000049:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2FCF9(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FCF9");
-    cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7498)); /* mov dx, word ds:[0x7498] */
-    cpu->ah = (uint8_t)(0xA);                /* mov ah, 0xA */
-    { uint16_t _o=0x749C; uint16_t _s=cpu->ds; push16(cpu,SEG_2EE1); push16(cpu,0xFFFF); dispatch_far(cpu, mem_read16(cpu,_s,(uint16_t)(_o+2)), mem_read16(cpu,_s,_o)); } /* call far word ds:[0x749C] */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_2FD04(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;

@@ -31,6 +31,12 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_XMS_HANDLE is the extended-memory handle. fn_2FCAB stores DX there
+ * after the XMS driver returns from AH=0x09 (allocate) with AX != 0.
+ * fn_2FCF9 loads it into DX before AH=0x0A (free the block).
+ * DG_XMS_ENTRY is the far pointer of the XMS driver (segment at the next
+ * word). fn_2FE4B stores ES:BX there after INT 2Fh AX=0x4310.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +62,7 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_XMS_HANDLE   0x7498
+#define DG_XMS_ENTRY    0x749C
 
 #endif

@@ -69,6 +69,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword. fn_1D0A0 (save_period_snapshot, inferred) copies the dword at ds:[0x5C3A] into it unless ds:[0x3C5E] == 5 | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
+| 0x7498 | `DG_XMS_HANDLE` | word | XMS extended-memory handle. fn_2FCAB stores DX here after the driver call with AH=0x09 (allocate) when AX != 0. fn_2FCF9 loads it into DX before AH=0x0A (free the block) | recomp_015.c:277; fn_2FCF9.c | traced |
+| 0x749C | `DG_XMS_ENTRY` | far ptr | XMS driver entry (segment at 0x749E). fn_2FE4B stores BX/ES here after INT 2Fh AX=0x4310. fn_2FCF9 calls it with the handle in DX and AH=0x0A | recomp_015.c:454; recomp_015.c:455; fn_2FCF9.c | traced |
 
 ## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)
 
