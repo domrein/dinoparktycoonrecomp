@@ -439,7 +439,7 @@ static const DispEntry g_disp[947] = {
   {0x0C33E, fn_0C33E},
   {0x0C392, fn_0C392},
   {0x0C3F6, fn_0C3F6},
-  {0x0C434, fn_0C434},
+  {0x0C434, mark_dirty_tiles},
   {0x0C4EE, fn_0C4EE},
   {0x0C596, fn_0C596},
   {0x0C5AC, fn_0C5AC},
