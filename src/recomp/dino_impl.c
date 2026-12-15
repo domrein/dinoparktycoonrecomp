@@ -4,8 +4,8 @@
  * Following what civ did: some CRT routines are more trouble lifted than
  * rewritten. DinoPark's Borland printf core (fn_01DBD, reached through
  * fn_05BE8) reads its format string from the wrong segment however it is
- * driven -- see src/test_sprintf.c -- so every message the game formats comes
- * out empty, including the filename in "%s: file not Found" that makes it quit.
+ * driven -- see src/recomp/fn_05BE8_test.c -- so every message the game formats
+ * comes out empty, including the filename in "%s: file not Found" that makes it quit.
  *
  * These are listed in lift_full.py's OVERRIDES, which skips lifting them and
  * points the dispatch table here instead.

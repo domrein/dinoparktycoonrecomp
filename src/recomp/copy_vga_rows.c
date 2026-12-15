@@ -26,6 +26,53 @@
  */
 #include "gen/recomp_all.h"
 
+// Old lifted code (src/recomp/gen/recomp_005.c), kept for review:
+//
+// void fn_092F8(CPU *cpu)
+// {
+//     cpu->cs = SEG_091D;
+//     RECOMP_ENTER("fn_092F8");
+//     push16(cpu, cpu->bp);                    /* push bp */
+//     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
+//     push16(cpu, cpu->es);                    /* push es */
+//     push16(cpu, cpu->si);                    /* push si */
+//     push16(cpu, cpu->di);                    /* push di */
+//     push16(cpu, cpu->ds);                    /* push ds */
+//     cpu->ax = (uint16_t)(0x3020);            /* mov ax, 0x3020 */
+//     cpu->ds = (uint16_t)(cpu->ax);           /* mov ds, ax */
+//     cpu->es = (uint16_t)(cpu->ax);           /* mov es, ax */
+//     cpu->cx = (uint16_t)(mem_read16(cpu, SEG_091D, 0x2C)); /* mov cx, word cs:[0x2C] */
+//     push16(cpu, cpu->cx);                    /* push cx */
+//     cpu->ax = (uint16_t)(0xA000);            /* mov ax, 0xA000 */
+//     cpu->ds = (uint16_t)(cpu->ax);           /* mov ds, ax */
+//     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x8))); /* mov ax, word ss:[bp+0x8] */
+//     { uint32_t _r = (uint32_t)cpu->ax * cpu->cx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)(_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | (cpu->dx ? FLAG_CF|FLAG_OF : 0); } /* mul cx */
+//     cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
+//     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* mov ax, word ss:[bp+0x6] */
+//     cpu->si = (uint16_t)(flags_add16(cpu, cpu->si, cpu->ax)); /* add si, ax */
+//     { uint16_t _o = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)); uint16_t _s = mem_read16(cpu, cpu->ss, (uint16_t)((uint16_t)(cpu->bp + 0xE) + 2)); cpu->di = _o; cpu->es = _s; } /* les di, word ss:[bp+0xE] */
+//     cpu->dx = (uint16_t)(cpu->si);           /* mov dx, si */
+//     cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xC))); /* mov bx, word ss:[bp+0xC] */
+//     cpu->ax = (uint16_t)(pop16(cpu));        /* pop ax */
+//     cpu->bp = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xA))); /* mov bp, word ss:[bp+0xA] */
+// L_fn_092F8_000031:;
+//     cpu->cx = (uint16_t)(cpu->bp);           /* mov cx, bp */
+//     while (cpu->cx != 0) { cpu->cx--;        /* rep movsb */
+//         mem_write8(cpu, cpu->es, cpu->di, mem_read8(cpu, cpu->ds, cpu->si)); cpu->si += df(cpu) ? -1 : 1; cpu->di += df(cpu) ? -1 : 1; /* movsb */
+//     }
+//     cpu->dx = (uint16_t)(flags_add16(cpu, cpu->dx, cpu->ax)); /* add dx, ax */
+//     cpu->si = (uint16_t)(cpu->dx);           /* mov si, dx */
+//     { int _cf = cf(cpu); cpu->bx = (uint16_t)(flags_sub16(cpu, cpu->bx, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec bx */
+//     RECOMP_TICK(cpu);
+//     if (cc_ne(cpu)) goto L_fn_092F8_000031;  /* jne 0x0031 */
+//     cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
+//     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
+//     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
+//     cpu->es = (uint16_t)(pop16(cpu));        /* pop es */
+//     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
+//     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+// }
+
 static void mul_ax(CPU *cpu, uint16_t by)
 {
     uint32_t product = (uint32_t)cpu->ax * by;
