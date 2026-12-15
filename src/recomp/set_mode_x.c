@@ -16,6 +16,10 @@
  * of fn_090E4) and is left as a call to fn_09078.
  *
  * src/recomp/fn_09078_test.c runs a verbatim lifted copy beside this body.
+ *
+ * The name set_mode_x is inferred from behavior (mode 13h, then the unchain
+ * port sequence, then the A000 clear). fn_09078 stays as a one-line shim;
+ * the dispatch entry for 0x09078 points at set_mode_x.
  */
 #include "gen/recomp_all.h"
 
@@ -115,10 +119,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_09078(CPU *cpu)
+void set_mode_x(CPU *cpu)
 {
     cpu->cs = SEG_0862;
-    RECOMP_ENTER("fn_09078");
+    RECOMP_ENTER("set_mode_x");
 
     /* mov ax, 0x13; int 10h. */
     cpu->ax = 0x13;
@@ -191,3 +195,6 @@ void fn_09078(CPU *cpu)
 
     retf_no_cs(cpu);
 }
+
+/* 0x09078: the address symbol, a one-line shim for the existing call sites. */
+void fn_09078(CPU *cpu) { set_mode_x(cpu); }

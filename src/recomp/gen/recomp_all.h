@@ -396,6 +396,7 @@ void fn_08FB5(CPU *cpu);
 void fn_08FF0(CPU *cpu);
 void fn_09035(CPU *cpu);
 void fn_09054(CPU *cpu);
+void set_mode_x(CPU *cpu);  /* 0x09078; name inferred from behavior, fn_09078 is its shim */
 void fn_09078(CPU *cpu);
 void fn_090C9(CPU *cpu);
 void fn_090E4(CPU *cpu);
