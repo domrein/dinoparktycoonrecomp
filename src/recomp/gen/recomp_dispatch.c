@@ -544,7 +544,7 @@ static const DispEntry g_disp[947] = {
   {0x1280E, fn_1280E},
   {0x129CD, run_dialog},
   {0x12D38, fn_12D38},
-  {0x12D5F, fn_12D5F},
+  {0x12D5F, draw_bevel_panel},
   {0x12E9A, fn_12E9A},
   {0x12F32, fn_12F32},
   {0x1303B, fn_1303B},
