@@ -54,18 +54,6 @@ void fn_2FB80(CPU *cpu)
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2FB90(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FB90");
-    push16(cpu, cpu->bx);                    /* push bx */
-    cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7482)); /* mov bx, word ds:[0x7482] */
-    cpu->ah = (uint8_t)(0x3E);               /* mov ah, 0x3E */
-    dos_int21(cpu);                          /* int 0x21 */
-    cpu->bx = (uint16_t)(pop16(cpu));        /* pop bx */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_2FB9B(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;

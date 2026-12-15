@@ -31,6 +31,10 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_FILE_HANDLE is the DOS file handle fn_2FC9C stores from an open
+ * (INT 21 AX=0x3D02). fn_2FC6C loads it for lseek (AX=0x4200).
+ * fn_2FB90 loads it for close (AH=0x3E).
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +60,6 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_FILE_HANDLE  0x7482
 
 #endif
