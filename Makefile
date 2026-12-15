@@ -82,6 +82,9 @@ bin/set_control_test: src/recomp/dialog.c src/recomp/set_control_test.c src/reco
 bin/checkbox_test: src/recomp/dialog.c src/recomp/checkbox_test.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/dialog.c src/recomp/checkbox_test.c
+bin/run_dialog_test: src/recomp/dialog.c src/recomp/run_dialog_test.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/dialog.c src/recomp/run_dialog_test.c
 
 bin/fn_04801_test: src/recomp/fn_04801_test.c src/recomp/is_path_separator.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
@@ -127,13 +130,14 @@ bin/fn_017DD_test: src/recomp/long_shr.c src/recomp/fn_017DD_test.c src/recomp/c
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/long_shr.c src/recomp/fn_017DD_test.c
 
-test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test
+test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test
 	./bin/longmath_test
 	./bin/longmath_fidelity_test
 	./bin/vline_test
 	./bin/fn_09626_test
 	./bin/set_control_test
 	./bin/checkbox_test
+	./bin/run_dialog_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
 	./bin/near_strlen_plain_test
