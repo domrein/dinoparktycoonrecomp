@@ -900,3 +900,20 @@ ES bump is omitted; both branches jump over it.
   branched from main, so it does not contain those ledger rows. On
   this branch the ledger still lists those functions first. The first
   Next-40 row with no branch is `0x09570` (order 26).
+
+## 2026-12-15 — fn_0A207 blit_bitmap_clipped
+
+| | |
+|---|---|
+| Function | `fn_0A207` `0x0A207`, clipped bitmap blit into segment 0xA000 |
+| File | `src/recomp/blit_bitmap_clipped.c` |
+| Status | `named` (inferred) |
+| Test | `fn_0A207_test`, 982 cases, in `make test` |
+| Docs | `docs/examples/fn_0A207.md` |
+
+The image copy is 203 bytes at file offset 0xEA07, one copy, previous byte the `retf` of `fn_0A1C5`. Destination segment `0xA000`, the `0x140` row step, and the signed clip against `0xC8` were not changed. The high half of source y times the stride adds `0x1000` to DS once per unit. Deviations: none.
+
+### Open questions
+
+- `decomp/fn_09570` is already pushed and is still lifted on this branch (Next-40 order 1).
+- The first Next-40 row with no branch is `0x0B0C3` (order 2, 98 insns, 0 callers, widescreen A). It is a separate slice, branched from main. A widescreen behavior change still stops for Paul.
