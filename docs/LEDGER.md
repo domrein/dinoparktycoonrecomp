@@ -10,11 +10,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 926 |
-| Status `cleaned-verified` | 6 |
+| Status `cleaned-verified` | 7 |
 | Status `named` | 9 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 6 |
+| Status `host-recheck` | 5 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
@@ -95,8 +95,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | address | name | status | file | note |
 |---|---|---|---|---|
-| 0x00419 |  | host-recheck | dino_impl.c:165 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x005E0 |  | host-recheck | dino_impl.c:174 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x00419 |  | host-recheck | dino_impl.c:170 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x005E0 |  | host-recheck | dino_impl.c:179 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x00AEA | far_strlen | named | far_strlen.c:85; far_strlen.c:126 | cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim |
 | 0x0163F |  | cleaned-verified | longmath.c:21 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags (callers reload CX and recompute flags); docs/examples/longmath.md |
 | 0x0172F |  | cleaned-verified | longmath.c:54 | host re-check; fidelity longmath_fidelity_test; Deviations: BX flags div0 returns 0 INT32_MIN/-1 quotient returns 0; docs/examples/longmath.md |
@@ -106,11 +106,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x01AE8 |  | cleaned-verified | longmath.c:22 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md |
 | 0x01AFF | huge_ptr_cmp | named | huge_ptr_cmp.c:50; huge_ptr_cmp.c:90 | cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim |
 | 0x01DD7 | near_strlen | named | near_strlen.c:66; near_strlen.c:95 | cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim |
-| 0x02A04 |  | host-recheck | dino_impl.c:241 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x02A35 |  | host-recheck | dino_impl.c:240 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x02FA6 |  | host-recheck | dino_impl.c:145 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02A04 |  | host-recheck | dino_impl.c:246 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02A35 |  | host-recheck | dino_impl.c:245 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02FA6 |  | host-recheck | dino_impl.c:150 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
-| 0x05BE8 |  | host-recheck | dino_impl.c:42 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x05BE8 |  | cleaned-verified | dino_impl.c:47 | host re-check; fidelity fn_05BE8_test; Deviations: formats here instead of calling fn_01DBD; ES; docs/examples/fn_05BE8.md |
 | 0x05EE3 | far_strlen_or_zero | named | far_strlen_or_zero.c:90; far_strlen_or_zero.c:142 | cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim |
 | 0x09626 |  | cleaned-verified | vline.c:19 | host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2238 | name only; body still lifted |

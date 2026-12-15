@@ -38,6 +38,11 @@ static void guest_str(CPU *cpu, uint16_t seg, uint16_t off, char *out, int max)
  * 32-bit forms, and flags/width/precision in between. Each directive is handed
  * to the host's printf with the argument pulled off the guest stack, which is
  * where the widths and zero-padding come from for free.
+ *
+ * Fidelity against the 34 image bytes is docs/examples/fn_05BE8.md.
+ * Those bytes store a NUL and near-call fn_01DBD. This body writes the
+ * formatted text itself. Callers read that destination after they add
+ * the arguments to SP. ES stays as the caller left it.
  */
 void fn_05BE8(CPU *cpu)
 {
