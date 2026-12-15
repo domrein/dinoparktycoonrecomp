@@ -1,4 +1,5 @@
 address,status,name,note
+0x0F905,named,fill_rect_rows,cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept
 0x0A905,named,draw_rle_sprite_unclipped,cleaned body in draw_rle_sprite_unclipped.c; name inferred (run-length sprite decoder; bitmap or 0xA000 screen; mirror and top-row skip); fn_0A905 is the shim; fidelity fn_0A905_test 4000 cases; deviations: none
 0x0AF6F,named,blit_sprite_mode_x,cleaned body in blit_sprite_mode_x.c; name inferred (planar bitmap blit with transparency/recolor); fn_0AF6F is the shim; fidelity fn_0AF6F_test 600 cases; deviations: none; widescreen: reads stride cs:[0x2C], no constants
 0x0A648,named,draw_rle_sprite,cleaned body in draw_rle_sprite.c; name inferred (clipped mirrored RLE sprite draw); fn_0A648 is the shim; fidelity fn_0A648_test 3000 cases; deviations: none; bottom clip 0xC7 hardcoded

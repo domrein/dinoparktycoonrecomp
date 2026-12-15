@@ -8,7 +8,8 @@
  *    (kind, port or vector or seg, value or off, SP) to its own log.
  *    Reads are fed from a scripted value derived from the case seed and
  *    the event index, so both runs see the same input stream;
- *  - optional stubs for common callees, enabled by defining the macro
+ *  - FID_FAR_STUB / FID_NEAR_STUB recording callee stubs, and optional
+ *    stubs for common callees, enabled by defining the macro
  *    before the include: FID_STUB_031FF (stack check, recorded, frame
  *    popped like its retf);
  *  - fid_run(): seeds two CPUs and two memory images identically, runs
@@ -120,6 +121,26 @@ int recomp_dispatch(CPU *cpu, unsigned seg, unsigned off)
 void dispatch_far(CPU *cpu, unsigned seg, unsigned off)
 {
     fid_rec(cpu, 'F', seg, off);
+}
+
+/* Recording stubs for callees: FID_FAR_STUB(fn_XXXXX, 0xXXXXX) defines a far
+ * callee that records (address, first argument word, SP), pops its far
+ * frame and returns a scripted AX. FID_NEAR_STUB is the near form. */
+#define FID_FAR_STUB(fn, addr) \
+void fn(CPU *cpu) \
+{ \
+    fid_rec(cpu, 'C', (addr), mem_read16(cpu, cpu->ss, (uint16_t)(cpu->sp + 4))); \
+    (void)pop16(cpu); \
+    (void)pop16(cpu); \
+    cpu->ax = (uint16_t)fid_input(); \
+}
+
+#define FID_NEAR_STUB(fn, addr) \
+void fn(CPU *cpu) \
+{ \
+    fid_rec(cpu, 'C', (addr), mem_read16(cpu, cpu->ss, (uint16_t)(cpu->sp + 2))); \
+    cpu->sp = (uint16_t)(cpu->sp + 2); \
+    cpu->ax = (uint16_t)fid_input(); \
 }
 
 #ifdef FID_STUB_031FF
