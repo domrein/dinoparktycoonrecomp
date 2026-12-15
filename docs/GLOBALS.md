@@ -55,6 +55,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
 | 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31. fn_0FDC1 reads it on the mode-nonzero path: the byte argument 0 passes it through, and a nonzero argument passes 1 when this byte is 0 and 0 otherwise | fn_0FDC1 | traced |
 | 0x3C4A | ? | byte | fn_0FDC1 compares it with 1, 4, and 2. A match divides x by 8, 4, or 2 and adds the remainder to the width | fn_0FDC1 | traced |
+| 0x91DB / 0x93E3 | (dirty tiles) | 40 by 13 bytes, two maps | fn_0C434 stores 1 at `ds:[bx+0x91DB]`. The index is the map word times 0x208, plus the row times 40, plus the column. Columns stop at 40 and rows at 13. A rectangle is rejected when the clamped x is signed >= 0x280 or the clamped y is signed >= 0xC8 | fn_0C434 | traced |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
 | 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
