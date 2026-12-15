@@ -54,6 +54,7 @@ void fn_002CE(CPU *cpu);
 void fn_002E1(CPU *cpu);
 void fn_002FA(CPU *cpu);
 void fn_00328(CPU *cpu);
+void ail_call_068F(CPU *cpu); /* 0x0033A; name inferred from behavior, fn_0033A is its shim */
 void fn_0033A(CPU *cpu);
 void fn_00340(CPU *cpu);
 void fn_00365(CPU *cpu);

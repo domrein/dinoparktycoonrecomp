@@ -11,6 +11,9 @@
  * Behavior: AX = 0x068F, int 0x66, then retf (SP += 4, a real return
  * address is dispatched).
  *
+ * The name ail_call_068F is inferred from behavior (no symbols or debug info).
+ * fn_0033A is a one-line shim.
+ *
  * src/recomp/fn_0033A_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -37,11 +40,13 @@ static void far_return(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0033A(CPU *cpu)
+void ail_call_068F(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_0033A");
+    RECOMP_ENTER("ail_call_068F");
     cpu->ax = 0x068F;
     int_handler(cpu, 0x66);
     far_return(cpu);
 }
+
+void fn_0033A(CPU *cpu) { ail_call_068F(cpu); }
