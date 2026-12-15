@@ -1285,3 +1285,17 @@ Deviations: none.
 Filled rectangle on a page: Mode X draws one ds:[0xA258] hline per row (page 2 under stride 0x280, then forced back to 0x140); linear mode calls fn_0F7A8 with the screen, ds:[0xA0BF] or ds:[0xA0C3]. Widescreen: the 0x140 restore is a literal.
 
 Deviations: none.
+
+## 2026-12-15 — fn_1127F wrap_text_lines
+
+| | |
+|---|---|
+| Functions | `fn_1127F` `0x1127F`, named `wrap_text_lines` |
+| File | `src/recomp/wrap_text_lines.c` |
+| Status | `named` |
+| Test | `fn_1127F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1127F.md` |
+
+In-place word wrap against a pixel width (default and hard limit 0xC8 = 200 px, a text width, not the screen height). Dead tail past the final retf (0x113E9, no entry anywhere) dropped as a declared deviation.
+
+Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable jmps), no observable effect.
