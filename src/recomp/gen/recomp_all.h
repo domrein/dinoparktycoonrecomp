@@ -641,6 +641,7 @@ void fn_130A0(CPU *cpu);
 void fn_132F8(CPU *cpu);
 void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_13336 is its shim */
 void fn_13336(CPU *cpu);
+void empty_window_draw(CPU *cpu); /* 0x135AA; name inferred from behavior, fn_135AA is its shim */
 void fn_135AA(CPU *cpu);
 void fn_135BA(CPU *cpu);
 void fn_13622(CPU *cpu);

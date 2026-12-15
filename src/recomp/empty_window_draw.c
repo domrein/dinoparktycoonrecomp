@@ -1,9 +1,12 @@
 /*
- * fn_135AA.c - cleaned body of fn_135AA (linear 0x135AA).
+ * empty_window_draw.c - cleaned body of fn_135AA (linear 0x135AA).
  *
  * Far, SEG_10AE, one unread word at [bp+6]. push bp runs before the
  * stack check, so the compare sees entry SP minus 2. pop bp restores
  * the caller's BP. Nothing else is written.
+ *
+ * The name empty_window_draw is inferred from behavior.
+ * fn_135AA is a one-line shim.
  *
  * src/recomp/fn_135AA_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_135AA(CPU *cpu)
+void empty_window_draw(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_135AA");
+    RECOMP_ENTER("empty_window_draw");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     stack_check(cpu);
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_135AA(CPU *cpu) { empty_window_draw(cpu); }

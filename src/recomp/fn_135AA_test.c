@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_135AA
+#define CLEANED empty_window_draw
 
 static void lifted_fn_135AA(CPU *cpu)
 {

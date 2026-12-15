@@ -551,7 +551,7 @@ static const DispEntry g_disp[947] = {
   {0x130A0, fn_130A0},
   {0x132F8, fn_132F8},
   {0x13336, show_message_box},
-  {0x135AA, fn_135AA},
+  {0x135AA, empty_window_draw},
   {0x135BA, fn_135BA},
   {0x13622, fn_13622},
   {0x13638, fn_13638},
