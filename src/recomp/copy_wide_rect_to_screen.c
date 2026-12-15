@@ -13,6 +13,9 @@
  * far ptr ds:[0xA0C3], [bp+0xC], [bp+0xE], [bp+0x10], [bp+0x12]); the
  * [bp+0xA] argument is not passed on that path. Then set_plane_stride(0x140).
  *
+ * The name copy_wide_rect_to_screen is inferred from behavior (no symbols or debug info).
+ * fn_10176 is a one-line shim.
+ *
  * src/recomp/fn_10176_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -79,10 +82,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_10176(CPU *cpu)
+void copy_wide_rect_to_screen(CPU *cpu)
 {
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_10176");
+    RECOMP_ENTER("copy_wide_rect_to_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->si);
@@ -136,3 +139,5 @@ void fn_10176(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_10176(CPU *cpu) { copy_wide_rect_to_screen(cpu); }

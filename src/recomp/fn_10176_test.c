@@ -15,7 +15,7 @@ FID_FAR_STUB(fn_0B099, 0x0B099)
 FID_FAR_STUB(fn_09A10, 0x09A10)
 FID_FAR_STUB(fn_0AA8F, 0x0AA8F)
 
-#define CLEANED fn_10176
+#define CLEANED copy_wide_rect_to_screen
 
 static void fn_10176_lifted(CPU *cpu)
 {
