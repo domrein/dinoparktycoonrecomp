@@ -956,6 +956,23 @@ DG_SCROLL, row*16), clipped left at 0 and right at 0x140.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0BCB4 layout_bottom_icon_bar
+
+| | |
+|---|---|
+| Functions | `fn_0BCB4` `0x0BCB4`, named `layout_bottom_icon_bar` |
+| File | `src/recomp/layout_bottom_icon_bar.c` |
+| Status | `named` |
+| Test | `fn_0BCB4_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0BCB4.md` |
+
+Bottom icon bar: panel at y = 0xC8 - ds:[0x95F5] - 1, a
+0xFFFF-terminated word list passed to fn_0BBF0, then icons centered on
+x 0xA0 (+ DG_SCROLL) placed with fn_0BA53. Screen height 0xC8 and
+center 0xA0 kept.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
