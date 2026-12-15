@@ -279,12 +279,12 @@ static void retf_no_cs(CPU *cpu)
 
 enum { WIDTH = 0xC, HEIGHT = 0xE };
 
-void fn_12D5F(CPU *cpu)
+void draw_bevel_panel(CPU *cpu)
 {
     uint16_t x, y;
 
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_12D5F");
+    RECOMP_ENTER("draw_bevel_panel");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -379,3 +379,5 @@ void fn_12D5F(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_12D5F(CPU *cpu) { draw_bevel_panel(cpu); }
