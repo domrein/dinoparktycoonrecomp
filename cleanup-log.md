@@ -265,6 +265,20 @@ Leaf apart from the stack check. Stores four argument words as the cursor
 rectangle at ds:0x7BC6, ds:0x7BC8, ds:0x7BCA, and ds:0x7BCC. The stack
 check (`cmp ds:[0x3DE4], sp` / `ja` / far call `fn_031FF`) is unchanged.
 The 320, 200, and 0x145 values stay at the five call sites.
+## 2026-12-14 — fn_0FDC1 clip_screen_rect
+
+| | |
+|---|---|
+| Functions | `fn_0FDC1` `0x0FDC1`, named `clip_screen_rect` |
+| File | `src/recomp/clip_screen_rect.c` |
+| Status | `named` |
+| Test | `fn_0FDC1_test`, 8094 cases, in `make test` |
+| Docs | `docs/examples/fn_0FDC1.md` |
+
+No direct callers. Rejects y signed-above 199 or x signed-above 319, and
+trims height to 200-y and width to 320-x. Then calls ds:[0xA29E],
+ds:[0xA2A2], or ds:[0xA2B2]. The 199/319 and 200/320 pairs are unchanged.
+The stack check is unchanged.
 
 Deviations: none.
 
@@ -296,3 +310,9 @@ Deviations: none.
 - Next unstarted widescreen leaf is `fn_0FDC1` (order 3 here, 128 insns,
   rank 4, zero direct callers). It is a separate slice. A widescreen
   behavior change still stops for Paul.
+  `decomp/fn_0B099`, `decomp/fn_09429`, `decomp/fn_0765B`. Opening them
+  needs `gh` auth. This slice is branched from main, so the ledger here
+  still lists those three widescreen rows first.
+- Next unstarted row in that order is `fn_0A34C` (25 insns, rank 6, no
+  direct callers). Rank 5 `fn_17C46` is deeper and is not the next row.
+  A widescreen behavior change still stops for Paul.
