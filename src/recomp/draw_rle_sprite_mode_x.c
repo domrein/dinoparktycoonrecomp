@@ -348,7 +348,8 @@ void draw_rle_sprite_mode_x(CPU *cpu)
     }
 
     set_cs_word(cpu, 0xE, 0);                   /* column */
-    cpu->es = pop16(cpu);                       /* window segment */
+    cpu->ax = pop16(cpu);                       /* window segment */
+    cpu->es = cpu->ax;
     for (;;) {
         cpu->al = mem_read8(cpu, cpu->ds, cpu->bp);
         if (cpu->al == 0) {
