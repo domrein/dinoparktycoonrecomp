@@ -282,12 +282,12 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_07488(CPU *cpu)
+void init_mouse(CPU *cpu)
 {
     uint16_t present = 0;
 
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_07488");
+    RECOMP_ENTER("init_mouse");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -344,3 +344,5 @@ done:
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_07488(CPU *cpu) { init_mouse(cpu); }
