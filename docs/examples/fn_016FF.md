@@ -43,6 +43,20 @@ With no caller to consume a subset of the result, the fidelity test compares the
 
 Verbatim lifted copy against itself, then a cleaned body that keeps the `push bp`, `AX = 0x3701`, the byte load into `DL`, the `int 0x21`, the `pop bp`, and the same `retf`. Intended deviations: none.
 
+## Results
+
+`src/recomp/fn_016FF_test.c`: 138 cases (42 directed, 96 random). The directed cases are six argument words (`'/'`, `'\\'`, `0`, `0xFF`, `'A'`, and `0xAB2F`) at return IP `0`, `0xFFFF` and `0x1234`, plus entry SP `0` / `2` / `4` / `0xFFFE` on SS `0` and SS `0xFFFF` at those same return IPs. `DH` is planted at `0x5A` and `DL` at `0xEE`, so the high byte of `0xAB2F` is not what the interrupt sees. Flags are set, including DF. Each case checks the interrupt log (`int 0x21` with `AX = 0x3701` at `SP = entry - 2`, and `DX` equal to the entry `DH` with the argument's low byte in `DL`) and, when the return IP is real, one dispatch of that CS:IP at `SP = entry + 4`. A separate run of the lifted body checks `BP` restored, `CS = SEG_0000`, `SP = entry + 4`, IP planted, SI/DI/ES/SS/DS unchanged, only CF free to change, and the return words and the saved `BP` left on the stack. The byte load is `dos_set_switch_char.c:37`, `far_return` is line 40, and the shim is line 43. `make test` is 86/86.
+
+## Deviations from original
+
+None. The `0xFFFF` return IP is the lifter's stand-in; `retf` pops it unread. `fn_016D2`'s C body still contains the ten bytes of `fn_016F5` after its own `retf` and stops there. `fn_016F5` returns at its `retf`. Neither continues into these thirteen bytes, and the image has one copy, so this slice leaves both in place.
+
+The host INT 21 handler (`runtime16.c`) has no case for `AH = 0x37`. An unhandled call clears CF and leaves DX as it was, so a boot does not install a switch character. That is a host gap, not a change in this body. The fidelity test stubs the interrupt and compares the arguments.
+
 ## Name
 
-`dos_set_switch_char`, inferred from behavior. Evidence is the image (`mov ax, 0x3701` / `mov dl, [bp+6]` / `int 0x21` / `pop bp` / `retf`). The neighbour `fn_016F5` is `AX = 0x3700`, get switch character. No symbol supplies the name.
+`dos_set_switch_char`, inferred from behavior. Evidence is the image (`mov ax, 0x3701` / `mov dl, [bp+6]` / `int 0x21` / `pop bp` / `retf`). The neighbour `fn_016F5` is `AX = 0x3700`, get switch character. No symbol supplies the name. Dispatch is `{0x016FF, dos_set_switch_char}`.
+
+## Open questions
+
+Nothing in the image calls `0000:016FF`. Which path was supposed to set the switch character is open.
