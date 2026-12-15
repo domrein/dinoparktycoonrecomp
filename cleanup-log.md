@@ -1409,3 +1409,17 @@ Deviations: none.
 Message box: copy, wrap (wrap_text_lines), centre the box, lines and buttons on (0xA0, 0x64), run_dialog, result in ds:[0x42A6]. Widescreen: all centring uses literal 160/100.
 
 Deviations: none.
+
+## 2026-12-15 — fn_0C4EE draw_centred_image3
+
+| | |
+|---|---|
+| Functions | `fn_0C4EE` `0x0C4EE`, named `draw_centred_image3` |
+| File | `src/recomp/draw_centred_image3.c` |
+| Status | `named` |
+| Test | `fn_0C4EE_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0C4EE.md` |
+
+Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
+
+Deviations: none.

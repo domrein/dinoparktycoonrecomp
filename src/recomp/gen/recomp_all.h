@@ -518,6 +518,7 @@ void fn_0C392(CPU *cpu);
 void fn_0C3F6(CPU *cpu);
 void mark_dirty_tiles(CPU *cpu);  /* 0x0C434; name inferred from behavior, fn_0C434 is its shim */
 void fn_0C434(CPU *cpu);
+void draw_centred_image3(CPU *cpu); /* 0x0C4EE; name inferred from behavior, fn_0C4EE is its shim */
 void fn_0C4EE(CPU *cpu);
 void fn_0C596(CPU *cpu);
 void fn_0C5AC(CPU *cpu);
