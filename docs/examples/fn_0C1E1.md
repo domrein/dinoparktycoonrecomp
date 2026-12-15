@@ -44,3 +44,20 @@ The lift mentions the call 9 times. `fn_1DFF3` and `fn_1E2C1` both contain the c
 ## Plan
 
 Verbatim lifted copy against itself. Directed cases cover the stack check both ways, the two words starting at nonzero values and at `0xFFFF`, DS `0x2000` / `0` / `0xFFFF`, return IP `0` / `0xFFFF` / a real address, entry `AX` `0xABCD`, and entry SP `0` / `2` / `0xFFFE`. Then a cleaned body that keeps the stack check, `AX = 0xFFFF`, both stores in image order, and the same `retf`. `DG_WINDOW_SCROLL` (`0x3D13`, the word pair `refresh_back_window` already uses) moves to `dgroup.h`. Intended deviations: none.
+
+## Results
+
+`src/recomp/invalidate_window_scroll.c`: `invalidate_window_scroll` at line 45, the stack check at 49, `AX = 0xFFFF` at 50, the window-1 store (`DG_WINDOW_SCROLL + 2`, `0x3D15`) at 51, the window-0 store (`0x3D13`) at 52, `far_return` at 53, and the `fn_0C1E1` shim at 56. `src/recomp/fn_0C1E1_test.c`: 199 cases (99 directed, 100 random). Full CPU, full memory, and the event log match the lifted copy. `make test`: 86/86 tests ran.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`invalidate_window_scroll`, inferred from behavior. Both saved scrolls become `0xFFFF`, which is outside the scroll range `0..0x140`, so `refresh_back_window` redraws both windows. `fn_0C1E1` is a one-line shim. The dispatch key stays `0x0C1E1`.
+
+## Open questions
+
+- `fn_20E95` returns with `AX` still `0xFFFF` and the stack-check flags still set. Whether that caller's caller reads `AX`, or only the two words matter, is not traced. The body keeps `AX` either way.
+- The dead copy of these bytes inside `fn_0C029` after its `retf` (`recomp_006.c:4096`) stays. Nothing in that function jumps there.
