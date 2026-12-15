@@ -1,7 +1,7 @@
 /*
  * redraw_dirty_tile.c - cleaned body of fn_17D62 (linear 0x17D62).
  *
- * Far. Entry 10AE:0D02 (linear 0x17D62). Arguments: map byte [bp+6] (low
+ * Far. Entry 13C5:4112 (linear 0x17D62). Arguments: map byte [bp+6] (low
  * byte of the word), column [bp+8], row [bp+0xA].
  *
  * The dirty flag is the byte at ds:0x91DB + map*0x208 + row*0x28 + column
@@ -148,14 +148,14 @@ void redraw_dirty_tile(CPU *cpu)
     uint16_t map, map_off;
     int16_t screen_x;
 
-    cpu->cs = SEG_10AE;
+    cpu->cs = SEG_13C5;
     RECOMP_ENTER("redraw_dirty_tile");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0xC);
     push16(cpu, cpu->si);
     push16(cpu, cpu->di);
-    stack_check(cpu, SEG_10AE);
+    stack_check(cpu, SEG_13C5);
 
     set_local(cpu, -0xC, 0x10);                 /* height */
     set_local(cpu, -0xA, 0x10);                 /* width */
@@ -163,11 +163,13 @@ void redraw_dirty_tile(CPU *cpu)
     /* Dirty flag address: 0x91DB + map * 0x208 + row * 0x28 + column. */
     map = mem_read8(cpu, cpu->ss, (uint16_t)(cpu->bp + 6));
     map_off = (uint16_t)(map * 0x208);
+    push16(cpu, map_off);                       /* the lift parks it on the stack */
     {
         int32_t p = (int32_t)(int16_t)local(cpu, 0xA) * 0x28;
         cpu->ax = (uint16_t)p;
     }
-    cpu->dx = (uint16_t)(map_off + cpu->ax + local(cpu, 8) + 0x91DB);
+    cpu->dx = pop16(cpu);
+    cpu->dx = (uint16_t)(cpu->dx + cpu->ax + local(cpu, 8) + 0x91DB);
     set_local(cpu, -2, cpu->ds);
     set_local(cpu, -4, cpu->dx);
     cpu->bx = local(cpu, -4);
@@ -201,7 +203,7 @@ void redraw_dirty_tile(CPU *cpu)
         push16(cpu, cpu->ax);
         push16(cpu, local(cpu, -6));
         push16(cpu, cpu->di);
-        push16(cpu, SEG_10AE);
+        push16(cpu, SEG_13C5);
         push16(cpu, 0xFFFF);
         fn_10176(cpu);
         cpu->sp = flags_add16(cpu, cpu->sp, 0xE);
