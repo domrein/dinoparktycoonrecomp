@@ -30,6 +30,7 @@ address,status,name,note
 0x115FC,named,checkbox,host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md
 0x129CD,named,run_dialog,host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md
 0x13712,named,set_control,host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md
+0x0A172,named,mode_x_getpixel,cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none
 0x0933A,named,copy_rows_to_vga,cleaned body in copy_rows_to_vga.c; name inferred from copying row spans into segment 0xA000 using the plane stride; fn_0933A is the shim; fidelity fn_0933A_test 1107 cases; deviations: none
 0x092F8,named,copy_vga_rows,cleaned body in copy_vga_rows.c; name inferred from copying row spans out of segment 0xA000 using the plane stride; fn_092F8 is the shim; fidelity fn_092F8_test 1107 cases; deviations: none
 0x0A1C5,named,clear_vga_rows,cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none
