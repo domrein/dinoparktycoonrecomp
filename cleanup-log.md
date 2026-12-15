@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_016FF dos_set_switch_char
+
+| | |
+|---|---|
+| Functions | `fn_016FF` `0x016FF`, named `dos_set_switch_char` |
+| File | `src/recomp/dos_set_switch_char.c` |
+| Status | `named` |
+| Test | `fn_016FF_test`, 138 cases, in `make test` |
+| Docs | `docs/examples/fn_016FF.md` |
+
+DOS INT 21h AX=0x3701 (set switch character). DL is the low byte of the word at ss:[bp+6]; DH is unchanged. No image caller. fn_016D2's tail stops at the fn_016F5 retf, and fn_016F5 does not fall through.
+
+Deviations: none.
