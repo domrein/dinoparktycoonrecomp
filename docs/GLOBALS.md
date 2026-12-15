@@ -50,7 +50,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
 | 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5 | survey | uncertain |
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
-| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
+| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31. fn_0FDC1 reads it on the mode-nonzero path: the byte argument 0 passes it through, and a nonzero argument passes 1 when this byte is 0 and 0 otherwise | fn_0FDC1 | traced |
+| 0x3C4A | ? | byte | fn_0FDC1 compares it with 1, 4, and 2. A match divides x by 8, 4, or 2 and adds the remainder to the width | fn_0FDC1 | traced |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
 | 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
@@ -84,12 +85,12 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA292 | 0x0A561 | ? |
 | 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
 | 0xA29A | 0x09ACB | sprite blit, clips bottom to 199 |
-| 0xA29E | 0x0995A | ? |
-| 0xA2A2 | 0x09848 | ? |
+| 0xA29E | 0x0995A | fn_0FDC1 calls it when ds:[0xA27E] is nonzero |
+| 0xA2A2 | 0x09848 | fn_0FDC1 calls it in mode 0 when the byte argument is 0 |
 | 0xA2A6 | 0x09501 | ? |
 | 0xA2AA | 0x101F0 | ? |
 | 0xA2AE | 0x0ABE8 | ? (called with a buffer pointer and 640x200 / 320x200; buffer setup?) |
-| 0xA2B2 | 0x0F0B9 | ? |
+| 0xA2B2 | 0x0F0B9 | fn_0FDC1 calls it in mode 0 when the byte argument is nonzero |
 | 0xA2B6 | 0x0A648 | sprite/copy, clips bottom to 199, A000 path |
 | 0xA2BA | 0x0AC38 | ? |
 | 0xA2BE | 0x0EB09 (seg 0D88) | ? |
