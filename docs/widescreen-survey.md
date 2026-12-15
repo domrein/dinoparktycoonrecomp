@@ -279,6 +279,7 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 |---|---|---|---|---|
 | fn_0B0C3 | blit_transparent_to_bitmap | src/recomp/blit_transparent_to_bitmap.c | no screen constant; reads the plane stride cs:[0x2C] for y * stride (MUL) and for the per-row step (ADC, carry bumps ES by 0x1000). Follows the stride setter | no |
 | fn_0A648 | draw_rle_sprite | bottom clip: last row = min(y + height, 0xC7) (draw_rle_sprite.c, SCREEN_BOTTOM_CLIP); screen path rows step by cs:[0x2C]; row offset folded into ES at 0x7000 | the 0xC7 clip is a hardcoded screen height; a taller mode needs it from a config point |
+| fn_1EC32 | shift_objects_d_e_by_viewport | src/recomp/shift_objects_d_e_by_viewport.c | 0x140 viewport width (VIEWPORT_W): compare x > 0x140, compare x - DG_SCROLL < 0x140, and +/-0x140 shift of the x pair of objects 0xD and 0xE | no |
 Recorded by the per-function cleanups (one row per function, newest last). Each row lists the screen-size constants and resolution checks the cleaned body keeps unchanged and where they live. Nothing here changes widescreen behavior.
 
 | Function | Name | Constants and checks kept | Where |

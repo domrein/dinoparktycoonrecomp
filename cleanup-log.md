@@ -845,6 +845,23 @@ stride cs:[0x2C] (copied to cs:[0x2A]). No screen constants.
 
 Deviations: none.
 
+## 2026-12-15 — fn_1EC32 shift_objects_d_e_by_viewport
+
+| | |
+|---|---|
+| Functions | `fn_1EC32` `0x1EC32`, named `shift_objects_d_e_by_viewport` |
+| File | `src/recomp/shift_objects_d_e_by_viewport.c` |
+| Status | `named` |
+| Test | `fn_1EC32_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1EC32.md` |
+
+Objects 0xD and 0xE (looked up with fn_0BACC) moved by one viewport:
+flag set and x > 0x140 -> x, x2 -= 0x140; flag clear and x - DG_SCROLL
+< 0x140 -> x, x2 += 0x140. The 0x140 viewport width is kept
+(VIEWPORT_W).
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
