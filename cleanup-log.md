@@ -702,6 +702,24 @@ compare matched. An unreachable nop between the high-word test and the
 DS bump is omitted; both branches jump over it.
 ES bump is omitted; both branches jump over it.
 
+## 2026-12-15 — fn_0016A empty_far_proc
+
+| | |
+|---|---|
+| Functions | `fn_0016A` `0x0016A`, named `empty_far_proc` |
+| File | `src/recomp/empty_far_proc.c` |
+| Status | `named` |
+| Test | `fn_0016A_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0016A.md` |
+
+A lone retf. fn_015AD reaches it with push cs / call 0xEBBD and reads
+nothing back. This PR also adds the shared fidelity harness
+src/recomp/test/harness.h (recording port, int, dispatch and far-slot
+stubs, an optional fn_031FF stub, random seeding of two CPUs and two
+memory images, and a full compare that reports the first difference).
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
