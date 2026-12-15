@@ -828,6 +828,20 @@ screen (segment 0 = A000 with the plane stride). The bottom clip is the
 hardcoded row 0xC7 (199), kept. The early exits inline the pops in
 fn_09ACB; when the stream ends during the top-row skip they are one word
 off, as in the image.
+## 2026-12-15 — fn_0AF6F blit_sprite_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_0AF6F` `0x0AF6F`, named `blit_sprite_mode_x` |
+| File | `src/recomp/blit_sprite_mode_x.c` |
+| Status | `named` |
+| Test | `fn_0AF6F_test`, 600 cases, in `make test` |
+| Docs | `docs/examples/fn_0AF6F.md` |
+
+Mode X sprite blit: per row, four planes from 1 << (dest_x & 3), Map
+Mask per plane, every fourth source byte, zero bytes skipped or stored
+by flags bit 1, recolor by flags bit 0. Row step is the global plane
+stride cs:[0x2C] (copied to cs:[0x2A]). No screen constants.
 
 Deviations: none.
 
