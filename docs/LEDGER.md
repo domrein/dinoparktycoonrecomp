@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 863 |
+| Status `lifted` | 862 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 72 |
+| Status `named` | 73 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 296 (229 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 296 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -66,17 +66,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 27 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
 | 28 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
 | 29 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 30 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 31 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 32 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 33 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
-| 34 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 35 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 36 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 37 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 38 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 39 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
-| 40 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 30 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 31 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 32 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
+| 33 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 34 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 35 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 36 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 37 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 38 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 39 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 40 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 671 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 670 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 366 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 803 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 672 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 365 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 802 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 671 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
-| 5 | 0x2BB56 | lifted | 367 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 704 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 787 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 788 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 789 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 705 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 366 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 703 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 786 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 787 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 788 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 704 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -130,6 +130,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x026B9 | io_delay | named | io_delay.c:35; io_delay.c:42 | cleaned body in io_delay.c; name inferred (lone ret between PIT port accesses); fn_026B9 is the shim; fidelity fn_026B9_test 4000 cases; deviations: none |
 | 0x02A04 |  | cleaned-verified | dino_impl.c:272 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
 | 0x02A35 |  | cleaned-verified | dino_impl.c:271 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
+| 0x02B85 | kbhit | named | kbhit.c:33; kbhit.c:48 | cleaned body in kbhit.c; name inferred from the ungetch flag at ds:[0x7910] else DOS AH=0x0B and cbw; fn_02B85 is the shim; fidelity fn_02B85_test 397 cases; deviations: none |
 | 0x02C4B | jump_via_7B5A | named | jump_via_7B5A.c:31; jump_via_7B5A.c:41 | cleaned body in jump_via_7B5A.c; name inferred (jmp word ds:[0x7B5A]); fn_02C4B is the shim; fidelity fn_02C4B_test 4000 cases; deviations: none |
 | 0x02FA6 |  | cleaned-verified | dino_impl.c:156 | host re-check; fidelity fn_02FA6_test; Deviations: does not build argv; SP hole; no jmp to saved IP; DF; ES; cs slot; AX; docs/examples/fn_02FA6.md |
 | 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
