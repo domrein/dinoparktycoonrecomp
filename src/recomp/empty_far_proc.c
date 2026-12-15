@@ -9,6 +9,9 @@
  * Behavior: SP += 4. A real return address is dispatched; the 0xFFFF / 0
  * sentinels are not. No register, flag or memory write.
  *
+ * The name empty_far_proc is inferred from behavior (no symbols or debug info).
+ * fn_0016A is a one-line shim.
+ *
  * src/recomp/fn_0016A_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -33,9 +36,11 @@ static void far_return(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0016A(CPU *cpu)
+void empty_far_proc(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_0016A");
+    RECOMP_ENTER("empty_far_proc");
     far_return(cpu);
 }
+
+void fn_0016A(CPU *cpu) { empty_far_proc(cpu); }

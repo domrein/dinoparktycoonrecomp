@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0016A
+#define CLEANED empty_far_proc
 
 static void fn_0016A_lifted(CPU *cpu)
 {

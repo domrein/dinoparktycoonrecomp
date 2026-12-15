@@ -38,6 +38,7 @@
 
 void fn_00000(CPU *cpu);
 void fn_00157(CPU *cpu);
+void empty_far_proc(CPU *cpu); /* 0x0016A; name inferred from behavior, fn_0016A is its shim */
 void fn_0016A(CPU *cpu);
 void fn_0016B(CPU *cpu);
 void fn_0017D(CPU *cpu);
