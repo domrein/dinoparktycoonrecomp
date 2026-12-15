@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_002B5
+#define CLEANED ail_call_0689
 
 static void fn_002B5_lifted(CPU *cpu)
 {
