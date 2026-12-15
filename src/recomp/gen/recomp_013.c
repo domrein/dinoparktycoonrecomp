@@ -2351,21 +2351,6 @@ L_fn_275D2_000077:;
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
-void fn_2768D(CPU *cpu)
-{
-    cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_2768D");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_2768D_00000E;   /* ja 0x000E */
-    push16(cpu, SEG_2619); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_2768D_00000E:;
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_2769D(CPU *cpu)
 {
     cpu->cs = SEG_2619;
