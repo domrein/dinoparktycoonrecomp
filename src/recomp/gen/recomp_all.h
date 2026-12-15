@@ -483,6 +483,7 @@ void fn_0C2EF(CPU *cpu);
 void fn_0C33E(CPU *cpu);
 void fn_0C392(CPU *cpu);
 void fn_0C3F6(CPU *cpu);
+void mark_dirty_tiles(CPU *cpu);  /* 0x0C434; name inferred from behavior, fn_0C434 is its shim */
 void fn_0C434(CPU *cpu);
 void fn_0C4EE(CPU *cpu);
 void fn_0C596(CPU *cpu);

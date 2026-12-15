@@ -29,6 +29,8 @@
  *
  * The name mark_dirty_tiles is inferred from the stores of 1 into the
  * 40-by-13 maps and from the callers that pass a rectangle.
+ * fn_0C434 stays as a one-line shim; the dispatch entry for 0x0C434 points
+ * at mark_dirty_tiles.
  */
 #include "gen/recomp_all.h"
 
@@ -109,12 +111,12 @@ static void clamp_edge(CPU *cpu, uint16_t slot)
     mem_write16(cpu, cpu->ss, slot, cpu->ax);
 }
 
-void fn_0C434(CPU *cpu)
+void mark_dirty_tiles(CPU *cpu)
 {
     uint16_t x_slot, y_slot;
 
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C434");
+    RECOMP_ENTER("mark_dirty_tiles");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -213,3 +215,6 @@ void fn_0C434(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+/* 0x0C434: the address symbol, a one-line shim for the existing call sites. */
+void fn_0C434(CPU *cpu) { mark_dirty_tiles(cpu); }
