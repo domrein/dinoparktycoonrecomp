@@ -30,6 +30,9 @@
  * The opening mov ds/es, 0x3020 is not repeated: DS and ES are reloaded
  * before any use and AX is overwritten at once.
  *
+ * The name draw_rle_sprite is inferred from behavior (no symbols or debug info).
+ * fn_0A648 is a one-line shim.
+ *
  * src/recomp/fn_0A648_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -436,12 +439,12 @@ static uint16_t step_di(CPU *cpu, uint16_t di, uint16_t n)
     return flags_sub16(cpu, di, n);
 }
 
-void fn_0A648(CPU *cpu)
+void draw_rle_sprite(CPU *cpu)
 {
     uint8_t op;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A648");
+    RECOMP_ENTER("draw_rle_sprite");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -693,3 +696,5 @@ run_done:
     }
     end_sprite(cpu);
 }
+
+void fn_0A648(CPU *cpu) { draw_rle_sprite(cpu); }

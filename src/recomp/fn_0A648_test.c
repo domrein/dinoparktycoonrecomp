@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0A648
+#define CLEANED draw_rle_sprite
 
 static void fn_0A648_lifted(CPU *cpu)
 {
