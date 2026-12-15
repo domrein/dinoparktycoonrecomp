@@ -949,14 +949,6 @@ void fn_00514(CPU *cpu)
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_00530(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_00530");
-    cpu->ax = (uint16_t)(0x705);             /* mov ax, 0x705 */
-    int_handler(cpu, 0x66);                  /* int 0x66 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
 
 void fn_00536(CPU *cpu)
 {
