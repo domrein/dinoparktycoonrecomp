@@ -11,7 +11,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_12D5F_lifted
+#define CLEANED fn_12D5F
 
 static void rec_args(CPU *cpu, uint32_t tag, int n)
 {
