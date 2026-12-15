@@ -99,7 +99,8 @@ text differs in 17 cases rather than 18.
    destination differs, because the stubbed core leaves the wrapper's
    NUL in place. Callers display that destination. The lifted core
    stays where it is; this re-check does not drive it. The comment in
-   `dino_impl.c` names `src/test_sprintf.c`, which is not in the tree.
+   `dino_impl.c` named `src/test_sprintf.c`, which is not in the tree; it
+   now points at `src/recomp/fn_05BE8_test.c`.
 
 2. **ES is left as the caller had it.** The wrapper's `les` sets ES to
    the destination segment, and `fn_01DBD` saves that ES and pops it

@@ -1,6 +1,8 @@
 # Cleanup log
 
-One entry per merged slice. The newest entry is first. How to work:
+One entry per merged slice, in merge order: the oldest entry is first
+and the newest is last (the playbook's resume protocol reads the last
+entry). How to work:
 `docs/DECOMP_PLAYBOOK.md`. What is next: `docs/LEDGER.md`.
 
 ## 2026-12-14 — longmath host re-check
@@ -900,3 +902,19 @@ ES bump is omitted; both branches jump over it.
   branched from main, so it does not contain those ledger rows. On
   this branch the ledger still lists those functions first. The first
   Next-40 row with no branch is `0x09570` (order 26).
+
+## 2026-12-15 — playbook PR rule and old-code comments restored
+
+Docs and comments only; no behavior change.
+
+- Playbook: new "Branches, PRs and merges" rule in section 3 and decision 7
+  (2026-12-15, Paul): one branch per function, rebase on `origin/main`,
+  `make ledger`, `make test`, open a PR, merge it yourself. Conflict rules
+  for the generated ledger and for GLOBALS.md (keep both sides' notes).
+  Decision 8 records the status rule for re-checked host bodies: `named`
+  if the body already has a name, otherwise `cleaned-verified`.
+- Restored the commented old lifted code above 19 cleaned bodies: the 18
+  listed plus `linear_vline`, which was also missing it.
+- `cleanup-log.md` header now says oldest first, newest last, matching the
+  playbook's "read the last entry".
+- `dino_impl.c` comment now points at `src/recomp/fn_05BE8_test.c`.

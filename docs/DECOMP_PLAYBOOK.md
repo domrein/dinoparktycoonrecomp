@@ -77,7 +77,8 @@ The ledger computes this for you:
    verbatim lifted copy that compares observable behavior (section 0), run it,
    and put any deviation on a docs page under "Deviations from original".
    These rows carry the status `host-recheck` until done; then each becomes
-   `cleaned-verified` (or `named` if it already has a name). Batches of 1-5.
+   `cleaned-verified` (or `named` if it already has a name; section 9,
+   decision 8). Batches of 1-5.
 1. Open `docs/LEDGER.md`, "Next 40 by order". Take the first row whose status
    is `lifted` and that nobody has an open PR or branch for
    (`gh pr list --state open`, `git branch -r`).
@@ -194,6 +195,55 @@ Commits, in order:
     Merge with `gh pr merge --merge` after it approves and `make test` is
     green. A PR that is a stop-and-ask case (section 7) goes to Paul instead. Add a
     `cleanup-log.md` entry.
+
+### Branches, PRs and merges (Paul, 2026-12-15)
+
+Every agent lands its own work. For each function (or batch of up to five):
+
+1. Work on **one branch per function** (or per batch), `decomp/fn_XXXXX`,
+   branched from `origin/main`.
+2. Before opening the PR, and again right before merging, **rebase on
+   `origin/main`** (`git fetch && git rebase origin/main`).
+3. Run **`make ledger`** (commit any regenerated ledger files) and
+   **`make test`**, and check that every listed test actually ran (below).
+4. **Open a PR** (`gh pr create`). A pushed branch without a PR does not
+   count as delivered: nobody reviews it, and it is left for someone else
+   to find and land.
+5. Once the checks pass, **merge it yourself** with `gh pr merge --merge`
+   (decision 6: routine PRs are reviewed by a reviewer bot; stop-and-ask
+   cases still go to Paul and are not merged before he answers). Then add
+   the `cleanup-log.md` entry.
+
+Do not push branches without a PR, and do not leave finished work on a
+branch or an unmerged PR for someone else to catch up on. On 2026-12-15 a
+catch-up had to land 35 such branches one at a time.
+
+**Conflicts when rebasing:**
+
+- `docs/ledger.csv` and `docs/LEDGER.md` are generated. Never hand-merge
+  them: take either side, make sure `tools/ledger/status.csv` keeps every
+  row from both sides (it is hand-maintained; a conflict there is resolved
+  by keeping all rows, one per address), then run `make ledger` and commit
+  the regenerated files.
+- `docs/GLOBALS.md`: when rows conflict, **keep both sides' notes**, never
+  just one side. Merge the text of both versions into the row (drop only
+  exact duplicates). An earlier catch-up merge kept one side and dropped
+  notes; they had to be restored in PRs #47 and #49.
+- Other files: resolve by hand, keeping both sides' intended changes.
+
+**`make test` count check.** A Makefile mix-up once left `make test`
+building the tests without running them (fixed in PR #23). `make test`
+does not check this itself, so after `make test` confirm that the number
+of `./bin/..._test` lines it ran equals the number of `./bin/..._test`
+lines in the `test:` recipe, for example:
+
+```sh
+make test > /tmp/test.log 2>&1 || tail -20 /tmp/test.log
+grep -c '^\./bin' /tmp/test.log
+awk '/^test:/{p=1;next} /^[^\t]/{p=0} p' Makefile | grep -c '\./bin'
+```
+
+The two numbers must be equal and non-zero.
 
 ## 4. Test harness patterns
 
@@ -399,3 +449,25 @@ sections above follow them.
    cases: behavior changes, widescreen behavior changes, anything untestable,
    and policy changes. Flow: open the PR, request a review from a reviewer
    bot, merge after approval and a passing `make test`. (Section 7.)
+
+### Decisions (2026-12-15)
+
+7. **Every agent opens and merges its own PRs** (Paul, 2026-12-15). One
+   branch per function, rebased on `origin/main`, `make ledger` and
+   `make test` run, a PR opened, and merged by the same agent with
+   `gh pr merge --merge` once the checks pass. No pushing branches without
+   a PR, and no leaving merged-ready work for someone else to catch up on.
+   Conflicts: regenerate the ledger files with `make ledger` instead of
+   hand-merging them; in `GLOBALS.md` keep both sides' notes, never just
+   one side. After `make test`, confirm the number of tests run matches
+   the number listed in the recipe. Stop-and-ask cases still go to Paul
+   (decision 6). (Section 3, "Branches, PRs and merges".)
+8. **Status of a re-checked host body** (clarification, 2026-12-15, recorded
+   while catching up the overnight branches): after the host
+   re-check (decision 4), the row becomes `named` if the body already has a
+   name in the tree (today `set_control`, `checkbox` and `run_dialog` in
+   `dialog.c`, whose dispatch entries already use those names), and
+   `cleaned-verified` otherwise (today the other 12: longmath, `vline.c`
+   and `dino_impl.c`, which keep their `fn_XXXXX` names). Do not invent a
+   name just to reach `named`; a later name commit moves it to `named`
+   as usual. `status.csv` already follows this, so no row changes.

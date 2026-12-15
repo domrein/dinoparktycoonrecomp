@@ -357,32 +357,32 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x090C9,,lifted,438,2,no,no,50,2,0,2,,no,yes,no,,,,recomp_005.c:3389,
 0x090E4,,lifted,335,1,no,no,31,1,0,1,,no,yes,no,,,,recomp_005.c:3457,
 0x0912E,,lifted,378,1,no,no,114,1,0,0,,yes,no,no,,,,recomp_005.c:3505,
-0x0920E,copy_window_to_vga,named,,0,yes,no,,0,0,1,,no,yes,yes,A,2,,copy_window_to_vga.c:107; copy_window_to_vga.c:186,cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none
-0x09283,copy_vga_to_window,named,,0,yes,no,,0,0,0,,no,yes,yes,A,2,,copy_vga_to_window.c:107; copy_vga_to_window.c:186,cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none
-0x092F8,copy_vga_rows,named,,0,yes,no,,0,0,0,,yes,no,yes,A,2,,copy_vga_rows.c:46; copy_vga_rows.c:107,cleaned body in copy_vga_rows.c; name inferred from copying row spans out of segment 0xA000 using the plane stride; fn_092F8 is the shim; fidelity fn_092F8_test 1107 cases; deviations: none
-0x0933A,copy_rows_to_vga,named,,0,yes,no,,0,0,0,,yes,no,yes,A,2,,copy_rows_to_vga.c:46; copy_rows_to_vga.c:107,cleaned body in copy_rows_to_vga.c; name inferred from copying row spans into segment 0xA000 using the plane stride; fn_0933A is the shim; fidelity fn_0933A_test 1107 cases; deviations: none
+0x0920E,copy_window_to_vga,named,,0,yes,no,,0,0,1,,no,yes,yes,A,2,,copy_window_to_vga.c:179; copy_window_to_vga.c:258,cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none
+0x09283,copy_vga_to_window,named,,0,yes,no,,0,0,0,,no,yes,yes,A,2,,copy_vga_to_window.c:179; copy_vga_to_window.c:258,cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none
+0x092F8,copy_vga_rows,named,,0,yes,no,,0,0,0,,yes,no,yes,A,2,,copy_vga_rows.c:93; copy_vga_rows.c:154,cleaned body in copy_vga_rows.c; name inferred from copying row spans out of segment 0xA000 using the plane stride; fn_092F8 is the shim; fidelity fn_092F8_test 1107 cases; deviations: none
+0x0933A,copy_rows_to_vga,named,,0,yes,no,,0,0,0,,yes,no,yes,A,2,,copy_rows_to_vga.c:93; copy_rows_to_vga.c:154,cleaned body in copy_rows_to_vga.c; name inferred from copying row spans into segment 0xA000 using the plane stride; fn_0933A is the shim; fidelity fn_0933A_test 1107 cases; deviations: none
 0x0937C,,lifted,215,0,yes,no,46,0,0,0,,yes,no,no,,,,recomp_005.c:3641,
 0x093D2,,lifted,216,0,yes,no,46,0,0,0,,yes,no,no,,,,recomp_005.c:3696,
 0x09429,set_virtual_width,named,,0,yes,no,,0,0,4,,yes,yes,yes,A,7,2,set_virtual_width.c:305; set_virtual_width.c:377,cleaned body in set_virtual_width.c; name inferred from the stride write and the window table; fn_09429 is the shim; fidelity fn_09429_test 5360 cases; deviations: none
 0x09501,,lifted,228,0,yes,no,56,0,0,0,,yes,yes,no,,,,recomp_005.c:3751,
 0x09570,,lifted,1,0,yes,no,85,0,0,0,,yes,yes,yes,A,1,,recomp_005.c:3825,
 0x09626,,cleaned-verified,,0,no,no,,0,1,0,,yes,yes,no,,,,vline.c:19,host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md
-0x096C6,clear_mode_x_rows,named,,0,yes,no,,0,0,0,,yes,yes,yes,A,2,,clear_mode_x_rows.c:73; clear_mode_x_rows.c:146,cleaned body in clear_mode_x_rows.c; name inferred from clearing an inclusive row span in the window segment using the plane stride; fn_096C6 is the shim; fidelity fn_096C6_test 740 cases; deviations: none
+0x096C6,clear_mode_x_rows,named,,0,yes,no,,0,0,0,,yes,yes,yes,A,2,,clear_mode_x_rows.c:137; clear_mode_x_rows.c:210,cleaned body in clear_mode_x_rows.c; name inferred from clearing an inclusive row span in the window segment using the plane stride; fn_096C6 is the shim; fidelity fn_096C6_test 740 cases; deviations: none
 0x09729,,lifted,6,0,yes,no,139,0,0,2,,yes,yes,yes,A,1,,recomp_006.c:3,
 0x09848,,lifted,5,0,yes,no,133,0,0,0,,yes,yes,yes,A,1,,recomp_006.c:176,
-0x0995A,copy_mode_x_rect,named,,0,yes,no,,0,0,0,,yes,yes,yes,A,1,,copy_mode_x_rect.c:114; copy_mode_x_rect.c:216,cleaned body in copy_mode_x_rect.c; name inferred from the slot caller copying a Mode X rectangle between two windows; fn_0995A is the shim; fidelity fn_0995A_test 806 cases; deviations: none
-0x09A10,copy_wide_to_mode_x,named,,0,yes,no,,0,0,1,,yes,yes,yes,AB,4,,copy_wide_to_mode_x.c:116; copy_wide_to_mode_x.c:221,cleaned body in copy_wide_to_mode_x.c; name inferred from fn_10176 and from copying a wide buffer into a Mode X window; fn_09A10 is the shim; fidelity fn_09A10_test 406 cases; deviations: none
+0x0995A,copy_mode_x_rect,named,,0,yes,no,,0,0,0,,yes,yes,yes,A,1,,copy_mode_x_rect.c:210; copy_mode_x_rect.c:312,cleaned body in copy_mode_x_rect.c; name inferred from the slot caller copying a Mode X rectangle between two windows; fn_0995A is the shim; fidelity fn_0995A_test 806 cases; deviations: none
+0x09A10,copy_wide_to_mode_x,named,,0,yes,no,,0,0,1,,yes,yes,yes,AB,4,,copy_wide_to_mode_x.c:213; copy_wide_to_mode_x.c:318,cleaned body in copy_wide_to_mode_x.c; name inferred from fn_10176 and from copying a wide buffer into a Mode X window; fn_09A10 is the shim; fidelity fn_09A10_test 406 cases; deviations: none
 0x09ACB,,lifted,267,1,no,no,155,1,0,0,,yes,yes,yes,AB,4,,recomp_006.c:338,
 0x09C8E,,lifted,269,1,no,no,591,1,0,0,,yes,yes,yes,A,3,,recomp_006.c:535,
 0x09DC7,,lifted,260,0,yes,no,476,0,0,2,,yes,yes,no,,,,recomp_006.c:1187,
-0x0A172,mode_x_getpixel,named,,0,yes,no,,0,0,0,,no,yes,yes,A,1,,mode_x_getpixel.c:77; mode_x_getpixel.c:141,cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none
-0x0A1C5,clear_vga_rows,named,,0,yes,no,,0,0,0,,yes,no,yes,A,3,,clear_vga_rows.c:59; clear_vga_rows.c:117,cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none
+0x0A172,mode_x_getpixel,named,,0,yes,no,,0,0,0,,no,yes,yes,A,1,,mode_x_getpixel.c:127; mode_x_getpixel.c:191,cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none
+0x0A1C5,clear_vga_rows,named,,0,yes,no,,0,0,0,,yes,no,yes,A,3,,clear_vga_rows.c:106; clear_vga_rows.c:164,cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none
 0x0A207,,lifted,2,0,yes,no,98,0,0,0,,yes,no,yes,AB,4,,recomp_006.c:1693,
-0x0A2D2,linear_blit,named,,0,yes,no,,0,0,0,,no,no,yes,A,2,,linear_blit.c:110; linear_blit.c:181,cleaned body in linear_blit.c; name inferred from copying bitmap rows into segment 0xA000; fn_0A2D2 is the shim; fidelity fn_0A2D2_test 780 cases; deviations: none
+0x0A2D2,linear_blit,named,,0,yes,no,,0,0,0,,no,no,yes,A,2,,linear_blit.c:182; linear_blit.c:253,cleaned body in linear_blit.c; name inferred from copying bitmap rows into segment 0xA000; fn_0A2D2 is the shim; fidelity fn_0A2D2_test 780 cases; deviations: none
 0x0A34C,linear_getpixel,named,,0,yes,no,,0,0,0,,no,no,yes,A,2,6,linear_getpixel.c:63; linear_getpixel.c:102,cleaned body in linear_getpixel.c; name inferred from the A000 byte read at y*0x140+x; fn_0A34C is the shim; fidelity fn_0A34C_test 2504 cases; deviations: none
-0x0A379,draw_hline,named,,0,yes,no,,0,0,2,,yes,no,yes,A,1,,draw_hline.c:103; draw_hline.c:184,cleaned body in draw_hline.c; name inferred from painting a horizontal span; fn_0A379 is the shim; fidelity fn_0A379_test 302 cases; deviations: none
-0x0A41E,xor_hline,named,,0,yes,no,,0,0,0,,yes,no,yes,A,1,,xor_hline.c:122; xor_hline.c:189,cleaned body in xor_hline.c; name inferred from XORing a horizontal span; fn_0A41E is the shim; fidelity fn_0A41E_test 300 cases; deviations: none
-0x0A4C0,linear_vline,named,,0,yes,no,,0,0,1,,yes,no,yes,A,2,9,linear_vline.c:84; linear_vline.c:164,cleaned body in linear_vline.c; name inferred from the stosb column and the 0x140 or bitmap-width step; fn_0A4C0 is the shim; fidelity fn_0A4C0_test 1761 cases; deviations: none
+0x0A379,draw_hline,named,,0,yes,no,,0,0,2,,yes,no,yes,A,1,,draw_hline.c:200; draw_hline.c:281,cleaned body in draw_hline.c; name inferred from painting a horizontal span; fn_0A379 is the shim; fidelity fn_0A379_test 302 cases; deviations: none
+0x0A41E,xor_hline,named,,0,yes,no,,0,0,0,,yes,no,yes,A,1,,xor_hline.c:217; xor_hline.c:284,cleaned body in xor_hline.c; name inferred from XORing a horizontal span; fn_0A41E is the shim; fidelity fn_0A41E_test 300 cases; deviations: none
+0x0A4C0,linear_vline,named,,0,yes,no,,0,0,1,,yes,no,yes,A,2,9,linear_vline.c:179; linear_vline.c:259,cleaned body in linear_vline.c; name inferred from the stosb column and the 0x140 or bitmap-width step; fn_0A4C0 is the shim; fidelity fn_0A4C0_test 1761 cases; deviations: none
 0x0A561,,lifted,255,0,yes,no,112,0,0,0,,yes,no,no,,,,recomp_006.c:1811,
 0x0A648,,lifted,9,0,yes,no,253,0,0,0,,yes,no,yes,AB,3,,recomp_006.c:1940,
 0x0A905,,lifted,7,0,yes,no,160,0,0,0,,yes,no,yes,A,2,,recomp_006.c:2283,
@@ -433,7 +433,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0C33E,,lifted,343,1,no,no,39,2,0,23,,yes,no,no,,,,recomp_007.c:216,
 0x0C392,,lifted,593,5,no,no,42,3,0,33,,no,no,no,,,,recomp_007.c:267,
 0x0C3F6,,lifted,322,1,no,no,26,2,0,2,,yes,no,no,,,,recomp_007.c:320,
-0x0C434,mark_dirty_tiles,named,,0,yes,no,,1,0,7,,yes,no,yes,B,1,10,mark_dirty_tiles.c:114; mark_dirty_tiles.c:220,cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none
+0x0C434,mark_dirty_tiles,named,,0,yes,no,,1,0,7,,yes,no,yes,B,1,10,mark_dirty_tiles.c:214; mark_dirty_tiles.c:320,cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none
 0x0C4EE,,lifted,579,5,no,no,102,7,0,5,,yes,no,yes,AD,3,,recomp_007.c:356,
 0x0C596,,lifted,25,0,yes,no,6,1,0,16,,yes,no,no,,,,recomp_007.c:486,
 0x0C5AC,,lifted,67,0,yes,no,10,1,0,13,,yes,no,no,,,,recomp_007.c:500,
@@ -493,7 +493,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0FA1E,,lifted,389,2,no,no,111,3,1,32,,yes,no,yes,A,2,,recomp_008.c:346,
 0x0FB30,,lifted,268,1,no,no,275,2,15,10,,yes,yes,yes,AC,8,,recomp_008.c:483,
 0x0FC7D,,lifted,248,0,no,no,80,1,4,1,,yes,no,no,,,,recomp_008.c:801,
-0x0FD31,clear_fullscreen,named,,0,yes,no,,1,0,2,,yes,no,yes,C,6,,clear_fullscreen.c:80; clear_fullscreen.c:120,cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none
+0x0FD31,clear_fullscreen,named,,0,yes,no,,1,0,2,,yes,no,yes,C,6,,clear_fullscreen.c:149; clear_fullscreen.c:189,cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none
 0x0FDC1,clip_screen_rect,named,,0,yes,no,,1,0,0,,yes,no,yes,B,6,4,clip_screen_rect.c:244; clip_screen_rect.c:376,cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none
 0x0FEF3,,lifted,552,4,no,no,40,3,0,0,,yes,no,no,,,,recomp_008.c:896,
 0x0FF69,,lifted,247,0,yes,no,78,1,0,0,,yes,no,no,,,,recomp_008.c:950,
@@ -615,15 +615,15 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x18662,,lifted,515,3,no,no,82,4,0,1,,yes,no,no,,,,recomp_010.c:385,
 0x1872E,,lifted,861,21,no,no,200,21,0,0,,yes,no,yes,D,1,,recomp_010.c:483,
 0x18824,,lifted,831,20,no,yes,94,13,0,2,,yes,no,yes,D,1,,recomp_010.c:726,
-0x18952,place_title_logo,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_title_logo.c:54; place_title_logo.c:84,cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none
+0x18952,place_title_logo,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_title_logo.c:79; place_title_logo.c:109,cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none
 0x1898A,,lifted,123,0,yes,no,18,1,0,0,,yes,no,no,,,,recomp_010.c:844,
 0x189BD,,lifted,862,21,no,no,227,16,1,0,,yes,yes,yes,BD,4,,recomp_010.c:873,
 0x18B26,,lifted,829,20,no,yes,80,12,0,2,,yes,no,yes,D,1,,recomp_010.c:1147,
-0x18C2B,place_title_logo_slide,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_title_logo_slide.c:55; place_title_logo_slide.c:85,cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none
+0x18C2B,place_title_logo_slide,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_title_logo_slide.c:80; place_title_logo_slide.c:110,cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none
 0x18C63,,lifted,124,0,yes,no,18,1,0,0,,yes,no,no,,,,recomp_010.c:1248,
 0x18C96,,lifted,857,21,no,no,146,14,0,0,,yes,no,yes,D,2,,recomp_010.c:1277,
 0x18D26,,lifted,830,20,no,yes,80,12,0,2,,yes,no,yes,D,1,,recomp_010.c:1452,
-0x18E2B,place_centered_text,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_centered_text.c:59; place_centered_text.c:90,cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none
+0x18E2B,place_centered_text,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,place_centered_text.c:85; place_centered_text.c:116,cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none
 0x18E69,,lifted,886,22,no,no,263,9,0,0,,yes,no,yes,BCD,7,,recomp_010.c:1553,
 0x19158,,lifted,877,21,no,no,217,16,0,0,,yes,no,no,,,,recomp_010.c:1872,
 0x19224,,lifted,848,20,no,yes,143,13,0,2,,yes,no,no,,,,recomp_010.c:2129,
@@ -806,7 +806,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x26876,,lifted,891,22,no,no,374,7,0,0,,yes,no,no,,,,recomp_013.c:381,
 0x26C68,,lifted,864,21,no,no,411,28,0,4,,yes,no,yes,BC,4,,recomp_013.c:821,
 0x26E05,,lifted,885,22,no,no,219,23,0,1,,yes,no,yes,BC,4,,recomp_013.c:1300,
-0x27075,sync_park_scroll,named,,0,yes,no,,1,0,0,,yes,no,yes,B,1,,sync_park_scroll.c:44; sync_park_scroll.c:72,cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none
+0x27075,sync_park_scroll,named,,0,yes,no,,1,0,0,,yes,no,yes,B,1,,sync_park_scroll.c:68; sync_park_scroll.c:96,cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none
 0x2709F,,lifted,618,6,no,no,41,4,0,0,,yes,no,no,,,,recomp_013.c:1561,
 0x2710D,,lifted,244,0,yes,no,76,1,0,0,,yes,no,no,,,,recomp_013.c:1615,
 0x271F1,,lifted,860,21,no,no,196,15,0,4,,yes,no,yes,B,1,,recomp_013.c:1712,
