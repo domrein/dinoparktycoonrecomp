@@ -446,6 +446,21 @@ is the low 16 bits of the stride times the signed-lower row. 0xA000 and the
 stride were not changed. The image's jl lands on a nop before the xchg;
 the nop changes nothing, so the cleaned body swaps directly. The image has
 one copy of these 66 bytes.
+## 2026-12-14 — fn_092F8 copy_vga_rows
+
+| | |
+|---|---|
+| Functions | `fn_092F8` `0x092F8`, named `copy_vga_rows` |
+| File | `src/recomp/copy_vga_rows.c` |
+| Status | `named` |
+| Test | `fn_092F8_test`, 1107 cases, in `make test` |
+| Docs | `docs/examples/fn_092F8.md` |
+
+Copies bytes-per-row spans out of segment 0xA000. The source starts at the
+low 16 bits of cs:[0x2C] times the row, plus x, and advances by that stride
+each row. The destination is packed. 0xA000 and the stride were not
+changed. A row count of 0 does not terminate: dec bx wraps and jne is
+taken. The image has one copy of these 66 bytes.
 
 Deviations: none.
 
@@ -568,5 +583,10 @@ Deviations: none.
   ledger still lists those functions first.
 - Next unstarted row, once those branches are skipped, is `fn_092F8`
   (order 14, 36 insns, 0 callers, widescreen A, not top 10). It is a
+  `decomp/fn_18E2B`, `decomp/fn_0A1C5`. Opening them needs `gh` auth. This
+  slice is branched from main, so it does not contain those ledger rows.
+  On this branch the ledger still lists those functions first.
+- Next unstarted row, once those branches are skipped, is `fn_0933A`
+  (order 15, 36 insns, 0 callers, widescreen A, not top 10). It is a
   separate slice, branched from main. A widescreen behavior change still
   stops for Paul.

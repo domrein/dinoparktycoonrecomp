@@ -405,6 +405,7 @@ void fn_090E4(CPU *cpu);
 void fn_0912E(CPU *cpu);
 void fn_0920E(CPU *cpu);
 void fn_09283(CPU *cpu);
+void copy_vga_rows(CPU *cpu);  /* 0x092F8; name inferred from behavior, fn_092F8 is its shim */
 void fn_092F8(CPU *cpu);
 void fn_0933A(CPU *cpu);
 void fn_0937C(CPU *cpu);
