@@ -1,5 +1,5 @@
 /*
- * redraw_dirty_tile.c - cleaned body of fn_1C1DC (linear 0x1C1DC).
+ * redraw_dirty_tile_world.c - cleaned body of fn_1C1DC (linear 0x1C1DC).
  *
  * Far, entry 1B5D:0C0C. Installed as the tile callback ds:[0x97DF]
  * (0x0C0C stored by 16 functions, e.g. fn_1872E, fn_18B26, fn_26544);
@@ -18,7 +18,7 @@
  * dirty byte (offset, DS). The bytes the lift decodes after the last retf
  * are fn_1C27D, a separate dispatch entry; they are not part of this body.
  *
- * The name redraw_dirty_tile is inferred from behavior (no symbols or debug info).
+ * The name redraw_dirty_tile_world is inferred from behavior (no symbols or debug info).
  * fn_1C1DC is a one-line shim.
  *
  * src/recomp/fn_1C1DC_test.c runs a verbatim lifted copy beside this body.
@@ -132,10 +132,10 @@ static void leave_frame(CPU *cpu)
     far_return(cpu);
 }
 
-void redraw_dirty_tile(CPU *cpu)
+void redraw_dirty_tile_world(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("redraw_dirty_tile");
+    RECOMP_ENTER("redraw_dirty_tile_world");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x8);
@@ -207,4 +207,4 @@ void redraw_dirty_tile(CPU *cpu)
     leave_frame(cpu);
 }
 
-void fn_1C1DC(CPU *cpu) { redraw_dirty_tile(cpu); }
+void fn_1C1DC(CPU *cpu) { redraw_dirty_tile_world(cpu); }

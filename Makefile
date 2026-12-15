@@ -88,7 +88,7 @@ SRC := src/boot.c \
        src/recomp/restore_cursor_flip.c \
        src/recomp/flush_keys_reset_cursor.c \
        src/recomp/fill_rect_on_page.c \
-       src/recomp/redraw_dirty_tile.c \
+       src/recomp/redraw_dirty_tile_world.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -397,9 +397,9 @@ bin/fn_0AE54_test: src/recomp/fn_0AE54_test.c src/recomp/draw_sheet_cell.c src/r
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_sheet_cell.c src/recomp/fn_0AE54_test.c
 
-bin/fn_1C1DC_test: src/recomp/fn_1C1DC_test.c src/recomp/redraw_dirty_tile.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+bin/fn_1C1DC_test: src/recomp/fn_1C1DC_test.c src/recomp/redraw_dirty_tile_world.c src/recomp/clean_ops.h src/recomp/test/harness.h src/recomp/test/callee_stub.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/redraw_dirty_tile.c src/recomp/fn_1C1DC_test.c
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/redraw_dirty_tile_world.c src/recomp/fn_1C1DC_test.c
 
 test: $(TESTS)
 	@rm -rf bin/test-ran && mkdir -p bin/test-ran

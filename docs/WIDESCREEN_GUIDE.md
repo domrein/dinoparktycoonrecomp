@@ -179,7 +179,7 @@ example, the ledger stops at a body's last instruction differently).
 | 48 | fn_0B0C3 | lifted | A | 3 | 98 | 0 | 0 | 29 |
 | 49 | fn_0A648 | lifted | AB | 3 | 253 | 0 | 0 | 35 |
 | 50 | fn_09C8E | lifted | A | 3 | 591 | 1 | 0 | 296 |
-| 51 | fn_1C1DC | named (`redraw_dirty_tile`) | B | 3 | 79 | 2 | 0 | 415 |
+| 51 | fn_1C1DC | named (`redraw_dirty_tile_world`) | B | 3 | 79 | 2 | 0 | 415 |
 | 52 | fn_11049 | lifted | AB | 3 | 194 | 4 | 2 | 556 |
 | 53 | fn_10606 | lifted | A | 3 | 268 | 4 | 2 | 559 |
 | 54 | fn_10224 | lifted | AB | 3 | 359 | 4 | 25 | 560 |

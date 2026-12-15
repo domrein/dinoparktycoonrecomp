@@ -683,7 +683,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x1BA8F,,lifted,715,12,no,no,264,12,0,0,,yes,no,yes,AC,2,,no,,,recomp_011.c:1155,
 0x1BDA2,,lifted,655,8,no,no,362,20,0,0,,yes,no,no,,,,no,,,recomp_011.c:1482,
 0x1C161,,lifted,572,5,no,no,46,3,0,1,,yes,no,no,,,,no,,,recomp_011.c:1926,
-0x1C1DC,redraw_dirty_tile,named,,0,yes,no,,0,0,0,,yes,no,yes,B,3,,no,,,redraw_dirty_tile.c:135; redraw_dirty_tile.c:210,cleaned body in redraw_dirty_tile.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none
+0x1C1DC,redraw_dirty_tile_world,named,,0,yes,no,,0,0,0,,yes,no,yes,B,3,,no,,,redraw_dirty_tile_world.c:135; redraw_dirty_tile_world.c:210,cleaned body in redraw_dirty_tile_world.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none
 0x1C27D,,lifted,260,1,no,no,9,2,0,2,,yes,no,no,,,,no,,,recomp_011.c:1986,
 0x1C2A6,park_frame,lifted,870,23,no,no,372,15,2,1,,yes,no,yes,B,3,,no,,,recomp_011.c:2006,name only; body still lifted
 0x1C6F8,,lifted,864,22,no,no,319,15,1,0,,yes,no,yes,BC,4,,no,,,recomp_011.c:2462,

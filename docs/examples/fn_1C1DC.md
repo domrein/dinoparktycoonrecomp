@@ -1,6 +1,6 @@
 # fn_1C1DC (linear 0x1C1DC)
 
-Cleaned body of the tile callback that redraws one dirty 16x16 park tile: it clears the tile's dirty byte and copies the tile from the 640-wide buffer to the screen when it is inside the 320-wide view. The name `redraw_dirty_tile` is inferred from behavior. `fn_1C1DC` stays as a one-line shim.
+Cleaned body of the tile callback that redraws one dirty 16x16 park tile: it clears the tile's dirty byte and copies the tile from the 640-wide buffer to the screen when it is inside the 320-wide view. The name `redraw_dirty_tile_world` is inferred from behavior (renamed from `redraw_dirty_tile`, which fn_17D62 took at the same time; that sibling draws at x minus the scroll, this one passes the world x through). `fn_1C1DC` stays as a one-line shim.
 
 ## Why this function
 
@@ -35,7 +35,7 @@ None.
 
 ## Name
 
-`redraw_dirty_tile`, inferred from behavior: it consumes one dirty-map byte and redraws that 16x16 tile through `copy_wide_rect_to_screen`.
+`redraw_dirty_tile_world`, inferred from behavior: it consumes one dirty-map byte and redraws that 16x16 tile through `copy_wide_rect_to_screen`.
 
 ## Open questions
 
