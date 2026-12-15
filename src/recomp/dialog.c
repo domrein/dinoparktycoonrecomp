@@ -141,6 +141,13 @@ void set_control(CPU *cpu)
  * not. The box around it is that check glyph's own width and height,
  * in color 0xF5. While run_dialog is walking controls, ds:DG_PAINTING
  * is set and the cursor restore is skipped.
+ *
+ * Fidelity against the lifted body is docs/examples/checkbox.md.
+ * AX:DX is 0 and the retf adds 4 to SP. Two argument words keep only
+ * the low byte the callees load: the lift's `mov al, imm` leaves AH,
+ * and the host pushes the byte alone. ES and auxiliary carry are
+ * left as the host wrote them. Callers reload ES and replace the
+ * flags with `add sp`.
  */
 
 #define MSG_DRAW 0x32
