@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_266F3 mark_screen_entered
+
+| | |
+|---|---|
+| Functions | `fn_266F3` `0x266F3`, named `mark_screen_entered` |
+| File | `src/recomp/mark_screen_entered.c` |
+| Status | `named` |
+| Test | `fn_266F3_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_266F3.md` |
+
+Screen-enter hook at 2619:0563. Stores 1 at ds:[DG_SCREEN_ENTERED] and returns AX 0. fn_26C68 and fn_26E05 install it at ds:[0x97EF]. fn_0B2D4 clears 0x40 bytes there and then calls the slot. fn_26544's C body still inlines these bytes after its retf.
+
+Deviations: none.
