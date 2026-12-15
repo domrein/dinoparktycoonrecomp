@@ -383,7 +383,7 @@ static const DispEntry g_disp[947] = {
   {0x09DC7, fn_09DC7},
   {0x0A172, mode_x_getpixel},
   {0x0A1C5, clear_vga_rows},
-  {0x0A207, fn_0A207},
+  {0x0A207, blit_bitmap_clipped},
   {0x0A2D2, linear_blit},
   {0x0A34C, linear_getpixel},
   {0x0A379, draw_hline},
