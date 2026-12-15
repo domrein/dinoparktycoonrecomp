@@ -44,7 +44,7 @@ No direct caller. Dispatch entry `{0x2FA52, fn_2FA52}`. Nothing in this tree nar
 
 ## Results
 
-`src/recomp/fn_2FA52_test.c`, 140 cases (12 directed, 128 random) on the shared harness. Directed cases cover handle 0, 1, `0x8000` and `0xFFFF`, `AL` 0 and `0xFF`, `DS` 0 and `0xFFFF`, `SP` wrapping through 0, return IP 0 and `0xFFFF`, and flags with `DF` set. Each case checks the interrupt log (`INT 0x67`, `AH = 0x45` with the entry `AL`, `DX` equal to the handle, entry `DS`/`BX`/`CX`/`SP`) and, on a scratch image, exit `CS = SEG_2EE1`, `SP + 2`, planted `IP`, and an unchanged memory image. `make test`: 78/78. The game links `ems_free_handle.o` and a 15 s `SDL_VIDEODRIVER=dummy` boot loaded the image, font, `vars.dat`, economy (admission 500), EMS (2048 KB, one allocate), and music, with no error, fail, or fatal line.
+`src/recomp/fn_2FA52_test.c`, 140 cases (12 directed, 128 random) on the shared harness. Directed cases cover handle 0, 1, `0x8000` and `0xFFFF`, `AL` 0 and `0xFF`, `DS` 0 and `0xFFFF`, `SP` wrapping through 0, return IP 0 and `0xFFFF`, and flags with `DF` set. Each case checks the interrupt log (`INT 0x67`, `AH = 0x45` with the entry `AL`, `DX` equal to the handle, entry `DS`/`BX`/`CX`/`SP`) and, on a scratch image, exit `CS = SEG_2EE1`, `SP + 2`, planted `IP`, and an unchanged memory image. `make test`: 85/85. The game links `ems_free_handle.o` and a 15 s `SDL_VIDEODRIVER=dummy` boot loaded the image, font, `vars.dat`, economy (admission 500), EMS (2048 KB, one allocate), and music, with no error, fail, or fatal line.
 
 ## Deviations from original
 
