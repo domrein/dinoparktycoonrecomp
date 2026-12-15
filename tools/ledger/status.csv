@@ -18,5 +18,5 @@ address,status,name,note
 0x05BE8,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x09626,cleaned-verified,,host re-check; fidelity fn_09626_test; Deviations: signed clip of a negative top; zero-length span draws nothing; Y slots not swapped; scratch AX BX CX DX flags; docs/examples/fn_09626.md
 0x115FC,named,checkbox,host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md
-0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x129CD,named,run_dialog,host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md
 0x13712,named,set_control,host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md

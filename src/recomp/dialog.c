@@ -420,6 +420,12 @@ void checkbox(CPU *cpu)
  * message 0x32 with a zero value. After the last control, the dialog
  * callback gets that same message with id 0xFFFF. fn_13638 then runs
  * the park until a control sets DG_RESULT.
+ *
+ * Fidelity against the lifted body is docs/examples/run_dialog.md.
+ * AX is DG_RESULT and the retf adds 4 to SP. The word the lift pushes
+ * with `mov al, 0` before fn_10FD9 keeps AH from fn_12F32; the host
+ * pushes 0, and fn_1101A loads the low byte. ES and auxiliary carry
+ * are left as the host wrote them. Callers read AX after `add sp, 4`.
  */
 
 #define DLG_COUNT 0x0
