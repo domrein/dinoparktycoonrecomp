@@ -925,6 +925,22 @@ rectangle 0xB1..0xB5 and recomputes ds:[0x4295] through fn_07A43.
 
 Deviations: none.
 
+## 2026-12-15 — fn_17D62 redraw_dirty_tile
+
+| | |
+|---|---|
+| Functions | `fn_17D62` `0x17D62`, named `redraw_dirty_tile` |
+| File | `src/recomp/redraw_dirty_tile.c` |
+| Status | `named` |
+| Test | `fn_17D62_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_17D62.md` |
+
+Dirty tile redraw: flag at 0x91DB + map*0x208 + row*0x28 + col; if set,
+clear and copy the 16x16 tile from the wide buffer at (col*16 -
+DG_SCROLL, row*16), clipped left at 0 and right at 0x140.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from

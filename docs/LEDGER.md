@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 877 |
+| Status `lifted` | 876 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 58 |
+| Status `named` | 59 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 685 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 684 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 372 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 817 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 686 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | lifted | 367 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 373 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 718 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 801 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 802 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 803 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 719 | 12 | no | 302 | 1 | D |
+| 1 | 0x2B10F | lifted | 371 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 816 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 685 | 11 | no | 423 | 2 | T |
+| 4 | 0x290BC | lifted | 366 | 2 | no | 342 | 6 | TE |
+| 5 | 0x2BB56 | lifted | 372 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 717 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 800 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 801 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 802 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 718 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -179,6 +179,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
+| 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:146; redraw_dirty_tile.c:220 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |
 | 0x18952 | place_title_logo | named | place_title_logo.c:79; place_title_logo.c:109 | cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none |
 | 0x18C2B | place_title_logo_slide | named | place_title_logo_slide.c:80; place_title_logo_slide.c:110 | cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none |
 | 0x18E2B | place_centered_text | named | place_centered_text.c:85; place_centered_text.c:116 | cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none |
