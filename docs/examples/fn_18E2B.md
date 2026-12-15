@@ -54,4 +54,6 @@ independent checks cover `(0x140 - font width) >> 1` at both `ds:0xBE54`
 and `ds:0x5850`, the constant stores, DX left alone, and both stack-check
 paths.
 
-Deviations: none.
+## Deviations from original
+
+None.
