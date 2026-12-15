@@ -24,6 +24,9 @@
  * in this body (old line 3300) belongs to fn_09078 since the gen split;
  * it is not in the current body.
  *
+ * The name play_sound_effect is inferred from behavior (no symbols or debug info).
+ * fn_08FB5 is a one-line shim.
+ *
  * src/recomp/fn_08FB5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -158,10 +161,10 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-void fn_08FB5(CPU *cpu)
+void play_sound_effect(CPU *cpu)
 {
     cpu->cs = SEG_0862;
-    RECOMP_ENTER("fn_08FB5");
+    RECOMP_ENTER("play_sound_effect");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->si);
@@ -187,3 +190,5 @@ void fn_08FB5(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_08FB5(CPU *cpu) { play_sound_effect(cpu); }

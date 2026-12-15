@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_08FB5
+#define CLEANED play_sound_effect
 
 static void fn_08FB5_lifted(CPU *cpu)
 {

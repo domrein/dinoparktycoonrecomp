@@ -355,7 +355,7 @@ static const DispEntry g_disp[947] = {
   {0x08D7A, fn_08D7A},
   {0x08DB7, fn_08DB7},
   {0x08F75, fn_08F75},
-  {0x08FB5, fn_08FB5},
+  {0x08FB5, play_sound_effect},
   {0x08FF0, fn_08FF0},
   {0x09035, fn_09035},
   {0x09054, fn_09054},
