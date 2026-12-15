@@ -30,9 +30,8 @@
  * src/recomp/fn_18E2B_test.c runs a verbatim lifted copy beside this body.
  *
  * The name place_centered_text is inferred from the store of
- * (0x140 - font width) >> 1 to the centered-text x word. fn_18E2B stays as
- * a one-line shim once the name lands; until then this file still defines
- * fn_18E2B.
+ * (0x140 - font width) >> 1 to the centered-text x word. fn_18E2B is a
+ * one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -57,10 +56,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_18E2B(CPU *cpu)
+void place_centered_text(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18E2B");
+    RECOMP_ENTER("place_centered_text");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
@@ -86,3 +85,6 @@ void fn_18E2B(CPU *cpu)
     cpu->ax = 0;
     retf_no_cs(cpu);
 }
+
+/* 0x18E2B: the address symbol, a one-line shim for the existing call sites. */
+void fn_18E2B(CPU *cpu) { place_centered_text(cpu); }
