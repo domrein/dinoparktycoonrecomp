@@ -11,7 +11,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_0B299_lifted
+#define CLEANED fn_0B299
 
 static int g_keys[2];   /* per run: fid_side 0 = lifted, 1 = cleaned */
 
