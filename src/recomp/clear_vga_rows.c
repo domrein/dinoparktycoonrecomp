@@ -22,8 +22,7 @@
  * src/recomp/fn_0A1C5_test.c runs a verbatim lifted copy beside this body.
  *
  * The name clear_vga_rows is inferred from clearing that word span in
- * segment 0xA000. fn_0A1C5 stays as a one-line shim once the name lands;
- * until then this file still defines fn_0A1C5.
+ * segment 0xA000. fn_0A1C5 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -57,10 +56,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0A1C5(CPU *cpu)
+void clear_vga_rows(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A1C5");
+    RECOMP_ENTER("clear_vga_rows");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -113,3 +112,6 @@ void fn_0A1C5(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+/* 0x0A1C5: the address symbol, a one-line shim for the existing call sites. */
+void fn_0A1C5(CPU *cpu) { clear_vga_rows(cpu); }
