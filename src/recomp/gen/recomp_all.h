@@ -1038,6 +1038,7 @@ void fn_2FB90(CPU *cpu);
 void fn_2FB9B(CPU *cpu);
 void fn_2FC0D(CPU *cpu);
 void fn_2FC6C(CPU *cpu);
+void open_path_read_write(CPU *cpu); /* 0x2FC9C; name inferred from behavior, fn_2FC9C is its shim */
 void fn_2FC9C(CPU *cpu);
 void fn_2FCAB(CPU *cpu);
 void fn_2FCF9(CPU *cpu);

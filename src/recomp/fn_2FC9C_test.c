@@ -9,7 +9,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2FC9C
+#define CLEANED open_path_read_write
 
 void dos_int21(CPU *cpu) { int_handler(cpu, 0x21); }
 

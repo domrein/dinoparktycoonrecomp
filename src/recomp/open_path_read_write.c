@@ -1,9 +1,12 @@
 /*
- * fn_2FC9C.c - cleaned body of fn_2FC9C (linear 0x2FC9C).
+ * open_path_read_write.c - cleaned body of fn_2FC9C (linear 0x2FC9C).
  *
  * Near, SEG_2EE1, no stack argument. Loads the path far pointer at
  * ds:[DG_FILE_PATH], opens it with DOS access 2, restores DS, and
  * stores AX at ds:[DG_FILE_HANDLE].
+ *
+ * The name open_path_read_write is inferred from behavior.
+ * fn_2FC9C is a one-line shim.
  *
  * src/recomp/fn_2FC9C_test.c runs a verbatim lifted copy beside this body.
  */
@@ -24,13 +27,13 @@
 //     cpu->sp += 2; return;                    /* ret */
 // }
 
-void fn_2FC9C(CPU *cpu)
+void open_path_read_write(CPU *cpu)
 {
     uint16_t path_off;
     uint16_t path_seg;
 
     cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FC9C");
+    RECOMP_ENTER("open_path_read_write");
     push16(cpu, cpu->ds);
     path_off = mem_read16(cpu, cpu->ds, DG_FILE_PATH);
     path_seg = mem_read16(cpu, cpu->ds, (uint16_t)(DG_FILE_PATH + 2));
@@ -42,3 +45,5 @@ void fn_2FC9C(CPU *cpu)
     mem_write16(cpu, cpu->ds, DG_FILE_HANDLE, cpu->ax);
     near_return(cpu);
 }
+
+void fn_2FC9C(CPU *cpu) { open_path_read_write(cpu); }
