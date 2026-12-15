@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 906 |
+| Status `lifted` | 905 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 29 |
+| Status `named` | 30 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (247 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (246 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -35,46 +35,46 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x09283 |  | 0 | 60 | 0 | yes | yes | A |
-| 2 | 0x0A2D2 |  | 0 | 61 | 0 | yes | no | A |
-| 3 | 0x0A41E |  | 0 | 77 | 0 | yes | no | A |
-| 4 | 0x0A379 |  | 0 | 81 | 2 | yes | no | A |
-| 5 | 0x0995A |  | 0 | 83 | 0 | yes | yes | A |
-| 6 | 0x09A10 |  | 0 | 84 | 1 | yes | yes | AB |
-| 7 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
-| 8 | 0x0A207 |  | 0 | 98 | 0 | yes | no | AB |
-| 9 | 0x0B0C3 |  | 0 | 98 | 0 | yes | no | A |
-| 10 | 0x0AF6F |  | 0 | 128 | 1 | yes | yes | A |
-| 11 | 0x09848 |  | 0 | 133 | 0 | yes | yes | A |
-| 12 | 0x09729 |  | 0 | 139 | 2 | yes | yes | A |
-| 13 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
-| 14 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
-| 15 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
-| 16 | 0x0016A |  | 0 | 1 | 1 | no | no |  |
-| 17 | 0x026B9 |  | 0 | 1 | 2 | no | no |  |
-| 18 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
-| 19 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
-| 20 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
-| 21 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
-| 22 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 23 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 24 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 25 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 26 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
-| 27 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
-| 28 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 29 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 30 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 31 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
-| 32 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
-| 33 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 34 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 35 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 36 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 37 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 38 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 39 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
-| 40 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
+| 1 | 0x0A2D2 |  | 0 | 61 | 0 | yes | no | A |
+| 2 | 0x0A41E |  | 0 | 77 | 0 | yes | no | A |
+| 3 | 0x0A379 |  | 0 | 81 | 2 | yes | no | A |
+| 4 | 0x0995A |  | 0 | 83 | 0 | yes | yes | A |
+| 5 | 0x09A10 |  | 0 | 84 | 1 | yes | yes | AB |
+| 6 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
+| 7 | 0x0A207 |  | 0 | 98 | 0 | yes | no | AB |
+| 8 | 0x0B0C3 |  | 0 | 98 | 0 | yes | no | A |
+| 9 | 0x0AF6F |  | 0 | 128 | 1 | yes | yes | A |
+| 10 | 0x09848 |  | 0 | 133 | 0 | yes | yes | A |
+| 11 | 0x09729 |  | 0 | 139 | 2 | yes | yes | A |
+| 12 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
+| 13 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
+| 14 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
+| 15 | 0x0016A |  | 0 | 1 | 1 | no | no |  |
+| 16 | 0x026B9 |  | 0 | 1 | 2 | no | no |  |
+| 17 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
+| 18 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
+| 19 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
+| 20 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
+| 21 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 22 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 23 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 24 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 25 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
+| 26 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
+| 27 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 28 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 29 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 30 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 31 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
+| 32 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
+| 33 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 34 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 35 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 36 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 37 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 38 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
+| 39 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
+| 40 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 
 ## Widescreen top 10
 
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 714 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 713 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -116,6 +116,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0765B | set_cursor_rect | named | set_cursor_rect.c:56; set_cursor_rect.c:84 | cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none |
 | 0x09078 | set_mode_x | named | set_mode_x.c:122; set_mode_x.c:200 | cleaned body in set_mode_x.c; name inferred from mode 13h plus the unchain port sequence and the A000 clear; fn_09078 is the shim; fidelity fn_09078_test 1020 cases; deviations: none |
 | 0x0920E | copy_window_to_vga | named | copy_window_to_vga.c:107; copy_window_to_vga.c:186 | cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none |
+| 0x09283 | copy_vga_to_window | named | copy_vga_to_window.c:107; copy_vga_to_window.c:186 | cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none |
 | 0x092F8 | copy_vga_rows | named | copy_vga_rows.c:46; copy_vga_rows.c:107 | cleaned body in copy_vga_rows.c; name inferred from copying row spans out of segment 0xA000 using the plane stride; fn_092F8 is the shim; fidelity fn_092F8_test 1107 cases; deviations: none |
 | 0x0933A | copy_rows_to_vga | named | copy_rows_to_vga.c:46; copy_rows_to_vga.c:107 | cleaned body in copy_rows_to_vga.c; name inferred from copying row spans into segment 0xA000 using the plane stride; fn_0933A is the shim; fidelity fn_0933A_test 1107 cases; deviations: none |
 | 0x09429 | set_virtual_width | named | set_virtual_width.c:305; set_virtual_width.c:377 | cleaned body in set_virtual_width.c; name inferred from the stride write and the window table; fn_09429 is the shim; fidelity fn_09429_test 5360 cases; deviations: none |
