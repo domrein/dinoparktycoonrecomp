@@ -11,10 +11,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 873 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 61 |
+| Status `named` | 62 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 1 |
+| Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 291 (230 still lifted) |
 | In a recursive cycle | 59 |
@@ -166,7 +166,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |
 | 0x0B0C3 | blit_transparent_to_bitmap | named | blit_transparent_to_bitmap.c:218; blit_transparent_to_bitmap.c:305 | cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none |
 | 0x0B299 | flush_keys_reset_cursor | named | flush_keys_reset_cursor.c:84; flush_keys_reset_cursor.c:123 | cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0 |
-| 0x0C1F6 |  | host-recheck | refresh_back_window.c:198 |  |
+| 0x0C1F6 | refresh_back_window | named | refresh_back_window.c:201; refresh_back_window.c:304 | cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2036 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2310 | name only; body still lifted |

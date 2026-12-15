@@ -427,7 +427,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0C0D9,,lifted,342,1,no,no,52,2,0,0,,yes,no,no,,,,no,,,recomp_006.c:4361,
 0x0C15D,,lifted,343,1,no,no,52,2,0,0,,yes,no,no,,,,no,,,recomp_006.c:4424,
 0x0C1E1,,lifted,23,0,yes,no,7,1,0,8,,yes,no,no,,,,no,,,recomp_006.c:4487,
-0x0C1F6,,host-recheck,,3,no,no,,2,1,14,,yes,no,yes,AC,4,,no,,,refresh_back_window.c:198,
+0x0C1F6,refresh_back_window,named,,3,no,no,,2,1,14,,yes,no,yes,AC,4,,no,,,refresh_back_window.c:201; refresh_back_window.c:304,cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept
 0x0C2C3,,lifted,417,2,no,no,52,2,0,27,,no,no,no,,,,no,,,recomp_007.c:4,
 0x0C2EF,,lifted,406,2,no,no,33,2,0,34,,no,no,no,,,,no,,,recomp_007.c:69,
 0x0C33E,,lifted,326,1,no,no,39,2,0,23,,yes,no,no,,,,no,,,recomp_007.c:112,
