@@ -26,6 +26,11 @@
  * DG_IN_DIALOG is 1 while run_dialog is inside a dialog. A second
  * call returns 0 in AX without entering. DG_RESULT is the control id
  * run_dialog returns in AX when the dialog closes.
+ *
+ * DG_CURSOR_X/Y/W are the rectangle fn_06939 stores after drawing the
+ * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
+ * blits that rectangle back. DG_CURSOR_H is the cursor height byte
+ * fn_071EF stores from the font and fn_06A12 clips against 200.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -46,5 +51,10 @@
 #define DG_PAINTING  0x42A4
 #define DG_IN_DIALOG 0x429E
 #define DG_RESULT    0x42A6
+#define DG_CURSOR_X     0x00A9
+#define DG_CURSOR_Y     0x00AB
+#define DG_CURSOR_W     0x00AD
+#define DG_CURSOR_SAVED 0x00AF
+#define DG_CURSOR_H     0x7BC3
 
 #endif
