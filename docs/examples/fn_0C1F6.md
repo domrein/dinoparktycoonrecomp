@@ -31,5 +31,5 @@ refresh_back_window, inferred from behavior: updates the window not shown (w = !
 
 ## Open questions
 
-- What the slot ds:[0x97DF] does per tile (probably redraw if dirty); not traced.
+- What the slot ds:[0x97DF] does per tile: open PR #78 (another agent) identifies it as fn_1C1DC redraw_dirty_tile_world; not checked here.
 - What fn_0C2C3 does with the window before the full copy (pushes 0x208 first).
