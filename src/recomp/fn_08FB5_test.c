@@ -141,7 +141,7 @@ int main(void)
         uint16_t ret = (i % 3 == 0) ? 0xFFFF : (i % 3 == 1) ? 0 : fid_rand16();
         for (int k = 0; k < 8; k++)
             args[k] = fid_rand16();
-        if (i % 4 != 3) args[0] = (uint16_t)(0x38 + fid_rand() % 16);
+        if (i % 8 != 7) args[0] = (uint16_t)(0x38 + fid_rand() % 16);
         fid_poke8(c.ds, DG_SFX_HW, (i & 1) ? (uint8_t)(1 + fid_rand() % 255) : 0);
         fid_poke16(c.ds, 0x46E, (i & 2) ? (uint16_t)(1 + fid_rand() % 0xFFFF) : 0);
         fid_far_frame(&c, args, 1, fid_rand16(), ret);
