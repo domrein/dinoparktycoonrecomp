@@ -805,6 +805,7 @@ void fn_1D786(CPU *cpu);
 void fn_1D8F3(CPU *cpu);
 void fn_1DAC2(CPU *cpu);
 void fn_1DBE5(CPU *cpu);
+void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_1DD42 is its shim */
 void fn_1DD42(CPU *cpu);
 void fn_1DE25(CPU *cpu);
 void fn_1DFF3(CPU *cpu);
