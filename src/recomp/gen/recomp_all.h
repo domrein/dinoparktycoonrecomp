@@ -407,6 +407,7 @@ void fn_0933A(CPU *cpu);
 void fn_0937C(CPU *cpu);
 void fn_093D2(CPU *cpu);
 void fn_09429(CPU *cpu);
+void set_virtual_width(CPU *cpu);  /* 0x09429; name inferred from behavior, fn_09429 is its shim */
 void fn_09501(CPU *cpu);
 void fn_09570(CPU *cpu);
 void fn_09626(CPU *cpu);
