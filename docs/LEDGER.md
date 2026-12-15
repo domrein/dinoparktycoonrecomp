@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 899 |
+| Status `lifted` | 898 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 36 |
+| Status `named` | 37 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (240 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (239 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -44,37 +44,37 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 7 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
 | 8 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
 | 9 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
-| 10 | 0x026B9 |  | 0 | 1 | 2 | no | no |  |
-| 11 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
-| 12 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
-| 13 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
-| 14 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
-| 15 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 16 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 17 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 18 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 19 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
-| 20 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
-| 21 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 22 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 23 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 24 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
-| 25 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
-| 26 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 27 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 28 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 29 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 30 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 31 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 32 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
-| 33 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
-| 34 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
-| 35 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 36 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 37 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 38 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 39 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 40 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 10 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
+| 11 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
+| 12 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
+| 13 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
+| 14 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 15 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 16 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 17 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 18 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
+| 19 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
+| 20 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 21 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 22 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 23 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 24 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
+| 25 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
+| 26 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 27 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 28 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 29 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 30 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 31 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
+| 32 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
+| 33 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
+| 34 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 35 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 36 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 37 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 38 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 39 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 40 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 707 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 706 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -107,6 +107,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x01AE8 |  | cleaned-verified | longmath.c:22 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md |
 | 0x01AFF | huge_ptr_cmp | named | huge_ptr_cmp.c:50; huge_ptr_cmp.c:90 | cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim |
 | 0x01DD7 | near_strlen | named | near_strlen.c:66; near_strlen.c:95 | cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim |
+| 0x026B9 | io_delay | named | io_delay.c:35; io_delay.c:42 | cleaned body in io_delay.c; name inferred (lone ret between PIT port accesses); fn_026B9 is the shim; fidelity fn_026B9_test 4000 cases; deviations: none |
 | 0x02A04 |  | cleaned-verified | dino_impl.c:272 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
 | 0x02A35 |  | cleaned-verified | dino_impl.c:271 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
 | 0x02FA6 |  | cleaned-verified | dino_impl.c:156 | host re-check; fidelity fn_02FA6_test; Deviations: does not build argv; SP hole; no jmp to saved IP; DF; ES; cs slot; AX; docs/examples/fn_02FA6.md |

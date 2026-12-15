@@ -720,6 +720,21 @@ memory images, and a full compare that reports the first difference).
 
 Deviations: none.
 
+## 2026-12-15 — fn_026B9 io_delay
+
+| | |
+|---|---|
+| Functions | `fn_026B9` `0x026B9`, named `io_delay` |
+| File | `src/recomp/io_delay.c` |
+| Status | `named` |
+| Test | `fn_026B9_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_026B9.md` |
+
+A lone near ret. fn_025D8 and fn_026BA call it between PIT accesses
+(out 0x43 / in 0x40), the I/O-delay idiom. The call sites are unchanged.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from

@@ -188,6 +188,7 @@ void fn_02522(CPU *cpu);
 void fn_02530(CPU *cpu);
 void fn_025BB(CPU *cpu);
 void fn_025D8(CPU *cpu);
+void io_delay(CPU *cpu); /* 0x026B9; name inferred from behavior, fn_026B9 is its shim */
 void fn_026B9(CPU *cpu);
 void fn_026BA(CPU *cpu);
 void fn_026D4(CPU *cpu);

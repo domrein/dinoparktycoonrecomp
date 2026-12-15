@@ -152,7 +152,7 @@ static const DispEntry g_disp[947] = {
   {0x02530, fn_02530},
   {0x025BB, fn_025BB},
   {0x025D8, fn_025D8},
-  {0x026B9, fn_026B9},
+  {0x026B9, io_delay},
   {0x026BA, fn_026BA},
   {0x026D4, fn_026D4},
   {0x026F5, fn_026F5},
