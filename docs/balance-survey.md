@@ -1,6 +1,6 @@
 # Play-balance survey
 
-Survey date: 2026-12-15 (MT). Base: main at e8cfa57. This is research only: no gameplay code changed.
+Survey date: 2026-12-15 (MT). Base: main at e8cfa57 (rebased onto 086ea6b before merge). This is research only: no gameplay code changed.
 The ledger carries the result in `tools/ledger/balance.csv` (columns `balance`, `bal_category`, `bal_rank` in `docs/ledger.csv`).
 The format follows [widescreen-survey.md](widescreen-survey.md).
 
@@ -236,7 +236,7 @@ fn_13F47 picks a random species with rand % ds:0x4742, so Vegasaurus (index 19) 
 
 ## 3. Balance functions
 
-65 functions are flagged. All 65 are still `lifted`, and 20 of them are already in the widescreen slices. Categories: E economy/prices/bank, V visitors/admission/concessions, D dinos, S staff, R random events, T simulation step/data load, W win/lose/score. The full list with evidence is in `tools/ledger/balance.csv`.
+65 functions are flagged. 64 are still `lifted` (fn_1D0A0 was named `save_period_snapshot` while this survey was written), and 20 of the 65 are in the widescreen slices. Categories: E economy/prices/bank, V visitors/admission/concessions, D dinos, S staff, R random events, T simulation step/data load, W win/lose/score. The full list with evidence is in `tools/ledger/balance.csv`.
 
 ### Top 10 (`bal_rank`)
 
