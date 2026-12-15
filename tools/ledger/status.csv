@@ -1,4 +1,5 @@
 address,status,name,note
+0x0033A,named,ail_call_068F,cleaned body in ail_call_068F.c; name inferred (mov ax, 0x068F / int 0x66 AIL thunk); fn_0033A is the shim; fidelity fn_0033A_test 4000 cases; deviations: none
 0x002B5,named,ail_call_0689,cleaned body in ail_call_0689.c; name inferred (mov ax, 0x0689 / int 0x66 AIL thunk); fn_002B5 is the shim; fidelity fn_002B5_test 4000 cases; deviations: none
 0x02C4B,named,jump_via_7B5A,cleaned body in jump_via_7B5A.c; name inferred (jmp word ds:[0x7B5A]); fn_02C4B is the shim; fidelity fn_02C4B_test 4000 cases; deviations: none
 0x026B9,named,io_delay,cleaned body in io_delay.c; name inferred (lone ret between PIT port accesses); fn_026B9 is the shim; fidelity fn_026B9_test 4000 cases; deviations: none
