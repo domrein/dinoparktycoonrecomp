@@ -623,6 +623,27 @@ terminate. DF is honored. The stride was not rewritten. The image has
 one copy of these 182 bytes. fn_0F033 and fn_0F0C5 install 091D:078A
 at ds:[0xA29E] when ds:[0x3C4A] is 4. fn_0FDC1 is the slot caller. It
 drops the nine argument words and does not read a register.
+## 2026-12-15 — fn_09A10 copy_wide_to_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09A10` `0x09A10`, named `copy_wide_to_mode_x` |
+| File | `src/recomp/copy_wide_to_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09A10_test`, 406 cases, in `make test` |
+| Docs | `docs/examples/fn_09A10.md` |
+
+Copies rows from window 2 into a destination window. Source rows step
+by cs:[0x2C]. The high half of source y times that stride is added to
+the source segment, and a carry on a later row add bumps DS by 0x1000.
+Destination rows step by the fixed 0x50. The height stored at
+cs:[0x1E] is replaced with 0xC8 minus dest y when the signed sum of
+height and dest y is greater than 0xC8. Width >> 2 is stored at
+cs:[0x1C]. A height of 0 does not terminate. DF is honored. 0xC8,
+0x50, 0x1000, and the stride were not changed. The image has one copy
+of these 187 bytes. fn_10176 is the one caller. It sets the stride
+from 0x280 first, drops the seven argument words, and does not read a
+register.
 
 Deviations: none. The opening mov ds/es, 0x3020 is omitted because both
 segments are overwritten before any load or store, and the full memory
@@ -872,3 +893,10 @@ ES bump is omitted; both branches jump over it.
   contain those ledger rows. On this branch the ledger still lists
   those functions first. The first Next-40 row with no branch is
   `0x09A10` (order 25).
+  `decomp/fn_0933A`, `decomp/fn_0A172`, `decomp/fn_096C6`,
+  `decomp/fn_0FD31`, `decomp/fn_0920E`, `decomp/fn_09283`,
+  `decomp/fn_0A2D2`, `decomp/fn_0A41E`, `decomp/fn_0A379`,
+  `decomp/fn_0995A`. Opening them needs `gh` auth. This slice is
+  branched from main, so it does not contain those ledger rows. On
+  this branch the ledger still lists those functions first. The first
+  Next-40 row with no branch is `0x09570` (order 26).
