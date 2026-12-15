@@ -199,9 +199,11 @@ A name is earned from a traced read, a traced write, or a caller.
   `VARS.DAT`.
 
 - [ ] Keep replacing Borland helpers, one commit each, with a `make test`
-  case. Next is the shift helper `fn_017DD`, then the dead fallthrough copy
-  of the multiply left inside `fn_01613` (the live entries are already
-  `fn_0163F` and `fn_01AE8`). The unsigned remainder at linear `0x1746`
+  case. The shift helper `fn_017DD` is done. The five entries in
+  `longmath.c` are re-checked (`docs/examples/longmath.md`). Next new
+  helper is the dead fallthrough copy of the multiply left inside
+  `fn_01613` (the live entries are already `fn_0163F` and `fn_01AE8`).
+  The unsigned remainder at linear `0x1746`
   (cx 3) has no caller and no dispatch entry. Add it when a caller shows up.
   A 16-bit divide whose quotient does not fit calls `recomp_div0` and
   continues with the dividend still in the registers. Leave that path until

@@ -10,11 +10,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 926 |
-| Status `cleaned-verified` | 0 |
+| Status `cleaned-verified` | 5 |
 | Status `named` | 6 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 15 |
+| Status `host-recheck` | 10 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
@@ -98,12 +98,12 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x00419 |  | host-recheck | dino_impl.c:165 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x005E0 |  | host-recheck | dino_impl.c:174 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
 | 0x00AEA | far_strlen | named | far_strlen.c:85; far_strlen.c:126 | cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim |
-| 0x0163F |  | host-recheck | longmath.c:21 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x0172F |  | host-recheck | longmath.c:52 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x01736 |  | host-recheck | longmath.c:53 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x0173E |  | host-recheck | longmath.c:54 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x0163F |  | cleaned-verified | longmath.c:21 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags (callers reload CX and recompute flags); docs/examples/longmath.md |
+| 0x0172F |  | cleaned-verified | longmath.c:54 | host re-check; fidelity longmath_fidelity_test; Deviations: BX flags div0 returns 0 INT32_MIN/-1 quotient returns 0; docs/examples/longmath.md |
+| 0x01736 |  | cleaned-verified | longmath.c:55 | host re-check; fidelity longmath_fidelity_test; oracle is the 0x1749 body not the missed tail-jmp; Deviations shared with fn_0172F; docs/examples/longmath.md |
+| 0x0173E |  | cleaned-verified | longmath.c:56 | host re-check; fidelity longmath_fidelity_test; Deviations: BX flags div0 returns 0; docs/examples/longmath.md |
 | 0x017DD | long_shr | named | long_shr.c:82; long_shr.c:142 | cleaned-verified (PR #8); name inferred from behavior; fn_017DD is the shim |
-| 0x01AE8 |  | host-recheck | longmath.c:22 | pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x01AE8 |  | cleaned-verified | longmath.c:22 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md |
 | 0x01AFF | huge_ptr_cmp | named | huge_ptr_cmp.c:50; huge_ptr_cmp.c:90 | cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim |
 | 0x01DD7 | near_strlen | named | near_strlen.c:66; near_strlen.c:95 | cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim |
 | 0x02A04 |  | host-recheck | dino_impl.c:241 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
