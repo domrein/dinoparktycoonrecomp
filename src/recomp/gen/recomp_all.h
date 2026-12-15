@@ -977,6 +977,7 @@ void fn_2D269(CPU *cpu);
 void fn_2D2FC(CPU *cpu);
 void fn_2D34A(CPU *cpu);
 void fn_2D380(CPU *cpu);
+void reset_pick_count(CPU *cpu); /* 0x2D760; name inferred from behavior, fn_2D760 is its shim */
 void fn_2D760(CPU *cpu);
 void fn_2D772(CPU *cpu);
 void fn_2D79A(CPU *cpu);

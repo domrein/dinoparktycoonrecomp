@@ -877,7 +877,7 @@ static const DispEntry g_disp[947] = {
   {0x2D2FC, fn_2D2FC},
   {0x2D34A, fn_2D34A},
   {0x2D380, fn_2D380},
-  {0x2D760, fn_2D760},
+  {0x2D760, reset_pick_count},
   {0x2D772, fn_2D772},
   {0x2D79A, fn_2D79A},
   {0x2D808, fn_2D808},
