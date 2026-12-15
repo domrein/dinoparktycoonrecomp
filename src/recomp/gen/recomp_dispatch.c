@@ -148,7 +148,7 @@ static const DispEntry g_disp[947] = {
   {0x023A1, fn_023A1},
   {0x023A7, fn_023A7},
   {0x024F5, fn_024F5},
-  {0x02522, fn_02522},
+  {0x02522, ega_memory_code},
   {0x02530, fn_02530},
   {0x025BB, fn_025BB},
   {0x025D8, fn_025D8},

@@ -187,6 +187,7 @@ void fn_02378(CPU *cpu);
 void fn_023A1(CPU *cpu);
 void fn_023A7(CPU *cpu);
 void fn_024F5(CPU *cpu);
+void ega_memory_code(CPU *cpu); /* 0x02522; name inferred from behavior, fn_02522 is its shim */
 void fn_02522(CPU *cpu);
 void fn_02530(CPU *cpu);
 void fn_025BB(CPU *cpu);
