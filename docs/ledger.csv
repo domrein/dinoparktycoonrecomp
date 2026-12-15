@@ -536,7 +536,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x127EA,,lifted,47,0,yes,no,5,1,0,0,,no,no,no,,,,recomp_008.c:5794,
 0x127F8,,lifted,85,0,yes,no,9,1,0,2,,yes,no,no,,,,recomp_008.c:5806,
 0x1280E,,lifted,666,6,no,no,179,7,0,0,,yes,no,no,,,,recomp_008.c:5823,
-0x129CD,run_dialog,host-recheck,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:616,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm
+0x129CD,run_dialog,named,,0,yes,no,,1,0,4,,yes,no,no,,,,dialog.c:622,host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md
 0x12D38,,lifted,567,4,no,no,16,2,0,3,,no,no,no,,,,recomp_008.c:6048,
 0x12D5F,,lifted,508,3,no,no,147,5,0,4,,no,no,yes,A,2,,recomp_008.c:6074,
 0x12E9A,,lifted,538,3,no,no,77,4,0,3,,no,no,no,,,,recomp_008.c:6242,

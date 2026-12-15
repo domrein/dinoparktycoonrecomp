@@ -11,10 +11,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 926 |
 | Status `cleaned-verified` | 6 |
-| Status `named` | 8 |
+| Status `named` | 9 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 7 |
+| Status `host-recheck` | 6 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
@@ -116,7 +116,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2238 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2512 | name only; body still lifted |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
-| 0x129CD | run_dialog | host-recheck | dialog.c:616 | pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x1C2A6 | park_frame | lifted | recomp_011.c:2099 | name only; body still lifted |
