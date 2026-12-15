@@ -7,13 +7,16 @@
  * window and no game image).
  *
  * Multiply (low 32 bits of an unsigned product). DX:AX * CX:BX -> DX:AX.
- * BX and SI stay. Callers reload CX. The original overwrites CX when the
- * high word of the multiplier is nonzero; nothing in this game reads that.
+ * BX and SI stay. The original overwrites CX when the high word of the
+ * multiplier is nonzero. Callers reload CX, so the host keeps it.
+ * See docs/examples/longmath.md.
  *   fn_0163F  far return, SP += 4
  *   fn_01AE8  near return, SP += 2
  *
  * Divide, far call. Arguments at sp+4: dividend low, high, divisor low, high.
  * Result in DX:AX. retf 8 adds 12 to SP. A zero divisor returns 0.
+ * The lifted body called the divide-error stub and then returned one
+ * half of the dividend. See docs/examples/longmath.md.
  *   fn_0172F  signed quotient
  *   fn_01736  unsigned quotient. The lifter's jump to 0x1749 missed dispatch
  *             and returned the dividend, so a 5% step (×105, ÷100, ÷50, ×50)
