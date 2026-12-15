@@ -214,7 +214,7 @@ static void set_dg(CPU *cpu, uint16_t off, uint16_t v) { mem_write16(cpu, cpu->d
 /* Near call into this segment with cs pushed (the callee returns far). */
 static void call_local(CPU *cpu, void (*fn)(CPU *))
 {
-    push16(cpu, cpu->cs);
+    push16(cpu, SEG_0B29);
     push16(cpu, 0xFFFF);
     fn(cpu);
 }
