@@ -42,6 +42,9 @@
  * cs:[0x2C] (copied to cs:[0x2A]); x/4 is the Mode X plane split. Nothing
  * was changed.
  *
+ * The name blit_sprite_mode_x is inferred from behavior (no symbols or debug info).
+ * fn_0AF6F is a one-line shim.
+ *
  * src/recomp/fn_0AF6F_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -220,13 +223,13 @@ static uint16_t arg(CPU *cpu, uint16_t off)
     return mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + off));
 }
 
-void fn_0AF6F(CPU *cpu)
+void blit_sprite_mode_x(CPU *cpu)
 {
     uint16_t x, mode2, shift, src_shifted, rows_val, row_end, step;
     uint8_t mask, start_mask, pixel = 0;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0AF6F");
+    RECOMP_ENTER("blit_sprite_mode_x");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -330,3 +333,5 @@ void fn_0AF6F(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0AF6F(CPU *cpu) { blit_sprite_mode_x(cpu); }

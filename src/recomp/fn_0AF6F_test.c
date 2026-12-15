@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0AF6F
+#define CLEANED blit_sprite_mode_x
 
 static void fn_0AF6F_lifted(CPU *cpu)
 {
