@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 871 |
+| Status `lifted` | 870 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 64 |
+| Status `named` | 65 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 293 (230 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 294 (230 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (63 still lifted) |
@@ -82,11 +82,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 27 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 26 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 679 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 678 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 811 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 680 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | lifted | 365 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 712 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 795 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 796 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 797 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 713 | 12 | no | 302 | 1 | D |
+| 1 | 0x2B10F | lifted | 368 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 810 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 679 | 11 | no | 423 | 2 | T |
+| 4 | 0x290BC | lifted | 366 | 2 | no | 342 | 6 | TE |
+| 5 | 0x2BB56 | lifted | 369 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 711 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 794 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 795 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 796 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 712 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -180,6 +180,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1127F | wrap_text_lines | named | wrap_text_lines.c:316; wrap_text_lines.c:479 | cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps) |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
 | 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
+| 0x12D5F | draw_bevel_panel | named | draw_bevel_panel.c:282; draw_bevel_panel.c:383 | cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:146; redraw_dirty_tile.c:220 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |
