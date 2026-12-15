@@ -571,6 +571,7 @@ void fn_0F7A8(CPU *cpu);
 void fn_0F7E9(CPU *cpu);
 void fill_rect_rows(CPU *cpu); /* 0x0F905; name inferred from behavior, fn_0F905 is its shim */
 void fn_0F905(CPU *cpu);
+void fill_rect_on_page(CPU *cpu); /* 0x0FA1E; name inferred from behavior, fn_0FA1E is its shim */
 void fn_0FA1E(CPU *cpu);
 void blit_rect_to_window(CPU *cpu); /* 0x0FB30; name inferred from behavior, fn_0FB30 is its shim */
 void fn_0FB30(CPU *cpu);
