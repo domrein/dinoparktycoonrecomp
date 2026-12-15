@@ -1,8 +1,7 @@
 /*
  * Fidelity test for fn_2FA52. The lifted body is copied verbatim as
- * lifted_fn_2FA52. Until the cleaned body lands, CLEANED is that same
- * copy. Harness: src/recomp/test/harness.h (full CPU, full memory, the
- * interrupt log).
+ * lifted_fn_2FA52 and compared with the cleaned body. Harness:
+ * src/recomp/test/harness.h (full CPU, full memory, the interrupt log).
  *
  * No direct caller. The interrupt log is the check that AH is 0x45, DX
  * is the word at ds:[0x7467], and DS and SP are the entry values.
@@ -10,7 +9,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_2FA52
+#define CLEANED fn_2FA52
 
 #define HANDLE_OFF 0x7467
 #define ENTRY_IP   0x0C42

@@ -31,6 +31,10 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_EMS_HANDLE is the expanded-memory handle. fn_2FA1A stores DX there
+ * after INT 67h AH=0x43 (allocate). fn_2FB1A loads it before AH=0x44
+ * (map a page). fn_2FA52 loads it before AH=0x45 (free the handle).
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +60,6 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_EMS_HANDLE   0x7467
 
 #endif

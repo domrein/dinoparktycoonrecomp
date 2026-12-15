@@ -6660,16 +6660,6 @@ L_fn_2FA1A_000033:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2FA52(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FA52");
-    cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7467)); /* mov dx, word ds:[0x7467] */
-    cpu->ah = (uint8_t)(0x45);               /* mov ah, 0x45 */
-    int_handler(cpu, 0x67);                  /* int 0x67 */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_2FA5B(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;
