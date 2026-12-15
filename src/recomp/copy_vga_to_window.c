@@ -28,9 +28,8 @@
  *
  * src/recomp/fn_09283_test.c runs a verbatim lifted copy beside this body.
  *
- * The name copy_vga_to_window is inferred from that copy. fn_09283 stays
- * as a one-line shim once the name lands; until then this file still
- * defines fn_09283.
+ * The name copy_vga_to_window is inferred from that copy. fn_09283 is a
+ * one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -105,12 +104,12 @@ static void movsb(CPU *cpu)
     cpu->di = (uint16_t)(cpu->di + step);
 }
 
-void fn_09283(CPU *cpu)
+void copy_vga_to_window(CPU *cpu)
 {
     uint8_t masked;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09283");
+    RECOMP_ENTER("copy_vga_to_window");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -183,3 +182,5 @@ void fn_09283(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_09283(CPU *cpu) { copy_vga_to_window(cpu); }
