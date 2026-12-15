@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_02522
+#define CLEANED fn_02522
 
 static uint8_t stub_bl;
 

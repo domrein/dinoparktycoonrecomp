@@ -2202,20 +2202,6 @@ L_fn_024F5_0000C3:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_02522(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_02522");
-    cpu->ah = (uint8_t)(0x12);               /* mov ah, 0x12 */
-    cpu->bl = (uint8_t)(0x10);               /* mov bl, 0x10 */
-    push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_02530(cpu);                           /* call 0x000E */
-    cpu->al = (uint8_t)(cpu->bl);            /* mov al, bl */
-    cpu->al = (uint8_t)(flags_add8(cpu, cpu->al, 0xF0)); /* add al, 0xF0 */
-    cpu->ah = (uint8_t)(0x0);                /* mov ah, 0x0 */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_02530(CPU *cpu)
 {
     cpu->cs = SEG_0000;
