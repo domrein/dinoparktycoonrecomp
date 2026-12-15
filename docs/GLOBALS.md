@@ -93,7 +93,7 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA254 | 0x09626 fn_09626 | Mode X vertical line (host body in vline.c) |
 | 0xA258 | 0x09570 | ? |
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
-| 0xA28A | 0x0A172 | Mode X getpixel (x >> 2, y x stride) |
+| 0xA28A | 0x0A172 | Mode X getpixel. fn_0A172 returns the byte at (x >> 2) + y * stride, plane x & 3. fn_0F033 also stores 091D:117C (fn_0A34C) here on another path |
 | 0xA28E | 0x0AF6F | ? |
 | 0xA292 | 0x0A561 | ? |
 | 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
