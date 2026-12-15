@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 915 |
+| Status `lifted` | 914 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 20 |
+| Status `named` | 21 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 284 (255 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 284 (254 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -35,46 +35,46 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x18C2B |  | 0 | 15 | 0 | yes | no | D |
-| 2 | 0x18E2B |  | 0 | 16 | 0 | yes | no | D |
-| 3 | 0x0A1C5 |  | 0 | 35 | 0 | yes | no | A |
-| 4 | 0x092F8 |  | 0 | 36 | 0 | yes | no | A |
-| 5 | 0x0933A |  | 0 | 36 | 0 | yes | no | A |
-| 6 | 0x0A172 |  | 0 | 42 | 0 | no | yes | A |
-| 7 | 0x096C6 |  | 0 | 52 | 0 | yes | yes | A |
-| 8 | 0x0FD31 |  | 0 | 57 | 2 | yes | no | C |
-| 9 | 0x0920E |  | 0 | 60 | 1 | yes | yes | A |
-| 10 | 0x09283 |  | 0 | 60 | 0 | yes | yes | A |
-| 11 | 0x0A2D2 |  | 0 | 61 | 0 | yes | no | A |
-| 12 | 0x0A41E |  | 0 | 77 | 0 | yes | no | A |
-| 13 | 0x0A379 |  | 0 | 81 | 2 | yes | no | A |
-| 14 | 0x0995A |  | 0 | 83 | 0 | yes | yes | A |
-| 15 | 0x09A10 |  | 0 | 84 | 1 | yes | yes | AB |
-| 16 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
-| 17 | 0x0A207 |  | 0 | 98 | 0 | yes | no | AB |
-| 18 | 0x0B0C3 |  | 0 | 98 | 0 | yes | no | A |
-| 19 | 0x0AF6F |  | 0 | 128 | 1 | yes | yes | A |
-| 20 | 0x09848 |  | 0 | 133 | 0 | yes | yes | A |
-| 21 | 0x09729 |  | 0 | 139 | 2 | yes | yes | A |
-| 22 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
-| 23 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
-| 24 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
-| 25 | 0x0016A |  | 0 | 1 | 1 | no | no |  |
-| 26 | 0x026B9 |  | 0 | 1 | 2 | no | no |  |
-| 27 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
-| 28 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
-| 29 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
-| 30 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
-| 31 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 32 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 33 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 34 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 35 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
-| 36 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
-| 37 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 38 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 39 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 40 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 1 | 0x18E2B |  | 0 | 16 | 0 | yes | no | D |
+| 2 | 0x0A1C5 |  | 0 | 35 | 0 | yes | no | A |
+| 3 | 0x092F8 |  | 0 | 36 | 0 | yes | no | A |
+| 4 | 0x0933A |  | 0 | 36 | 0 | yes | no | A |
+| 5 | 0x0A172 |  | 0 | 42 | 0 | no | yes | A |
+| 6 | 0x096C6 |  | 0 | 52 | 0 | yes | yes | A |
+| 7 | 0x0FD31 |  | 0 | 57 | 2 | yes | no | C |
+| 8 | 0x0920E |  | 0 | 60 | 1 | yes | yes | A |
+| 9 | 0x09283 |  | 0 | 60 | 0 | yes | yes | A |
+| 10 | 0x0A2D2 |  | 0 | 61 | 0 | yes | no | A |
+| 11 | 0x0A41E |  | 0 | 77 | 0 | yes | no | A |
+| 12 | 0x0A379 |  | 0 | 81 | 2 | yes | no | A |
+| 13 | 0x0995A |  | 0 | 83 | 0 | yes | yes | A |
+| 14 | 0x09A10 |  | 0 | 84 | 1 | yes | yes | AB |
+| 15 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
+| 16 | 0x0A207 |  | 0 | 98 | 0 | yes | no | AB |
+| 17 | 0x0B0C3 |  | 0 | 98 | 0 | yes | no | A |
+| 18 | 0x0AF6F |  | 0 | 128 | 1 | yes | yes | A |
+| 19 | 0x09848 |  | 0 | 133 | 0 | yes | yes | A |
+| 20 | 0x09729 |  | 0 | 139 | 2 | yes | yes | A |
+| 21 | 0x0A905 |  | 0 | 160 | 0 | yes | no | A |
+| 22 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
+| 23 | 0x0A648 |  | 0 | 253 | 0 | yes | no | AB |
+| 24 | 0x0016A |  | 0 | 1 | 1 | no | no |  |
+| 25 | 0x026B9 |  | 0 | 1 | 2 | no | no |  |
+| 26 | 0x02C4B |  | 0 | 1 | 2 | no | no |  |
+| 27 | 0x002B5 |  | 0 | 3 | 2 | no | yes |  |
+| 28 | 0x0033A |  | 0 | 3 | 2 | no | yes |  |
+| 29 | 0x00530 |  | 0 | 3 | 2 | no | yes |  |
+| 30 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 31 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 32 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 33 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 34 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
+| 35 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
+| 36 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 37 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 38 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 39 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 40 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
 
 ## Widescreen top 10
 
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 723 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 722 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -129,5 +129,6 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x18952 | place_title_logo | named | place_title_logo.c:54; place_title_logo.c:84 | cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none |
+| 0x18C2B | place_title_logo_slide | named | place_title_logo_slide.c:55; place_title_logo_slide.c:85 | cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none |
 | 0x1C2A6 | park_frame | lifted | recomp_011.c:2099 | name only; body still lifted |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:44; sync_park_scroll.c:72 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
