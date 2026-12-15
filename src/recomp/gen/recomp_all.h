@@ -414,6 +414,7 @@ void fn_096C6(CPU *cpu);
 void fn_09729(CPU *cpu);
 void fn_09848(CPU *cpu);
 void fn_0995A(CPU *cpu);
+void copy_wide_to_mode_x(CPU *cpu); /* 0x09A10; name inferred from behavior, fn_09A10 is its shim */
 void fn_09A10(CPU *cpu);
 void fn_09ACB(CPU *cpu);
 void fn_09C8E(CPU *cpu);
