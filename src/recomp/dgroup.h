@@ -12,7 +12,8 @@
  *
  * DG_STACK_LIM is the word a prologue compares with SP. The overflow
  * call runs when that word is at or below SP. DG_PICK_COUNT is the
- * length of the word list at ds:[0xBF65]. fn_2D808 returns it in AX.
+ * length of the word list at ds:[0xBF65]. pick_count (fn_2D808) returns
+ * it in AX.
  * fn_2D772 appends while the count is signed-below 25 and then
  * increments it. DG_DIALOG is the far
  * pointer of the dialog run_dialog is showing (segment at the next
