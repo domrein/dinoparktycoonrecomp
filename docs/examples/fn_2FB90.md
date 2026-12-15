@@ -35,7 +35,7 @@ Lives in `SEG_2EE1`. Entry offset is `0x0D80` (`0x2FB90 - (0x2EE1 << 4)`). Near 
 
 No `9A` far call, no near `E8`, and no jump lands on linear `0x2FB90`. The bytes `80 0D E1 2E` are not in the image, and no `mov word [imm], 0x0D80` stores this entry offset. Nothing in the lifted C calls `fn_2FB90`.
 
-The handle word is written by `fn_2FC9C` (`recomp_015.c:237`): DOS open (`AX = 0x3D02`) of the path at `ds:[0x747E]`, then `mov word ds:[0x7482], ax`. `fn_2E634` (`recomp_014.c:3268`) points `ds:[0x747E]` at `DS:0xCD00` before that open. `fn_2FC6C` (`recomp_015.c:220`) loads the same word into BX for DOS lseek (`AX = 0x4200`). No caller of this close was found, so nothing consumes AX or the flags it leaves behind.
+The handle word is written by `fn_2FC9C` (`recomp_015.c:225`): DOS open (`AX = 0x3D02`) of the path at `ds:[0x747E]`, then `mov word ds:[0x7482], ax`. `fn_2E634` (`recomp_014.c:3268`) points `ds:[0x747E]` at `DS:0xCD00` before that open. `fn_2FC6C` (`recomp_015.c:208`) loads the same word into BX for DOS lseek (`AX = 0x4200`). No caller of this close was found, so nothing consumes AX or the flags it leaves behind.
 
 `fn_2FB80` returns at its own `ret`. Its C body does not continue into these bytes.
 
@@ -45,12 +45,16 @@ Verbatim lifted copy against itself. The test defines `dos_int21` as the harness
 
 ## Name
 
-`close_file_handle`, inferred from behavior. AH `0x3E` is DOS close, BX is the word `fn_2FC9C` stored from a DOS open, and `fn_2FC6C` uses that same word as a file handle. No symbol supplies the name. Dispatch will be `{0x2FB90, close_file_handle}`. The prototype sits immediately before `void fn_2FB90`.
+`close_file_handle`, inferred from behavior. AH `0x3E` is DOS close, BX is the word `fn_2FC9C` stored from a DOS open, and `fn_2FC6C` uses that same word as a file handle. No symbol supplies the name. Dispatch is `{0x2FB90, close_file_handle}`. The prototype sits immediately before `void fn_2FB90`.
 
 ## Results
 
-Not run yet.
+`src/recomp/fn_2FB90_test.c`: 138 cases. Full CPU, full memory, and the event log match the lifted copy. Directed cases cover handles 0, 1, 5, and `0xFFFF`, return IP `0x1234` (no dispatch), SP 0, SP `0xFFFE`, DS 0, DS `0xFFFF`, and a push covering `DG_FILE_HANDLE` (the interrupt's BX is the entry BX). The load is `close_file_handle.c:34`. The shim is `close_file_handle.c:41`. `make test` ran 86/86.
 
 ## Deviations from original
 
-None intended. The fidelity test has not run.
+None. `mov ah, 0x3E` leaves AL and the flags alone, and the near `ret` does not write IP. Both copies do that. The harness stubs `int 0x21`, so the compare is the close arguments (AH `0x3E`, BX the handle) rather than the host's `fclose`.
+
+## Open questions
+
+- Nothing in the image calls `2EE1:0D80`. `fn_2FC9C` opens the file and `fn_2FC6C` seeks it. Which path is supposed to close that handle?

@@ -69,6 +69,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword. fn_1D0A0 (save_period_snapshot, inferred) copies the dword at ds:[0x5C3A] into it unless ds:[0x3C5E] == 5 | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
+| 0x7482 | `DG_FILE_HANDLE` | word | DOS file handle. fn_2FC9C stores AX from INT 21 AX=0x3D02 (open the path at ds:[0x747E]). fn_2FC6C loads it as BX for INT 21 AX=0x4200 (lseek). close_file_handle (fn_2FB90) loads it as BX for INT 21 AH=0x3E (close) | dgroup.h; recomp_015.c | traced |
 
 ## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)
 

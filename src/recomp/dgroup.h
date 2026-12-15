@@ -34,7 +34,7 @@
  *
  * DG_FILE_HANDLE is the DOS file handle fn_2FC9C stores from an open
  * (INT 21 AX=0x3D02). fn_2FC6C loads it for lseek (AX=0x4200).
- * fn_2FB90 loads it for close (AH=0x3E).
+ * close_file_handle (fn_2FB90) loads it for close (AH=0x3E).
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
