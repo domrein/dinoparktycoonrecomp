@@ -52,4 +52,6 @@ independent checks cover the stride word, the 4-byte skip, the paragraph
 normalize, the shifted row offset, the odd-width drop, the `0x140` gap,
 and the restored registers.
 
-Deviations: none.
+## Deviations from original
+
+None.
