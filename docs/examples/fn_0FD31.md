@@ -50,4 +50,6 @@ retf dispatch. The independent checks cover the window words, the rows 0
 and `0xC7`, the `ds:[0x4292]` store, which slot is called, AX, SP, and the
 preserved registers.
 
-Deviations: none.
+## Deviations from original
+
+None.
