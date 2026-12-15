@@ -862,6 +862,24 @@ picked by the mode byte. Mode 2 sets the stride to 0x280 (640) before and
 
 Deviations: none.
 
+## 2026-12-15 — fn_0FB30 blit_rect_to_window
+
+| | |
+|---|---|
+| Functions | `fn_0FB30` `0x0FB30`, named `blit_rect_to_window` |
+| File | `src/recomp/blit_rect_to_window.c` |
+| Status | `named` |
+| Test | `fn_0FB30_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0FB30.md` |
+
+Routes a bitmap-rectangle blit by a mode byte: Mode X slot ds:[0xA2A2]
+with a window index from the cs:[0x0BC5] jump table (mode 2 sets the
+stride to 0x280 before and 0x140 after), or the buffer slot ds:[0xA2B2].
+The lifted body ran past its last retf into the jump-table bytes and the
+bodies of fn_0FC7D and fn_0FD31; that unreachable tail is not repeated.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from

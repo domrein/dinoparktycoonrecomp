@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 888 |
+| Status `lifted` | 887 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 47 |
+| Status `named` | 48 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -80,11 +80,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 31 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 30 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 696 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 695 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -147,6 +147,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2140 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2414 | name only; body still lifted |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:228; fill_rect_rows.c:332 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
+| 0x0FB30 | blit_rect_to_window | named | blit_rect_to_window.c:441; blit_rect_to_window.c:530 | cleaned body in blit_rect_to_window.c; name inferred (mode byte picks Mode X window or buffer; slots 0xA2A2/0xA2B2); fn_0FB30 is the shim; fidelity fn_0FB30_test 3000 cases; deviations: none (unreachable past-retf tail not repeated); stride 0x280/0x140 kept |
 | 0x0FD31 | clear_fullscreen | named | clear_fullscreen.c:149; clear_fullscreen.c:189 | cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none |
 | 0x0FDC1 | clip_screen_rect | named | clip_screen_rect.c:244; clip_screen_rect.c:376 | cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
