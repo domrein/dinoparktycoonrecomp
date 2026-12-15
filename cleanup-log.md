@@ -872,3 +872,41 @@ ES bump is omitted; both branches jump over it.
   contain those ledger rows. On this branch the ledger still lists
   those functions first. The first Next-40 row with no branch is
   `0x09A10` (order 25).
+## 2026-12-15 — fn_09570 draw_mode_x_hline
+
+| | |
+|---|---|
+| Functions | `fn_09570` `0x09570`, named `draw_mode_x_hline` |
+| File | `src/recomp/draw_mode_x_hline.c` |
+| Status | `named` |
+| Test | `fn_09570_test`, 1104 cases, in `make test` |
+| Docs | `docs/examples/fn_09570.md` |
+
+Paints an inclusive horizontal span in a Mode X window. The endpoints
+are ordered unsigned, and the span is (higher - lower) + 1 in 16 bits,
+so 0 and 0xFFFF draw nothing. ES is cs:[(window << 1) + 0x2E]. The byte
+offset is (lower x >> 2) plus the low 16 bits of y * cs:[0x2C]. The
+high half adds 0x1000 to that segment only when it is exactly 1. Port
+0x3C4 is written with 0x0F02, and graphics controller index 5 is read
+and masked with 0xFC. Bit 0 is not set. Partial planes use one map-mask
+bit per pixel in the first byte, then rep stosb of full groups of four,
+then a leftover mask of 0x01, 0x03, or 0x07. DF is honored. The stride
+was not rewritten, and this function does not contain 0x140 or a
+compare with 0xC8. The image has one copy of these 182 bytes. The first
+33 bytes also open fn_09626; the next byte differs. fn_0F033 and
+fn_0F0C5 install 091D:03A0 at ds:[0xA258] when ds:[0x3C4A] is 4. Another
+path stores 091D:11A9, which is draw_hline. fn_0F905 and fn_0FA1E are
+the slot callers. Each drops the five argument words and does not read
+a register.
+
+Deviations: none. The opening mov ds/es, 0x3020 is omitted because both
+segments are overwritten before any load or store, and the full memory
+compare matched.
+
+### Open questions
+
+- `decomp/fn_09A10` is already pushed and is still lifted on this
+  branch, because this slice was branched from main. The first Next-40
+  row with no branch is `0x0A207` (order 2, depth 0, 98 insns). It is a
+  separate slice. A widescreen behavior change still stops for Paul.
+- Opening the pushed slices needs `gh` auth.

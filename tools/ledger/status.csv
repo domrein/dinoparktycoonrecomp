@@ -45,3 +45,4 @@ address,status,name,note
 0x18E2B,named,place_centered_text,cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none
 0x18C2B,named,place_title_logo_slide,cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none
 0x18952,named,place_title_logo,cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none
+0x09570,named,draw_mode_x_hline,cleaned body in draw_mode_x_hline.c; name inferred from the Mode X horizontal span and the slot pairing with draw_hline; fn_09570 is the shim; fidelity fn_09570_test 1104 cases; deviations: none
