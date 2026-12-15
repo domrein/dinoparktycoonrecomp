@@ -200,7 +200,7 @@ example, the ledger stops at a body's last instruction differently).
 | 69 | fn_09283 | lifted | A | 2 | 60 | 0 | 0 | 21 |
 | 70 | fn_0A2D2 | lifted | A | 2 | 61 | 0 | 0 | 22 |
 | 71 | fn_0A905 | lifted | A | 2 | 160 | 0 | 0 | 33 |
-| 72 | fn_10176 | lifted | A | 2 | 45 | 1 | 4 | 288 |
+| 72 | fn_10176 | named (`copy_wide_rect_to_screen`) | A | 2 | 45 | 1 | 4 | 288 |
 | 73 | fn_0F905 | lifted | A | 2 | 115 | 1 | 7 | 291 |
 | 74 | fn_07488 | lifted | B | 2 | 141 | 1 | 4 | 293 |
 | 75 | fn_17D62 | lifted | B | 2 | 70 | 2 | 0 | 413 |
