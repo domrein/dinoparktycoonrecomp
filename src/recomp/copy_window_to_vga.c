@@ -28,9 +28,8 @@
  *
  * src/recomp/fn_0920E_test.c runs a verbatim lifted copy beside this body.
  *
- * The name copy_window_to_vga is inferred from that copy. fn_0920E stays
- * as a one-line shim once the name lands; until then this file still
- * defines fn_0920E.
+ * The name copy_window_to_vga is inferred from that copy. fn_0920E is a
+ * one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -105,12 +104,12 @@ static void movsb(CPU *cpu)
     cpu->di = (uint16_t)(cpu->di + step);
 }
 
-void fn_0920E(CPU *cpu)
+void copy_window_to_vga(CPU *cpu)
 {
     uint8_t masked;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0920E");
+    RECOMP_ENTER("copy_window_to_vga");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -183,3 +182,5 @@ void fn_0920E(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0920E(CPU *cpu) { copy_window_to_vga(cpu); }

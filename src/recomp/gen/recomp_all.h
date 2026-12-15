@@ -400,6 +400,7 @@ void fn_09078(CPU *cpu);
 void fn_090C9(CPU *cpu);
 void fn_090E4(CPU *cpu);
 void fn_0912E(CPU *cpu);
+void copy_window_to_vga(CPU *cpu); /* 0x0920E; name inferred from behavior, fn_0920E is its shim */
 void fn_0920E(CPU *cpu);
 void fn_09283(CPU *cpu);
 void fn_092F8(CPU *cpu);
