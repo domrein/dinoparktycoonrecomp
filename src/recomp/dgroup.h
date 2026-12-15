@@ -56,5 +56,9 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+/* Word pair: scroll each back window was last drawn at. Window 0 is
+ * 0x3D13, window 1 is the next word. refresh_back_window redraws a
+ * window when its word differs from DG_SCROLL. */
+#define DG_WINDOW_SCROLL 0x3D13
 
 #endif

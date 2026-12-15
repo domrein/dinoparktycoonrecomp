@@ -150,7 +150,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 #define DG_WINDOW_SEL    0x4292   /* byte: the window shown */
-#define DG_WINDOW_SCROLL 0x3D13   /* word[2]: scroll each window was drawn at */
 #define DG_TILE_SLOT     0x97DF   /* far slot: per-tile update (window, x, y) */
 
 #define WORLD_STRIDE     0x280    /* 640 */
