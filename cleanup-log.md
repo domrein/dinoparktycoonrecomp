@@ -279,6 +279,21 @@ No direct callers. Rejects y signed-above 199 or x signed-above 319, and
 trims height to 200-y and width to 320-x. Then calls ds:[0xA29E],
 ds:[0xA2A2], or ds:[0xA2B2]. The 199/319 and 200/320 pairs are unchanged.
 The stack check is unchanged.
+## 2026-12-14 — fn_0A34C linear_getpixel
+
+| | |
+|---|---|
+| Functions | `fn_0A34C` `0x0A34C`, named `linear_getpixel` |
+| File | `src/recomp/linear_getpixel.c` |
+| Status | `named` |
+| Test | `fn_0A34C_test`, 2504 cases, in `make test` |
+| Docs | `docs/examples/fn_0A34C.md` |
+
+No direct caller. Returns the byte at A000:(y * 0x140 + x), zero-extended
+in AX. Only the low 16 bits of the multiply are added to x. The stride
+is the immediate 0x140, not cs:[0x2C], and that formula was not changed.
+The image loads DS and ES with 0x3020 and replaces both before any read;
+those two moves are omitted. Exit state matches the lift.
 
 Deviations: none.
 
@@ -316,3 +331,11 @@ Deviations: none.
 - Next unstarted row in that order is `fn_0A34C` (25 insns, rank 6, no
   direct callers). Rank 5 `fn_17C46` is deeper and is not the next row.
   A widescreen behavior change still stops for Paul.
+  `decomp/fn_0B099`, `decomp/fn_09429`, `decomp/fn_0765B`,
+  `decomp/fn_0FDC1`. Opening them needs `gh` auth.
+  This slice is branched from main, so it does not contain those ledger
+  rows. On this branch the ledger still lists `fn_0B099`, `fn_09429`,
+  `fn_0765B`, and `fn_0FDC1` first for that reason.
+- Next unstarted widescreen row, once those branches are skipped, is
+  `fn_06A12` (order 5 here, 43 insns, 12 callers, rank 7). It is a
+  separate slice. A widescreen behavior change still stops for Paul.
