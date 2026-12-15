@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0C1F6
+#define CLEANED refresh_back_window
 
 static void fn_0C1F6_lifted(CPU *cpu)
 {

@@ -20,6 +20,9 @@
  * 0x280, 0x140, 0xC8, 0x15, 0xD and 0x28 are all screen- or world-size
  * constants and are kept as in the image.
  *
+ * The name refresh_back_window is inferred from behavior (no symbols or debug info).
+ * fn_0C1F6 is a one-line shim.
+ *
  * src/recomp/fn_0C1F6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -195,12 +198,12 @@ static void set_local16(CPU *cpu, uint16_t neg, uint16_t v)
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - neg), v);
 }
 
-void fn_0C1F6(CPU *cpu)
+void refresh_back_window(CPU *cpu)
 {
     uint16_t sv;
 
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C1F6");
+    RECOMP_ENTER("refresh_back_window");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0xA);   /* locals: see below */
@@ -297,3 +300,5 @@ void fn_0C1F6(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0C1F6(CPU *cpu) { refresh_back_window(cpu); }
