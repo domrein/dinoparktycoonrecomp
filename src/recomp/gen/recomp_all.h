@@ -580,6 +580,7 @@ void fn_0FEF3(CPU *cpu);
 void fn_0FF69(CPU *cpu);
 void fn_10032(CPU *cpu);
 void fn_1005A(CPU *cpu);
+void copy_wide_rect_to_screen(CPU *cpu); /* 0x10176; name inferred from behavior, fn_10176 is its shim */
 void fn_10176(CPU *cpu);
 void fn_101F0(CPU *cpu);
 void fn_10224(CPU *cpu);

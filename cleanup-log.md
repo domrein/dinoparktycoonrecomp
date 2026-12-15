@@ -1183,3 +1183,15 @@ Deviations: none.
 int 33h mouse setup through int86/int86x: range 0..0x27F x 0..0xC7, position (0x140, 0x64), sensitivity; mouse-present flag ds:[0x7BAC] returned in AX. Widescreen: mouse x range and centre are tied to 320 px here. The dead tail past the retf is fn_075AA/fn_075D2 (separate entries).
 
 Deviations: none.
+
+
+## 2026-12-15 — play-balance survey (docs only)
+
+| | |
+|---|---|
+| Functions | none changed; 65 flagged `balance` in the ledger |
+| Files | `docs/balance-survey.md`, `tools/ledger/balance.csv`, `tools/ledger/gen_ledger.py` |
+| Status | 64 still `lifted`; fn_1D0A0 is already `named` (save_period_snapshot) |
+| Test | `make test` unchanged |
+
+Balance lives in VARS.DAT (91 int32 read in place through ds:0xBFC7), in static DGROUP tables (species ds:0x453A, pen price ds:0x5A3E, food ds:0x5EB9, wages ds:0x5D49, store ds:0x6875/0x687D/0x6885), and in scattered constants. The ledger `order` now puts balance rows right after widescreen rows within a depth. Open questions are at the end of the survey.
