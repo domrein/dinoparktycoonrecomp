@@ -16,6 +16,10 @@
  * The eight-byte frame holds the control pointer and the handler's
  * AX:DX. Nothing reads them back. They stay so the stack matches
  * while the handler runs.
+ *
+ * Deviations from the lifted body are in docs/examples/set_control.md.
+ * Auxiliary carry is left alone. The bytes after this function's retf
+ * belong to the next routine.
  */
 #include "gen/recomp_all.h"
 
