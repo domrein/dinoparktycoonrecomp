@@ -497,6 +497,7 @@ void fn_0BB0B(CPU *cpu);
 void fn_0BB29(CPU *cpu);
 void fn_0BBB0(CPU *cpu);
 void fn_0BBF0(CPU *cpu);
+void layout_bottom_icon_bar(CPU *cpu); /* 0x0BCB4; name inferred from behavior, fn_0BCB4 is its shim */
 void fn_0BCB4(CPU *cpu);
 void fn_0BDD6(CPU *cpu);
 void fn_0BEB6(CPU *cpu);

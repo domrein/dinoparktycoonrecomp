@@ -30,6 +30,9 @@
  * row; 0xA0 (screen center x, SCREEN_CENTER_X) centers it; DG_SCROLL
  * moves it into the scrolled 640-wide space. Unchanged.
  *
+ * The name layout_bottom_icon_bar is inferred from behavior (no symbols or debug info).
+ * fn_0BCB4 is a one-line shim.
+ *
  * src/recomp/fn_0BCB4_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -216,10 +219,10 @@ static void call_local(CPU *cpu, void (*fn)(CPU *))
     fn(cpu);
 }
 
-void fn_0BCB4(CPU *cpu)
+void layout_bottom_icon_bar(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0BCB4");
+    RECOMP_ENTER("layout_bottom_icon_bar");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0xA);
@@ -331,3 +334,5 @@ void fn_0BCB4(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0BCB4(CPU *cpu) { layout_bottom_icon_bar(cpu); }

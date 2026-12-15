@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0BCB4
+#define CLEANED layout_bottom_icon_bar
 
 static void fn_0BCB4_lifted(CPU *cpu)
 {
