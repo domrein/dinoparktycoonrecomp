@@ -848,7 +848,7 @@ static const DispEntry g_disp[947] = {
   {0x28C00, fn_28C00},
   {0x28DF1, fn_28DF1},
   {0x28FF0, fn_28FF0},
-  {0x290BC, fn_290BC},
+  {0x290BC, reset_park_session_state},
   {0x29462, fn_29462},
   {0x294F3, fn_294F3},
   {0x2954F, fn_2954F},
