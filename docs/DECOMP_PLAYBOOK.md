@@ -262,7 +262,7 @@ What exists today (copy from `src/recomp/fn_01DD7_test.c` or
 
 Patterns for the harder cases. **Built** means an example exists in the tree;
 **to build** means nobody has written it yet. Build each once as a shared
-header (proposed: `src/recomp/test/harness.h`) the first time a function needs
+header (`src/recomp/test/harness.h`, added with fn_0016A: recording port/int/dispatch/far-slot stubs, an optional fn_031FF stub, two seeded CPUs and images, full compare) the first time a function needs
 it, and reuse it.
 
 | Case | Pattern | State |
