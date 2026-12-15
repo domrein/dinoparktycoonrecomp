@@ -56,5 +56,7 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+/* Word the timer interrupt mixes once per tick: add 0x9248, ror 3. */
+#define DG_TICK_MIX  0x260
 
 #endif

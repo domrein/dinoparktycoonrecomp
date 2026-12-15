@@ -790,19 +790,6 @@ L_fn_07CFC_000011:;
     return;
 }
 
-void fn_07D18(CPU *cpu)
-{
-    cpu->cs = SEG_07CA;
-    RECOMP_ENTER("fn_07D18");
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x260)); /* mov ax, word ds:[0x260] */
-    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x9248)); /* add ax, 0x9248 */
-    { uint16_t _v = (uint16_t)cpu->ax; uint8_t _n = (0x1) & 0x1F; if (_n) { uint8_t _c = _n % 16; uint16_t _r = (_c ? (uint16_t)((_v >> _c) | (_v << (16 - _c))) : _v); cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (((_r >> (16 - 1)) & 1) ? FLAG_CF : 0) | ((((_r >> (16 - 1)) ^ (_r >> (16 - 2))) & 1) ? FLAG_OF : 0); cpu->ax = (uint16_t)(_r); } } /* ror ax, 0x1 */
-    { uint16_t _v = (uint16_t)cpu->ax; uint8_t _n = (0x1) & 0x1F; if (_n) { uint8_t _c = _n % 16; uint16_t _r = (_c ? (uint16_t)((_v >> _c) | (_v << (16 - _c))) : _v); cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (((_r >> (16 - 1)) & 1) ? FLAG_CF : 0) | ((((_r >> (16 - 1)) ^ (_r >> (16 - 2))) & 1) ? FLAG_OF : 0); cpu->ax = (uint16_t)(_r); } } /* ror ax, 0x1 */
-    { uint16_t _v = (uint16_t)cpu->ax; uint8_t _n = (0x1) & 0x1F; if (_n) { uint8_t _c = _n % 16; uint16_t _r = (_c ? (uint16_t)((_v >> _c) | (_v << (16 - _c))) : _v); cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (((_r >> (16 - 1)) & 1) ? FLAG_CF : 0) | ((((_r >> (16 - 1)) ^ (_r >> (16 - 2))) & 1) ? FLAG_OF : 0); cpu->ax = (uint16_t)(_r); } } /* ror ax, 0x1 */
-    mem_write16(cpu, cpu->ds, 0x260, (uint16_t)(cpu->ax)); /* mov word ds:[0x260], ax */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_07D28(CPU *cpu)
 {
     cpu->cs = SEG_07CA;

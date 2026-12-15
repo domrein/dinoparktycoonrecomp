@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_07D18
+#define CLEANED fn_07D18
 
 static void lifted_fn_07D18(CPU *cpu)
 {
