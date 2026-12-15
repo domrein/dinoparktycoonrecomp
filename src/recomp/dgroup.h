@@ -11,7 +11,12 @@
  * for Escape (1) and the slash shortcut (0x35).
  *
  * DG_STACK_LIM is the word a prologue compares with SP. The overflow
- * call runs when that word is at or below SP. DG_DIALOG is the far
+ * call runs when that word is at or below SP. DG_UPDATE_HOLD is the
+ * park-update hold flag. fn_0C596 stores 1. fn_0C5D0 returns it in AX.
+ * fn_0B73A skips fn_2DC93 while it is nonzero. DG_HOLD_COUNT is the
+ * nest count. fn_0C596 increments it. fn_0C5AC decrements it when it
+ * is not already 0, then clears DG_UPDATE_HOLD when the count is 0.
+ * DG_DIALOG is the far
  * pointer of the dialog run_dialog is showing (segment at the next
  * word). DG_CTRLS is the far-pointer table of control handlers,
  * indexed by the control's type.
@@ -43,6 +48,8 @@
 #define DG_MUSIC_VOL 0x3DFF
 #define DG_SCAN      0x9AB3
 #define DG_STACK_LIM 0x3DE4
+#define DG_UPDATE_HOLD 0x3C60
+#define DG_HOLD_COUNT  0x3D17
 #define DG_DIALOG    0xA2D6
 #define DG_CTRLS     0x42A8
 #define DG_SCROLL    0x3DEE

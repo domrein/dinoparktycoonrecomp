@@ -7,7 +7,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_0C596
+#define CLEANED fn_0C596
 
 #define HOLD_OFF  0x3C60
 #define COUNT_OFF 0x3D17
