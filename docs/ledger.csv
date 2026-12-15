@@ -602,7 +602,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x17AA6,,lifted,858,22,no,no,137,12,0,0,,yes,no,yes,A,2,,no,,,recomp_009.c:8136,
 0x17B50,,lifted,805,20,no,yes,76,8,0,2,,yes,no,yes,A,1,,no,,,recomp_009.c:8308,
 0x17C46,,lifted,685,11,no,no,86,2,0,3,,yes,no,yes,B,4,5,no,,,recomp_009.c:8405,
-0x17D62,redraw_dirty_tile,named,,1,no,no,,1,0,0,,yes,no,yes,B,2,,no,,,redraw_dirty_tile.c:146; redraw_dirty_tile.c:218,cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL
+0x17D62,redraw_dirty_tile,named,,1,no,no,,1,0,0,,yes,no,yes,B,2,,no,,,redraw_dirty_tile.c:146; redraw_dirty_tile.c:220,cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL
 0x17E0D,,lifted,321,1,no,no,32,2,0,6,,no,no,no,,,,no,,,recomp_009.c:8516,
 0x17E58,,lifted,790,16,no,no,324,29,0,3,,yes,no,yes,ACD,14,,no,,,recomp_009.c:8560,
 0x180AF,,lifted,788,15,no,no,71,14,1,4,,yes,no,no,,,,no,,,recomp_009.c:8967,
