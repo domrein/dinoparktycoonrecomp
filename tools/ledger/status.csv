@@ -20,3 +20,4 @@ address,status,name,note
 0x115FC,host-recheck,checkbox,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x13712,host-recheck,set_control,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x09A10,named,copy_wide_to_mode_x,cleaned body in copy_wide_to_mode_x.c; name inferred from fn_10176 and from copying a wide buffer into a Mode X window; fn_09A10 is the shim; fidelity fn_09A10_test 406 cases; deviations: none
