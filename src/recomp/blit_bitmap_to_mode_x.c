@@ -30,6 +30,9 @@
  * used. The opening mov ds/es, 0x3020 is not repeated: both are reloaded or
  * popped before any use. AX = 0x3020 is kept for the early return.
  *
+ * The name blit_bitmap_to_mode_x is inferred from behavior (no symbols or debug info).
+ * fn_09848 is a one-line shim.
+ *
  * src/recomp/fn_09848_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -230,12 +233,12 @@ static void pop_frame_and_return(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_09848(CPU *cpu)
+void blit_bitmap_to_mode_x(CPU *cpu)
 {
     uint16_t width;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09848");
+    RECOMP_ENTER("blit_bitmap_to_mode_x");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -362,3 +365,5 @@ void fn_09848(CPU *cpu)
     }
     pop_frame_and_return(cpu);
 }
+
+void fn_09848(CPU *cpu) { blit_bitmap_to_mode_x(cpu); }

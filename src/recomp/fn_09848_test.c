@@ -9,7 +9,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_09848
+#define CLEANED blit_bitmap_to_mode_x
 
 static void fn_09848_lifted(CPU *cpu)
 {
