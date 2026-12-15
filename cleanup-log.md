@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_10F4A font_line_height
+
+| | |
+|---|---|
+| Functions | `fn_10F4A` `0x10F4A`, named `font_line_height` |
+| File | `src/recomp/font_line_height.c` |
+| Status | `named` |
+| Test | `fn_10F4A_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_10F4A.md` |
+
+Returns the word at offset 0x10 of the font record fn_10F17 stores at ds:[DG_TEXT_FONT]. wrap_text_lines and show_message_box use that word as a line height. Thirty-nine image far calls. fn_10F17's C body still inlines these bytes after its retf.
+
+Deviations: none.
