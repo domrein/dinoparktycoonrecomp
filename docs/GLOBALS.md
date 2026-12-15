@@ -50,7 +50,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
 | 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5 | survey | uncertain |
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
-| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
+| 0x4292 | (dirty-map select) | byte | fn_0C434 turns it into a word: 1 when the byte is 0, otherwise 0. That word times 0x208 picks ds:0x93E3 or ds:0x91DB. fn_0C33E and fn_0C3F6 flip the byte around the call so both maps are marked. Also set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | fn_0C434; survey | likely |
+| 0x91DB / 0x93E3 | (dirty tiles) | 40 by 13 bytes, two maps | fn_0C434 stores 1 at `ds:[bx+0x91DB]`. The index is the map word times 0x208, plus the row times 40, plus the column. Columns stop at 40 and rows at 13. A rectangle is rejected when the clamped x is signed >= 0x280 or the clamped y is signed >= 0xC8 | fn_0C434 | traced |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
 | 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
