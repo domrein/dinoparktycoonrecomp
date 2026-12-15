@@ -1,10 +1,13 @@
 /*
- * fn_127EA.c - cleaned body of fn_127EA (linear 0x127EA).
+ * return_zero.c - cleaned body of fn_127EA (linear 0x127EA).
  *
  * Far, no arguments. Entry 10AE:1D0A. Stack check, then xor ax, ax, then
  * retf. AX is 0. The logic flags replace the compare's flags. The gen
  * file calls this a screen enter the lifter first left after fn_127BB's
  * retf. That tail stays in fn_127BB; it does not run.
+ *
+ * The name return_zero is inferred from behavior. fn_127EA is a one-line
+ * shim.
  *
  * src/recomp/fn_127EA_test.c runs a verbatim lifted copy beside this body.
  */
@@ -25,11 +28,11 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_127EA(CPU *cpu)
+void return_zero(CPU *cpu)
 {
     uint16_t zero;
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_127EA");
+    RECOMP_ENTER("return_zero");
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
         push16(cpu, SEG_10AE);
@@ -41,3 +44,5 @@ void fn_127EA(CPU *cpu)
     cpu->ax = zero;
     far_return(cpu);
 }
+
+void fn_127EA(CPU *cpu) { return_zero(cpu); }

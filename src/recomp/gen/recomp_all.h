@@ -627,6 +627,7 @@ void fn_125DA(CPU *cpu);
 void fn_1273E(CPU *cpu);
 void fn_1277C(CPU *cpu);
 void fn_127BB(CPU *cpu);
+void return_zero(CPU *cpu); /* 0x127EA; name inferred from behavior, fn_127EA is its shim */
 void fn_127EA(CPU *cpu);
 void fn_127F8(CPU *cpu);
 void fn_1280E(CPU *cpu);

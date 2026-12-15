@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_127EA
+#define CLEANED return_zero
 
 static void lifted_fn_127EA(CPU *cpu)
 {
