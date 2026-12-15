@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_17D62
+#define CLEANED redraw_dirty_tile
 
 static void fn_17D62_lifted(CPU *cpu)
 {

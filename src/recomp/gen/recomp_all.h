@@ -687,6 +687,7 @@ void fn_17A17(CPU *cpu);
 void fn_17AA6(CPU *cpu);
 void fn_17B50(CPU *cpu);
 void fn_17C46(CPU *cpu);
+void redraw_dirty_tile(CPU *cpu); /* 0x17D62; name inferred from behavior, fn_17D62 is its shim */
 void fn_17D62(CPU *cpu);
 void fn_17E0D(CPU *cpu);
 void fn_17E58(CPU *cpu);

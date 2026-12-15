@@ -22,6 +22,9 @@
  * Widescreen: 0x140 is the viewport right edge (VIEWPORT_W); DG_SCROLL
  * is the park scroll; 16 is the tile size. Unchanged.
  *
+ * The name redraw_dirty_tile is inferred from behavior (no symbols or debug info).
+ * fn_17D62 is a one-line shim.
+ *
  * src/recomp/fn_17D62_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -140,13 +143,13 @@ static void stack_check(CPU *cpu, uint16_t cs)
 static uint16_t local(CPU *cpu, int off) { return mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + off)); }
 static void set_local(CPU *cpu, int off, uint16_t v) { mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp + off), v); }
 
-void fn_17D62(CPU *cpu)
+void redraw_dirty_tile(CPU *cpu)
 {
     uint16_t map, map_off;
     int16_t screen_x;
 
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_17D62");
+    RECOMP_ENTER("redraw_dirty_tile");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0xC);
@@ -211,3 +214,5 @@ void fn_17D62(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_17D62(CPU *cpu) { redraw_dirty_tile(cpu); }
