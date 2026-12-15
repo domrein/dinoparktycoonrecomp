@@ -441,7 +441,7 @@ static const DispEntry g_disp[947] = {
   {0x0C3F6, fn_0C3F6},
   {0x0C434, mark_dirty_tiles},
   {0x0C4EE, draw_centred_image3},
-  {0x0C596, fn_0C596},
+  {0x0C596, hold_park_update},
   {0x0C5AC, fn_0C5AC},
   {0x0C5D0, fn_0C5D0},
   {0x0C5DF, fn_0C5DF},

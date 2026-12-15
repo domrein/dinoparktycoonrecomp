@@ -1,10 +1,12 @@
 /*
- * fn_0C596.c - cleaned body of fn_0C596 (linear 0x0C596).
+ * hold_park_update.c - cleaned body of fn_0C596 (linear 0x0C596).
  *
  * Far, no arguments. Entry 0B29:1306. Stores 1 at ds:[DG_UPDATE_HOLD]
  * and increments ds:[DG_HOLD_COUNT]. mov does not change flags. inc
  * sets the arithmetic flags and then restores the carry from before
  * the increment. Both writes are after the stack-check pushes.
+ *
+ * The name hold_park_update is inferred from behavior. fn_0C596 is a one-line shim.
  *
  * src/recomp/fn_0C596_test.c runs a verbatim lifted copy beside this body.
  */
@@ -26,13 +28,13 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_0C596(CPU *cpu)
+void hold_park_update(CPU *cpu)
 {
     int saved_cf;
     uint16_t count;
 
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C596");
+    RECOMP_ENTER("hold_park_update");
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
         push16(cpu, SEG_0B29);
@@ -49,3 +51,5 @@ void fn_0C596(CPU *cpu)
         cpu->flags &= ~FLAG_CF;
     far_return(cpu);
 }
+
+void fn_0C596(CPU *cpu) { hold_park_update(cpu); }
