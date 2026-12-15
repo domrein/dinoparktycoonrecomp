@@ -7,7 +7,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_10F4A
+#define CLEANED font_line_height
 
 #define FONT_PTR 0xA2DA
 #define LIM_OFF  0x3DE4

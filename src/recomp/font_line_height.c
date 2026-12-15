@@ -1,10 +1,12 @@
 /*
- * fn_10F4A.c - cleaned body of fn_10F4A (linear 0x10F4A).
+ * font_line_height.c - cleaned body of fn_10F4A (linear 0x10F4A).
  *
  * Far, no arguments. Entry 10AE:046A. Loads the font far pointer at
  * ds:[DG_TEXT_FONT] and returns the word at offset 0x10 in AX.
  * les and mov do not change flags. Both reads are after the
  * stack-check pushes. The add of 0x10 wraps in 16 bits.
+ *
+ * The name font_line_height is inferred from behavior. fn_10F4A is a one-line shim.
  *
  * src/recomp/fn_10F4A_test.c runs a verbatim lifted copy beside this body.
  */
@@ -26,13 +28,13 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_10F4A(CPU *cpu)
+void font_line_height(CPU *cpu)
 {
     uint16_t font_off;
     uint16_t font_seg;
 
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_10F4A");
+    RECOMP_ENTER("font_line_height");
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
         push16(cpu, SEG_10AE);
@@ -46,3 +48,5 @@ void fn_10F4A(CPU *cpu)
     cpu->ax = mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x10));
     far_return(cpu);
 }
+
+void fn_10F4A(CPU *cpu) { font_line_height(cpu); }

@@ -606,6 +606,7 @@ void fn_10DBC(CPU *cpu);
 void fn_10E25(CPU *cpu);
 void fn_10EEB(CPU *cpu);
 void fn_10F17(CPU *cpu);
+void font_line_height(CPU *cpu); /* 0x10F4A; name inferred from behavior, fn_10F4A is its shim */
 void fn_10F4A(CPU *cpu);
 void fn_10F5E(CPU *cpu);
 void fn_10F77(CPU *cpu);

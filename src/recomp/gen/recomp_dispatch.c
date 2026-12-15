@@ -519,7 +519,7 @@ static const DispEntry g_disp[947] = {
   {0x10E25, fn_10E25},
   {0x10EEB, fn_10EEB},
   {0x10F17, fn_10F17},
-  {0x10F4A, fn_10F4A},
+  {0x10F4A, font_line_height},
   {0x10F5E, fn_10F5E},
   {0x10F77, fn_10F77},
   {0x10FD9, fn_10FD9},
