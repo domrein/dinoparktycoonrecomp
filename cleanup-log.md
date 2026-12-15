@@ -1169,3 +1169,17 @@ Deviations: none.
 Copies a dword into the cash total ds:0xBAD4, a word into ds:0xBA96 and four blocks through fn_04FB8, unless ds:[0x3C5E] == 5. The survey's 0xC8 is a 200-byte copy length, not a screen height.
 
 Deviations: none.
+
+## 2026-12-15 — fn_07488 init_mouse
+
+| | |
+|---|---|
+| Functions | `fn_07488` `0x07488`, named `init_mouse` |
+| File | `src/recomp/init_mouse.c` |
+| Status | `named` |
+| Test | `fn_07488_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_07488.md` |
+
+int 33h mouse setup through int86/int86x: range 0..0x27F x 0..0xC7, position (0x140, 0x64), sensitivity; mouse-present flag ds:[0x7BAC] returned in AX. Widescreen: mouse x range and centre are tied to 320 px here. The dead tail past the retf is fn_075AA/fn_075D2 (separate entries).
+
+Deviations: none.
