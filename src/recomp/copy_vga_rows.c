@@ -22,8 +22,7 @@
  * src/recomp/fn_092F8_test.c runs a verbatim lifted copy beside this body.
  *
  * The name copy_vga_rows is inferred from copying those row spans out of
- * segment 0xA000. fn_092F8 stays as a one-line shim once the name lands;
- * until then this file still defines fn_092F8.
+ * segment 0xA000. fn_092F8 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -44,10 +43,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_092F8(CPU *cpu)
+void copy_vga_rows(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_092F8");
+    RECOMP_ENTER("copy_vga_rows");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -103,3 +102,6 @@ void fn_092F8(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+/* 0x092F8: the address symbol, a one-line shim for the existing call sites. */
+void fn_092F8(CPU *cpu) { copy_vga_rows(cpu); }
