@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0C1E1
+#define CLEANED invalidate_window_scroll
 
 static void lifted_fn_0C1E1(CPU *cpu)
 {

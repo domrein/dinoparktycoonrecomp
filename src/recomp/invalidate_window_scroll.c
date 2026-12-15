@@ -1,9 +1,12 @@
 /*
- * fn_0C1E1.c - cleaned body of fn_0C1E1 (linear 0x0C1E1).
+ * invalidate_window_scroll.c - cleaned body of fn_0C1E1 (linear 0x0C1E1).
  *
  * Far, SEG_0B29, no arguments. Stores 0xFFFF in both saved
  * window-scroll words and leaves that value in AX. The stores are
  * movs, so the flags left by the stack check survive.
+ *
+ * The name invalidate_window_scroll is inferred from behavior.
+ * fn_0C1E1 is a one-line shim.
  *
  * src/recomp/fn_0C1E1_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_0C1E1(CPU *cpu)
+void invalidate_window_scroll(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C1E1");
+    RECOMP_ENTER("invalidate_window_scroll");
     stack_check(cpu);
     cpu->ax = 0xFFFF;
     mem_write16(cpu, cpu->ds, (uint16_t)(DG_WINDOW_SCROLL + 2), cpu->ax);
     mem_write16(cpu, cpu->ds, DG_WINDOW_SCROLL, cpu->ax);
     far_return(cpu);
 }
+
+void fn_0C1E1(CPU *cpu) { invalidate_window_scroll(cpu); }

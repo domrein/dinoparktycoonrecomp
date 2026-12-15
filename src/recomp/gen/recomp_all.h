@@ -508,6 +508,7 @@ void fn_0BF31(CPU *cpu);
 void fn_0C029(CPU *cpu);
 void fn_0C0D9(CPU *cpu);
 void fn_0C15D(CPU *cpu);
+void invalidate_window_scroll(CPU *cpu); /* 0x0C1E1; name inferred from behavior, fn_0C1E1 is its shim */
 void fn_0C1E1(CPU *cpu);
 void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_0C1F6 is its shim */
 void fn_0C1F6(CPU *cpu);
