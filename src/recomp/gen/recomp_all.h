@@ -330,6 +330,7 @@ void fn_068C4(CPU *cpu);
 void fn_06901(CPU *cpu);
 void fn_06939(CPU *cpu);
 void fn_06A12(CPU *cpu);
+void restore_cursor(CPU *cpu);  /* 0x06A12; name inferred from behavior, fn_06A12 is its shim */
 void fn_06A8D(CPU *cpu);
 void fn_06B67(CPU *cpu);
 void fn_06C43(CPU *cpu);

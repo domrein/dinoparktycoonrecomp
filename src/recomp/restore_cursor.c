@@ -13,8 +13,9 @@
  * behavior change.
  *
  * Mode (ds:[0xA27E]) nonzero calls far ds:[0xA2C2]. Mode 0 calls far
- * ds:[0xA248]. The name restore_cursor is inferred. fn_06A12 stays as
- * a one-line shim in the name commit; this commit keeps the address.
+ * ds:[0xA248]. The name restore_cursor is inferred from that flag
+ * protocol. There is no symbol. fn_06A12 stays as a one-line shim; the
+ * dispatch entry for 0x06A12 points at restore_cursor.
  */
 #include "gen/recomp_all.h"
 
@@ -83,10 +84,10 @@ static void retf(CPU *cpu)
 // }
 
 
-void fn_06A12(CPU *cpu)
+void restore_cursor(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_06A12");
+    RECOMP_ENTER("restore_cursor");
     push16(cpu, cpu->si);
 
     /* cmp ds:[DG_STACK_LIM], sp / ja. The overflow call is skipped only
@@ -164,3 +165,5 @@ void fn_06A12(CPU *cpu)
     cpu->si = pop16(cpu);
     retf(cpu);
 }
+
+void fn_06A12(CPU *cpu) { restore_cursor(cpu); }
