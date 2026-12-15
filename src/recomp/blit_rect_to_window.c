@@ -25,6 +25,9 @@
  * unreachable from this entry and is not repeated (playbook section 4,
  * case b).
  *
+ * The name blit_rect_to_window is inferred from behavior (no symbols or debug info).
+ * fn_0FB30 is a one-line shim.
+ *
  * src/recomp/fn_0FB30_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -435,12 +438,12 @@ static void buffer_blit(CPU *cpu, uint16_t off_at, uint16_t seg_at)
     cpu->sp = flags_add16(cpu, cpu->sp, 0x14);
 }
 
-void fn_0FB30(CPU *cpu)
+void blit_rect_to_window(CPU *cpu)
 {
     uint16_t mode_at, window_at, target;
 
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0FB30");
+    RECOMP_ENTER("blit_rect_to_window");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 2);     /* local: window byte at [bp-1] */
@@ -523,3 +526,5 @@ void fn_0FB30(CPU *cpu)
 #undef MODE
     epilogue(cpu);
 }
+
+void fn_0FB30(CPU *cpu) { blit_rect_to_window(cpu); }

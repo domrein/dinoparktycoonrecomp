@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0FB30
+#define CLEANED blit_rect_to_window
 
 static void fn_0FB30_lifted(CPU *cpu)
 {
