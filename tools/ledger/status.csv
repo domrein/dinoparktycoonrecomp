@@ -1,4 +1,5 @@
 address,status,name,note
+0x0B299,named,flush_keys_reset_cursor,cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0, fn_071BA(0xA0,0x64), fn_0765B(0,0,0x140,0xC8)); fn_0B299 is the shim; fidelity fn_0B299_test 3000 cases; deviations: none
 0x06B67,named,restore_cursor_flip,cleaned body in restore_cursor_flip.c; name inferred (restore under saved cursor; swaps 0x7B86/0x7B88 in Mode X); fn_06B67 is the shim; fidelity fn_06B67_test 3000 cases; deviations: none; 0xC8 height clip kept
 0x09ACB,named,draw_rle_sprite_mode_x,cleaned body in draw_rle_sprite_mode_x.c; name inferred (RLE sprite, per-run span call fn_09DC7); fn_09ACB is the shim; fidelity fn_09ACB_test 3000 cases (AF masked: undefined after OR); deviations: none; widescreen: 0xC7 bottom clip, stride cs:[0x2C]
 0x10176,named,copy_wide_rect_to_screen,cleaned body in copy_wide_rect_to_screen.c; name inferred (stride 0x280 around fn_09A10 / fn_0AA8F; restores 0x140); fn_10176 is the shim; fidelity fn_10176_test 3000 cases; deviations: none
