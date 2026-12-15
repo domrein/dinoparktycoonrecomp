@@ -31,5 +31,6 @@ A hamburger in the corner opens the game's menu, the same one Escape opens while
 - `docs/LEDGER.md` / `docs/ledger.csv`: one row per function with its status and the next functions to take. Regenerate with `make ledger`.
 - `docs/GLOBALS.md`: global and struct field mappings, with confidence.
 - `docs/WIDESCREEN_GUIDE.md`: how the 320x200 assumption is built and the order to clean it; `docs/widescreen-survey.md` has every hit.
+- `docs/balance-survey.md`: where play balance lives (VARS.DAT, the DGROUP price/species tables, constants in code), the balance functions and their ranks, and the quick wins. Balance functions are taken right after the widescreen-relevant ones.
 - `docs/examples/`: six worked examples of the per-function loop.
 - `tools/ghidra/`: headless Ghidra export scripts (output stays out of the repo).
