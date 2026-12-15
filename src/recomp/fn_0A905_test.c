@@ -15,7 +15,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0A905_lifted
+#define CLEANED fn_0A905
 
 static void fn_0A905_lifted(CPU *cpu)
 {
