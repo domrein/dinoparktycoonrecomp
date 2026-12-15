@@ -261,3 +261,12 @@ Call and memory-write counts cover the whole lifted body, which can include a se
 | fn_2A79F | recomp_013.c:8850 | 963 | C | 3 | 4 (fn_04FB8, fn_05E49, fn_19767, fn_290BC) | 14 | 0x3C5E, 0x6BFE, 0xBF63 | 2 sites/2 callers: fn_07683, fn_2B038 | height 200 pushed as an argument | recomp_013.c:9284 mov ax, 0xC8; recomp_013.c:9299 mov ax, 0xC8; recomp_013.c:9345 mov ax, 0xC8 |
 | park_frame | recomp_011.c:2099 | 391 | B | 3 | 16 (escape_menu, far[0x97EB], far[0x97F3], fn_05BE8, fn_05DCD, fn_071EF...) | 63 | 0x3C58, 0x5911, 0x5913, 0x5915, 0x5917, 0x5919 | 1 sites/1 callers: fn_13638 | scroll + 320 = right edge of the visible window (visibility test; 0xBA0E uncertain) | recomp_011.c:2151 add ax, 0x140; recomp_011.c:2159 add ax, 0x140; recomp_011.c:2480 add ax, 0x140 |
 | fn_0765B | recomp_004.c:5195 | 16 | B | 0 in body (constants are at its call sites) | 0 | 4 | 0x7BC6, 0x7BC8, 0x7BCA, 0x7BCC | 5 sites/5 callers: fn_0B198, fn_0B299, fn_20A2A, fn_20A85, fn_2220C | stores the mouse/cursor rectangle; callers pass 0,0,320,200, and fn_2220C:3893 passes width 0x145 | call sites listed under the callers |
+
+## Findings from cleanup (2026-12-15 on)
+
+Screen-size constants and resolution checks seen while cleaning each
+function. Nothing here changed behavior; the values are as in the image.
+
+| Function | Name | Constants and checks | Notes |
+|---|---|---|---|
+| fn_09848 | blit_bitmap_to_mode_x | none hardcoded; destination row step = cs:[0x2C] (copied to cs:[0x2A]) | follows the stride, so a wider set_plane_stride value widens it with no change |
