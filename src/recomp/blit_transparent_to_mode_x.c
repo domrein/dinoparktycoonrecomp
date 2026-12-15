@@ -20,6 +20,9 @@
  * destination moves one byte right. The next row is +stride on screen (a
  * carry moves ES by 0x1000) and +bitmap stride in the source, renormalized.
  *
+ * The name blit_transparent_to_mode_x is inferred from behavior (no symbols or debug info).
+ * fn_09729 is a one-line shim.
+ *
  * src/recomp/fn_09729_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -223,10 +226,10 @@ static void leave_far(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_09729(CPU *cpu)
+void blit_transparent_to_mode_x(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09729");
+    RECOMP_ENTER("blit_transparent_to_mode_x");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -363,3 +366,5 @@ void fn_09729(CPU *cpu)
     }
     leave_far(cpu);
 }
+
+void fn_09729(CPU *cpu) { blit_transparent_to_mode_x(cpu); }

@@ -13,7 +13,7 @@
 #include "test/callee_stub.h"
 
 
-#define CLEANED fn_09729
+#define CLEANED blit_transparent_to_mode_x
 
 static void fn_09729_lifted(CPU *cpu)
 {
