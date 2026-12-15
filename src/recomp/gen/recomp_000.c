@@ -326,20 +326,6 @@ void fn_00157(CPU *cpu)
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-
-void fn_0016B(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_0016B");
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    cpu->ah = (uint8_t)(0x4C);               /* mov ah, 0x4C */
-    cpu->al = (uint8_t)(mem_read8(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x4))); /* mov al, byte ss:[bp+0x4] */
-    dos_int21(cpu);                          /* int 0x21 */
-    cpu->cx = (uint16_t)(0xE);               /* mov cx, 0xE */
-    cpu->dx = (uint16_t)(0x2F);              /* mov dx, 0x2F */
-    recomp_dispatch(cpu, 0x28, 0x0); return; /* tail-jmp 0x000280 */ /* jmp 0x0115 */
-}
-
 void fn_0017D(CPU *cpu)
 {
     cpu->cs = SEG_0000;
