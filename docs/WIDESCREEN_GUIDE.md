@@ -245,7 +245,7 @@ example, the ledger stops at a body's last instruction differently).
 | 114 | fn_09570 | lifted | A | 1 | 85 | 0 | 0 | 27 |
 | 115 | fn_0AF6F | lifted | A | 1 | 128 | 0 | 1 | 30 |
 | 116 | fn_09848 | lifted | A | 1 | 133 | 0 | 0 | 31 |
-| 117 | fn_09729 | lifted | A | 1 | 139 | 0 | 2 | 32 |
+| 117 | fn_09729 | named (`blit_transparent_to_mode_x`) | A | 1 | 139 | 0 | 2 | 32 |
 | 118 | fn_0ACEC | lifted | A | 1 | 161 | 0 | 1 | 34 |
 | 119 | fn_1D0A0 | lifted | C | 1 | 52 | 1 | 13 | 289 |
 | 120 | fn_0AE54 | lifted | A | 1 | 119 | 1 | 0 | 292 |
