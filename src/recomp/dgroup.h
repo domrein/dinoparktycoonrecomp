@@ -11,7 +11,9 @@
  * for Escape (1) and the slash shortcut (0x35).
  *
  * DG_STACK_LIM is the word a prologue compares with SP. The overflow
- * call runs when that word is at or below SP. DG_DIALOG is the far
+ * call runs when that word is at or below SP. DG_FRAME_INDEX is the
+ * 0..5 image-sequence index fn_0B37E adds to 0x21; 0xFFFF means the
+ * sequence has finished. DG_DIALOG is the far
  * pointer of the dialog run_dialog is showing (segment at the next
  * word). DG_CTRLS is the far-pointer table of control handlers,
  * indexed by the control's type.
@@ -43,6 +45,7 @@
 #define DG_MUSIC_VOL 0x3DFF
 #define DG_SCAN      0x9AB3
 #define DG_STACK_LIM 0x3DE4
+#define DG_FRAME_INDEX 0x3C6F
 #define DG_DIALOG    0xA2D6
 #define DG_CTRLS     0x42A8
 #define DG_SCROLL    0x3DEE

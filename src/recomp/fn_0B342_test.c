@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_0B342
+#define CLEANED fn_0B342
 
 #define INDEX_OFF 0x3C6F
 
