@@ -251,6 +251,20 @@ Leaf. Always stores width >> 2 at cs:[0x2C] and programs CRTC register
 callers pass, skips the line-compare and attribute-controller block.
 Then it fills five words at cs:[0x2E]: four window segments and 0xA000.
 The stride, CRTC offset, and window-table formula are unchanged.
+## 2026-12-14 — fn_0765B set_cursor_rect
+
+| | |
+|---|---|
+| Functions | `fn_0765B` `0x0765B`, named `set_cursor_rect` |
+| File | `src/recomp/set_cursor_rect.c` |
+| Status | `named` |
+| Test | `fn_0765B_test`, 5888 cases, in `make test` |
+| Docs | `docs/examples/fn_0765B.md` |
+
+Leaf apart from the stack check. Stores four argument words as the cursor
+rectangle at ds:0x7BC6, ds:0x7BC8, ds:0x7BCA, and ds:0x7BCC. The stack
+check (`cmp ds:[0x3DE4], sp` / `ja` / far call `fn_031FF`) is unchanged.
+The 320, 200, and 0x145 values stay at the five call sites.
 
 Deviations: none.
 
@@ -275,3 +289,10 @@ Deviations: none.
   slice lives on `decomp/fn_0B099` and is not merged. The next unstarted
   widescreen leaf is `fn_0765B` (order 2 here, 15 insns, 5 callers). It
   is a separate slice. A widescreen behavior change still stops for Paul.
+  `decomp/fn_0B099`, `decomp/fn_09429`. Opening them needs `gh` auth.
+  This slice is branched from main, so it does not contain those ledger
+  rows. On this branch the ledger still lists `fn_0B099` and `fn_09429`
+  first for that reason.
+- Next unstarted widescreen leaf is `fn_0FDC1` (order 3 here, 128 insns,
+  rank 4, zero direct callers). It is a separate slice. A widescreen
+  behavior change still stops for Paul.
