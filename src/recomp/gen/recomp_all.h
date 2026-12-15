@@ -536,6 +536,7 @@ void fn_0F905(CPU *cpu);
 void fn_0FA1E(CPU *cpu);
 void fn_0FB30(CPU *cpu);
 void fn_0FC7D(CPU *cpu);
+void clear_fullscreen(CPU *cpu);  /* 0x0FD31; name inferred from behavior, fn_0FD31 is its shim */
 void fn_0FD31(CPU *cpu);
 void fn_0FDC1(CPU *cpu);
 void fn_0FEF3(CPU *cpu);
