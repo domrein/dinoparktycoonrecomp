@@ -400,7 +400,7 @@ static const DispEntry g_disp[947] = {
   {0x0ACEC, fn_0ACEC},
   {0x0AE54, fn_0AE54},
   {0x0AF6F, fn_0AF6F},
-  {0x0B099, fn_0B099},
+  {0x0B099, set_plane_stride},
   {0x0B0C3, fn_0B0C3},
   {0x0B198, fn_0B198},
   {0x0B299, fn_0B299},
