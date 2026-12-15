@@ -69,6 +69,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword. fn_1D0A0 (save_period_snapshot, inferred) copies the dword at ds:[0x5C3A] into it unless ds:[0x3C5E] == 5 | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
+| 0xBFBB / 0xBFBD | `DG_LOAN` | dword | current loan, low word then high word. fn_28FF0 (recomp_013.c:6188) and fn_290BC (recomp_013.c:6571) copy var 0 here. fn_25852 reads it. fn_25E11 adds the bank offer onto it when the offer is nonzero (recomp_012.c:11691) | recomp_013.c:6188; recomp_013.c:6571; bank_offer.c | traced |
+| 0xBFC7 | `DG_VARS` | far ptr | VARS.DAT buffer (segment at 0xBFC9). fn_28FF0 stores it (recomp_013.c:5855). fn_25852 loads it and reads var 0 at +0 and var 83 at +0x14C | recomp_013.c:5855; economy.c; bank_offer.c | traced |
 
 ## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)
 

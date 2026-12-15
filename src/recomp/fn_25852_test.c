@@ -4,17 +4,13 @@
  * memory, event log). fn_031FF is the recording stub.
  *
  * The offer is also checked against a wrapping uint32 add and a signed
- * int32 compare, so this file fails if that reading of the image is wrong
- * even while both sides are still the lifted copy.
- *
- * CLEANED is the lifted copy until the cleaned body lands, then the
- * cleaned function.
+ * int32 compare. CLEANED is the body in bank_offer.c.
  */
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_25852_lifted
+#define CLEANED fn_25852
 
 static void fn_25852_lifted(CPU *cpu)
 {

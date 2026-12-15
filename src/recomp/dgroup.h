@@ -31,6 +31,11 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_LOAN is the current loan (low word; high word at the next address).
+ * fn_28FF0 and fn_290BC copy var 0 into it, and fn_25E11 adds the bank
+ * offer onto it. DG_VARS is the far pointer of the VARS.DAT buffer
+ * (segment at the next word), stored by fn_28FF0.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +61,7 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_LOAN      0xBFBB
+#define DG_VARS      0xBFC7
 
 #endif
