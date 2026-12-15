@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1EC32
+#define CLEANED shift_objects_d_e_by_viewport
 
 static void fn_1EC32_lifted(CPU *cpu)
 {

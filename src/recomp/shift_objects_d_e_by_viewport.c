@@ -24,6 +24,9 @@
  * right-side threshold and as the shift; DG_SCROLL (ds:0x3DEE) is the park
  * scroll. Kept as VIEWPORT_W = 0x140, unchanged.
  *
+ * The name shift_objects_d_e_by_viewport is inferred from behavior (no symbols or debug info).
+ * fn_1EC32 is a one-line shim.
+ *
  * src/recomp/fn_1EC32_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -133,12 +136,12 @@ static void stack_check(CPU *cpu, uint16_t cs)
 /* The 320-pixel viewport width this code shifts by. Widescreen: unchanged. */
 #define VIEWPORT_W 0x140
 
-void fn_1EC32(CPU *cpu)
+void shift_objects_d_e_by_viewport(CPU *cpu)
 {
     uint16_t id, x;
 
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1EC32");
+    RECOMP_ENTER("shift_objects_d_e_by_viewport");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 4);         /* far pointer local at [bp-4] */
@@ -188,3 +191,5 @@ void fn_1EC32(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1EC32(CPU *cpu) { shift_objects_d_e_by_viewport(cpu); }
