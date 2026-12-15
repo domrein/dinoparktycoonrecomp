@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 882 |
+| Status `lifted` | 881 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 53 |
+| Status `named` | 54 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 690 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 689 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 377 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 822 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 691 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | lifted | 369 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 378 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 723 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 806 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 807 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 808 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 724 | 12 | no | 302 | 1 | D |
+| 1 | 0x2B10F | lifted | 376 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 821 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 690 | 11 | no | 423 | 2 | T |
+| 4 | 0x290BC | lifted | 368 | 2 | no | 342 | 6 | TE |
+| 5 | 0x2BB56 | lifted | 377 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 722 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 805 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 806 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 807 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 723 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -150,6 +150,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x09848 | blit_bitmap_to_mode_x | named | blit_bitmap_to_mode_x.c:236; blit_bitmap_to_mode_x.c:369 | cleaned body in blit_bitmap_to_mode_x.c; name inferred (linear bitmap rect into Mode X planes |
 | 0x0995A | copy_mode_x_rect | named | copy_mode_x_rect.c:210; copy_mode_x_rect.c:312 | cleaned body in copy_mode_x_rect.c; name inferred from the slot caller copying a Mode X rectangle between two windows; fn_0995A is the shim; fidelity fn_0995A_test 806 cases; deviations: none |
 | 0x09A10 | copy_wide_to_mode_x | named | copy_wide_to_mode_x.c:213; copy_wide_to_mode_x.c:318 | cleaned body in copy_wide_to_mode_x.c; name inferred from fn_10176 and from copying a wide buffer into a Mode X window; fn_09A10 is the shim; fidelity fn_09A10_test 406 cases; deviations: none |
+| 0x09ACB | draw_rle_sprite_mode_x | named | draw_rle_sprite_mode_x.c:267; draw_rle_sprite_mode_x.c:435 | cleaned body in draw_rle_sprite_mode_x.c; name inferred (RLE sprite |
 | 0x0A172 | mode_x_getpixel | named | mode_x_getpixel.c:127; mode_x_getpixel.c:191 | cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none |
 | 0x0A1C5 | clear_vga_rows | named | clear_vga_rows.c:106; clear_vga_rows.c:164 | cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none |
 | 0x0A2D2 | linear_blit | named | linear_blit.c:182; linear_blit.c:253 | cleaned body in linear_blit.c; name inferred from copying bitmap rows into segment 0xA000; fn_0A2D2 is the shim; fidelity fn_0A2D2_test 780 cases; deviations: none |

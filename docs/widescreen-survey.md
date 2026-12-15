@@ -281,6 +281,7 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_0A648 | draw_rle_sprite | bottom clip: last row = min(y + height, 0xC7) (draw_rle_sprite.c, SCREEN_BOTTOM_CLIP); screen path rows step by cs:[0x2C]; row offset folded into ES at 0x7000 | the 0xC7 clip is a hardcoded screen height; a taller mode needs it from a config point |
 | fn_1EC32 | shift_objects_d_e_by_viewport | src/recomp/shift_objects_d_e_by_viewport.c | 0x140 viewport width (VIEWPORT_W): compare x > 0x140, compare x - DG_SCROLL < 0x140, and +/-0x140 shift of the x pair of objects 0xD and 0xE | no |
 | fn_0F905 | fill_rect_rows | mode 2: set_plane_stride(0x280) before the lines and set_plane_stride(0x140) after (fill_rect_rows.c, WORLD_STRIDE / SCREEN_STRIDE) | the 0x140 restore assumes a 320-wide screen; one of the 31 stride-320 sites in WIDESCREEN_GUIDE |
+| fn_09ACB | draw_rle_sprite_mode_x | src/recomp/draw_rle_sprite_mode_x.c | bottom clip: last row = min(y + height, 0xC7), signed (SCREEN_LAST_ROW); row step = global plane stride cs:[0x2C] (row * stride MUL, += stride per row) | no |
 Recorded by the per-function cleanups (one row per function, newest last). Each row lists the screen-size constants and resolution checks the cleaned body keeps unchanged and where they live. Nothing here changes widescreen behavior.
 
 | Function | Name | Constants and checks kept | Where |
