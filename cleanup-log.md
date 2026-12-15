@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0C596 hold_park_update
+
+| | |
+|---|---|
+| Functions | `fn_0C596` `0x0C596`, named `hold_park_update` |
+| File | `src/recomp/hold_park_update.c` |
+| Status | `named` |
+| Test | `fn_0C596_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_0C596.md` |
+
+Stores 1 at ds:[DG_UPDATE_HOLD] and increments ds:[DG_HOLD_COUNT]. fn_0C5D0 returns the hold flag. fn_0C5AC decrements the count and clears the flag when the count is 0. Fourteen image far calls.
+
+Deviations: none.
