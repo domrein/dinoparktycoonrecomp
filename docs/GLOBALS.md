@@ -45,12 +45,12 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x42A6 | `DG_RESULT` | word | control id run_dialog returns | dgroup.h | traced |
 | 0x7BBA / 0x7BBC | (mouse x / y) | word, word | cursor position in screen pixels. fn_071BA stores its args here; fn_17C46 compares 0x7BBA with 0xA0 (left/right half); park_frame compares scroll+0x140 with it. The mouse driver range is 0..639 in doubled units (fn_07488), so the stored x is halved | survey | likely |
 | 0x7BC6, 0x7BC8, 0x7BCA, 0x7BCC | (cursor rectangle) | 4 words | written only by fn_0765B (recomp_004.c:5206-5213) from args [bp+8], [bp+6], [bp+0xC], [bp+0xA]. Callers push 0,0,0x140,0xC8 (fn_0B198, fn_0B299, fn_20A2A, fn_20A85) or 0,0,0x145,0xC8 (fn_2220C). So 0x7BC8 = left x, 0x7BC6 = top y, 0x7BCC = right x (320), 0x7BCA = bottom y (200). 0x7BCC is the right bound the cursor save/restore routines clip against | survey | likely (left/top labels uncertain) |
-| 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6 | survey | likely |
+| 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6. fn_0FD31 tests it: nonzero stores 0 at 0x4292 and calls slot 0xA296 for windows 0, 1, and 2 with rows 0 and 0xC7; zero calls that slot once for window 0 with the same rows, then calls slot 0xA292 | survey; clear_fullscreen.c | likely |
 | 0xA240 / 0xA242 | (offscreen buffer far ptr) | far ptr | fn_0EC68 adds 0xFA00 (64000) + 4 to it; fn_0F033 pushes it as a far pointer argument and then stores a new dx:ax into it | survey; recomp_007.c fn_0F033 | uncertain |
 | 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
-| 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5 | survey | uncertain |
+| 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5. On the zero-mode path fn_0FD31 pushes 0xA0C3/0xA0C5, then 0 and 0xC7, through slot 0xA292, and pushes 0xA0BF/0xA0C1 the same way when those two words are not both 0 | survey; clear_fullscreen.c | uncertain |
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
-| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
+| 0x4292 | ? | byte | fn_0FD31 stores 0 when ds:[0xA27E] != 0, before the three slot 0xA296 clears of rows 0..0xC7. Also set to 0 before the full-screen clears in fn_0FB30 | survey; clear_fullscreen.c | uncertain |
 | 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
 | 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
@@ -81,8 +81,8 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
 | 0xA28A | 0x0A172 | Mode X getpixel (x >> 2, y x stride) |
 | 0xA28E | 0x0AF6F | ? |
-| 0xA292 | 0x0A561 | ? |
-| 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
+| 0xA292 | 0x0A561 | fn_0FD31 calls this slot on the zero-mode path with a far pointer and the words 0 and 0xC7. What the callee does is still unknown |
+| 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites. fn_0FD31 calls it with windows 0, 1, and 2 and rows 0 and 0xC7 when ds:[0xA27E] != 0, and with window 0 only when that word is 0. The bottom row 0xC7 was not changed |
 | 0xA29A | 0x09ACB | sprite blit, clips bottom to 199 |
 | 0xA29E | 0x0995A | ? |
 | 0xA2A2 | 0x09848 | ? |
