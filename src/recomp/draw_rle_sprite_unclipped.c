@@ -323,12 +323,12 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0A905(CPU *cpu)
+void draw_rle_sprite_unclipped(CPU *cpu)
 {
     uint16_t dst_off, header;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A905");
+    RECOMP_ENTER("draw_rle_sprite_unclipped");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -508,3 +508,5 @@ out:
     cpu->flags &= ~FLAG_DF;
     retf_no_cs(cpu);
 }
+
+void fn_0A905(CPU *cpu) { draw_rle_sprite_unclipped(cpu); }
