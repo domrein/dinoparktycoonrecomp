@@ -47,8 +47,7 @@
  * src/recomp/fn_0A379_test.c runs a verbatim lifted copy beside this body.
  *
  * The name draw_hline is inferred from painting a horizontal span.
- * fn_0A379 stays as a one-line shim once the name lands; until then this
- * file still defines fn_0A379.
+ * fn_0A379 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -101,13 +100,13 @@ static void rep_stosw(CPU *cpu)
     }
 }
 
-void fn_0A379(CPU *cpu)
+void draw_hline(CPU *cpu)
 {
     uint16_t x0, x1, lower, span, y, far_seg, far_off, stride;
     uint32_t product;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A379");
+    RECOMP_ENTER("draw_hline");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -181,3 +180,5 @@ void fn_0A379(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0A379(CPU *cpu) { draw_hline(cpu); }

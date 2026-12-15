@@ -423,6 +423,7 @@ void fn_0A1C5(CPU *cpu);
 void fn_0A207(CPU *cpu);
 void fn_0A2D2(CPU *cpu);
 void fn_0A34C(CPU *cpu);
+void draw_hline(CPU *cpu); /* 0x0A379; name inferred from behavior, fn_0A379 is its shim */
 void fn_0A379(CPU *cpu);
 void fn_0A41E(CPU *cpu);
 void fn_0A4C0(CPU *cpu);
