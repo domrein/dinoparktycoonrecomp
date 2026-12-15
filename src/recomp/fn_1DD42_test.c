@@ -15,7 +15,7 @@ FID_FAR_STUB(fn_13F21, 0x13F21)
 FID_FAR_STUB(fn_176EC, 0x176EC)
 FID_FAR_STUB(fn_04FB8, 0x04FB8)
 
-#define CLEANED fn_1DD42
+#define CLEANED tally_table_changes
 
 static void fn_1DD42_lifted(CPU *cpu)
 {

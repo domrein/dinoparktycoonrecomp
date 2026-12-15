@@ -18,6 +18,9 @@
  * The entry offset is computed with imul si, 0x14 before each access, as
  * in the lift.
  *
+ * The name tally_table_changes is inferred from behavior (no symbols or debug info).
+ * fn_1DD42 is a one-line shim.
+ *
  * src/recomp/fn_1DD42_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -152,10 +155,10 @@ static int more_entries(CPU *cpu)
     return cc_l(cpu);
 }
 
-void fn_1DD42(CPU *cpu)
+void tally_table_changes(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1DD42");
+    RECOMP_ENTER("tally_table_changes");
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_1D0A);
     mem_write16(cpu, cpu->ds, 0xBA94, 0x0);
@@ -229,3 +232,5 @@ void fn_1DD42(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1DD42(CPU *cpu) { tally_table_changes(cpu); }
