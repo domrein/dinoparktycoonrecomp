@@ -38,8 +38,7 @@
  * src/recomp/fn_09A10_test.c runs a verbatim lifted copy beside this body.
  *
  * The name copy_wide_to_mode_x is inferred from the caller and from this
- * copy. fn_09A10 stays as a one-line shim once the name lands; until
- * then this file still defines fn_09A10.
+ * copy. fn_09A10 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -114,12 +113,12 @@ static void movsb(CPU *cpu)
     cpu->di = (uint16_t)(cpu->di + step);
 }
 
-void fn_09A10(CPU *cpu)
+void copy_wide_to_mode_x(CPU *cpu)
 {
     uint8_t mode;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09A10");
+    RECOMP_ENTER("copy_wide_to_mode_x");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -218,3 +217,5 @@ void fn_09A10(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_09A10(CPU *cpu) { copy_wide_to_mode_x(cpu); }
