@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 887 |
+| Status `lifted` | 886 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 48 |
+| Status `named` | 49 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 285 (230 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 286 (230 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Max depth | 25 |
@@ -84,7 +84,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 695 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 694 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -158,4 +158,5 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x18C2B | place_title_logo_slide | named | place_title_logo_slide.c:80; place_title_logo_slide.c:110 | cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none |
 | 0x18E2B | place_centered_text | named | place_centered_text.c:85; place_centered_text.c:116 | cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none |
 | 0x1C2A6 | park_frame | lifted | recomp_011.c:2099 | name only; body still lifted |
+| 0x1D0A0 | save_period_snapshot | named | save_period_snapshot.c:127; save_period_snapshot.c:157 | cleaned body in save_period_snapshot.c; name inferred (copies 0x5C3A dword |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |

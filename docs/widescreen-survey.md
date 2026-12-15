@@ -286,3 +286,4 @@ Recorded by the per-function cleanups (one row per function, newest last). Each 
 |---|---|---|---|
 | fn_0AF6F | blit_sprite_mode_x | no screen constant; destination row step = global plane stride cs:[0x2C] (copied to cs:[0x2A]); dest_x >> 2 plane split | src/recomp/blit_sprite_mode_x.c |
 | fn_0A905 | draw_rle_sprite_unclipped | src/recomp/draw_rle_sprite_unclipped.c | screen path: literal segment `mov ax, 0xA000`; row width = cs:[0x2A] (copy of the stride cs:[0x2C]) as the MUL operand for (y + skip) * width + x. Bitmap path renormalizes at offset 0x7000..0x7FFF (signed jl, not a screen value) | no |
+| fn_1D0A0 | save_period_snapshot | src/recomp/save_period_snapshot.c | survey hit `mov ax, 0xC8` is the 200-byte length of a fn_04FB8 block copy (ds:0x4384 -> ds:0xB91C), not a screen height. No screen constant | no |
