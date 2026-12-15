@@ -80,7 +80,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 32 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 31 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
@@ -146,6 +146,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2140 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2414 | name only; body still lifted |
+| 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:228; fill_rect_rows.c:332 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FD31 | clear_fullscreen | named | clear_fullscreen.c:149; clear_fullscreen.c:189 | cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none |
 | 0x0FDC1 | clip_screen_rect | named | clip_screen_rect.c:244; clip_screen_rect.c:376 | cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
