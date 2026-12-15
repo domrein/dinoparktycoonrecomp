@@ -1007,6 +1007,23 @@ live in fn_09078.
 
 Deviations: none.
 
+## 2026-12-15 — fn_10606 draw_sprite_clipped
+
+| | |
+|---|---|
+| Functions | `fn_10606` `0x10606`, named `draw_sprite_clipped` |
+| File | `src/recomp/draw_sprite_clipped.c` |
+| Status | `named` |
+| Test | `fn_10606_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_10606.md` |
+
+Clipped sprite draw: clips against ds:0xA282..0xA288 (top, left,
+bottom, right), locks the sprite data (fn_2F498), draws through Mode X
+slots 0xA29A/0xA25C or linear slots 0xA2B6/0xA260, unlocks (fn_2F5A7).
+Page 2 sets the stride to 0x280; the Mode X path sets it back to 0x140.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
