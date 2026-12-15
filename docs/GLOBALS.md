@@ -51,9 +51,11 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5 | survey | uncertain |
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
 | 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31 | survey | uncertain |
-| 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
+| 0xBA4C / 0xBA4E | (title logo x / y) | word | fn_18C2B writes x = 0xA0 - (font width word >> 1) and y = 0x34, not 0x64 - h/2. Other title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD); fn_18952 writes y = 0xBE | survey; place_title_logo_slide.c | uncertain |
 | 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
-| 0x5850 | (slide position) | word | set to 0x140 and compared with 0x140 in fn_18E69; probably a slide-in animation | survey | uncertain |
+| 0x5850 | (slide position) | word | fn_18C2B sets it to 0x2. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_title_logo_slide.c | uncertain |
+| 0xBB1A | ? | word | fn_18C2B sets it to 0. Other title-screen code stores constants and increments it | recomp_010.c | uncertain |
+| 0xBB42 | ? | word | fn_18C2B sets it to 0x1E. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
 
