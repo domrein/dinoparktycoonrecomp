@@ -880,6 +880,7 @@ void fn_2508C(CPU *cpu);
 void fn_251CE(CPU *cpu);
 void fn_25216(CPU *cpu);
 void fn_256B5(CPU *cpu);
+void bank_offer(CPU *cpu); /* 0x25852; name inferred from behavior, fn_25852 is its shim */
 void fn_25852(CPU *cpu);
 void fn_258BB(CPU *cpu);
 void fn_2597F(CPU *cpu);

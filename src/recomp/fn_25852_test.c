@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_25852
+#define CLEANED bank_offer
 
 static void fn_25852_lifted(CPU *cpu)
 {

@@ -22,7 +22,7 @@
  *
  * src/recomp/fn_25852_test.c runs a verbatim lifted copy beside this body.
  *
- * The name bank_offer is inferred from behavior.
+ * The name bank_offer is inferred from behavior. fn_25852 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 #include "clean_ops.h"
@@ -74,14 +74,14 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_25852(CPU *cpu)
+void bank_offer(CPU *cpu)
 {
     uint16_t ceiling_hi, ceiling_lo, unit_hi, unit_lo;
     uint16_t loan_hi, loan_lo, sum_hi, sum_lo;
     int clamp;
 
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_25852");
+    RECOMP_ENTER("bank_offer");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -133,3 +133,5 @@ void fn_25852(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_25852(CPU *cpu) { bank_offer(cpu); }

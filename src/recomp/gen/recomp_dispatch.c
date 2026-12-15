@@ -790,7 +790,7 @@ static const DispEntry g_disp[947] = {
   {0x251CE, fn_251CE},
   {0x25216, fn_25216},
   {0x256B5, fn_256B5},
-  {0x25852, fn_25852},
+  {0x25852, bank_offer},
   {0x258BB, fn_258BB},
   {0x2597F, fn_2597F},
   {0x25AAD, fn_25AAD},
