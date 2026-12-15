@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2D808 pick_count
+
+| | |
+|---|---|
+| Functions | `fn_2D808` `0x2D808`, named `pick_count` |
+| File | `src/recomp/pick_count.c` |
+| Status | `named` |
+| Test | `fn_2D808_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_2D808.md` |
+
+Returns ds:[DG_PICK_COUNT] (0x6FDC), the length of the word list at ds:[0xBF65], in AX. fn_2873B skips the fn_2D79A draw when AX is 0. fn_2D79A's C body still contains these bytes after its retf.
+
+Deviations: none.
