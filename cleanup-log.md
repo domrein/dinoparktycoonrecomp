@@ -894,6 +894,20 @@ bodies of fn_0FC7D and fn_0FD31; that unreachable tail is not repeated.
 
 Deviations: none.
 
+## 2026-12-15 — fn_09ACB draw_rle_sprite_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09ACB` `0x09ACB`, named `draw_rle_sprite_mode_x` |
+| File | `src/recomp/draw_rle_sprite_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09ACB_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_09ACB.md` |
+
+Mode X RLE sprite: run stream (bit 7 row start, bit 6 draw count, else
+skip), row skip, left/right column clip, mirror, bottom clip
+min(y + height, 0xC7). Spans go to fn_09DC7. Test masks AF (undefined
+after OR AL,AL at the exit).
 ## 2026-12-15 — fn_06B67 restore_cursor_flip
 
 | | |
