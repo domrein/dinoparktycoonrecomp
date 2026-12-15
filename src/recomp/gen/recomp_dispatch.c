@@ -621,7 +621,7 @@ static const DispEntry g_disp[947] = {
   {0x18662, fn_18662},
   {0x1872E, fn_1872E},
   {0x18824, fn_18824},
-  {0x18952, fn_18952},
+  {0x18952, place_title_logo},
   {0x1898A, fn_1898A},
   {0x189BD, fn_189BD},
   {0x18B26, fn_18B26},

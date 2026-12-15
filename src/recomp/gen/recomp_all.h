@@ -658,6 +658,7 @@ void fn_1863E(CPU *cpu);
 void fn_18662(CPU *cpu);
 void fn_1872E(CPU *cpu);
 void fn_18824(CPU *cpu);
+void place_title_logo(CPU *cpu);  /* 0x18952; name inferred from behavior, fn_18952 is its shim */
 void fn_18952(CPU *cpu);
 void fn_1898A(CPU *cpu);
 void fn_189BD(CPU *cpu);

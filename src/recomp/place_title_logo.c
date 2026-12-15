@@ -26,8 +26,7 @@
  * src/recomp/fn_18952_test.c runs a verbatim lifted copy beside this body.
  *
  * The name place_title_logo is inferred from the writes to the title-logo
- * x and y words. fn_18952 stays as a one-line shim once the name lands;
- * until then this file still defines fn_18952.
+ * x and y words. fn_18952 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -52,10 +51,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_18952(CPU *cpu)
+void place_title_logo(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18952");
+    RECOMP_ENTER("place_title_logo");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
@@ -80,3 +79,6 @@ void fn_18952(CPU *cpu)
     cpu->ax = 0;
     retf_no_cs(cpu);
 }
+
+/* 0x18952: the address symbol, a one-line shim for the existing call sites. */
+void fn_18952(CPU *cpu) { place_title_logo(cpu); }
