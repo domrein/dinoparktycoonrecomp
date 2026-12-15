@@ -420,7 +420,7 @@ static const DispEntry g_disp[947] = {
   {0x0B9EE, fn_0B9EE},
   {0x0BA53, fn_0BA53},
   {0x0BACC, fn_0BACC},
-  {0x0BB0B, fn_0BB0B},
+  {0x0BB0B, clear_object_lists},
   {0x0BB29, fn_0BB29},
   {0x0BBB0, fn_0BBB0},
   {0x0BBF0, fn_0BBF0},

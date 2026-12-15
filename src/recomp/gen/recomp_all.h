@@ -495,6 +495,7 @@ void fn_0B977(CPU *cpu);
 void fn_0B9EE(CPU *cpu);
 void fn_0BA53(CPU *cpu);
 void fn_0BACC(CPU *cpu);
+void clear_object_lists(CPU *cpu); /* 0x0BB0B; name inferred from behavior, fn_0BB0B is its shim */
 void fn_0BB0B(CPU *cpu);
 void fn_0BB29(CPU *cpu);
 void fn_0BBB0(CPU *cpu);

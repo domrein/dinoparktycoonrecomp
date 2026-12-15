@@ -1,9 +1,12 @@
 /*
- * fn_0BB0B.c - cleaned body of fn_0BB0B (linear 0x0BB0B).
+ * clear_object_lists.c - cleaned body of fn_0BB0B (linear 0x0BB0B).
  *
  * Far, SEG_0B29, no arguments. Zeros the object-record count and the
  * icon-list count, and sets the current group index to 0xFFFF. The
  * stores are movs, so the flags left by the stack check survive.
+ *
+ * The name clear_object_lists is inferred from behavior. fn_0BB0B is a
+ * one-line shim.
  *
  * src/recomp/fn_0BB0B_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_0BB0B(CPU *cpu)
+void clear_object_lists(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0BB0B");
+    RECOMP_ENTER("clear_object_lists");
     stack_check(cpu);
     mem_write16(cpu, cpu->ds, DG_OBJ_COUNT, 0);
     mem_write16(cpu, cpu->ds, DG_ICON_COUNT, 0);
     mem_write16(cpu, cpu->ds, DG_OBJ_GROUP, 0xFFFF);
     far_return(cpu);
 }
+
+void fn_0BB0B(CPU *cpu) { clear_object_lists(cpu); }
