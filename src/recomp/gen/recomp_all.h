@@ -628,6 +628,7 @@ void fn_127F8(CPU *cpu);
 void fn_1280E(CPU *cpu);
 void run_dialog(CPU *cpu);          /* linear 0x129CD */
 void fn_12D38(CPU *cpu);
+void draw_bevel_panel(CPU *cpu); /* 0x12D5F; name inferred from behavior, fn_12D5F is its shim */
 void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
 void fn_12F32(CPU *cpu);

@@ -1314,3 +1314,17 @@ Deviations: none.
 In-place word wrap against a pixel width (default and hard limit 0xC8 = 200 px, a text width, not the screen height). Dead tail past the final retf (0x113E9, no entry anywhere) dropped as a declared deviation.
 
 Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable jmps), no observable effect.
+
+## 2026-12-15 — fn_12D5F draw_bevel_panel
+
+| | |
+|---|---|
+| Functions | `fn_12D5F` `0x12D5F`, named `draw_bevel_panel` |
+| File | `src/recomp/draw_bevel_panel.c` |
+| Status | `named` |
+| Test | `fn_12D5F_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_12D5F.md` |
+
+Raised panel: fill_rect_on_page (0xF7) plus two-pixel dark (0xF8) right/bottom and light (0xF6) left/top edges. Page 2 under stride 0x280, then forced to 0x140.
+
+Deviations: none.
