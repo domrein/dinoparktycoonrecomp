@@ -29,6 +29,11 @@
  * and it drops the six words with add sp, 0xC.
  *
  * src/recomp/fn_0A4C0_test.c runs a verbatim lifted copy beside this body.
+ *
+ * The name linear_vline is inferred from behavior (a stosb column; the
+ * screen path steps 0x140 and the bitmap path steps the width word).
+ * fn_0A4C0 stays as a one-line shim; the dispatch entry for 0x0A4C0 points
+ * at linear_vline.
  */
 #include "gen/recomp_all.h"
 
@@ -76,13 +81,13 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0A4C0(CPU *cpu)
+void linear_vline(CPU *cpu)
 {
     uint16_t y_lo, y_hi, span;
     uint16_t x, color, dest_seg;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A4C0");
+    RECOMP_ENTER("linear_vline");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -154,3 +159,6 @@ void fn_0A4C0(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+/* 0x0A4C0: the address symbol, a one-line shim for the existing call sites. */
+void fn_0A4C0(CPU *cpu) { linear_vline(cpu); }
