@@ -419,6 +419,7 @@ void fn_09ACB(CPU *cpu);
 void fn_09C8E(CPU *cpu);
 void fn_09DC7(CPU *cpu);
 void fn_0A172(CPU *cpu);
+void clear_vga_rows(CPU *cpu);  /* 0x0A1C5; name inferred from behavior, fn_0A1C5 is its shim */
 void fn_0A1C5(CPU *cpu);
 void fn_0A207(CPU *cpu);
 void fn_0A2D2(CPU *cpu);
