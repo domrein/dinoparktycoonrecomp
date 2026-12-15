@@ -971,6 +971,20 @@ exit. If the window's saved scroll ds:[0x3D13 + 2w] differs from
 DG_SCROLL: fn_0C2C3(w), copy_wide_rect_to_screen(DG_SCROLL, 0, w, 0, 0,
 0x140, 0xC8) and save the scroll; else the tile slot ds:[0x97DF] for 13
 rows x up to 21 columns from DG_SCROLL >> 4, capped at column 0x28.
+## 2026-12-15 — fn_0BCB4 layout_bottom_icon_bar
+
+| | |
+|---|---|
+| Functions | `fn_0BCB4` `0x0BCB4`, named `layout_bottom_icon_bar` |
+| File | `src/recomp/layout_bottom_icon_bar.c` |
+| Status | `named` |
+| Test | `fn_0BCB4_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0BCB4.md` |
+
+Bottom icon bar: panel at y = 0xC8 - ds:[0x95F5] - 1, a
+0xFFFF-terminated word list passed to fn_0BBF0, then icons centered on
+x 0xA0 (+ DG_SCROLL) placed with fn_0BA53. Screen height 0xC8 and
+center 0xA0 kept.
 
 Deviations: none.
 
