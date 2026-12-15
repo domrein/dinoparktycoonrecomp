@@ -735,6 +735,22 @@ A lone near ret. fn_025D8 and fn_026BA call it between PIT accesses
 
 Deviations: none.
 
+## 2026-12-15 — fn_02C4B jump_via_7B5A
+
+| | |
+|---|---|
+| Functions | `fn_02C4B` `0x02C4B`, named `jump_via_7B5A` |
+| File | `src/recomp/jump_via_7B5A.c` |
+| Status | `named` |
+| Test | `fn_02C4B_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_02C4B.md` |
+
+A tail jump through the near pointer at ds:[0x7B5A]. Callers fn_01DBD
+and fn_01DED build a string at [bp-0x45] after it. Open question: what
+installs ds:[0x7B5A].
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
