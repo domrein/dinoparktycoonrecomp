@@ -29,6 +29,9 @@
  * past the final retf (the padding before fn_0AF6F) are unreachable and
  * are not kept.
  *
+ * The name draw_sheet_cell is inferred from behavior (no symbols or debug info).
+ * fn_0AE54 is a one-line shim.
+ *
  * src/recomp/fn_0AE54_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -209,10 +212,10 @@ static void next_row(CPU *cpu)
     RECOMP_TICK(cpu);
 }
 
-void fn_0AE54(CPU *cpu)
+void draw_sheet_cell(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0AE54");
+    RECOMP_ENTER("draw_sheet_cell");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -338,3 +341,5 @@ void fn_0AE54(CPU *cpu)
     }
     leave_far(cpu);
 }
+
+void fn_0AE54(CPU *cpu) { draw_sheet_cell(cpu); }

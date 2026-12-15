@@ -14,7 +14,7 @@
 #include "test/callee_stub.h"
 
 
-#define CLEANED fn_0AE54
+#define CLEANED draw_sheet_cell
 
 static void fn_0AE54_lifted(CPU *cpu)
 {
