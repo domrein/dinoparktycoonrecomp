@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_2D760
+#define CLEANED fn_2D760
 
 #define COUNT_OFF 0x6FDC
 
