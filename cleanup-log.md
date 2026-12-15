@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2FCF9 xms_free_emb
+
+| | |
+|---|---|
+| Functions | `fn_2FCF9` `0x2FCF9`, named `xms_free_emb` |
+| File | `src/recomp/xms_free_emb.c` |
+| Status | `named` |
+| Test | `fn_2FCF9_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_2FCF9.md` |
+
+Near XMS free: DX = ds:[0x7498] (DG_XMS_HANDLE), AH = 0x0A, call far ds:[0x749C] (DG_XMS_ENTRY), ret. The handle is the one fn_2FCAB stores after allocate (AH=0x09) when AX != 0. The entry is the one fn_2FE4B stores after INT 2Fh AX=0x4310. No direct caller. Eleven image bytes, then fn_2FD04.
+
+Deviations: none.
