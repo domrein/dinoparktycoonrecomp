@@ -781,6 +781,21 @@ number until there is an AIL function table.
 
 Deviations: none.
 
+## 2026-12-15 — fn_00530 ail_call_0705
+
+| | |
+|---|---|
+| Functions | `fn_00530` `0x00530`, named `ail_call_0705` |
+| File | `src/recomp/ail_call_0705.c` |
+| Status | `named` |
+| Test | `fn_00530_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_00530.md` |
+
+AIL thunk: mov ax, 0x0705 / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
