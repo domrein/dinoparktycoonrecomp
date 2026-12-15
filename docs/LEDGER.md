@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 872 |
+| Status `lifted` | 871 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 63 |
+| Status `named` | 64 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 292 (230 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 293 (230 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (63 still lifted) |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 680 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 679 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 368 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 812 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 681 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 811 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 680 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | lifted | 365 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 369 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 713 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 796 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 797 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 798 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 714 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 712 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 795 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 796 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 797 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 713 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -166,6 +166,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |
 | 0x0B0C3 | blit_transparent_to_bitmap | named | blit_transparent_to_bitmap.c:218; blit_transparent_to_bitmap.c:305 | cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none |
 | 0x0B299 | flush_keys_reset_cursor | named | flush_keys_reset_cursor.c:84; flush_keys_reset_cursor.c:123 | cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0 |
+| 0x0BCB4 | layout_bottom_icon_bar | named | layout_bottom_icon_bar.c:222; layout_bottom_icon_bar.c:338 | cleaned body in layout_bottom_icon_bar.c; name inferred (panel at y 0xC8 - h - 1 |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2140 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2414 | name only; body still lifted |
