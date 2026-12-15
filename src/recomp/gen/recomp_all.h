@@ -421,6 +421,7 @@ void fn_09DC7(CPU *cpu);
 void fn_0A172(CPU *cpu);
 void fn_0A1C5(CPU *cpu);
 void fn_0A207(CPU *cpu);
+void linear_blit(CPU *cpu); /* 0x0A2D2; name inferred from behavior, fn_0A2D2 is its shim */
 void fn_0A2D2(CPU *cpu);
 void fn_0A34C(CPU *cpu);
 void fn_0A379(CPU *cpu);

@@ -2,7 +2,7 @@
 
 Cleaned body of the linear bitmap blit. The name `linear_blit` is inferred
 from copying bitmap rows into segment 0xA000. `fn_0A2D2` stays as a
-one-line shim once the name lands.
+one-line shim.
 
 ## Why this function
 

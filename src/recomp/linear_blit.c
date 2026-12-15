@@ -28,9 +28,8 @@
  *
  * src/recomp/fn_0A2D2_test.c runs a verbatim lifted copy beside this body.
  *
- * The name linear_blit is inferred from that copy. fn_0A2D2 stays as a
- * one-line shim once the name lands; until then this file still defines
- * fn_0A2D2.
+ * The name linear_blit is inferred from that copy. fn_0A2D2 is a one-line
+ * shim.
  */
 #include "gen/recomp_all.h"
 
@@ -108,12 +107,12 @@ static void logic16(CPU *cpu, uint16_t *reg, uint16_t value)
     *reg = value;
 }
 
-void fn_0A2D2(CPU *cpu)
+void linear_blit(CPU *cpu)
 {
     int i;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A2D2");
+    RECOMP_ENTER("linear_blit");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -178,3 +177,5 @@ void fn_0A2D2(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0A2D2(CPU *cpu) { linear_blit(cpu); }
