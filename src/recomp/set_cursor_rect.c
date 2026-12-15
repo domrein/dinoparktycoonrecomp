@@ -13,8 +13,10 @@
  * The stack check stays. cmp ds:[0x3DE4], sp; ja over the far call to
  * fn_031FF. Image bytes 39 26 E4 3D 77 05 9A FF 31 00 00.
  *
- * The readable body keeps the address name in this commit. The name
- * set_cursor_rect (inferred) is a separate commit.
+ * The name set_cursor_rect is inferred from the four stores and from
+ * fn_07793 clipping the mouse to them. There is no symbol. fn_0765B
+ * stays a one-line shim. The dispatch entry for 0x0765B points at
+ * set_cursor_rect.
  */
 #include "gen/recomp_all.h"
 
@@ -51,10 +53,10 @@ static void retf(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0765B(CPU *cpu)
+void set_cursor_rect(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_0765B");
+    RECOMP_ENTER("set_cursor_rect");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
 
@@ -78,3 +80,5 @@ void fn_0765B(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf(cpu);
 }
+
+void fn_0765B(CPU *cpu) { set_cursor_rect(cpu); }
