@@ -45,4 +45,16 @@ Verbatim lifted copy against itself, with `fn_031FF` stubbed. Directed cases cov
 
 ## Name
 
-`font_line_height`, inferred from behavior. Evidence is `wrap_text_lines` and `show_message_box` using `AX` as a line height, `fn_10F17` storing the font record pointer at `ds:[0xA2DA]`, and `fn_10FFA` reading glyph widths at offset `0x12` of that record. No symbol supplies the name.
+`font_line_height`, inferred from behavior. Evidence is `wrap_text_lines` and `show_message_box` using `AX` as a line height, `fn_10F17` storing the font record pointer at `ds:[DG_TEXT_FONT]`, and `fn_10FFA` reading glyph widths at offset `0x12` of that record. No symbol supplies the name. Dispatch is `{0x10F4A, font_line_height}`. The prototype sits immediately before `void fn_10F4A`.
+
+## Results
+
+`src/recomp/fn_10F4A_test.c`: 140 cases. Full CPU, full memory, and the event log match the lifted copy. Directed cases cover the skip (`limit > SP`), the overflow call (`limit <= SP`), SP 0, SP `0xFFFE`, DS 0, DS `0xFFFF`, both halves of `DG_TEXT_FONT` covered by the stack-check pushes (`BX` is `0xFFFF` and `ES` is `SEG_10AE`), and the height word sitting on either push (`AX` is `0xFFFF` or `SEG_10AE`). The load is `font_line_height.c:48`. The shim is `font_line_height.c:52`. `make test` ran 86/86.
+
+## Deviations from original
+
+None. The `0xFFFF` pushed before `fn_031FF` is the lifter's stand-in for the far call. Both copies push it, and `retf` pops it unread.
+
+## Open questions
+
+- The font-record stride `0x92` and the height word at `+0x10` come from `fn_10F17` and from how `wrap_text_lines` and `show_message_box` use `AX`. No symbol names the record.

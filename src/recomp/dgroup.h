@@ -20,7 +20,7 @@
  * adds it to x. DG_FONT is the far pointer of the font fn_0DBF1
  * selected (segment at the next word). DG_TEXT_FONT is the far
  * pointer of the font fn_10F17 stores (segment at the next word).
- * fn_10F4A reads the word at offset 0x10 of that record.
+ * font_line_height (fn_10F4A) reads the word at offset 0x10 of that record.
  * DG_FONT_ID is the id checkbox passes to fn_0DC3F so that font is current. DG_PAINTING is 1 while
  * run_dialog walks its controls; checkbox skips the cursor restore
  * while that word is set.

@@ -41,6 +41,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBB3E | ? | word | 0xFFFF makes fn_27075 set DG_SCROLL and ds:0x3C58 to 0x140. Any other value leaves DG_SCROLL as it was. fn_2710D writes, increments, and decrements the word and compares it with 0 and 0x13 | fn_27075; fn_2710D | uncertain |
 | 0xA8B8 | ? | word | fn_27075 sets it to 1 on every path, after copying the scroll into ds:0x3C58. Other screen paths store 1 here as well, and fn_1BDA2 compares it with 0 | fn_27075 | uncertain |
 | 0x97F9 | `DG_FONT` | far ptr | current font (fn_0DBF1). Title code reads `es:[bx]` of it as a width | dgroup.h | traced |
+| 0xA2DA | `DG_TEXT_FONT` | far ptr | font record fn_10F17 stores (segment at the next word). Records are 0x92 bytes from ds:0xA2EE. font_line_height reads the word at offset 0x10. fn_10FFA reads glyph widths at offset 0x12 | dgroup.h | traced |
 | 0x9AAB | `DG_FONT_ID` | word | font id checkbox passes to fn_0DC3F | dgroup.h | traced |
 | 0x42A4 | `DG_PAINTING` | word | 1 while run_dialog walks its controls | dgroup.h | traced |
 | 0x429E | `DG_IN_DIALOG` | word | 1 while inside a dialog | dgroup.h | traced |
