@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 880 |
+| Status `lifted` | 879 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 55 |
+| Status `named` | 56 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -82,11 +82,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 29 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 28 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 688 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 687 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 375 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 820 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 689 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 374 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 819 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 688 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | lifted | 369 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 376 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 721 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 804 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 805 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 806 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 722 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 375 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 720 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 803 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 804 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 805 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 721 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -167,6 +167,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:2140 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:2414 | name only; body still lifted |
+| 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:254; fill_rect_cols.c:363 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:228; fill_rect_rows.c:332 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FB30 | blit_rect_to_window | named | blit_rect_to_window.c:441; blit_rect_to_window.c:530 | cleaned body in blit_rect_to_window.c; name inferred (mode byte picks Mode X window or buffer; slots 0xA2A2/0xA2B2); fn_0FB30 is the shim; fidelity fn_0FB30_test 3000 cases; deviations: none (unreachable past-retf tail not repeated); stride 0x280/0x140 kept |
 | 0x0FD31 | clear_fullscreen | named | clear_fullscreen.c:149; clear_fullscreen.c:189 | cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none |

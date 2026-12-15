@@ -1,4 +1,5 @@
 address,status,name,note
+0x0F7E9,named,fill_rect_cols,cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept
 0x0B299,named,flush_keys_reset_cursor,cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0, fn_071BA(0xA0,0x64), fn_0765B(0,0,0x140,0xC8)); fn_0B299 is the shim; fidelity fn_0B299_test 3000 cases; deviations: none
 0x06B67,named,restore_cursor_flip,cleaned body in restore_cursor_flip.c; name inferred (restore under saved cursor; swaps 0x7B86/0x7B88 in Mode X); fn_06B67 is the shim; fidelity fn_06B67_test 3000 cases; deviations: none; 0xC8 height clip kept
 0x07488,named,init_mouse,cleaned body in init_mouse.c; name inferred (int 33h reset, range 0..0x27F x 0..0xC7, position 0x140/0x64, sensitivity; returns ds:[0x7BAC]); fn_07488 is the shim; dead tail past retf is fn_075AA/fn_075D2; fidelity fn_07488_test 3000 cases; deviations: none
