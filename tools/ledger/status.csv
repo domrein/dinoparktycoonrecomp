@@ -30,6 +30,7 @@ address,status,name,note
 0x115FC,named,checkbox,host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md
 0x129CD,named,run_dialog,host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md
 0x13712,named,set_control,host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md
+0x0A2D2,named,linear_blit,cleaned body in linear_blit.c; name inferred from copying bitmap rows into segment 0xA000; fn_0A2D2 is the shim; fidelity fn_0A2D2_test 780 cases; deviations: none
 0x09283,named,copy_vga_to_window,cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none
 0x0920E,named,copy_window_to_vga,cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none
 0x0FD31,named,clear_fullscreen,cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none
