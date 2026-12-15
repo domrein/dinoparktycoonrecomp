@@ -11,6 +11,9 @@
  * Behavior: AX = 0x0705, int 0x66, then retf (SP += 4, a real return
  * address is dispatched).
  *
+ * The name ail_call_0705 is inferred from behavior (no symbols or debug info).
+ * fn_00530 is a one-line shim.
+ *
  * src/recomp/fn_00530_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -37,11 +40,13 @@ static void far_return(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_00530(CPU *cpu)
+void ail_call_0705(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_00530");
+    RECOMP_ENTER("ail_call_0705");
     cpu->ax = 0x0705;
     int_handler(cpu, 0x66);
     far_return(cpu);
 }
+
+void fn_00530(CPU *cpu) { ail_call_0705(cpu); }
