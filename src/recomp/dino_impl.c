@@ -141,6 +141,12 @@ void fn_05BE8(CPU *cpu)
  * DinoPark takes no arguments, so the whole routine is skippable. It is called
  * near, so returning means dropping the 2-byte frame the call site pushed and
  * leaving argc/argv alone -- the C startup treats zero arguments as normal.
+ *
+ * Fidelity (fn_02FA6_test, docs/examples/fn_02FA6.md): a completed image run
+ * restores DS, writes argc/argv at ds:0x6B / 0x6D / 0x6F, and jumps to the
+ * return address it popped. This body only drops the near frame. The _INIT_
+ * walker pops ES next and does not read AX or DF. main walks argv from index
+ * 1, so argc 0 and argc 1 both skip that loop.
  */
 void fn_02FA6(CPU *cpu)
 {
