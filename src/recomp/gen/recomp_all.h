@@ -64,6 +64,7 @@ void fn_003A2(CPU *cpu);
 void fn_003B5(CPU *cpu);
 void fn_00419(CPU *cpu);
 void fn_004C9(CPU *cpu);
+void ail_call_0702(CPU *cpu); /* 0x004F3; name inferred from behavior, fn_004F3 is its shim */
 void fn_004F3(CPU *cpu);
 void fn_00502(CPU *cpu);
 void fn_00514(CPU *cpu);
