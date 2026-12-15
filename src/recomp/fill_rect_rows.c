@@ -18,6 +18,9 @@
  * 0x280 (640) and 0x140 (320) are the world and screen widths handed to
  * set_plane_stride; both are kept as in the image.
  *
+ * The name fill_rect_rows is inferred from behavior (no symbols or debug info).
+ * fn_0F905 is a one-line shim.
+ *
  * src/recomp/fn_0F905_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -222,12 +225,12 @@ static int next_row(CPU *cpu)
     return cc_l(cpu);
 }
 
-void fn_0F905(CPU *cpu)
+void fill_rect_rows(CPU *cpu)
 {
     uint16_t mode_at;
 
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0F905");
+    RECOMP_ENTER("fill_rect_rows");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 4);     /* locals: far buffer [bp-4] */
@@ -325,3 +328,5 @@ void fn_0F905(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0F905(CPU *cpu) { fill_rect_rows(cpu); }

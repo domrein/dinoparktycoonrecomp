@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0F905
+#define CLEANED fill_rect_rows
 
 static void fn_0F905_lifted(CPU *cpu)
 {
