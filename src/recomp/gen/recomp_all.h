@@ -413,6 +413,7 @@ void fn_09626(CPU *cpu);
 void fn_096C6(CPU *cpu);
 void fn_09729(CPU *cpu);
 void fn_09848(CPU *cpu);
+void copy_mode_x_rect(CPU *cpu); /* 0x0995A; name inferred from behavior, fn_0995A is its shim */
 void fn_0995A(CPU *cpu);
 void fn_09A10(CPU *cpu);
 void fn_09ACB(CPU *cpu);

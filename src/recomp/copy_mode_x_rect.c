@@ -36,8 +36,7 @@
  * src/recomp/fn_0995A_test.c runs a verbatim lifted copy beside this body.
  *
  * The name copy_mode_x_rect is inferred from the slot caller and from
- * this copy. fn_0995A stays as a one-line shim once the name lands; until
- * then this file still defines fn_0995A.
+ * this copy. fn_0995A is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -112,13 +111,13 @@ static void movsb(CPU *cpu)
     cpu->di = (uint16_t)(cpu->di + step);
 }
 
-void fn_0995A(CPU *cpu)
+void copy_mode_x_rect(CPU *cpu)
 {
     uint16_t stride;
     uint8_t mode;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0995A");
+    RECOMP_ENTER("copy_mode_x_rect");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -213,3 +212,5 @@ void fn_0995A(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0995A(CPU *cpu) { copy_mode_x_rect(cpu); }
