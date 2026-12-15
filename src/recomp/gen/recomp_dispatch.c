@@ -406,7 +406,7 @@ static const DispEntry g_disp[947] = {
   {0x0B299, flush_keys_reset_cursor},
   {0x0B2D4, fn_0B2D4},
   {0x0B332, fn_0B332},
-  {0x0B342, fn_0B342},
+  {0x0B342, reset_frame_index},
   {0x0B354, fn_0B354},
   {0x0B37E, fn_0B37E},
   {0x0B40A, fn_0B40A},

@@ -481,6 +481,7 @@ void flush_keys_reset_cursor(CPU *cpu); /* 0x0B299; name inferred from behavior,
 void fn_0B299(CPU *cpu);
 void fn_0B2D4(CPU *cpu);
 void fn_0B332(CPU *cpu);
+void reset_frame_index(CPU *cpu); /* 0x0B342; name inferred from behavior, fn_0B342 is its shim */
 void fn_0B342(CPU *cpu);
 void fn_0B354(CPU *cpu);
 void fn_0B37E(CPU *cpu);
