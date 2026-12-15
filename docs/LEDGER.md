@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 871 |
+| Status `lifted` | 870 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 64 |
+| Status `named` | 65 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -19,7 +19,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 293 (230 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (64 still lifted) |
+| Balance-relevant (survey) | 65 (63 still lifted) |
 | Max depth | 25 |
 
 ## Columns
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 679 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 678 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 368 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 811 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 680 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | lifted | 366 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 369 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 712 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 795 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 796 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 797 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 713 | 12 | no | 302 | 1 | D |
+| 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 810 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 679 | 11 | no | 423 | 2 | T |
+| 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
+| 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 711 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 794 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 795 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 796 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 712 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -192,3 +192,4 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1D0A0 | save_period_snapshot | named | save_period_snapshot.c:127; save_period_snapshot.c:157 | cleaned body in save_period_snapshot.c; name inferred (copies 0x5C3A dword |
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:139; shift_objects_d_e_by_viewport.c:195 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
+| 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |

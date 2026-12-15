@@ -940,6 +940,7 @@ void fn_28A6E(CPU *cpu);
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
+void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
 void fn_290BC(CPU *cpu);
 void fn_29462(CPU *cpu);
 void fn_294F3(CPU *cpu);

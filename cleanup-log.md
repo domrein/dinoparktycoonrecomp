@@ -973,6 +973,23 @@ center 0xA0 kept.
 
 Deviations: none.
 
+## 2026-12-15 — fn_290BC reset_park_session_state
+
+| | |
+|---|---|
+| Functions | `fn_290BC` `0x290BC`, named `reset_park_session_state` |
+| File | `src/recomp/reset_park_session_state.c` |
+| Status | `named` |
+| Test | `fn_290BC_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_290BC.md` |
+
+Park session reset: words to 0/0xFFFF, 22 memset clears plus
+memset(ds:0xBB24, 1, 0x14), dword copies from the record at far
+ds:[0xBFC7], the 20-byte records at ds:0x438E, a 200-byte fn_04FB8
+copy, and fn_0C596. The survey's 0xC8 is that copy length.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
