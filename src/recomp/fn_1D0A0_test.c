@@ -14,7 +14,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_1D0A0_lifted
+#define CLEANED fn_1D0A0
 
 void fn_04FB8(CPU *cpu)
 {
