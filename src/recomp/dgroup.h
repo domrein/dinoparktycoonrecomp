@@ -32,8 +32,8 @@
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
  *
- * DG_UNGET_FLAG is the byte fn_02B85 tests. Non-zero means a character
- * was pushed back; fn_02B85 returns AX=1 without calling DOS.
+ * DG_UNGET_FLAG is the byte kbhit (fn_02B85) tests. Non-zero means a
+ * character was pushed back; kbhit returns AX=1 without calling DOS.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
