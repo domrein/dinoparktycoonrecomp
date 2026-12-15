@@ -292,18 +292,6 @@ void fn_01DAC(CPU *cpu)
     fn_01DB5(cpu); return;                   /* fallthrough 0x001DB5 */
 }
 
-void fn_01DB5(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_01DB5");
-    cpu->al = (uint8_t)(flags_add8(cpu, cpu->al, 0x90)); /* add al, 0x90 */
-    bcd_daa(cpu);                            /* daa */
-    cpu->al = (uint8_t)(flags_adc(cpu, cpu->al, 0x40, 8)); /* adc al, 0x40 */
-    bcd_daa(cpu);                            /* daa */
-    mem_write8(cpu, cpu->es, cpu->di, cpu->al); cpu->di += df(cpu) ? -1 : 1; /* stosb */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_01DBD(CPU *cpu)
 {
     cpu->cs = SEG_0000;
