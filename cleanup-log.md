@@ -309,6 +309,23 @@ rectangle fn_06939 saved at ds:0xA9, ds:0xAB, and ds:0xAD. The height
 byte ds:0x7BC3 is clipped with `cmp ax, 0xC8` / `jle`; a signed sum
 above 200 becomes `0xC8 - y`. That bound was not changed. Mode nonzero
 calls ds:[0xA2C2] with width+3. Mode 0 calls ds:[0xA248].
+## 2026-12-14 — fn_09078 set_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09078` `0x09078`, named `set_mode_x` |
+| File | `src/recomp/set_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09078_test`, 1020 cases, in `make test` |
+| Docs | `docs/examples/fn_09078.md` |
+
+Sets BIOS mode 13h, then masks the sequencer, graphics controller, and CRTC
+in the image's order, then clears 64K at A000:0. The port masks were not
+changed. `mov dx, 0x3C4` / `mov ah, 0x0F` / `mov al, 2` stay dead: `mov ax,
+0xA000` overwrites them, and they were not turned into a map-mask write.
+The image has one copy. The lifter pasted it after `fn_08FB5`'s `retf`;
+that unreachable tail is deleted. `fn_090C9`'s paste of `fn_090E4` is a
+different function and was left alone.
 
 Deviations: none.
 
@@ -361,4 +378,12 @@ Deviations: none.
 - Next unstarted widescreen row, once those branches are skipped, is
   `fn_09078` (order 6 here, 50 insns, 2 callers, rank 8, port I/O).
   It is a separate slice. A widescreen behavior change still stops
+  `decomp/fn_0B099`, `decomp/fn_09429`, `decomp/fn_0765B`,
+  `decomp/fn_0FDC1`, `decomp/fn_0A34C`, `decomp/fn_06A12`. Opening them
+  needs `gh` auth. This slice is branched from main, so it does not
+  contain those ledger rows. On this branch the ledger still lists those
+  functions first.
+- Next unstarted widescreen row, once those branches are skipped, is
+  `fn_0A4C0` (order 7 here, 78 insns, 1 caller, rank 9). It is a separate
+  slice, branched from main. A widescreen behavior change still stops
   for Paul.
