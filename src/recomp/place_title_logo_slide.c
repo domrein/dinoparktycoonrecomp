@@ -27,8 +27,7 @@
  *
  * The name place_title_logo_slide is inferred from the writes to the
  * title-logo x and y words and the following store to the slide word.
- * fn_18C2B stays as a one-line shim once the name lands; until then this
- * file still defines fn_18C2B.
+ * fn_18C2B is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -53,10 +52,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_18C2B(CPU *cpu)
+void place_title_logo_slide(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18C2B");
+    RECOMP_ENTER("place_title_logo_slide");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
@@ -81,3 +80,6 @@ void fn_18C2B(CPU *cpu)
     cpu->ax = 0;
     retf_no_cs(cpu);
 }
+
+/* 0x18C2B: the address symbol, a one-line shim for the existing call sites. */
+void fn_18C2B(CPU *cpu) { place_title_logo_slide(cpu); }
