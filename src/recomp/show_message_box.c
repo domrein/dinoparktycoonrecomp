@@ -432,10 +432,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_13336(CPU *cpu)
+void show_message_box(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_13336");
+    RECOMP_ENTER("show_message_box");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -591,3 +591,5 @@ out:
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_13336(CPU *cpu) { show_message_box(cpu); }
