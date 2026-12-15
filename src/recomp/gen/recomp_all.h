@@ -346,6 +346,7 @@ void fn_075AA(CPU *cpu);
 void fn_075D2(CPU *cpu);
 void fn_0761E(CPU *cpu);
 void fn_0765B(CPU *cpu);
+void set_cursor_rect(CPU *cpu);  /* 0x0765B; name inferred from behavior, fn_0765B is its shim */
 void fn_07683(CPU *cpu);
 void fn_0772B(CPU *cpu);
 void fn_07793(CPU *cpu);
