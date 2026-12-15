@@ -51,6 +51,7 @@ SRC := src/boot.c \
        src/recomp/sync_park_scroll.c \
        src/recomp/place_title_logo.c \
        src/recomp/place_title_logo_slide.c \
+       src/recomp/place_centered_text.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -202,7 +203,11 @@ bin/fn_18C2B_test: src/recomp/place_title_logo_slide.c src/recomp/fn_18C2B_test.
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/place_title_logo_slide.c src/recomp/fn_18C2B_test.c
 
-test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test
+bin/fn_18E2B_test: src/recomp/place_centered_text.c src/recomp/fn_18E2B_test.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/place_centered_text.c src/recomp/fn_18E2B_test.c
+
+test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test
 	./bin/longmath_test
 	./bin/longmath_fidelity_test
 	./bin/vline_test
@@ -226,6 +231,7 @@ test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_t
 	./bin/fn_27075_test
 	./bin/fn_18952_test
 	./bin/fn_18C2B_test
+	./bin/fn_18E2B_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
 	./bin/near_strlen_plain_test
