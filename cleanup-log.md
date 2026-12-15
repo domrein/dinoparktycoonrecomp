@@ -894,6 +894,23 @@ bodies of fn_0FC7D and fn_0FD31; that unreachable tail is not repeated.
 
 Deviations: none.
 
+## 2026-12-15 — fn_06B67 restore_cursor_flip
+
+| | |
+|---|---|
+| Functions | `fn_06B67` `0x06B67`, named `restore_cursor_flip` |
+| File | `src/recomp/restore_cursor_flip.c` |
+| Status | `named` |
+| Test | `fn_06B67_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_06B67.md` |
+
+Cursor restore with page alternation: height cut at 0xC8 (200, kept);
+Mode X restores through slot ds:[0xA2C2] and swaps ds:[0x7B86]/[0x7B88];
+otherwise slot ds:[0xA244] when ds:[0x4295] is 0. Then takes the pending
+rectangle 0xB1..0xB5 and recomputes ds:[0x4295] through fn_07A43.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
