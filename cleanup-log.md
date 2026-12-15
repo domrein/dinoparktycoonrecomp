@@ -510,6 +510,24 @@ is read from port 0x3CF and written back with mask 0xFC. The map mask is
 changed. The image's jl lands on a nop before the xchg; the nop changes
 nothing, so the cleaned body swaps directly. fn_0F033 stores 091D:04F6 at
 ds:[0xA296]. The image has one copy of these 99 bytes.
+## 2026-12-15 — fn_0FD31 clear_fullscreen
+
+| | |
+|---|---|
+| Functions | `fn_0FD31` `0x0FD31`, named `clear_fullscreen` |
+| File | `src/recomp/clear_fullscreen.c` |
+| Status | `named` |
+| Test | `fn_0FD31_test`, 245 cases, in `make test` |
+| Docs | `docs/examples/fn_0FD31.md` |
+
+Clears rows 0 through 0xC7 through slot ds:[0xA296]. When ds:[0xA27E] is
+nonzero it stores 0 at ds:[0x4292] and calls that slot for windows 0, 1,
+and 2. When the mode word is zero it calls the slot once for window 0,
+then calls slot ds:[0xA292] with the far pointer at ds:[0xA0C3]/ds:[0xA0C5]
+and the words 0 and 0xC7, and again with ds:[0xA0BF]/ds:[0xA0C1] when those
+two words are not both zero. 0xC7 was not widened. The image has one copy
+of these 144 bytes. fn_0CCD7 and fn_0CDDB are the direct callers. What
+ds:[0xA292] does is still unnamed.
 
 Deviations: none.
 
@@ -673,3 +691,8 @@ Deviations: none.
   (order 18, 57 insns, 2 callers, widescreen C, not top 10). It is a
   separate slice, branched from main. A widescreen behavior change still
   stops for Paul.
+  `decomp/fn_18E2B`, `decomp/fn_0A1C5`, `decomp/fn_092F8`,
+  `decomp/fn_0933A`, `decomp/fn_0A172`, `decomp/fn_096C6`. Opening them
+  needs `gh` auth. This slice is branched from main, so it does not
+  contain those ledger rows. On this branch the ledger still lists those
+  functions first. The first Next-40 row with no branch is `0x0920E`.
