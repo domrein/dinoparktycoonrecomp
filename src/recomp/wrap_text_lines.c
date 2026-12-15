@@ -313,10 +313,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_1127F(CPU *cpu)
+void wrap_text_lines(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_1127F");
+    RECOMP_ENTER("wrap_text_lines");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -475,3 +475,5 @@ void fn_1127F(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_1127F(CPU *cpu) { wrap_text_lines(cpu); }
