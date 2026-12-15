@@ -32,9 +32,10 @@
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
  *
- * DG_FILE_PATH is the far pointer of the path fn_2FC9C opens (segment
- * at the next word). fn_2E634 stores DS:0xCD00 there. DG_FILE_HANDLE
- * is the AX that open returns; close and lseek pass it in BX.
+ * DG_FILE_PATH is the far pointer of the path open_path_read_write
+ * (fn_2FC9C) opens (segment at the next word). fn_2E634 stores
+ * DS:0xCD00 there. DG_FILE_HANDLE is the AX that open returns; close
+ * and lseek pass it in BX.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H

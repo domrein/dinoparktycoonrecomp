@@ -50,3 +50,20 @@ The fidelity test compares the full CPU, the whole memory image, and the event l
 Verbatim lifted copy against itself, with `dos_int21` stubbed as the harness interrupt recorder. Directed cases cover the path far pointer (offset `0` / `0xCD00` / `0xFFFF`, segment different from `DS`, equal to `DS`, and `0xFFFF`), `DS` `0x2000` / `0` / `0x3020`, return IP `0` / `0xFFFF` / a real address, and entry `SP` `0` / `2` / `0xFFFE`. The cleaned body keeps the push, the `lds`, the open, the pop, the store, and the same `ret`. Intended deviations: none.
 
 The host's `AH=0x3D` handler in `runtime16.c` opens with `"rb"` and does not read `AL`. This slice still passes `AX=0x3D02`. That host choice is not a change to this body.
+
+## Results
+
+`src/recomp/open_path_read_write.c`: `open_path_read_write` at line 30, `push ds` at 37, the path reads at 38 and 39, `DX`/`DS` at 40 and 41, `AX = 0x3D02` at 42, `dos_int21` at 43, `pop ds` at 44, the handle store at 45, `near_return` at 46, and the `fn_2FC9C` shim at 49. `src/recomp/fn_2FC9C_test.c`: 199 cases (99 directed, 100 random). Full CPU, full memory, and the event log match the lifted copy. `make test`: 86/86 tests ran.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`open_path_read_write`, inferred from behavior. The body loads the far path at `ds:[DG_FILE_PATH]` (`0x747E`, segment at `0x7480`) and calls DOS open with `AX=0x3D02`, then stores `AX` at `ds:[DG_FILE_HANDLE]` (`0x7482`). `fn_2E634` writes the pointer as `DS:0xCD00`. `fn_2FB90` closes that handle and `fn_2FC6C` seeks with it. `fn_2FC9C` is a one-line shim. The dispatch key stays `0x2FC9C`.
+
+## Open questions
+
+- What, if anything, calls this. No near call lands on IP `0x0E8C`, and the one `8C 0E` hit is `or byte [0x0E8C], 0`. The dispatch entry is the only reference found.
+- The host open (`runtime16.c`, `AH=0x3D`) uses `"rb"` and ignores `AL`. A read/write open from this body therefore still opens read-only in the running game. This cleanup does not change that handler.

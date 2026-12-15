@@ -69,6 +69,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword. fn_1D0A0 (save_period_snapshot, inferred) copies the dword at ds:[0x5C3A] into it unless ds:[0x3C5E] == 5 | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
+| 0x747E | `DG_FILE_PATH` | far ptr | path `open_path_read_write` loads with `lds` and opens (`AX=0x3D02`). Segment is the next word, `0x7480`. `fn_2E634` stores `DS:0xCD00` here. The bytes at `0xCD00` are the string `far_strlen_or_zero` measures | open_path_read_write.c:38; recomp_014.c:3268 | traced |
+| 0x7482 | `DG_FILE_HANDLE` | word | `AX` from that open. `fn_2FB90` passes it in `BX` to DOS close (`AH=0x3E`). `fn_2FC6C` passes it in `BX` to DOS lseek (`AX=0x4200`) | open_path_read_write.c:45; recomp_015.c:62; recomp_015.c:220 | traced |
 
 ## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)
 
