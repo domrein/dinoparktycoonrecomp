@@ -17,7 +17,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_1127F_lifted
+#define CLEANED fn_1127F
 
 void fn_10F77(CPU *cpu)
 {
