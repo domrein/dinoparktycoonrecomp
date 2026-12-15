@@ -20,6 +20,9 @@
  * is non-zero; otherwise 0. With nothing saved it returns after the height
  * computation.
  *
+ * The name restore_cursor_flip is inferred from behavior (no symbols or debug info).
+ * fn_06B67 is a one-line shim.
+ *
  * src/recomp/fn_06B67_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -156,10 +159,10 @@ static void finish(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_06B67(CPU *cpu)
+void restore_cursor_flip(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_06B67");
+    RECOMP_ENTER("restore_cursor_flip");
     push16(cpu, cpu->si);
     push16(cpu, cpu->di);
     stack_check(cpu, SEG_0693);
@@ -246,3 +249,5 @@ void fn_06B67(CPU *cpu)
     mem_write16(cpu, cpu->ds, DG_CURSOR_HELD, 0);
     finish(cpu);
 }
+
+void fn_06B67(CPU *cpu) { restore_cursor_flip(cpu); }

@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_06B67
+#define CLEANED restore_cursor_flip
 
 static void fn_06B67_lifted(CPU *cpu)
 {
