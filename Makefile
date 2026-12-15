@@ -64,6 +64,7 @@ SRC := src/boot.c \
        src/recomp/xor_hline.c \
        src/recomp/draw_hline.c \
        src/recomp/copy_mode_x_rect.c \
+       src/recomp/copy_wide_to_mode_x.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -267,7 +268,11 @@ bin/fn_0995A_test: src/recomp/fn_0995A_test.c src/recomp/copy_mode_x_rect.c src/
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/copy_mode_x_rect.c src/recomp/fn_0995A_test.c
 
-test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test
+bin/fn_09A10_test: src/recomp/fn_09A10_test.c src/recomp/copy_wide_to_mode_x.c src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/copy_wide_to_mode_x.c src/recomp/fn_09A10_test.c
+
+test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test
 	./bin/longmath_test
 	./bin/longmath_fidelity_test
 	./bin/vline_test
@@ -304,6 +309,7 @@ test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_t
 	./bin/fn_0A41E_test
 	./bin/fn_0A379_test
 	./bin/fn_0995A_test
+	./bin/fn_09A10_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
 	./bin/near_strlen_plain_test
