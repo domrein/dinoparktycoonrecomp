@@ -538,6 +538,7 @@ void fn_0FB30(CPU *cpu);
 void fn_0FC7D(CPU *cpu);
 void fn_0FD31(CPU *cpu);
 void fn_0FDC1(CPU *cpu);
+void clip_screen_rect(CPU *cpu);  /* 0x0FDC1; name inferred from behavior, fn_0FDC1 is its shim */
 void fn_0FEF3(CPU *cpu);
 void fn_0FF69(CPU *cpu);
 void fn_10032(CPU *cpu);
