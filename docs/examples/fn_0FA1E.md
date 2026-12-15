@@ -25,3 +25,26 @@ Ghidra (1f0b:096e, ok) agrees on the page cases and the row loop.
 ## Plan
 
 Test first with fn_031FF, fn_0B099, fn_0F7A8 and the far slot stubbed and recorded. Clean body: the page cases as an if/else chain with the same byte compares, the row loop as a for loop, a set_stride helper.
+
+## Results
+
+src/recomp/fn_0FA1E_test.c: 4000 cases pass (both modes, pages 0-3 and random, ds:[0x4292] zero and not, heights 0..12 and negative, y near the signed wrap, stack check taken and not). Full CPU, full memory and the event log (every slot call, fn_0B099 and fn_0F7A8 call with its arguments and SP) match.
+
+## Widescreen
+
+- Page 2 in Mode X is drawn with set_plane_stride(0x280): the 640-wide park buffer.
+- Afterwards the stride is forced to set_plane_stride(0x140), a literal 320, not the previous value. A wider screen needs this restore to follow the configured screen width.
+
+Both constants unchanged.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`fill_rect_on_page`, inferred: a filled rectangle drawn row by row (Mode X) or by fn_0F7A8 (linear), on a page chosen by the first argument.
+
+## Open questions
+
+- Slot ds:[0xA258] is the hline driver entry installed by fn_0F033 (GLOBALS.md maps it to fn_09570); confirm per mode.
