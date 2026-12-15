@@ -9,15 +9,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 869 |
+| Status `lifted` | 866 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 66 |
+| Status `named` | 69 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 294 (230 still lifted) |
-| In a recursive cycle | 59 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 294 (229 still lifted) |
+| In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
 | Max depth | 25 |
@@ -38,45 +38,45 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
-| 2 | 0x0A207 |  | 0 | 98 | 0 | yes | no | AB |
-| 3 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
-| 4 | 0x25852 |  | 0 | 35 | 3 | yes | no |  |
-| 5 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 6 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 7 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 8 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 9 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
-| 10 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
-| 11 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 12 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 13 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 14 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
-| 15 | 0x10F4A |  | 0 | 6 | 29 | no | no |  |
-| 16 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 17 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 18 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 19 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 20 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 21 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 22 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
-| 23 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
-| 24 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
-| 25 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 26 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 27 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 28 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 29 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 30 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 31 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 32 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 33 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 34 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
-| 35 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 36 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 37 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 38 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 39 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 40 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 2 | 0x0ACEC |  | 0 | 161 | 1 | yes | yes | A |
+| 3 | 0x25852 |  | 0 | 35 | 3 | yes | no |  |
+| 4 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 5 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 6 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 7 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 8 | 0x0C5D0 |  | 0 | 5 | 9 | no | no |  |
+| 9 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
+| 10 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 11 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 12 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 13 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 14 | 0x10F4A |  | 0 | 6 | 28 | no | no |  |
+| 15 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
+| 16 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 17 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 18 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 19 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 20 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 21 | 0x0BB0B |  | 0 | 7 | 51 | yes | no |  |
+| 22 | 0x0C1E1 |  | 0 | 7 | 8 | yes | no |  |
+| 23 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
+| 24 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 25 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 26 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 27 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 28 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 29 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 30 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
+| 31 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 32 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 33 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
+| 34 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 35 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 36 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 37 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 38 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 39 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 40 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 677 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 674 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 809 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 678 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 366 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 806 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 675 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
-| 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 710 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 793 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 794 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 795 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 711 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 367 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 707 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 790 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 791 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 792 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 708 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -139,6 +139,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x06B67 | restore_cursor_flip | named | restore_cursor_flip.c:162; restore_cursor_flip.c:253 | cleaned body in restore_cursor_flip.c; name inferred (restore under saved cursor; swaps 0x7B86/0x7B88 in Mode X); fn_06B67 is the shim; fidelity fn_06B67_test 3000 cases; deviations: none; 0xC8 height clip kept |
 | 0x07488 | init_mouse | named | init_mouse.c:285; init_mouse.c:348 | cleaned body in init_mouse.c; name inferred (int 33h reset |
 | 0x0765B | set_cursor_rect | named | set_cursor_rect.c:56; set_cursor_rect.c:84 | cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none |
+| 0x08FB5 | play_sound_effect | named | play_sound_effect.c:164; play_sound_effect.c:194 | cleaned body in play_sound_effect.c; name inferred (DG_SFX_HW gate |
 | 0x09078 | set_mode_x | named | set_mode_x.c:122; set_mode_x.c:200 | cleaned body in set_mode_x.c; name inferred from mode 13h plus the unchain port sequence and the A000 clear; fn_09078 is the shim; fidelity fn_09078_test 1020 cases; deviations: none |
 | 0x0920E | copy_window_to_vga | named | copy_window_to_vga.c:179; copy_window_to_vga.c:258 | cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none |
 | 0x09283 | copy_vga_to_window | named | copy_vga_to_window.c:179; copy_vga_to_window.c:258 | cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none |
@@ -154,6 +155,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x09ACB | draw_rle_sprite_mode_x | named | draw_rle_sprite_mode_x.c:267; draw_rle_sprite_mode_x.c:436 | cleaned body in draw_rle_sprite_mode_x.c; name inferred (RLE sprite |
 | 0x0A172 | mode_x_getpixel | named | mode_x_getpixel.c:127; mode_x_getpixel.c:191 | cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none |
 | 0x0A1C5 | clear_vga_rows | named | clear_vga_rows.c:106; clear_vga_rows.c:164 | cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none |
+| 0x0A207 | blit_bitmap_clipped | named | blit_bitmap_clipped.c:82; blit_bitmap_clipped.c:167 | cleaned body in blit_bitmap_clipped.c; name inferred from copying bitmap rows into segment 0xA000 with the signed 0xC8 clip; fn_0A207 is the shim; fidelity fn_0A207_test 982 cases; deviations: none |
 | 0x0A2D2 | linear_blit | named | linear_blit.c:182; linear_blit.c:253 | cleaned body in linear_blit.c; name inferred from copying bitmap rows into segment 0xA000; fn_0A2D2 is the shim; fidelity fn_0A2D2_test 780 cases; deviations: none |
 | 0x0A34C | linear_getpixel | named | linear_getpixel.c:63; linear_getpixel.c:102 | cleaned body in linear_getpixel.c; name inferred from the A000 byte read at y*0x140+x; fn_0A34C is the shim; fidelity fn_0A34C_test 2504 cases; deviations: none |
 | 0x0A379 | draw_hline | named | draw_hline.c:200; draw_hline.c:281 | cleaned body in draw_hline.c; name inferred from painting a horizontal span; fn_0A379 is the shim; fidelity fn_0A379_test 302 cases; deviations: none |
@@ -181,6 +183,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
 | 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
 | 0x12D5F | draw_bevel_panel | named | draw_bevel_panel.c:282; draw_bevel_panel.c:383 | cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none |
+| 0x13336 | show_message_box | named | show_message_box.c:435; show_message_box.c:595 | cleaned body in show_message_box.c; name inferred (wrap + centre on 0xA0/0x64 + buttons + run_dialog; result in ds:[0x42A6]); fn_13336 is the shim; fidelity fn_13336_test 3000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:146; redraw_dirty_tile.c:220 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |

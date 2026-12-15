@@ -990,6 +990,23 @@ copy, and fn_0C596. The survey's 0xC8 is that copy length.
 
 Deviations: none.
 
+## 2026-12-15 — fn_08FB5 play_sound_effect
+
+| | |
+|---|---|
+| Functions | `fn_08FB5` `0x08FB5`, named `play_sound_effect` |
+| File | `src/recomp/play_sound_effect.c` |
+| Status | `named` |
+| Test | `fn_08FB5_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_08FB5.md` |
+
+Sound effect start: if DG_SFX_HW and ds:[0x46E], fold 0x3C..0x44 onto
+0x3B and call fn_0037E. The lifted tail past the retf (entries 0x08FF0,
+0x09035, 0x09054) is not part of this body. Survey's mode-set hits now
+live in fn_09078.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
@@ -1191,6 +1208,22 @@ Deviations: none.
   this branch the ledger still lists those functions first. The first
   Next-40 row with no branch is `0x09570` (order 26).
 
+## 2026-12-15 — fn_0A207 blit_bitmap_clipped
+
+| | |
+|---|---|
+| Function | `fn_0A207` `0x0A207`, clipped bitmap blit into segment 0xA000 |
+| File | `src/recomp/blit_bitmap_clipped.c` |
+| Status | `named` (inferred) |
+| Test | `fn_0A207_test`, 982 cases, in `make test` |
+| Docs | `docs/examples/fn_0A207.md` |
+
+The image copy is 203 bytes at file offset 0xEA07, one copy, previous byte the `retf` of `fn_0A1C5`. Destination segment `0xA000`, the `0x140` row step, and the signed clip against `0xC8` were not changed. The high half of source y times the stride adds `0x1000` to DS once per unit. Deviations: none.
+
+### Open questions
+
+- `decomp/fn_09570` is already pushed and is still lifted on this branch (Next-40 order 1).
+- The first Next-40 row with no branch is `0x0B0C3` (order 2, 98 insns, 0 callers, widescreen A). It is a separate slice, branched from main. A widescreen behavior change still stops for Paul.
 ## 2026-12-15 — playbook PR rule and old-code comments restored
 
 Docs and comments only; no behavior change.
@@ -1328,5 +1361,19 @@ Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable 
 | Docs | `docs/examples/fn_12D5F.md` |
 
 Raised panel: fill_rect_on_page (0xF7) plus two-pixel dark (0xF8) right/bottom and light (0xF6) left/top edges. Page 2 under stride 0x280, then forced to 0x140.
+
+Deviations: none.
+
+## 2026-12-15 — fn_13336 show_message_box
+
+| | |
+|---|---|
+| Functions | `fn_13336` `0x13336`, named `show_message_box` |
+| File | `src/recomp/show_message_box.c` |
+| Status | `named` |
+| Test | `fn_13336_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_13336.md` |
+
+Message box: copy, wrap (wrap_text_lines), centre the box, lines and buttons on (0xA0, 0x64), run_dialog, result in ds:[0x42A6]. Widescreen: all centring uses literal 160/100.
 
 Deviations: none.
