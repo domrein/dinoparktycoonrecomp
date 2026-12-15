@@ -904,6 +904,7 @@ void fn_262B0(CPU *cpu);
 void fn_26319(CPU *cpu);
 void fn_26398(CPU *cpu);
 void fn_26544(CPU *cpu);
+void mark_screen_entered(CPU *cpu); /* 0x266F3; name inferred from behavior, fn_266F3 is its shim */
 void fn_266F3(CPU *cpu);
 void fn_26707(CPU *cpu);
 void fn_267E8(CPU *cpu);

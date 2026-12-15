@@ -7,7 +7,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_266F3
+#define CLEANED mark_screen_entered
 
 #define FLAG_OFF 0xA8B8
 #define LIM_OFF  0x3DE4

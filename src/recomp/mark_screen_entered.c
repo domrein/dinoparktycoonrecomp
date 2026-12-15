@@ -1,10 +1,12 @@
 /*
- * fn_266F3.c - cleaned body of fn_266F3 (linear 0x266F3).
+ * mark_screen_entered.c - cleaned body of fn_266F3 (linear 0x266F3).
  *
  * Far, no arguments. Entry 2619:0563. Stores 1 at ds:[DG_SCREEN_ENTERED]
  * and clears AX. mov does not change flags. xor sets the logic flags
  * and leaves AF as the compare left it. The store is after the
  * stack-check pushes.
+ *
+ * The name mark_screen_entered is inferred from behavior. fn_266F3 is a one-line shim.
  *
  * src/recomp/fn_266F3_test.c runs a verbatim lifted copy beside this body.
  */
@@ -26,10 +28,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_266F3(CPU *cpu)
+void mark_screen_entered(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_266F3");
+    RECOMP_ENTER("mark_screen_entered");
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
         push16(cpu, SEG_2619);
@@ -41,3 +43,5 @@ void fn_266F3(CPU *cpu)
     cpu->ax = 0;
     far_return(cpu);
 }
+
+void fn_266F3(CPU *cpu) { mark_screen_entered(cpu); }
