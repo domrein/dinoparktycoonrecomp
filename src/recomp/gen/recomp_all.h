@@ -858,6 +858,7 @@ void fn_267E8(CPU *cpu);
 void fn_26876(CPU *cpu);
 void fn_26C68(CPU *cpu);
 void fn_26E05(CPU *cpu);
+void sync_park_scroll(CPU *cpu);  /* 0x27075; name inferred from behavior, fn_27075 is its shim */
 void fn_27075(CPU *cpu);
 void fn_2709F(CPU *cpu);
 void fn_2710D(CPU *cpu);
