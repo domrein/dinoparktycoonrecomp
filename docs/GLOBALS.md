@@ -96,7 +96,7 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA28A | 0x0A172 | Mode X getpixel. fn_0A172 returns the byte at (x >> 2) + y * stride, plane x & 3. fn_0F033 also stores 091D:117C (fn_0A34C) here on another path |
 | 0xA28E | 0x0AF6F | ? |
 | 0xA292 | 0x0A561 | ? |
-| 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
+| 0xA296 | 0x096C6 | Mode X row-span clear. fn_096C6 clears (stride * inclusive span) bytes, map mask 0x0F, bit mask 0xFF. fn_0F033 also stores 091D:0FF5 (fn_0A1C5) here on another path |
 | 0xA29A | 0x09ACB | sprite blit, clips bottom to 199 |
 | 0xA29E | 0x0995A | fn_0FDC1 calls it when ds:[0xA27E] is nonzero |
 | 0xA2A2 | 0x09848 | fn_0FDC1 calls it in mode 0 when the byte argument is 0 |
