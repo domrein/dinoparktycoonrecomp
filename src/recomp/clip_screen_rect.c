@@ -15,8 +15,10 @@
  * calls ds:[0xA29E]. Mode 0 calls ds:[0xA2A2] when the byte argument is
  * 0, and ds:[0xA2B2] otherwise. See docs/examples/fn_0FDC1.md.
  *
- * The readable body keeps the address name in this commit. The name
- * clip_screen_rect (inferred) is a separate commit.
+ * The name clip_screen_rect is inferred from the 199/319 reject, the
+ * 200/320 trim, and the blit-slot call. There is no symbol. fn_0FDC1
+ * stays a one-line shim. The dispatch entry for 0x0FDC1 points at
+ * clip_screen_rect.
  */
 #include "gen/recomp_all.h"
 
@@ -239,13 +241,13 @@ static uint8_t zero_to_one(CPU *cpu, uint16_t value)
     return cpu->al;
 }
 
-void fn_0FDC1(CPU *cpu)
+void clip_screen_rect(CPU *cpu)
 {
     uint16_t y;
     uint8_t arg;
 
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0FDC1");
+    RECOMP_ENTER("clip_screen_rect");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 2);
@@ -370,3 +372,5 @@ void fn_0FDC1(CPU *cpu)
 reject:
     epilogue(cpu);
 }
+
+void fn_0FDC1(CPU *cpu) { clip_screen_rect(cpu); }
