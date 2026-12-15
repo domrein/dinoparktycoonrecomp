@@ -940,7 +940,7 @@ static const DispEntry g_disp[947] = {
   {0x2FC6C, fn_2FC6C},
   {0x2FC9C, fn_2FC9C},
   {0x2FCAB, fn_2FCAB},
-  {0x2FCF9, fn_2FCF9},
+  {0x2FCF9, xms_free_emb},
   {0x2FD04, fn_2FD04},
   {0x2FDAF, fn_2FDAF},
   {0x2FE4B, fn_2FE4B},

@@ -1,5 +1,8 @@
 /*
- * fn_2FCF9.c - cleaned body of fn_2FCF9 (linear 0x2FCF9).
+ * xms_free_emb.c - cleaned body of fn_2FCF9 (linear 0x2FCF9).
+ *
+ * The name xms_free_emb is inferred from behavior. fn_2FCF9 is a
+ * one-line shim.
  *
  * Near, SEG_2EE1:0x0EE9. Four instructions: load the XMS handle from
  * ds:[DG_XMS_HANDLE], set AH to 0x0A (free extended-memory block), call
@@ -29,10 +32,10 @@
  * AH is set with a byte move, so AL survives into the driver. The near
  * ret drops the caller's return word and leaves IP where the caller
  * planted it. */
-void fn_2FCF9(CPU *cpu)
+void xms_free_emb(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FCF9");
+    RECOMP_ENTER("xms_free_emb");
     cpu->dx = mem_read16(cpu, cpu->ds, DG_XMS_HANDLE);
     cpu->ah = 0x0A;
     push16(cpu, SEG_2EE1);
@@ -42,3 +45,5 @@ void fn_2FCF9(CPU *cpu)
         mem_read16(cpu, cpu->ds, DG_XMS_ENTRY));
     cpu->sp += 2;
 }
+
+void fn_2FCF9(CPU *cpu) { xms_free_emb(cpu); }

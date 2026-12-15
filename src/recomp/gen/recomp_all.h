@@ -1040,6 +1040,7 @@ void fn_2FC0D(CPU *cpu);
 void fn_2FC6C(CPU *cpu);
 void fn_2FC9C(CPU *cpu);
 void fn_2FCAB(CPU *cpu);
+void xms_free_emb(CPU *cpu); /* 0x2FCF9; name inferred from behavior, fn_2FCF9 is its shim */
 void fn_2FCF9(CPU *cpu);
 void fn_2FD04(CPU *cpu);
 void fn_2FDAF(CPU *cpu);

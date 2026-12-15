@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_2FCF9
+#define CLEANED xms_free_emb
 
 #define HANDLE_OFF 0x7498
 #define ENTRY_OFF  0x749C
