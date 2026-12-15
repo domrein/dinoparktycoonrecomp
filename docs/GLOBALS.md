@@ -32,6 +32,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x3DFE | `DG_ANIM` | byte | Animation checkbox | dgroup.h | traced |
 | 0x3DFF | `DG_MUSIC_VOL` | byte | music volume 0..0xB | dgroup.h | traced |
 | 0x9AB3 | `DG_SCAN` | word | key park_frame reads for Escape (1) and slash (0x35) | dgroup.h | traced |
+| 0x260 | `DG_TICK_MIX` | word | timer word mix_timer_word reads and writes: ror(word + 0x9248, 3). Name inferred. The INT 8 handler fn_07CFC calls it once per tick and pushf's the resulting flags (recomp_005.c:784). Nothing else in the lift reads the word | mix_timer_word.c:46 read, :51 write | traced |
 | 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
 | 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
 | 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
