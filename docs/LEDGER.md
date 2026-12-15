@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 881 |
+| Status `lifted` | 880 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 54 |
+| Status `named` | 55 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 288 (230 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 289 (230 still lifted) |
 | In a recursive cycle | 59 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (64 still lifted) |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 689 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 688 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 376 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 821 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 690 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | lifted | 369 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 377 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 722 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 805 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 806 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 807 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 723 | 12 | no | 302 | 1 | D |
+| 1 | 0x2B10F | lifted | 375 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 820 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 689 | 11 | no | 423 | 2 | T |
+| 4 | 0x290BC | lifted | 368 | 2 | no | 342 | 6 | TE |
+| 5 | 0x2BB56 | lifted | 376 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 721 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 804 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 805 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 806 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 722 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -160,6 +160,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0A4C0 | linear_vline | named | linear_vline.c:179; linear_vline.c:259 | cleaned body in linear_vline.c; name inferred from the stosb column and the 0x140 or bitmap-width step; fn_0A4C0 is the shim; fidelity fn_0A4C0_test 1761 cases; deviations: none |
 | 0x0A648 | draw_rle_sprite | named | draw_rle_sprite.c:442; draw_rle_sprite.c:700 | cleaned body in draw_rle_sprite.c; name inferred (clipped mirrored RLE sprite draw); fn_0A648 is the shim; fidelity fn_0A648_test 3000 cases; deviations: none; bottom clip 0xC7 hardcoded |
 | 0x0A905 | draw_rle_sprite_unclipped | named | draw_rle_sprite_unclipped.c:326; draw_rle_sprite_unclipped.c:512 | cleaned body in draw_rle_sprite_unclipped.c; name inferred (run-length sprite decoder; bitmap or 0xA000 screen; mirror and top-row skip); fn_0A905 is the shim; fidelity fn_0A905_test 4000 cases; deviations: none |
+| 0x0AE54 | draw_sheet_cell | named | draw_sheet_cell.c:215; draw_sheet_cell.c:345 | cleaned body in draw_sheet_cell.c; name inferred (8x8/16x16 cells of a 128-wide sheet; copy/transparent/fill); screen path hardcodes stride 0x140; no caller found; fn_0AE54 is the shim; fidelity fn_0AE54_test 3000 cases; deviations: none |
 | 0x0AF6F | blit_sprite_mode_x | named | blit_sprite_mode_x.c:226; blit_sprite_mode_x.c:337 | cleaned body in blit_sprite_mode_x.c; name inferred (planar bitmap blit with transparency/recolor); fn_0AF6F is the shim; fidelity fn_0AF6F_test 600 cases; deviations: none; widescreen: reads stride cs:[0x2C] |
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |
 | 0x0B0C3 | blit_transparent_to_bitmap | named | blit_transparent_to_bitmap.c:218; blit_transparent_to_bitmap.c:305 | cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none |
