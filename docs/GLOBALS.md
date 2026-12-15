@@ -61,8 +61,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 
 | Location | Proposed name | Meaning | Evidence | Confidence |
 |---|---|---|---|---|
-| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header | traced (vline.c documents it) |
-| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2 | survey; vline.c header | traced |
+| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). fn_0920E reads it once and advances the source by that stride after each row. Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header; copy_window_to_vga.c | traced (vline.c documents it) |
+| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2. fn_0920E indexes it with [bp+6] << 1 and copies from that segment | survey; vline.c header; copy_window_to_vga.c | traced |
 | cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
 | cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
 | cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits | survey | uncertain |
@@ -94,7 +94,7 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA2BA | 0x0AC38 | ? |
 | 0xA2BE | 0x0EB09 (seg 0D88) | ? |
 | 0xA2C2 | 0x09283 | copy screen -> buffer (Mode X), used by cursor save |
-| 0xA2C6 | 0x0920E | copy buffer -> screen (Mode X), used by cursor restore |
+| 0xA2C6 | 0x0920E | copy window -> 0xA000 (Mode X). fn_0920E copies a strided rectangle from the window segment into packed bytes at 0xA000. Map mask 0x0F02. Graphics-controller mode byte is masked with 0xFC and then ORed with 1. Cursor restore calls this slot |
 
 ## Segments
 
