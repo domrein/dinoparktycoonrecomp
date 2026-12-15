@@ -1299,3 +1299,17 @@ Deviations: none.
 In-place word wrap against a pixel width (default and hard limit 0xC8 = 200 px, a text width, not the screen height). Dead tail past the final retf (0x113E9, no entry anywhere) dropped as a declared deviation.
 
 Deviations: 2 declared (dead tail past retf at 0x113E9 dropped; two unreachable jmps), no observable effect.
+
+## 2026-12-15 — fn_25852 bank_offer
+
+| | |
+|---|---|
+| Functions | `fn_25852` `0x25852`, named `bank_offer` |
+| File | `src/recomp/bank_offer.c` |
+| Status | `named` |
+| Test | `fn_25852_test`, 92 cases, in `make test` |
+| Docs | `docs/examples/fn_25852.md` |
+
+Bank offer in DX:AX. Var 0 when loan + var 0 is signed-less-or-equal to var 83, otherwise var 83 - loan. The add/adc/cmp/sbb are unchanged, including the signed wrap that is not a C min. Stock var 0 and var 83 stay 5000.
+
+Deviations: none.
