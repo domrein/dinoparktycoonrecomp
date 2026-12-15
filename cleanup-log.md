@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_016F5 dos_get_switch_char
+
+| | |
+|---|---|
+| Functions | `fn_016F5` `0x016F5`, named `dos_get_switch_char` |
+| File | `src/recomp/dos_get_switch_char.c` |
+| Status | `named` |
+| Test | `fn_016F5_test`, 140 cases, in `make test` |
+| Docs | `docs/examples/fn_016F5.md` |
+
+DOS INT 21h AX=0x3700 (get switch character). DL comes back from the interrupt; AX is that byte zero-extended. One caller, fn_03211, stores AL. The unreachable copy of these bytes after fn_016D2's retf stays in that function.
+
+Deviations: none.
