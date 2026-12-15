@@ -537,14 +537,6 @@ L_fn_00295_00001A:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_002B5(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_002B5");
-    cpu->ax = (uint16_t)(0x689);             /* mov ax, 0x689 */
-    int_handler(cpu, 0x66);                  /* int 0x66 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
 
 void fn_002BB(CPU *cpu)
 {
@@ -658,14 +650,6 @@ void fn_00328(CPU *cpu)
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_0033A(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_0033A");
-    cpu->ax = (uint16_t)(0x68F);             /* mov ax, 0x68F */
-    int_handler(cpu, 0x66);                  /* int 0x66 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
 
 void fn_00340(CPU *cpu)
 {
