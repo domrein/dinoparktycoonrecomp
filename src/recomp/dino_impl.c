@@ -166,6 +166,13 @@ void fn_02FA6(CPU *cpu)
  * through Miles land on the same harmless dispatch miss.
  *
  * Far call, one far-pointer argument, handle returned in AX.
+ *
+ * Fidelity against the 176 image bytes is docs/examples/fn_00419.md.
+ * Those bytes load a DIGPAK .COM through fn_00903, check the signature,
+ * and call the driver entry. This body does not. fn_0881A adds 4 to SP
+ * and tests AX against zero. AX is 1 here on the path where the load
+ * would have returned 1, and also on the path where it would have
+ * returned 0.
  */
 void fn_00419(CPU *cpu)
 {
@@ -174,8 +181,14 @@ void fn_00419(CPU *cpu)
     cpu->sp = (uint16_t)(cpu->sp + 4);         /* retf */
 }
 
-/* The MIDI half of the same story: MIDPAK.COM, loaded and entered the same way,
- * with the same "Unable to load '%s'" and the same fatal zero. */
+/*
+ * The MIDI half of the same story: MIDPAK.COM, loaded and entered the same way,
+ * with the same "Unable to load '%s'" and the same fatal zero.
+ *
+ * Fidelity is the same page. The image is the MIDPAK twin of fn_00419
+ * (22 different bytes, same control flow). This body does not load it.
+ * The caller tests AX the same way.
+ */
 void fn_005E0(CPU *cpu)
 {
     cpu->ax = 0x0001;
