@@ -427,6 +427,7 @@ void fn_09626(CPU *cpu);
 void clear_mode_x_rows(CPU *cpu);  /* 0x096C6; name inferred from behavior, fn_096C6 is its shim */
 void fn_096C6(CPU *cpu);
 void fn_09729(CPU *cpu);
+void blit_bitmap_to_mode_x(CPU *cpu); /* 0x09848; name inferred from behavior, fn_09848 is its shim */
 void fn_09848(CPU *cpu);
 void copy_mode_x_rect(CPU *cpu); /* 0x0995A; name inferred from behavior, fn_0995A is its shim */
 void fn_0995A(CPU *cpu);

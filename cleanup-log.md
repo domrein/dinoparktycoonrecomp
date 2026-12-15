@@ -796,6 +796,23 @@ number until there is an AIL function table.
 
 Deviations: none.
 
+## 2026-12-15 — fn_09848 blit_bitmap_to_mode_x
+
+| | |
+|---|---|
+| Functions | `fn_09848` `0x09848`, named `blit_bitmap_to_mode_x` |
+| File | `src/recomp/blit_bitmap_to_mode_x.c` |
+| Status | `named` |
+| Test | `fn_09848_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_09848.md` |
+
+Slot ds:[0xA2A2] blit: a rectangle of a width-prefixed linear bitmap into
+a Mode X window, plane by plane. Destination rows step by the stride
+copied from cs:[0x2C] to cs:[0x2A]; no 320/200 constant. Adds
+src/recomp/x86ops.h, flag-exact one-instruction helpers for cleaned bodies.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
