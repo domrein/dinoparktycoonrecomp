@@ -1591,17 +1591,6 @@ L_fn_016D2_000020:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_016F5(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_016F5");
-    cpu->ax = (uint16_t)(0x3700);            /* mov ax, 0x3700 */
-    dos_int21(cpu);                          /* int 0x21 */
-    cpu->al = (uint8_t)(cpu->dl);            /* mov al, dl */
-    cpu->ah = (uint8_t)(0x0);                /* mov ah, 0x0 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_016FF(CPU *cpu)
 {
     cpu->cs = SEG_0000;
