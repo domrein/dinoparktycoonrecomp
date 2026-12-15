@@ -3312,12 +3312,6 @@ void fn_02C34(CPU *cpu)
     recomp_dispatch(cpu, SEG_0000, mem_read16(cpu, cpu->ds, 0x7B5A)); return; /* jmp word ds:[0x7B5A] */
 }
 
-void fn_02C4B(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_02C4B");
-    recomp_dispatch(cpu, SEG_0000, mem_read16(cpu, cpu->ds, 0x7B5A)); return; /* jmp word ds:[0x7B5A] */
-}
 
 void fn_02C4F(CPU *cpu)
 {
