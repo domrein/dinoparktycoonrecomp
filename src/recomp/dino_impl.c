@@ -195,6 +195,13 @@ void fn_005E0(CPU *cpu)
  *
  * Field offsets are read off the caller: union REGS is ax, bx, cx, dx, si, di,
  * cflag, flags at 0..0xE; struct SREGS is es, cs, ss, ds at 0..6.
+ *
+ * Fidelity (fn_02A04_test, docs/examples/fn_02A04.md): the image writes
+ * `push bp / int nn / pop bp / retf` on the stack and far-calls it. int 25h
+ * and 26h use a longer stub that pops the flags DOS leaves behind. On carry
+ * it calls fn_0190B, which writes ds:0x77EE and ds:0x7F. This body calls
+ * int_handler directly. Callers read the output block after add sp. The
+ * port's int 21h, 33h, and 2Fh handlers do not write BP.
  */
 static void int86x_common(CPU *cpu, int with_segs)
 {
