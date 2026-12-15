@@ -366,7 +366,7 @@ static const DispEntry g_disp[947] = {
   {0x0920E, fn_0920E},
   {0x09283, fn_09283},
   {0x092F8, fn_092F8},
-  {0x0933A, fn_0933A},
+  {0x0933A, copy_rows_to_vga},
   {0x0937C, fn_0937C},
   {0x093D2, fn_093D2},
   {0x09429, fn_09429},
