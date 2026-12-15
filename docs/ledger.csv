@@ -842,7 +842,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x28C00,,lifted,854,22,no,no,177,9,1,0,,yes,yes,yes,C,1,,no,,,recomp_013.c:5400,
 0x28DF1,,lifted,812,20,no,yes,159,14,0,2,,yes,no,no,,,,yes,E,,recomp_013.c:5627,
 0x28FF0,,lifted,679,11,no,no,423,11,0,2,,yes,no,yes,C,1,,yes,T,3,recomp_013.c:5821,
-0x290BC,reset_park_session_state,named,,1,no,no,,2,0,6,,yes,no,yes,C,1,,yes,TE,4,reset_park_session_state.c:480; reset_park_session_state.c:605,cleaned body in reset_park_session_state.c; name inferred (resets session globals
+0x290BC,reset_park_session_state,named,,1,no,no,,2,0,6,,yes,no,yes,C,1,,yes,TE,4,reset_park_session_state.c:481; reset_park_session_state.c:610,cleaned body in reset_park_session_state.c; name inferred (resets session globals
 0x29462,,lifted,695,11,no,no,60,6,0,1,,yes,no,no,,,,no,,,recomp_013.c:6303,
 0x294F3,,lifted,326,1,no,no,38,2,0,1,,yes,no,no,,,,no,,,recomp_013.c:6379,
 0x2954F,,lifted,862,22,no,no,390,15,0,0,,yes,no,no,,,,no,,,recomp_013.c:6431,
