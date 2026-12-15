@@ -940,6 +940,19 @@ ds:[0xA254] when ds:[0xA27E] is set (window from the cs:[0x084D] jump
 table, now a switch), else linear_vline into a far buffer picked by the
 mode byte. Mode 2 sets the stride to 0x280 (640) before and 0x140 (320)
 after; both kept.
+## 2026-12-15 — fn_17D62 redraw_dirty_tile
+
+| | |
+|---|---|
+| Functions | `fn_17D62` `0x17D62`, named `redraw_dirty_tile` |
+| File | `src/recomp/redraw_dirty_tile.c` |
+| Status | `named` |
+| Test | `fn_17D62_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_17D62.md` |
+
+Dirty tile redraw: flag at 0x91DB + map*0x208 + row*0x28 + col; if set,
+clear and copy the 16x16 tile from the wide buffer at (col*16 -
+DG_SCROLL, row*16), clipped left at 0 and right at 0x140.
 
 Deviations: none.
 
