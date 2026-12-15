@@ -697,7 +697,7 @@ static const DispEntry g_disp[947] = {
   {0x1CB77, fn_1CB77},
   {0x1CD27, fn_1CD27},
   {0x1CE0B, fn_1CE0B},
-  {0x1D0A0, fn_1D0A0},
+  {0x1D0A0, save_period_snapshot},
   {0x1D11F, fn_1D11F},
   {0x1D14B, fn_1D14B},
   {0x1D1A4, fn_1D1A4},

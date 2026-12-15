@@ -124,10 +124,10 @@ static void copy_block(CPU *cpu, uint16_t dst, uint16_t src, uint16_t len)
     cpu->sp = flags_add16(cpu, cpu->sp, 0xA);
 }
 
-void fn_1D0A0(CPU *cpu)
+void save_period_snapshot(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1D0A0");
+    RECOMP_ENTER("save_period_snapshot");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp);
     if (!cc_a(cpu)) {
@@ -153,3 +153,5 @@ void fn_1D0A0(CPU *cpu)
 
     retf_no_cs(cpu);
 }
+
+void fn_1D0A0(CPU *cpu) { save_period_snapshot(cpu); }
