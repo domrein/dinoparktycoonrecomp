@@ -35,6 +35,10 @@ static inline void fid_stub(CPU *cpu, uint32_t addr, int far)
         (r & (FLAG_CF | FLAG_ZF | FLAG_SF | FLAG_OF)));
 }
 
+/* harness.h defines its own FID_*_STUB; tests that include both keep
+ * these (the later definition), now without a redefinition warning. */
+#undef FID_FAR_STUB
+#undef FID_NEAR_STUB
 #define FID_FAR_STUB(name, addr) void name(CPU *cpu) { fid_stub(cpu, addr, 1); }
 #define FID_NEAR_STUB(name, addr) void name(CPU *cpu) { fid_stub(cpu, addr, 0); }
 
