@@ -1,6 +1,6 @@
 # fn_127EA (linear 0x127EA)
 
-Clears `AX` and returns. The proposed name `return_zero` is inferred from behavior. `fn_127EA` stays as the shim.
+Clears `AX` and returns. The name `return_zero` is inferred from behavior. `fn_127EA` stays as the shim.
 
 ## Why this function
 
@@ -37,6 +37,18 @@ No C call site. No far call `9A EA 27 AE 10` in the image, and no near `E8` in `
 
 Verbatim lifted copy against itself, with `fn_031FF` stubbed. Then a cleaned body that keeps the compare, the conditional far call, `xor ax, ax`, and the same `retf`. Intended deviations: none.
 
+## Results
+
+`fn_127EA_test` compares the cleaned body with a verbatim lifted copy: full CPU, the whole memory image, and the `fn_031FF` / dispatch log. 140 cases. Directed cases cover a skipped overflow call, a taken call, entry SP 0 and 0xFFFE, DS 0 and 0xFFFF, and entry AX `0xFFFF` so a skipped `xor` would fail. 130 more cases are random. A second run of the lifted body checks that AX is 0 and that CF, OF, and SF are clear and ZF is set. `make test` ran 86/86.
+
 ## Name
 
-`return_zero`, inferred from behavior. The body is a stack check and `xor ax, ax`. No symbol and no caller supplies a more specific name. The screen-enter comment is the lifter's note that this address was split out of `fn_127BB`; it does not say which screen.
+`return_zero`, inferred from behavior. The body is a stack check and `xor ax, ax`. No symbol and no caller supplies a more specific name. The screen-enter comment is the lifter's note that this address was split out of `fn_127BB`; it does not say which screen. Dispatch points at `return_zero`. Call sites stay on `fn_127EA`.
+
+## Deviations from original
+
+None. The `0xFFFF` pushed under the far call is the lifter's stand-in for the return IP. `fn_031FF`'s `retf` pops it unread. Keeping that push matches the lift and is not a deviation. The label `L_fn_127BB_00003A` in the lift is the lifter reusing the previous function's name for this function's own skip target. The cleaned body uses the same `ja` test without that label.
+
+## Open questions
+
+- Which screen, if any, enters at `10AE:1D0A`. Nothing in the image calls this address directly. `fn_127BB` stores a far-call result back into its arguments and returns before these bytes.
