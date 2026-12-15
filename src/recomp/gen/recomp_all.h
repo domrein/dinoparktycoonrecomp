@@ -473,6 +473,7 @@ void set_plane_stride(CPU *cpu);  /* 0x0B099; name inferred from behavior, fn_0B
 void blit_transparent_to_bitmap(CPU *cpu); /* 0x0B0C3; name inferred from behavior, fn_0B0C3 is its shim */
 void fn_0B0C3(CPU *cpu);
 void fn_0B198(CPU *cpu);
+void flush_keys_reset_cursor(CPU *cpu); /* 0x0B299; name inferred from behavior, fn_0B299 is its shim */
 void fn_0B299(CPU *cpu);
 void fn_0B2D4(CPU *cpu);
 void fn_0B332(CPU *cpu);

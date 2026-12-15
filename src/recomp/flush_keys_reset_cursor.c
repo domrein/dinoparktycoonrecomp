@@ -81,10 +81,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0B299(CPU *cpu)
+void flush_keys_reset_cursor(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0B299");
+    RECOMP_ENTER("flush_keys_reset_cursor");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp);
     if (!cc_a(cpu))
@@ -119,3 +119,5 @@ void fn_0B299(CPU *cpu)
 
     retf_no_cs(cpu);
 }
+
+void fn_0B299(CPU *cpu) { flush_keys_reset_cursor(cpu); }
