@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_02522 ega_memory_code
+
+| | |
+|---|---|
+| Functions | `fn_02522` `0x02522`, named `ega_memory_code` |
+| File | `src/recomp/ega_memory_code.c` |
+| Status | `named` |
+| Test | `fn_02522_test`, 136 cases, in `make test` |
+| Docs | `docs/examples/fn_02522.md` |
+
+EGA memory code: INT 10h via fn_02530 with AH=0x12 BL=0x10, then AX = (BL+0xF0) zero-extended. BL left at 0x10 becomes 0; memory codes 0..3 become 0xF0..0xF3. Callers fn_02530 and fn_025D8 test AX for zero. Dead tail of these bytes stays inside fn_024F5 after its ret 8.
+
+Deviations: none.
