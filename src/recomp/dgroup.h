@@ -12,9 +12,10 @@
  *
  * DG_STACK_LIM is the word a prologue compares with SP. The overflow
  * call runs when that word is at or below SP. DG_UPDATE_HOLD is the
- * park-update hold flag. fn_0C596 stores 1. fn_0C5D0 returns it in AX.
- * fn_0B73A skips fn_2DC93 while it is nonzero. DG_HOLD_COUNT is the
- * nest count. fn_0C596 increments it. fn_0C5AC decrements it when it
+ * park-update hold flag. hold_park_update (fn_0C596) stores 1.
+ * fn_0C5D0 returns it in AX. fn_0B73A skips fn_2DC93 while it is
+ * nonzero. DG_HOLD_COUNT is the nest count. hold_park_update
+ * increments it. fn_0C5AC decrements it when it
  * is not already 0, then clears DG_UPDATE_HOLD when the count is 0.
  * DG_DIALOG is the far
  * pointer of the dialog run_dialog is showing (segment at the next

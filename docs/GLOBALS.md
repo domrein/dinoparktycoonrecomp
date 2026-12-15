@@ -33,6 +33,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x3DFF | `DG_MUSIC_VOL` | byte | music volume 0..0xB | dgroup.h | traced |
 | 0x9AB3 | `DG_SCAN` | word | key park_frame reads for Escape (1) and slash (0x35) | dgroup.h | traced |
 | 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
+| 0x3C60 | `DG_UPDATE_HOLD` | word | park-update hold flag. hold_park_update (fn_0C596) stores 1 (hold_park_update.c:44). fn_0C5D0 returns it in AX. fn_0B73A skips fn_2DC93 while it is nonzero. fn_0C5AC stores 0 when DG_HOLD_COUNT is 0 | dgroup.h; hold_park_update.c:44 | traced |
+| 0x3D17 | `DG_HOLD_COUNT` | word | nest count of the park-update hold. hold_park_update increments it (hold_park_update.c:47). fn_0C5AC decrements it when it is not already 0, then clears DG_UPDATE_HOLD when the count is 0. reset_park_session_state clears it and then calls hold_park_update | dgroup.h; hold_park_update.c:47 | traced |
 | 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
 | 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
 | 0x3DEE | `DG_SCROLL` | word. fn_0C4EE (draw_centred_image3) passes DG_SCROLL + centred x to fn_0C33E as the dirty-rect x. | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
