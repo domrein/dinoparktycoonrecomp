@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_07D18 mix_timer_word
+
+| | |
+|---|---|
+| Functions | `fn_07D18` `0x07D18`, named `mix_timer_word` |
+| File | `src/recomp/mix_timer_word.c` |
+| Status | `named` |
+| Test | `fn_07D18_test`, 138 cases, in `make test` |
+| Docs | `docs/examples/fn_07D18.md` |
+
+Timer mix: the INT 8 handler fn_07CFC calls this once per tick. The word at DG_TICK_MIX (0x260) becomes ror(word + 0x9248, 3). The handler pushf's those flags for the previous timer vector. Dead copy of these bytes stays inside fn_07CDA after its retf.
+
+Deviations: none.
