@@ -83,7 +83,9 @@ Compared: full CPU, full memory, dispatch seg:off, and an independent
 contract (AX is the planted byte, DX is the high half of `y * 0x140`,
 CX is 0x140, BX is 0xA000, SI/DI/BP/DS/ES restored, SP is entry+4).
 
-Deviations: none.
+## Deviations from original
+
+None.
 
 ## Name
 
