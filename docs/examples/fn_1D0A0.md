@@ -30,3 +30,24 @@ Ghidra (2d0a:0000, ok) shows the same four copies.
 ## Plan
 
 Test first against a verbatim lifted copy, with fn_031FF (harness stub) and fn_04FB8 (local stub that records its arguments and writes a marker through the destination) stubbed. Clean body: the stack check as a call, a copy_block helper for the four identical push/call/add sequences, the 0xC8 commented as a byte count.
+
+## Results
+
+src/recomp/fn_1D0A0_test.c: 4000 cases pass (skip path when ds:[0x3C5E] == 5, stack check taken and not taken, random registers, flags and memory). Full CPU, full memory and the event log (fn_031FF and fn_04FB8 calls with their arguments and SP) match.
+
+## Widescreen
+
+The 0xC8 (200) the survey flagged is the byte length of the third block copy (ds:0x4384 -> ds:0xB91C), not a screen height. No screen constant or resolution check here. Unchanged.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`save_period_snapshot`, inferred: it copies live values (including a dword into the cash total ds:0xBAD4) into a parallel set and is skipped in state 5 of ds:[0x3C5E]. Which period it snapshots is not traced.
+
+## Open questions
+
+- What ds:[0x3C5E] == 5 means (a game mode or screen id?).
+- fn_04FB8 is assumed to be a far block copy from its arguments; it is still lifted.
