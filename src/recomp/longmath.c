@@ -28,8 +28,10 @@ static uint32_t divide(uint32_t a, uint32_t b, int is_unsigned, int want_remaind
         return want_remainder ? (a % b) : (a / b);
 
     int32_t sa = (int32_t)a, sb = (int32_t)b;
-    /* INT32_MIN / -1 does not fit in a signed 32-bit result. The 8086
-     * would raise divide error; this guest has no handler for it. */
+    /* INT32_MIN / -1 does not fit in a signed 32-bit result. The lifted
+     * shift loop leaves the bit pattern 0x80000000 (negating it is a no-op
+     * and both signs cancel). This returns 0. No caller builds that pair.
+     * See docs/examples/longmath.md. */
     if (sa == INT32_MIN && sb == -1)
         return 0;
     int32_t r = want_remainder ? (sa % sb) : (sa / sb);
