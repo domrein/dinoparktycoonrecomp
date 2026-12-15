@@ -831,6 +831,23 @@ off, as in the image.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0F905 fill_rect_rows
+
+| | |
+|---|---|
+| Functions | `fn_0F905` `0x0F905`, named `fill_rect_rows` |
+| File | `src/recomp/fill_rect_rows.c` |
+| Status | `named` |
+| Test | `fn_0F905_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0F905.md` |
+
+Rectangle fill as ds:[0x4293] horizontal lines: the Mode X slot
+ds:[0xA258] when ds:[0xA27E] is set, else draw_hline into a far buffer
+picked by the mode byte. Mode 2 sets the stride to 0x280 (640) before and
+0x140 (320) after; both kept. Adds FID_FAR_STUB to the test harness.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
