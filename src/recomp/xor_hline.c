@@ -42,8 +42,7 @@
  * src/recomp/fn_0A41E_test.c runs a verbatim lifted copy beside this body.
  *
  * The name xor_hline is inferred from XORing a horizontal span.
- * fn_0A41E stays as a one-line shim once the name lands; until then this
- * file still defines fn_0A41E.
+ * fn_0A41E is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -120,13 +119,13 @@ static void xor_span(CPU *cpu)
     }
 }
 
-void fn_0A41E(CPU *cpu)
+void xor_hline(CPU *cpu)
 {
     uint16_t x0, x1, lower, span, y, far_seg, far_off, stride;
     uint32_t product;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A41E");
+    RECOMP_ENTER("xor_hline");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -186,3 +185,5 @@ void fn_0A41E(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0A41E(CPU *cpu) { xor_hline(cpu); }
