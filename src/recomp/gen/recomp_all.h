@@ -173,6 +173,7 @@ void fn_01D61(CPU *cpu);
 void fn_01D8D(CPU *cpu);
 void fn_01DA5(CPU *cpu);
 void fn_01DAC(CPU *cpu);
+void store_hex_digit(CPU *cpu); /* 0x01DB5; name inferred from behavior, fn_01DB5 is its shim */
 void fn_01DB5(CPU *cpu);
 void fn_01DBD(CPU *cpu);
 void fn_01DD7(CPU *cpu);

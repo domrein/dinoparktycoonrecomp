@@ -135,7 +135,7 @@ static const DispEntry g_disp[947] = {
   {0x01D8D, fn_01D8D},
   {0x01DA5, fn_01DA5},
   {0x01DAC, fn_01DAC},
-  {0x01DB5, fn_01DB5},
+  {0x01DB5, store_hex_digit},
   {0x01DBD, fn_01DBD},
   {0x01DD7, near_strlen},
   {0x01DE4, fn_01DE4},
