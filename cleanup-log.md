@@ -813,6 +813,24 @@ src/recomp/x86ops.h, flag-exact one-instruction helpers for cleaned bodies.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0A648 draw_rle_sprite
+
+| | |
+|---|---|
+| Functions | `fn_0A648` `0x0A648`, named `draw_rle_sprite` |
+| File | `src/recomp/draw_rle_sprite.c` |
+| Status | `named` |
+| Test | `fn_0A648_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0A648.md` |
+
+Clipped, optionally mirrored RLE sprite draw into a linear buffer or the
+screen (segment 0 = A000 with the plane stride). The bottom clip is the
+hardcoded row 0xC7 (199), kept. The early exits inline the pops in
+fn_09ACB; when the stream ends during the top-row skip they are one word
+off, as in the image.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
