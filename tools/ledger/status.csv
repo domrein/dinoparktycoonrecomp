@@ -20,3 +20,4 @@ address,status,name,note
 0x115FC,host-recheck,checkbox,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x13712,host-recheck,set_control,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x0A172,named,mode_x_getpixel,cleaned body in mode_x_getpixel.c; name inferred from the Mode X plane select and the address (x >> 2) + y * plane stride; fn_0A172 is the shim; fidelity fn_0A172_test 2540 cases; deviations: none
