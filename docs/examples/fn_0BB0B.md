@@ -47,3 +47,21 @@ The instruction after each live C call is a store, an `xor`, a move of a constan
 ## Plan
 
 Verbatim lifted copy against itself. Directed cases cover the stack check both ways (limit above SP, equal to SP, and below), the three words starting at nonzero values and at the cleared values, DS `0x2000` / `0` / `0xFFFF`, return IP `0` / `0xFFFF` / a real address, and entry SP `0` / `2` / `0xFFFE`. Then a cleaned body that keeps the stack check, the three stores, and the same `retf`. New defines: `DG_OBJ_COUNT` `0x3C54`, `DG_ICON_COUNT` `0x3C56`, `DG_OBJ_GROUP` `0x95F3`. Intended deviations: none.
+
+## Results
+
+`src/recomp/fn_0BB0B_test.c`: 199 cases (99 directed, 100 random). The directed grid is DS `0x2000` / `0` / `0xFFFF`, three word seeds (`0x1111/0x2222/0x3333`, already cleared, and `0xFFFF/0xFFFF/0`), return IP `0` / `0xFFFF` / `0xBEEF`, and a stack limit above, equal to, and below entry SP `0x8000` (81 cases). Eighteen more use entry SP `0` / `2` / `0xFFFE` with the limit one above SP and equal to SP. Entry AX is `0xABCD` and the entry flags have DF and the arithmetic flags set. Each directed case checks that the three words are `0`, `0`, and `0xFFFF`, AX and the other registers are unchanged, `CS` is `SEG_0B29`, `SP` is entry plus 4, the flags are the compare's, the return word is still on the stack, the overflow path records one `fn_031FF` call, and a real return address records one dispatch. The random cases compare the full CPU, the memory image, and the event log only. The stack check is `clear_object_lists.c:49`, the three stores are lines 50–52, `far_return` is line 53, and the shim is line 56. `make test` is 86/86.
+
+The dead copy inside `fn_0BACC` is `recomp_006.c:3373`. `run_dialog` calls the shim at `dialog.c:670`.
+
+## Deviations from original
+
+None. The `0xFFFF` pushed for `fn_031FF` is the lifter's far-call stand-in. `fn_0BACC`'s C body still contains these thirty bytes after its `retf`, and eighteen other functions still contain a dead call after their own `retf`. Those tails do not run. The image has one copy of the routine, so this slice leaves the tails in place.
+
+## Name
+
+`clear_object_lists`, inferred from behavior. Evidence is the image and the callers: the routine zeros the object-record count and the icon-list count and sets the group index to `0xFFFF` (no group). No symbol supplies the name. Dispatch is `{0x0BB0B, clear_object_lists}`. `DG_OBJ_COUNT` is `0x3C54`, `DG_ICON_COUNT` is `0x3C56`, and `DG_OBJ_GROUP` is `0x95F3`.
+
+## Open questions
+
+The record bytes at `ds:0x95FD` and `ds:0x9139` are left as they were. Only the two counts and the group index change, so a later append overwrites from index 0 and a reader that ignored the count would still see the old bytes. Nothing in the lift reads those bytes without first comparing against the count.
