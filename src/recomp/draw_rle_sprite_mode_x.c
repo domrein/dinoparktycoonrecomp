@@ -35,6 +35,9 @@
  * Widescreen: 0xC7 (199) is a hardcoded bottom clip (SCREEN_LAST_ROW);
  * the row step is the global plane stride cs:[0x2C]. Unchanged.
  *
+ * The name draw_rle_sprite_mode_x is inferred from behavior (no symbols or debug info).
+ * fn_09ACB is a one-line shim.
+ *
  * src/recomp/fn_09ACB_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -261,13 +264,13 @@ static uint16_t cs_word(CPU *cpu, uint16_t off) { return mem_read16(cpu, SEG_091
 static void set_cs_word(CPU *cpu, uint16_t off, uint16_t v) { mem_write16(cpu, SEG_091D, off, v); }
 static void add_cs_word(CPU *cpu, uint16_t off, uint16_t v) { set_cs_word(cpu, off, (uint16_t)(cs_word(cpu, off) + v)); }
 
-void fn_09ACB(CPU *cpu)
+void draw_rle_sprite_mode_x(CPU *cpu)
 {
     uint16_t last_row, row;
     uint32_t product;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09ACB");
+    RECOMP_ENTER("draw_rle_sprite_mode_x");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -428,3 +431,5 @@ done:
     cpu->flags &= ~FLAG_DF;                     /* cld */
     far_return(cpu);
 }
+
+void fn_09ACB(CPU *cpu) { draw_rle_sprite_mode_x(cpu); }

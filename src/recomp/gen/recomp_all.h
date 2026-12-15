@@ -435,6 +435,7 @@ void copy_mode_x_rect(CPU *cpu); /* 0x0995A; name inferred from behavior, fn_099
 void fn_0995A(CPU *cpu);
 void copy_wide_to_mode_x(CPU *cpu); /* 0x09A10; name inferred from behavior, fn_09A10 is its shim */
 void fn_09A10(CPU *cpu);
+void draw_rle_sprite_mode_x(CPU *cpu); /* 0x09ACB; name inferred from behavior, fn_09ACB is its shim */
 void fn_09ACB(CPU *cpu);
 void fn_09C8E(CPU *cpu);
 void fn_09DC7(CPU *cpu);

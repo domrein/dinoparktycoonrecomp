@@ -15,7 +15,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_09ACB
+#define CLEANED draw_rle_sprite_mode_x
 
 static void fn_09ACB_lifted(CPU *cpu)
 {
