@@ -34,6 +34,9 @@
  * Widescreen: 0x280 and 0x140 are the stride-setter arguments (640-wide
  * map page 2, 320-wide screen). The clip rect is global, not a constant.
  *
+ * The name draw_sprite_clipped is inferred from behavior (no symbols or debug info).
+ * fn_10606 is a one-line shim.
+ *
  * src/recomp/fn_10606_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -463,11 +466,11 @@ static void push_draw_args(CPU *cpu, int linear)
     push16(cpu, arg(cpu, 0x6));
 }
 
-void fn_10606(CPU *cpu)
+void draw_sprite_clipped(CPU *cpu)
 {
     int clipped;
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_10606");
+    RECOMP_ENTER("draw_sprite_clipped");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x16);
@@ -636,3 +639,5 @@ done:
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_10606(CPU *cpu) { draw_sprite_clipped(cpu); }
