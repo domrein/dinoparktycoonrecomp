@@ -133,7 +133,7 @@ static void run_case(uint16_t index, uint16_t count, int df, uint16_t ret_ip, in
     args[2] = 0xA0;
     args[3] = 0x6000;
     fid_far_frame(&c, args, 4, 0x091D, ret_ip);
-    fid_run(fn_0ACEC_lifted, fn_0ACEC, &c);
+    fid_run(fn_0ACEC_lifted, load_palette_retrace, &c);
     check_ports(index, count, df, ret_ip);
 }
 

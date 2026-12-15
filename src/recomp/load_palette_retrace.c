@@ -112,10 +112,10 @@ static void retf_no_cs(CPU *cpu)
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_0ACEC(CPU *cpu)
+void load_palette_retrace(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0ACEC");
+    RECOMP_ENTER("load_palette_retrace");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -163,3 +163,5 @@ void fn_0ACEC(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0ACEC(CPU *cpu) { load_palette_retrace(cpu); }
