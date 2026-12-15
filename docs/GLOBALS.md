@@ -99,5 +99,5 @@ The meanings are "likely" at best; confirm when you clean one.
 ## Segments
 
 - 0x3020: DGROUP (`mov ax,0x3020; mov ds,ax` opens many graphics routines, 58 sites).
-- 0xA000: VGA. Mode X, unchained (fn_09078).
+- 0xA000: VGA. Mode X, unchained (fn_09078). fn_0A2D2 also writes bitmap rows here. The row offset is y shifted left six times, plus y with its bytes swapped, plus x; that is y * 0x140 when y is below 256. The next row advances by 0x140 minus the copy width. 0x140 was not widened.
 - 0xB800: text mode (fn_00B8E, fn_00C4F; 160-byte rows, 80x25).
