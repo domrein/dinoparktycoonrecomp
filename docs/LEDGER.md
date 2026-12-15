@@ -10,11 +10,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 926 |
-| Status `cleaned-verified` | 10 |
+| Status `cleaned-verified` | 12 |
 | Status `named` | 9 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
-| Status `host-recheck` | 2 |
+| Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 283 (264 still lifted) |
 | In a recursive cycle | 59 |
@@ -106,8 +106,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x01AE8 |  | cleaned-verified | longmath.c:22 | host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md |
 | 0x01AFF | huge_ptr_cmp | named | huge_ptr_cmp.c:50; huge_ptr_cmp.c:90 | cleaned-verified (PR #7); name inferred from behavior; fn_01AFF is the shim |
 | 0x01DD7 | near_strlen | named | near_strlen.c:66; near_strlen.c:95 | cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim |
-| 0x02A04 |  | host-recheck | dino_impl.c:265 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
-| 0x02A35 |  | host-recheck | dino_impl.c:264 | pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm |
+| 0x02A04 |  | cleaned-verified | dino_impl.c:272 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
+| 0x02A35 |  | cleaned-verified | dino_impl.c:271 | host re-check; fidelity fn_02A04_test; Deviations: stack int stub; carry errno; ES; SI; DI; BP; flags; docs/examples/fn_02A04.md |
 | 0x02FA6 |  | cleaned-verified | dino_impl.c:156 | host re-check; fidelity fn_02FA6_test; Deviations: does not build argv; SP hole; no jmp to saved IP; DF; ES; cs slot; AX; docs/examples/fn_02FA6.md |
 | 0x04801 | is_path_separator | named | is_path_separator.c:55; is_path_separator.c:91 | cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim |
 | 0x05BE8 |  | cleaned-verified | dino_impl.c:47 | host re-check; fidelity fn_05BE8_test; Deviations: formats here instead of calling fn_01DBD; ES; docs/examples/fn_05BE8.md |

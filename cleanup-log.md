@@ -183,6 +183,24 @@ returns 0, and it does not load the COM driver.
 Deviations: no load (`fn_00903`, the driver entry, `fn_08671`); AX is 1
 on the image's failure paths; DX is 0; DF is left alone; the cs slots
 stay at their image initial values, so the unloaders skip.
+## 2026-12-14 — fn_02A04 and fn_02A35 host re-check
+
+| | |
+|---|---|
+| Functions | `fn_02A04` `0x02A04`, `fn_02A35` `0x02A35` |
+| File | `src/recomp/dino_impl.c` |
+| Status | `cleaned-verified` |
+| Test | `fn_02A04_test`, 5 cases, in `make test` |
+| Docs | `docs/examples/fn_02A04.md` |
+
+Proved against the image. `int86x` writes `push bp / int nn / pop bp / retf`
+on the stack and far-calls it. The test executes that stub. The output
+register block matches the host, which calls `int_handler` directly.
+On carry the image calls `fn_0190B` and the host does not. Callers read
+the output block after `add sp`.
+
+Deviations: no stack stub, no carry errno, ES restored, SI, DI, BP, and
+flags. The host body was not changed. No caller passes int 25h or 26h.
 
 ### Open questions
 
@@ -200,3 +218,7 @@ stay at their image initial values, so the unloaders skip.
   `decomp/fn_05BE8`. `fn_00419` and `fn_005E0` are re-checked on
   `decomp/fn_00419`. Two are still in `dino_impl.c` (`fn_02A04`,
   `fn_02A35`). Those two build an `int` instruction on the stack.
+  `decomp/fn_05BE8`. `fn_00419` and `fn_005E0` are re-checked on
+  `decomp/fn_00419`. `fn_02FA6` is re-checked on `decomp/fn_02FA6`.
+  Once those land, the host re-check list is done. Next are the lifted
+  leaves, widescreen-relevant first.
