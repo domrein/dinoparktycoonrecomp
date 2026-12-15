@@ -2459,12 +2459,6 @@ L_fn_025D8_00011B:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_026B9(CPU *cpu)
-{
-    cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_026B9");
-    cpu->sp += 2; return;                    /* ret */
-}
 
 void fn_026BA(CPU *cpu)
 {
