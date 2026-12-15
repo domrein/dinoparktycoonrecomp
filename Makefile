@@ -84,6 +84,7 @@ SRC := src/boot.c \
        src/recomp/restore_cursor_flip.c \
        src/recomp/copy_wide_rect_to_screen.c \
        src/recomp/init_mouse.c \
+       src/recomp/load_palette_retrace.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -372,9 +373,9 @@ bin/fn_10176_test: src/recomp/fn_10176_test.c src/recomp/copy_wide_rect_to_scree
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/copy_wide_rect_to_screen.c src/recomp/fn_10176_test.c
 
-bin/fn_0ACEC_test: src/recomp/fn_0ACEC_test.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+bin/fn_0ACEC_test: src/recomp/fn_0ACEC_test.c src/recomp/load_palette_retrace.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fn_0ACEC_test.c
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/load_palette_retrace.c src/recomp/fn_0ACEC_test.c
 
 test: $(TESTS)
 	@rm -rf bin/test-ran && mkdir -p bin/test-ran

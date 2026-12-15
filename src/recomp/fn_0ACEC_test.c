@@ -58,12 +58,6 @@ L_fn_0ACEC_000030:;
 
 /* END LIFTED */
 
-/* Test-first stand-in. The clean commit removes this and links the body. */
-void fn_0ACEC(CPU *cpu)
-{
-    fn_0ACEC_lifted(cpu);
-}
-
 static void check_ports(uint16_t index, uint16_t count, int df, uint16_t ret_ip)
 {
     const FidEv *ev;
