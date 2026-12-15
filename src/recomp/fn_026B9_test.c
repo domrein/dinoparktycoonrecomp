@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_026B9
+#define CLEANED io_delay
 
 static void fn_026B9_lifted(CPU *cpu)
 {
