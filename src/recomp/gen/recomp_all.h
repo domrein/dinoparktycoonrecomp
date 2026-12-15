@@ -416,6 +416,7 @@ void fn_093D2(CPU *cpu);
 void fn_09429(CPU *cpu);
 void set_virtual_width(CPU *cpu);  /* 0x09429; name inferred from behavior, fn_09429 is its shim */
 void fn_09501(CPU *cpu);
+void draw_mode_x_hline(CPU *cpu); /* 0x09570; name inferred from behavior, fn_09570 is its shim */
 void fn_09570(CPU *cpu);
 void fn_09626(CPU *cpu);
 void clear_mode_x_rows(CPU *cpu);  /* 0x096C6; name inferred from behavior, fn_096C6 is its shim */

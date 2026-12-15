@@ -48,7 +48,7 @@
  * src/recomp/fn_09570_test.c runs a verbatim lifted copy beside this body.
  *
  * The name draw_mode_x_hline is inferred from the slot pairing with
- * draw_hline and from painting this span.
+ * draw_hline and from painting this span. fn_09570 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -132,14 +132,14 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_09570(CPU *cpu)
+void draw_mode_x_hline(CPU *cpu)
 {
     uint16_t x0, x1, lower, y, stride, window, color, seg;
     uint32_t product;
     int early = 0;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_09570");
+    RECOMP_ENTER("draw_mode_x_hline");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -234,3 +234,5 @@ void fn_09570(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_09570(CPU *cpu) { draw_mode_x_hline(cpu); }

@@ -371,7 +371,7 @@ static const DispEntry g_disp[947] = {
   {0x093D2, fn_093D2},
   {0x09429, set_virtual_width},
   {0x09501, fn_09501},
-  {0x09570, fn_09570},
+  {0x09570, draw_mode_x_hline},
   {0x09626, fn_09626},
   {0x096C6, clear_mode_x_rows},
   {0x09729, fn_09729},
