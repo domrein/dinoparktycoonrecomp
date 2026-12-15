@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 882 |
+| Status `lifted` | 881 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 53 |
+| Status `named` | 54 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 5 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 690 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 689 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 377 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 822 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 691 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 376 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 821 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 690 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | lifted | 369 | 2 | no | 342 | 6 | TE |
-| 5 | 0x2BB56 | lifted | 378 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 723 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 806 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 807 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 808 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 724 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 377 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 722 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 805 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 806 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 807 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 723 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -136,6 +136,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x05BE8 |  | cleaned-verified | dino_impl.c:47 | host re-check; fidelity fn_05BE8_test; Deviations: formats here instead of calling fn_01DBD; ES; docs/examples/fn_05BE8.md |
 | 0x05EE3 | far_strlen_or_zero | named | far_strlen_or_zero.c:90; far_strlen_or_zero.c:142 | cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim |
 | 0x06A12 | restore_cursor | named | restore_cursor.c:87; restore_cursor.c:169 | cleaned body in restore_cursor.c; name inferred from clearing the saved-cursor flag and blitting that rectangle; fn_06A12 is the shim; fidelity fn_06A12_test 2320 cases; deviations: none |
+| 0x06B67 | restore_cursor_flip | named | restore_cursor_flip.c:162; restore_cursor_flip.c:253 | cleaned body in restore_cursor_flip.c; name inferred (restore under saved cursor; swaps 0x7B86/0x7B88 in Mode X); fn_06B67 is the shim; fidelity fn_06B67_test 3000 cases; deviations: none; 0xC8 height clip kept |
 | 0x07488 | init_mouse | named | init_mouse.c:285; init_mouse.c:348 | cleaned body in init_mouse.c; name inferred (int 33h reset |
 | 0x0765B | set_cursor_rect | named | set_cursor_rect.c:56; set_cursor_rect.c:84 | cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none |
 | 0x09078 | set_mode_x | named | set_mode_x.c:122; set_mode_x.c:200 | cleaned body in set_mode_x.c; name inferred from mode 13h plus the unchain port sequence and the A000 clear; fn_09078 is the shim; fidelity fn_09078_test 1020 cases; deviations: none |
