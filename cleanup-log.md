@@ -1239,3 +1239,17 @@ Balance lives in VARS.DAT (91 int32 read in place through ds:0xBFC7), in static 
 Polls fn_07BA2 until the key queue is empty, then fn_071BA(160, 100) and set_cursor_rect(0, 0, 320, 200). Widescreen: centre and screen size are literal 320x200 values.
 
 Deviations: none.
+
+## 2026-12-15 — fn_0FA1E fill_rect_on_page
+
+| | |
+|---|---|
+| Functions | `fn_0FA1E` `0x0FA1E`, named `fill_rect_on_page` |
+| File | `src/recomp/fill_rect_on_page.c` |
+| Status | `named` |
+| Test | `fn_0FA1E_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_0FA1E.md` |
+
+Filled rectangle on a page: Mode X draws one ds:[0xA258] hline per row (page 2 under stride 0x280, then forced back to 0x140); linear mode calls fn_0F7A8 with the screen, ds:[0xA0BF] or ds:[0xA0C3]. Widescreen: the 0x140 restore is a literal.
+
+Deviations: none.
