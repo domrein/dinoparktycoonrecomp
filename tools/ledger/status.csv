@@ -5,6 +5,7 @@ address,status,name,note
 0x01DD7,named,near_strlen,cleaned-verified (PR #4); name inferred from behavior; fn_01DD7 is the shim
 0x05EE3,named,far_strlen_or_zero,cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim
 0x04801,named,is_path_separator,cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim
+0x09429,named,set_virtual_width,cleaned body in set_virtual_width.c; name inferred from the stride write and the window table; fn_09429 is the shim; fidelity fn_09429_test 5360 cases; deviations: none
 0x0B099,named,set_plane_stride,cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none
 0x00419,cleaned-verified,,host re-check; fidelity fn_00419_test; Deviations: does not load DIGPAK; always AX=1; DX=0; DF; cs slots; docs/examples/fn_00419.md
 0x005E0,cleaned-verified,,host re-check; fidelity fn_00419_test; Deviations: does not load MIDPAK; always AX=1; DX=0; DF; cs slots; docs/examples/fn_00419.md
