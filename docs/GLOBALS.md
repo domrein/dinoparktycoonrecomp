@@ -61,8 +61,8 @@ confidence, and who added it. When an entry moves to **traced**, add the
 
 | Location | Proposed name | Meaning | Evidence | Confidence |
 |---|---|---|---|---|
-| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header | traced (vline.c documents it) |
-| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2 | survey; vline.c header | traced |
+| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). fn_0A172 reads it as the Mode X getpixel row stride: the byte is at (x >> 2) + y * stride. Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header; mode_x_getpixel.c | traced (vline.c documents it) |
+| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2. fn_0A172 indexes it with [bp+6] << 1 and reads the pixel through that segment | survey; vline.c header; mode_x_getpixel.c | traced |
 | cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
 | cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
 | cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits | survey | uncertain |
@@ -79,7 +79,7 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA254 | 0x09626 fn_09626 | Mode X vertical line (host body in vline.c) |
 | 0xA258 | 0x09570 | ? |
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
-| 0xA28A | 0x0A172 | Mode X getpixel (x >> 2, y x stride) |
+| 0xA28A | 0x0A172 | Mode X getpixel. fn_0A172 returns the byte at (x >> 2) + y * stride, plane x & 3. fn_0F033 also stores 091D:117C (fn_0A34C) here on another path |
 | 0xA28E | 0x0AF6F | ? |
 | 0xA292 | 0x0A561 | ? |
 | 0xA296 | 0x096C6 | Mode X row-span clear using cs:[0x2C]; 18 call sites |
