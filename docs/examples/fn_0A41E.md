@@ -70,4 +70,6 @@ dispatch. The independent checks cover the unsigned endpoint order, the
 duplicated pattern byte, the odd trailing byte, the scratch word at
 `cs:[0x1C]`, and the two words the bitmap path pushes.
 
-Deviations: none.
+## Deviations from original
+
+None.
