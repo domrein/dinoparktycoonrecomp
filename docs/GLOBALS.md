@@ -63,6 +63,10 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x5850 | (slide position) | word | fn_18952 sets it to 0xE. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_title_logo.c | uncertain |
 | 0xBB1A | ? | word | fn_18952 sets it to 0. Other title-screen code stores constants and increments it | recomp_010.c | uncertain |
 | 0xBB42 | ? | word | fn_18952 sets it to 0x1E. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
+| 0xBA92 | ? | word | fn_18E2B sets it to 0. fn_18E69 reads it | recomp_010.c | uncertain |
+| 0xBE52 | ? | word | fn_18E2B sets it to 0x32 | place_centered_text.c | uncertain |
+| 0xBE58 | ? | word | fn_18E2B sets it to 0xFFFF | place_centered_text.c | uncertain |
+| 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
 | 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
 
