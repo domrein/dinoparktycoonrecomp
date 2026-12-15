@@ -222,10 +222,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0C4EE(CPU *cpu)
+void draw_centred_image3(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C4EE");
+    RECOMP_ENTER("draw_centred_image3");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -285,3 +285,5 @@ void fn_0C4EE(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0C4EE(CPU *cpu) { draw_centred_image3(cpu); }
