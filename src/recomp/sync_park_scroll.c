@@ -28,8 +28,8 @@
  * src/recomp/fn_27075_test.c runs a verbatim lifted copy beside this body.
  *
  * The name sync_park_scroll is inferred from the writes to DG_SCROLL and
- * its mirror. fn_27075 stays as a one-line shim once the name lands; until
- * then this file still defines fn_27075.
+ * its mirror. fn_27075 stays as a one-line shim; the dispatch entry for
+ * 0x27075 points at sync_park_scroll.
  */
 #include "gen/recomp_all.h"
 
@@ -41,10 +41,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_27075(CPU *cpu)
+void sync_park_scroll(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_27075");
+    RECOMP_ENTER("sync_park_scroll");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
@@ -67,3 +67,6 @@ void fn_27075(CPU *cpu)
     cpu->ax = 0;
     retf_no_cs(cpu);
 }
+
+/* 0x27075: the address symbol, a one-line shim for the existing call sites. */
+void fn_27075(CPU *cpu) { sync_park_scroll(cpu); }
