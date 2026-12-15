@@ -402,6 +402,7 @@ void fn_08D01(CPU *cpu);
 void fn_08D7A(CPU *cpu);
 void fn_08DB7(CPU *cpu);
 void fn_08F75(CPU *cpu);
+void play_sound_effect(CPU *cpu); /* 0x08FB5; name inferred from behavior, fn_08FB5 is its shim */
 void fn_08FB5(CPU *cpu);
 void fn_08FF0(CPU *cpu);
 void fn_09035(CPU *cpu);
@@ -444,6 +445,7 @@ void mode_x_getpixel(CPU *cpu);  /* 0x0A172; name inferred from behavior, fn_0A1
 void fn_0A172(CPU *cpu);
 void clear_vga_rows(CPU *cpu);  /* 0x0A1C5; name inferred from behavior, fn_0A1C5 is its shim */
 void fn_0A1C5(CPU *cpu);
+void blit_bitmap_clipped(CPU *cpu); /* 0x0A207; name inferred from behavior, fn_0A207 is its shim */
 void fn_0A207(CPU *cpu);
 void linear_blit(CPU *cpu); /* 0x0A2D2; name inferred from behavior, fn_0A2D2 is its shim */
 void fn_0A2D2(CPU *cpu);
@@ -635,6 +637,7 @@ void fn_12F32(CPU *cpu);
 void fn_1303B(CPU *cpu);
 void fn_130A0(CPU *cpu);
 void fn_132F8(CPU *cpu);
+void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_13336 is its shim */
 void fn_13336(CPU *cpu);
 void fn_135AA(CPU *cpu);
 void fn_135BA(CPU *cpu);
@@ -941,6 +944,7 @@ void fn_28A6E(CPU *cpu);
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
+void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
 void fn_290BC(CPU *cpu);
 void fn_29462(CPU *cpu);
 void fn_294F3(CPU *cpu);
