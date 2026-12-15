@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0037E ail_call_0697
+
+| | |
+|---|---|
+| Functions | `fn_0037E` `0x0037E`, named `ail_call_0697` |
+| File | `src/recomp/ail_call_0697.c` |
+| Status | `named` |
+| Test | `fn_0037E_test`, 163 cases, in `make test` |
+| Docs | `docs/examples/fn_0037E.md` |
+
+AIL thunk: push bp, mov dx from [bp+6], mov ax 0x0697, int 0x66, pop bp, retf. The one caller is play_sound_effect (far call at linear 0x8FE6), which pushes the sound number. Named by function number until there is an AIL function table. Host int 0x66 still zeroes AX except for 0x704 and plays a sample only for 0x68B.
+
+Deviations: none.
