@@ -990,6 +990,23 @@ copy, and fn_0C596. The survey's 0xC8 is that copy length.
 
 Deviations: none.
 
+## 2026-12-15 — fn_08FB5 play_sound_effect
+
+| | |
+|---|---|
+| Functions | `fn_08FB5` `0x08FB5`, named `play_sound_effect` |
+| File | `src/recomp/play_sound_effect.c` |
+| Status | `named` |
+| Test | `fn_08FB5_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_08FB5.md` |
+
+Sound effect start: if DG_SFX_HW and ds:[0x46E], fold 0x3C..0x44 onto
+0x3B and call fn_0037E. The lifted tail past the retf (entries 0x08FF0,
+0x09035, 0x09054) is not part of this body. Survey's mode-set hits now
+live in fn_09078.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from
