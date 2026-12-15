@@ -18,7 +18,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_13336_lifted
+#define CLEANED fn_13336
 
 static uint16_t sarg(CPU *cpu, int k) { return mem_read16(cpu, cpu->ss, (uint16_t)(cpu->sp + 4 + 2 * k)); }
 static void ret_far(CPU *cpu) { (void)pop16(cpu); (void)pop16(cpu); }
