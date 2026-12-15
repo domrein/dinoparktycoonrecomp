@@ -15,7 +15,7 @@ address,status,name,note
 0x02A04,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x02A35,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x02FA6,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x05BE8,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x05BE8,cleaned-verified,,host re-check; fidelity fn_05BE8_test; Deviations: formats here instead of calling fn_01DBD; ES; docs/examples/fn_05BE8.md
 0x09626,host-recheck,,pre-playbook host body in vline.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x115FC,host-recheck,checkbox,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
