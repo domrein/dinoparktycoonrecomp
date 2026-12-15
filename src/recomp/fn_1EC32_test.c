@@ -5,7 +5,8 @@
  * fn_031FF is the harness stub. fn_0BACC is stubbed here: it records its
  * id argument, pops its far frame, and returns a scripted far pointer in
  * DX:AX (segment 0x1000..0x8FFF) plus scripted BX and ES. Half the cases
- * pass flag 0.
+ * pass flag 0. Half the lookups point into a block at 5000:0000 seeded
+ * with x values at and around 0x140 (and 0x140 past DG_SCROLL).
  */
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
@@ -98,8 +99,14 @@ void fn_0BACC(CPU *cpu)
     (void)pop16(cpu);
     (void)pop16(cpu);
     r = fid_input();
-    cpu->ax = (uint16_t)r;
-    cpu->dx = (uint16_t)(0x1000 + ((r >> 16) % 0x8000));
+    if (r & 0x80000000u) {
+        /* A record in the seeded block at 5000:0000 (see main). */
+        cpu->ax = (uint16_t)((r & 0x7) * 8);
+        cpu->dx = 0x5000;
+    } else {
+        cpu->ax = (uint16_t)r;
+        cpu->dx = (uint16_t)(0x1000 + ((r >> 16) % 0x8000));
+    }
     r = fid_input();
     cpu->bx = (uint16_t)r;
     cpu->es = (uint16_t)(r >> 16);
@@ -115,6 +122,18 @@ int main(void)
         for (int k = 0; k < 8; k++)
             args[k] = fid_rand16();
         if (i & 1) args[0] = 0;
+        /* Edge values around the 0x140 thresholds in the block at 5000:0000. */
+        {
+            uint16_t scroll = (uint16_t)(fid_rand() % 0x141);
+            fid_poke16(c.ds, DG_SCROLL, scroll);
+            for (int k = 0; k < 8; k++) {
+                static const int16_t d[] = { 0x13F, 0x140, 0x141, -1, 0, 0x7FFF, -0x8000, 0x200 };
+                uint16_t v = (uint16_t)d[fid_rand() % 8];
+                if (fid_rand() & 1) v = (uint16_t)(v + scroll);
+                fid_poke16(0x5000, (uint16_t)(k * 8), v);
+                fid_poke16(0x5000, (uint16_t)(k * 8 + 4), fid_rand16());
+            }
+        }
         fid_far_frame(&c, args, 1, fid_rand16(), ret);
         fid_run(fn_1EC32_lifted, CLEANED, &c);
     }
