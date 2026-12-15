@@ -956,6 +956,21 @@ DG_SCROLL, row*16), clipped left at 0 and right at 0x140.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0C1F6 refresh_back_window
+
+| | |
+|---|---|
+| Functions | `fn_0C1F6` `0x0C1F6`, named `refresh_back_window` |
+| File | `src/recomp/refresh_back_window.c` |
+| Status | `named` |
+| Test | `fn_0C1F6_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_0C1F6.md` |
+
+Hidden-window refresh: w = !ds:[0x4292]; stride 0x280 on entry, 0x140 on
+exit. If the window's saved scroll ds:[0x3D13 + 2w] differs from
+DG_SCROLL: fn_0C2C3(w), copy_wide_rect_to_screen(DG_SCROLL, 0, w, 0, 0,
+0x140, 0xC8) and save the scroll; else the tile slot ds:[0x97DF] for 13
+rows x up to 21 columns from DG_SCROLL >> 4, capped at column 0x28.
 ## 2026-12-15 — fn_0BCB4 layout_bottom_icon_bar
 
 | | |

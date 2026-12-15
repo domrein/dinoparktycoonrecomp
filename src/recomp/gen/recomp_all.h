@@ -509,6 +509,7 @@ void fn_0C029(CPU *cpu);
 void fn_0C0D9(CPU *cpu);
 void fn_0C15D(CPU *cpu);
 void fn_0C1E1(CPU *cpu);
+void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_0C1F6 is its shim */
 void fn_0C1F6(CPU *cpu);
 void fn_0C2C3(CPU *cpu);
 void fn_0C2EF(CPU *cpu);
