@@ -68,4 +68,6 @@ independent checks cover the 0x140 screen step, the bitmap width step, the
 anchor-Y versus minimum-Y split, the single 0x1000 bump, the wrapped
 65536-iteration length, and the exit registers.
 
-Deviations: none.
+## Deviations from original
+
+None.
