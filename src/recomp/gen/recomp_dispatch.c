@@ -378,7 +378,7 @@ static const DispEntry g_disp[947] = {
   {0x09848, blit_bitmap_to_mode_x},
   {0x0995A, copy_mode_x_rect},
   {0x09A10, copy_wide_to_mode_x},
-  {0x09ACB, fn_09ACB},
+  {0x09ACB, draw_rle_sprite_mode_x},
   {0x09C8E, fn_09C8E},
   {0x09DC7, fn_09DC7},
   {0x0A172, mode_x_getpixel},
