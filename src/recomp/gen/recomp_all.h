@@ -898,6 +898,7 @@ void fn_25E11(CPU *cpu);
 void fn_25FE2(CPU *cpu);
 void fn_26197(CPU *cpu);
 void fn_261C0(CPU *cpu);
+void empty_stack_frame(CPU *cpu); /* 0x26290; name inferred from behavior, fn_26290 is its shim */
 void fn_26290(CPU *cpu);
 void fn_262A0(CPU *cpu);
 void fn_262B0(CPU *cpu);

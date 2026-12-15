@@ -1,9 +1,12 @@
 /*
- * fn_26290.c - cleaned body of fn_26290 (linear 0x26290).
+ * empty_stack_frame.c - cleaned body of fn_26290 (linear 0x26290).
  *
  * Far, SEG_234B, no argument. push bp runs before the stack check, so
  * the compare sees entry SP minus 2. pop bp restores the caller's BP.
  * Nothing else is written.
+ *
+ * The name empty_stack_frame is inferred from behavior.
+ * fn_26290 is a one-line shim.
  *
  * src/recomp/fn_26290_test.c runs a verbatim lifted copy beside this body.
  */
@@ -39,13 +42,15 @@ static void stack_check(CPU *cpu)
     }
 }
 
-void fn_26290(CPU *cpu)
+void empty_stack_frame(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_26290");
+    RECOMP_ENTER("empty_stack_frame");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     stack_check(cpu);
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_26290(CPU *cpu) { empty_stack_frame(cpu); }
