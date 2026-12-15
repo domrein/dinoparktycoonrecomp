@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0C1E1 invalidate_window_scroll
+
+| | |
+|---|---|
+| Functions | `fn_0C1E1` `0x0C1E1`, named `invalidate_window_scroll` |
+| File | `src/recomp/invalidate_window_scroll.c` |
+| Status | `named` |
+| Test | `fn_0C1E1_test`, 199 cases, in `make test` |
+| Docs | `docs/examples/fn_0C1E1.md` |
+
+Both saved window scrolls become 0xFFFF so refresh_back_window redraws them. The dead copy of these bytes stays inside fn_0C029 after its retf.
+
+Deviations: none.
