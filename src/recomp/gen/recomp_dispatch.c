@@ -8,7 +8,7 @@ static const DispEntry g_disp[947] = {
   {0x00000, fn_00000},
   {0x00157, fn_00157},
   {0x0016A, empty_far_proc},
-  {0x0016B, fn_0016B},
+  {0x0016B, dos_terminate},
   {0x0017D, fn_0017D},
   {0x001C0, fn_001C0},
   {0x001ED, fn_001ED},
