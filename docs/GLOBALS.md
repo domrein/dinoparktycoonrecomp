@@ -76,7 +76,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 |---|---|---|---|---|
 | cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header | traced (vline.c documents it) |
 | cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2. fn_0A4C0's segment-0 path reads the first word as the destination segment of its 0x140 vertical line | survey; vline.c header; fn_0A4C0 image | traced |
-| cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
+| cs:[0xA] | row offset scratch | low word of y * stride. vline.c stores the top row. fn_09570 stores y * cs:[0x2C] and adds it to lower x >> 2 | vline.c; fn_09570 | traced |
 | cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
 | cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits. fn_0A4C0's nonzero-segment path stores the inclusive unsigned row count here and reads it back as the loop CX; the segment-0 path does not write it | survey; fn_0A4C0 image | traced for fn_0A4C0 |
 | cs:[0x1E] | (row count scratch) | fn_0995A stores the row-count argument. The packed path multiplies it by the stride. The row path decrements it | fn_0995A | traced |
@@ -92,7 +92,7 @@ The meanings are "likely" at best; confirm when you clean one.
 |---|---|---|
 | 0xA248 | (set outside fn_0F033) | mode-0 cursor restore. fn_06A12 calls it when ds:[0xA27E] is 0, passing the saved rectangle at DG_CURSOR_X/Y/W and the clipped height |
 | 0xA254 | 0x09626 fn_09626 | Mode X vertical line (host body in vline.c) |
-| 0xA258 | 0x09570 | ? |
+| 0xA258 | 0x09570 | Mode X horizontal line. fn_09570 paints an inclusive x span at y through the map mask. When ds:[0x3C4A] is 4, fn_0F033 and fn_0F0C5 store 091D:03A0 here; another path stores 091D:11A9 (draw_hline). fn_0F905 and fn_0FA1E call the slot |
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
 | 0xA28A | 0x0A172 | Mode X getpixel. fn_0A172 returns the byte at (x >> 2) + y * stride, plane x & 3. fn_0F033 also stores 091D:117C (fn_0A34C) here on another path |
 | 0xA28E | 0x0AF6F | ? |
