@@ -132,6 +132,7 @@ void fn_01686(CPU *cpu);
 void fn_01699(CPU *cpu);
 void fn_016B3(CPU *cpu);
 void fn_016D2(CPU *cpu);
+void dos_get_switch_char(CPU *cpu); /* 0x016F5; name inferred from behavior, fn_016F5 is its shim */
 void fn_016F5(CPU *cpu);
 void fn_016FF(CPU *cpu);
 void fn_0170C(CPU *cpu);

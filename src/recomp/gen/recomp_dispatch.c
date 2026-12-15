@@ -96,7 +96,7 @@ static const DispEntry g_disp[947] = {
   {0x01699, fn_01699},
   {0x016B3, fn_016B3},
   {0x016D2, fn_016D2},
-  {0x016F5, fn_016F5},
+  {0x016F5, dos_get_switch_char},
   {0x016FF, fn_016FF},
   {0x0170C, fn_0170C},
   {0x0171B, fn_0171B},

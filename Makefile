@@ -102,7 +102,7 @@ SRC := src/boot.c \
        src/recomp/play_sound_effect.c \
        src/recomp/draw_sprite_clipped.c \
        src/recomp/draw_centred_image3.c \
-       src/recomp/fn_016F5.c \
+       src/recomp/dos_get_switch_char.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -426,9 +426,9 @@ bin/fn_0C4EE_test: src/recomp/fn_0C4EE_test.c src/recomp/draw_centred_image3.c s
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_centred_image3.c src/recomp/fn_0C4EE_test.c
 
-bin/fn_016F5_test: src/recomp/fn_016F5_test.c src/recomp/fn_016F5.c src/recomp/x86ops.h src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+bin/fn_016F5_test: src/recomp/fn_016F5_test.c src/recomp/dos_get_switch_char.c src/recomp/x86ops.h src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/fn_016F5.c src/recomp/fn_016F5_test.c
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/dos_get_switch_char.c src/recomp/fn_016F5_test.c
 
 bin/fn_1D0A0_test: src/recomp/fn_1D0A0_test.c src/recomp/save_period_snapshot.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin

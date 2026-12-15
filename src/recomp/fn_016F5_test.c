@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_016F5
+#define CLEANED dos_get_switch_char
 
 void dos_int21(CPU *cpu) { int_handler(cpu, 0x21); }
 
