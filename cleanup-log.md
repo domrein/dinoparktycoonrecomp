@@ -751,6 +751,21 @@ installs ds:[0x7B5A].
 
 Deviations: none.
 
+## 2026-12-15 — fn_002B5 ail_call_0689
+
+| | |
+|---|---|
+| Functions | `fn_002B5` `0x002B5`, named `ail_call_0689` |
+| File | `src/recomp/ail_call_0689.c` |
+| Status | `named` |
+| Test | `fn_002B5_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_002B5.md` |
+
+AIL thunk: mov ax, 0x0689 / int 0x66 / retf. Named by function
+number until there is an AIL function table.
+
+Deviations: none.
+
 ### Open questions
 
 - The earlier slices are still unmerged, each on its own branch from

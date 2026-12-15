@@ -47,6 +47,7 @@ void fn_001ED(CPU *cpu);
 void fn_00231(CPU *cpu);
 void fn_00272(CPU *cpu);
 void fn_00295(CPU *cpu);
+void ail_call_0689(CPU *cpu); /* 0x002B5; name inferred from behavior, fn_002B5 is its shim */
 void fn_002B5(CPU *cpu);
 void fn_002BB(CPU *cpu);
 void fn_002CE(CPU *cpu);
