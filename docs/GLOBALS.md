@@ -33,6 +33,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x3DFF | `DG_MUSIC_VOL` | byte | music volume 0..0xB | dgroup.h | traced |
 | 0x9AB3 | `DG_SCAN` | word | key park_frame reads for Escape (1) and slash (0x35) | dgroup.h | traced |
 | 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
+| 0x3C6F | `DG_FRAME_INDEX` | word | frame index 0..5. fn_0B37E adds it to image id 0x21 and draws that image, then increments it, and stores 0xFFFF once it reaches 6 (the draw is skipped while the word is 0xFFFF, and the whole draw is skipped when byte ds:[0x3C68] is 0). reset_frame_index stores 0 | reset_frame_index.c:40 write; recomp_006.c:2416 read; recomp_006.c:2426 add 0x21; recomp_006.c:2434 increment; recomp_006.c:2437 sentinel | traced |
 | 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
 | 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
 | 0x3DEE | `DG_SCROLL` | word. fn_0C4EE (draw_centred_image3) passes DG_SCROLL + centred x to fn_0C33E as the dirty-rect x. | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
