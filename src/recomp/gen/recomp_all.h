@@ -772,6 +772,7 @@ void fn_1B793(CPU *cpu);
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
+void redraw_dirty_tile(CPU *cpu); /* 0x1C1DC; name inferred from behavior, fn_1C1DC is its shim */
 void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);
 void park_frame(CPU *cpu); /* linear 0x1C2A6 */

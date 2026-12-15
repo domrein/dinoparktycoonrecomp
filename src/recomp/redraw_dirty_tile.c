@@ -18,6 +18,9 @@
  * dirty byte (offset, DS). The bytes the lift decodes after the last retf
  * are fn_1C27D, a separate dispatch entry; they are not part of this body.
  *
+ * The name redraw_dirty_tile is inferred from behavior (no symbols or debug info).
+ * fn_1C1DC is a one-line shim.
+ *
  * src/recomp/fn_1C1DC_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -129,10 +132,10 @@ static void leave_frame(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_1C1DC(CPU *cpu)
+void redraw_dirty_tile(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("fn_1C1DC");
+    RECOMP_ENTER("redraw_dirty_tile");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x8);
@@ -203,3 +206,5 @@ void fn_1C1DC(CPU *cpu)
     cpu->al = 0x1;
     leave_frame(cpu);
 }
+
+void fn_1C1DC(CPU *cpu) { redraw_dirty_tile(cpu); }

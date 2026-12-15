@@ -16,7 +16,7 @@
 FID_FAR_STUB(fn_10176, 0x10176)
 FID_FAR_STUB(fn_07A6D, 0x07A6D)   /* only in the unreachable tail of the lifted copy */
 
-#define CLEANED fn_1C1DC
+#define CLEANED redraw_dirty_tile
 
 static void fn_1C1DC_lifted(CPU *cpu)
 {
