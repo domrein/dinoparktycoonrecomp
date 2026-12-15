@@ -1,10 +1,13 @@
 /*
- * fn_07D18.c - cleaned body of fn_07D18 (linear 0x07D18).
+ * mix_timer_word.c - cleaned body of fn_07D18 (linear 0x07D18).
  *
  * Near, SEG_07CA, no arguments. Called from the INT 8 handler. Replaces
  * the word at ds:[DG_TICK_MIX] with ror(word + 0x9248, 3). The add's
  * AF/SF/ZF/PF survive the rotates; CF and OF are the third rotate's.
  * The handler pushf's those flags for the previous timer vector.
+ *
+ * The name mix_timer_word is inferred from behavior. fn_07D18 is a
+ * one-line shim.
  *
  * src/recomp/fn_07D18_test.c runs a verbatim lifted copy beside this body.
  */
@@ -36,10 +39,10 @@ static uint16_t ror1(CPU *cpu, uint16_t v)
     return r;
 }
 
-void fn_07D18(CPU *cpu)
+void mix_timer_word(CPU *cpu)
 {
     cpu->cs = SEG_07CA;
-    RECOMP_ENTER("fn_07D18");
+    RECOMP_ENTER("mix_timer_word");
     cpu->ax = mem_read16(cpu, cpu->ds, DG_TICK_MIX);
     cpu->ax = flags_add16(cpu, cpu->ax, 0x9248);
     cpu->ax = ror1(cpu, cpu->ax);
@@ -48,3 +51,5 @@ void fn_07D18(CPU *cpu)
     mem_write16(cpu, cpu->ds, DG_TICK_MIX, cpu->ax);
     near_return(cpu);
 }
+
+void fn_07D18(CPU *cpu) { mix_timer_word(cpu); }

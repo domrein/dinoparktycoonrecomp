@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_07D18
+#define CLEANED mix_timer_word
 
 static void lifted_fn_07D18(CPU *cpu)
 {

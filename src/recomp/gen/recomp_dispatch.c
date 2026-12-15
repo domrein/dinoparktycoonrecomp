@@ -326,7 +326,7 @@ static const DispEntry g_disp[947] = {
   {0x07CAC, fn_07CAC},
   {0x07CDA, fn_07CDA},
   {0x07CFC, fn_07CFC},
-  {0x07D18, fn_07D18},
+  {0x07D18, mix_timer_word},
   {0x07D28, fn_07D28},
   {0x07DA6, fn_07DA6},
   {0x07E2B, fn_07E2B},

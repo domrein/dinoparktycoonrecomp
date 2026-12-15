@@ -373,6 +373,7 @@ void fn_07C6F(CPU *cpu);
 void fn_07CAC(CPU *cpu);
 void fn_07CDA(CPU *cpu);
 void fn_07CFC(CPU *cpu);
+void mix_timer_word(CPU *cpu); /* 0x07D18; name inferred from behavior, fn_07D18 is its shim */
 void fn_07D18(CPU *cpu);
 void fn_07D28(CPU *cpu);
 void fn_07DA6(CPU *cpu);
