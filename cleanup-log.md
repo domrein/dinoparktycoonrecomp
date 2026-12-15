@@ -1124,3 +1124,17 @@ Deviations: none.
 Run-length sprite decoder into a bitmap or the screen (literal segment 0xA000, row width = stride copy cs:[0x2A]). Top-row skip and mirror flag. The unbalanced exit when the stream ends inside the skip is kept.
 
 Deviations: none.
+
+## 2026-12-15 — fn_1D0A0 save_period_snapshot
+
+| | |
+|---|---|
+| Functions | `fn_1D0A0` `0x1D0A0`, named `save_period_snapshot` |
+| File | `src/recomp/save_period_snapshot.c` |
+| Status | `named` |
+| Test | `fn_1D0A0_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1D0A0.md` |
+
+Copies a dword into the cash total ds:0xBAD4, a word into ds:0xBA96 and four blocks through fn_04FB8, unless ds:[0x3C5E] == 5. The survey's 0xC8 is a 200-byte copy length, not a screen height.
+
+Deviations: none.
