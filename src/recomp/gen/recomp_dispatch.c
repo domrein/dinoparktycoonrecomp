@@ -880,7 +880,7 @@ static const DispEntry g_disp[947] = {
   {0x2D760, fn_2D760},
   {0x2D772, fn_2D772},
   {0x2D79A, fn_2D79A},
-  {0x2D808, fn_2D808},
+  {0x2D808, pick_count},
   {0x2D817, fn_2D817},
   {0x2DB46, fn_2DB46},
   {0x2DC93, fn_2DC93},

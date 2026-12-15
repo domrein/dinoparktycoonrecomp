@@ -1,10 +1,12 @@
 /*
- * fn_2D808.c - cleaned body of fn_2D808 (linear 0x2D808).
+ * pick_count.c - cleaned body of fn_2D808 (linear 0x2D808).
  *
  * Far, no arguments. Entry 28FF:4818. Returns ds:[DG_PICK_COUNT] in AX.
  * The word is not written. mov ax does not change flags, so the flags
  * at exit are the stack-limit compare's flags. The load is after the
  * stack-check pushes.
+ *
+ * The name pick_count is inferred from behavior. fn_2D808 is a one-line shim.
  *
  * src/recomp/fn_2D808_test.c runs a verbatim lifted copy beside this body.
  */
@@ -25,10 +27,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_2D808(CPU *cpu)
+void pick_count(CPU *cpu)
 {
     cpu->cs = SEG_28FF;
-    RECOMP_ENTER("fn_2D808");
+    RECOMP_ENTER("pick_count");
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
         push16(cpu, SEG_28FF);
@@ -38,3 +40,5 @@ void fn_2D808(CPU *cpu)
     cpu->ax = mem_read16(cpu, cpu->ds, DG_PICK_COUNT);
     far_return(cpu);
 }
+
+void fn_2D808(CPU *cpu) { pick_count(cpu); }

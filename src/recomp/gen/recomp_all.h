@@ -980,6 +980,7 @@ void fn_2D380(CPU *cpu);
 void fn_2D760(CPU *cpu);
 void fn_2D772(CPU *cpu);
 void fn_2D79A(CPU *cpu);
+void pick_count(CPU *cpu); /* 0x2D808; name inferred from behavior, fn_2D808 is its shim */
 void fn_2D808(CPU *cpu);
 void fn_2D817(CPU *cpu);
 void fn_2DB46(CPU *cpu);
