@@ -402,6 +402,7 @@ void fn_08D01(CPU *cpu);
 void fn_08D7A(CPU *cpu);
 void fn_08DB7(CPU *cpu);
 void fn_08F75(CPU *cpu);
+void play_sound_effect(CPU *cpu); /* 0x08FB5; name inferred from behavior, fn_08FB5 is its shim */
 void fn_08FB5(CPU *cpu);
 void fn_08FF0(CPU *cpu);
 void fn_09035(CPU *cpu);

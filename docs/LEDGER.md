@@ -9,15 +9,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 868 |
+| Status `lifted` | 867 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 67 |
+| Status `named` | 68 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 293 (229 still lifted) |
-| In a recursive cycle | 59 |
+| In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (63 still lifted) |
 | Max depth | 25 |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 676 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 675 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 366 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 808 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 677 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 807 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 676 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 367 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 709 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 792 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 793 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 794 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 710 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 708 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 791 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 792 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 793 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 709 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -139,6 +139,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x06B67 | restore_cursor_flip | named | restore_cursor_flip.c:162; restore_cursor_flip.c:253 | cleaned body in restore_cursor_flip.c; name inferred (restore under saved cursor; swaps 0x7B86/0x7B88 in Mode X); fn_06B67 is the shim; fidelity fn_06B67_test 3000 cases; deviations: none; 0xC8 height clip kept |
 | 0x07488 | init_mouse | named | init_mouse.c:285; init_mouse.c:348 | cleaned body in init_mouse.c; name inferred (int 33h reset |
 | 0x0765B | set_cursor_rect | named | set_cursor_rect.c:56; set_cursor_rect.c:84 | cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none |
+| 0x08FB5 | play_sound_effect | named | play_sound_effect.c:164; play_sound_effect.c:194 | cleaned body in play_sound_effect.c; name inferred (DG_SFX_HW gate |
 | 0x09078 | set_mode_x | named | set_mode_x.c:122; set_mode_x.c:200 | cleaned body in set_mode_x.c; name inferred from mode 13h plus the unchain port sequence and the A000 clear; fn_09078 is the shim; fidelity fn_09078_test 1020 cases; deviations: none |
 | 0x0920E | copy_window_to_vga | named | copy_window_to_vga.c:179; copy_window_to_vga.c:258 | cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none |
 | 0x09283 | copy_vga_to_window | named | copy_vga_to_window.c:179; copy_vga_to_window.c:258 | cleaned body in copy_vga_to_window.c; name inferred from copying packed bytes at segment 0xA000 into a window; fn_09283 is the shim; fidelity fn_09283_test 1737 cases; deviations: none |
