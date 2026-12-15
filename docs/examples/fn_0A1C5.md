@@ -44,4 +44,6 @@ copy on the full CPU, the full memory image, and the retf dispatch. The
 independent checks cover the inclusive span, the stride left unchanged, and
 the zeros at segment 0xA000, including DF set.
 
-Deviations: none.
+## Deviations from original
+
+None.
