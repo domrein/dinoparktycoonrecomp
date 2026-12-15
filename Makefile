@@ -65,6 +65,10 @@ bin/longmath_test: src/recomp/longmath.c src/recomp/longmath_test.c src/recomp/l
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/longmath.c src/recomp/longmath_test.c
 
+bin/longmath_fidelity_test: src/recomp/longmath.c src/recomp/longmath_fidelity_test.c src/recomp/longmath.h src/recomp/cpu.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/longmath.c src/recomp/longmath_fidelity_test.c
+
 bin/vline_test: src/recomp/vline_test.c src/recomp/vline.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/vline_test.c
@@ -113,8 +117,9 @@ bin/fn_017DD_test: src/recomp/long_shr.c src/recomp/fn_017DD_test.c src/recomp/c
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/long_shr.c src/recomp/fn_017DD_test.c
 
-test: bin/longmath_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test
+test: bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test
 	./bin/longmath_test
+	./bin/longmath_fidelity_test
 	./bin/vline_test
 	./bin/fn_04801_test
 	./bin/is_path_separator_test
