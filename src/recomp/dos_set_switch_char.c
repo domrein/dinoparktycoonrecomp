@@ -1,9 +1,12 @@
 /*
- * fn_016FF.c - cleaned body of fn_016FF (linear 0x016FF).
+ * dos_set_switch_char.c - cleaned body of fn_016FF (linear 0x016FF).
  *
  * Far, SEG_0000, one argument. DOS INT 21h with AX = 0x3701 is
  * set-switch-character: DL is the new character, the low byte of the
  * word at ss:[bp+6]. DH is left as it was. No caller in the image.
+ *
+ * The name dos_set_switch_char is inferred from behavior. fn_016FF is
+ * a one-line shim.
  *
  * src/recomp/fn_016FF_test.c runs a verbatim lifted copy beside this body.
  */
@@ -24,10 +27,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_016FF(CPU *cpu)
+void dos_set_switch_char(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_016FF");
+    RECOMP_ENTER("dos_set_switch_char");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->ax = 0x3701;
@@ -36,3 +39,5 @@ void fn_016FF(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_016FF(CPU *cpu) { dos_set_switch_char(cpu); }
