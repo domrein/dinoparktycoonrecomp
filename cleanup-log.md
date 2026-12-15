@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0BB0B clear_object_lists
+
+| | |
+|---|---|
+| Functions | `fn_0BB0B` `0x0BB0B`, named `clear_object_lists` |
+| File | `src/recomp/clear_object_lists.c` |
+| Status | `named` |
+| Test | `fn_0BB0B_test`, 199 cases, in `make test` |
+| Docs | `docs/examples/fn_0BB0B.md` |
+
+Clears the object-record count (DG_OBJ_COUNT, 0x3C54), the icon-list count (DG_ICON_COUNT, 0x3C56), and sets the current group index (DG_OBJ_GROUP, 0x95F3) to 0xFFFF. Thirty-six image far calls. The dead copy stays inside fn_0BACC after its retf.
+
+Deviations: none.
