@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2FC9C open_path_read_write
+
+| | |
+|---|---|
+| Functions | `fn_2FC9C` `0x2FC9C`, named `open_path_read_write` |
+| File | `src/recomp/open_path_read_write.c` |
+| Status | `named` |
+| Test | `fn_2FC9C_test`, 199 cases, in `make test` |
+| Docs | `docs/examples/fn_2FC9C.md` |
+
+Near open in SEG_2EE1. lds of the far path at ds:[0x747E], DOS open AX=0x3D02, pop ds, store AX at ds:[0x7482]. No near call lands on IP 0x0E8C. The one 8C 0E hit is or byte [0x0E8C], 0. Host AH=0x3D still opens "rb" and ignores AL.
+
+Deviations: none.
