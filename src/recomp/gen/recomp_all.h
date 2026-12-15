@@ -433,6 +433,7 @@ void mode_x_getpixel(CPU *cpu);  /* 0x0A172; name inferred from behavior, fn_0A1
 void fn_0A172(CPU *cpu);
 void clear_vga_rows(CPU *cpu);  /* 0x0A1C5; name inferred from behavior, fn_0A1C5 is its shim */
 void fn_0A1C5(CPU *cpu);
+void blit_bitmap_clipped(CPU *cpu); /* 0x0A207; name inferred from behavior, fn_0A207 is its shim */
 void fn_0A207(CPU *cpu);
 void linear_blit(CPU *cpu); /* 0x0A2D2; name inferred from behavior, fn_0A2D2 is its shim */
 void fn_0A2D2(CPU *cpu);

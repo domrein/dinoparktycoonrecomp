@@ -41,6 +41,9 @@
  * SI, DI, ES, DS, and BP are popped back. CS stays SEG_091D. retf does
  * not write cpu->cs. 0xA000, 0xC8, 0x140, and the per-unit 0x1000 bump
  * are the image's.
+ *
+ * The name blit_bitmap_clipped is inferred from that copy. fn_0A207 is a
+ * one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -76,14 +79,14 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0A207(CPU *cpu)
+void blit_bitmap_clipped(CPU *cpu)
 {
     uint16_t src_y, src_x, dest_x, dest_y, width, stride;
     uint32_t prod;
     uint16_t base;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0A207");
+    RECOMP_ENTER("blit_bitmap_clipped");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -160,3 +163,5 @@ void fn_0A207(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0A207(CPU *cpu) { blit_bitmap_clipped(cpu); }
