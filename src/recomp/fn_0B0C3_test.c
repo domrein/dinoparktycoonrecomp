@@ -14,7 +14,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0B0C3_lifted
+#define CLEANED fn_0B0C3
 
 static void fn_0B0C3_lifted(CPU *cpu)
 {
