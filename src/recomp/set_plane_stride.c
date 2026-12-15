@@ -14,8 +14,9 @@
  * read: every site's next instruction is add sp, 2. They still match the
  * lift. See docs/examples/fn_0B099.md.
  *
- * The readable body keeps the address name in this commit. The name
- * set_plane_stride (inferred from the stride write) is a separate commit.
+ * The name set_plane_stride is inferred from that write. There is no symbol
+ * and no debug info. fn_0B099 stays as a one-line shim; the dispatch entry
+ * for 0x0B099 points at set_plane_stride.
  */
 #include "gen/recomp_all.h"
 
@@ -77,10 +78,10 @@ static void retf(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0B099(CPU *cpu)
+void set_plane_stride(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0B099");
+    RECOMP_ENTER("set_plane_stride");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -114,3 +115,6 @@ void fn_0B099(CPU *cpu)
     cpu->bp = (uint16_t)pop16(cpu);
     retf(cpu);
 }
+
+/* 0x0B099: the address symbol, a one-line shim for the existing call sites. */
+void fn_0B099(CPU *cpu) { set_plane_stride(cpu); }
