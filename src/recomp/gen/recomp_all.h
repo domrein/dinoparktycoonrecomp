@@ -348,6 +348,7 @@ void fn_071BA(CPU *cpu);
 void fn_071EF(CPU *cpu);
 void fn_072B0(CPU *cpu);
 void fn_07312(CPU *cpu);
+void init_mouse(CPU *cpu); /* 0x07488; name inferred from behavior, fn_07488 is its shim */
 void fn_07488(CPU *cpu);
 void fn_075AA(CPU *cpu);
 void fn_075D2(CPU *cpu);
