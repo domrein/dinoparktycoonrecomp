@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_135AA empty_window_draw
+
+| | |
+|---|---|
+| Functions | `fn_135AA` `0x135AA`, named `empty_window_draw` |
+| File | `src/recomp/empty_window_draw.c` |
+| Status | `named` |
+| Test | `fn_135AA_test`, 199 cases, in `make test` |
+| Docs | `docs/examples/fn_135AA.md` |
+
+Empty body installed at the window-draw slot ds:[0x97E3]. push bp runs before the stack check, so the compare sees entry SP minus 2. The window word is unread. The same 16 image bytes also begin fn_0B332, fn_26290, fn_262A0, fn_2744B, and fn_2768D; those stay.
+
+Deviations: none.
