@@ -20,3 +20,4 @@ address,status,name,note
 0x115FC,host-recheck,checkbox,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x13712,host-recheck,set_control,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x18C2B,named,place_title_logo_slide,cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none
