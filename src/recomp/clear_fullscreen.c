@@ -24,8 +24,7 @@
  * src/recomp/fn_0FD31_test.c runs a verbatim lifted copy beside this body.
  *
  * The name clear_fullscreen is inferred from the row-clear calls of rows
- * 0 through 0xC7. fn_0FD31 stays as a one-line shim once the name lands;
- * until then this file still defines fn_0FD31.
+ * 0 through 0xC7. fn_0FD31 is a one-line shim.
  */
 #include "gen/recomp_all.h"
 
@@ -78,12 +77,12 @@ static void call_buffer(CPU *cpu, uint16_t off, uint16_t seg)
     cpu->sp = (uint16_t)flags_add16(cpu, cpu->sp, 8);
 }
 
-void fn_0FD31(CPU *cpu)
+void clear_fullscreen(CPU *cpu)
 {
     uint16_t combined;
 
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_0FD31");
+    RECOMP_ENTER("clear_fullscreen");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
     if (!cc_a(cpu)) {
@@ -117,3 +116,5 @@ void fn_0FD31(CPU *cpu)
     }
     retf_no_cs(cpu);
 }
+
+void fn_0FD31(CPU *cpu) { clear_fullscreen(cpu); }
