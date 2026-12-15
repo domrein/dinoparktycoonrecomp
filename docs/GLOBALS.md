@@ -33,6 +33,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x3DFF | `DG_MUSIC_VOL` | byte | music volume 0..0xB | dgroup.h | traced |
 | 0x9AB3 | `DG_SCAN` | word | key park_frame reads for Escape (1) and slash (0x35) | dgroup.h | traced |
 | 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
+| 0x6FDC | `DG_PICK_COUNT` | word | length of the word list at ds:[0xBF65] (cap 0x19). fn_2D772 appends [bp+6] and increments when the count is signed-below 25 (recomp_014.c). fn_2D79A draws a random entry, slides the tail, and decrements. fn_2D808 returns the count. reset_pick_count stores 0 (reset_pick_count.c:41). fn_2873B clears it before a fill and again before writing a shuffled copy back (recomp_013.c:4772 and :4828). ds:[0xBF65] has no DG_ name in this slice | dgroup.h | traced |
 | 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
 | 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
 | 0x3DEE | `DG_SCROLL` | word. fn_0C4EE (draw_centred_image3) passes DG_SCROLL + centred x to fn_0C33E as the dirty-rect x. | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
