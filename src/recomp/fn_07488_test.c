@@ -16,7 +16,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_07488_lifted
+#define CLEANED fn_07488
 
 static int g_mode;
 
