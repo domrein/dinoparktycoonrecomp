@@ -1,4 +1,5 @@
 address,status,name,note
+0x0B0C3,named,blit_transparent_to_bitmap,cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none
 0x09848,named,blit_bitmap_to_mode_x,cleaned body in blit_bitmap_to_mode_x.c; name inferred (linear bitmap rect into Mode X planes, slot 0xA2A2); fn_09848 is the shim; fidelity fn_09848_test 3000 cases; deviations: none
 0x00530,named,ail_call_0705,cleaned body in ail_call_0705.c; name inferred (mov ax, 0x0705 / int 0x66 AIL thunk); fn_00530 is the shim; fidelity fn_00530_test 4000 cases; deviations: none
 0x0033A,named,ail_call_068F,cleaned body in ail_call_068F.c; name inferred (mov ax, 0x068F / int 0x66 AIL thunk); fn_0033A is the shim; fidelity fn_0033A_test 4000 cases; deviations: none

@@ -32,3 +32,24 @@ Ghidra (191d:1ef3, status ok) agrees on the loop shape and the transparency test
 ## Plan
 
 Test first against a verbatim lifted copy on src/recomp/test/harness.h, then a structured body: normalize helper, one row loop with a mirror flag instead of two copies, INC/DEC with CF kept. The dead `mov ax, 0x3020 / mov ds, ax / mov es, ax` is not repeated (all three are overwritten before use).
+
+## Results
+
+src/recomp/fn_0B0C3_test.c: 3000 cases pass (random registers, DF and memory; strides 0x140, 0x280 and random; x/y near 16-bit wrap for the MUL-overflow and ADC-carry paths; mirror on and off; rows=0 and cols=0 cases that run 65536 iterations; retf IP 0 and 0xFFFF). Full CPU, full memory and the event log match.
+
+## Widescreen
+
+No screen-size constant in the body. The row step is cs:[0x2C], so this blit follows whatever stride set_plane_stride / set_virtual_width chose (320/4, 640/4 or a wider one later). Nothing changed.
+
+## Deviations from original
+
+None. (The dead DS/ES/AX load at entry is omitted; it has no observable effect, since all three are overwritten before any use.)
+
+## Name
+
+`blit_transparent_to_bitmap`, inferred from behavior: it copies non-zero source bytes into a stride-addressed bitmap and skips zeros. No symbol or proving caller.
+
+## Open questions
+
+- No direct caller; which driver slot or dispatch path uses it is not traced yet.
+- cs:[0x1C] gets the destination header word but is not read back here.

@@ -1029,3 +1029,17 @@ Docs and comments only; no behavior change.
 - `cleanup-log.md` header now says oldest first, newest last, matching the
   playbook's "read the last entry".
 - `dino_impl.c` comment now points at `src/recomp/fn_05BE8_test.c`.
+
+## 2026-12-15 — fn_0B0C3 blit_transparent_to_bitmap
+
+| | |
+|---|---|
+| Functions | `fn_0B0C3` `0x0B0C3`, named `blit_transparent_to_bitmap` |
+| File | `src/recomp/blit_transparent_to_bitmap.c` |
+| Status | `named` |
+| Test | `fn_0B0C3_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0B0C3.md` |
+
+Transparent blit (source byte 0 skipped) into a bitmap addressed with the plane stride cs:[0x2C], with a mirror flag. Leaf, reached only through dispatch. No screen-size constant; stride read three times.
+
+Deviations: none.

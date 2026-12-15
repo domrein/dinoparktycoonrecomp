@@ -270,3 +270,11 @@ function. Nothing here changed behavior; the values are as in the image.
 | Function | Name | Constants and checks | Notes |
 |---|---|---|---|
 | fn_09848 | blit_bitmap_to_mode_x | none hardcoded; destination row step = cs:[0x2C] (copied to cs:[0x2A]) | follows the stride, so a wider set_plane_stride value widens it with no change |
+
+## Findings from cleaned functions
+
+Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists the screen-size constants, stride reads and resolution checks in the cleaned body, where they are, and confirms the value was left unchanged. File:line refers to the cleaned file at merge time.
+
+| Function | Name | File | Finding | Changed |
+|---|---|---|---|---|
+| fn_0B0C3 | blit_transparent_to_bitmap | src/recomp/blit_transparent_to_bitmap.c | no screen constant; reads the plane stride cs:[0x2C] for y * stride (MUL) and for the per-row step (ADC, carry bumps ES by 0x1000). Follows the stride setter | no |
