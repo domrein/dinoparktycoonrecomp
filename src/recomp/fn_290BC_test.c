@@ -5,7 +5,8 @@
  * fn_031FF is the harness stub. fn_05000 (memset), fn_04FB8 (block copy)
  * and fn_0C596 are stubbed: each records its stack arguments, pops its
  * far frame and scripts AX, BX, CX, DX and ES. They do not write memory,
- * so every write compared is this function's own. ds:[0x444C] is kept in
+ * so every write compared is this function's own. The host hook
+ * economy_note_ticket (kept from the lifted code) is recorded too. ds:[0x444C] is kept in
  * -2..24 so the record loop stays short.
  */
 #define FID_STUB_031FF
@@ -413,6 +414,12 @@ static void stub(CPU *cpu, uint32_t addr, int nargs)
     cpu->cx = (uint16_t)r;
     cpu->dx = (uint16_t)(r >> 16);
     cpu->es = (uint16_t)fid_input();
+}
+/* Host hook the lifted copy calls (economy.c); recorded in the event log. */
+void economy_note_ticket(unsigned cents)
+{
+    static CPU dummy;
+    fid_rec(&dummy, 'E', cents, 0);
 }
 void fn_05000(CPU *cpu) { stub(cpu, 0x05000, 4); }
 void fn_04FB8(CPU *cpu) { stub(cpu, 0x04FB8, 5); }

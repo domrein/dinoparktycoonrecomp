@@ -30,6 +30,7 @@
  * src/recomp/fn_290BC_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "economy.h"
 
 // Old lifted code (src/recomp/gen/recomp_013.c), kept for review:
 //
@@ -505,6 +506,10 @@ void reset_park_session_state(CPU *cpu)
         cpu->bx = (uint16_t)(cpu->si << 2);
         set_dg(cpu, (uint16_t)(cpu->bx + 0xBFCD), cpu->ax);
         set_dg(cpu, (uint16_t)(cpu->bx + 0xBFCB), cpu->dx);
+        /* Host hook kept from the lifted code (economy.c): the first
+         * copy reports the low word to the economy tracker. */
+        if (cpu->si == 0)
+            economy_note_ticket(cpu->dx);
         RECOMP_TICK(cpu);
     }
 

@@ -12,7 +12,7 @@ Far, no arguments, no frame (SI is saved).
 
 - Words set to 0: 0x6FB4, 0x6FB2, 0xBF63, 0xBF61, 0xCCFA, 0xCCFC, 0xCCFE, 0x6FB0, 0xBFDB, 0xBFDD, 0xBFE1, 0xBFDF, 0x6FCB, 0x6FC9.
 - memset(far ds:off, 0, len) for 22 tables (CLEARS in the cleaned file, in the lift's order), e.g. 0x6F94/0x12, 0xCBF3/0xF0, 0xBFE3/0x28.
-- The far pointer ds:[0xBFC7] points to a record. Its dword at +4 is copied into the four slots ds:0xBFCB + 4*i (the same value four times, as in the lift); its dword at +0 goes to 0xBFBB, 0x5C3A, 0xBAD4 and 0x6FB8. Byte ds:[0xBB37] = 1.
+- The far pointer ds:[0xBFC7] points to a record. Its dword at +4 is copied into the four slots ds:0xBFCB + 4*i (the same value four times, as in the lift); on the first copy the low word goes to the host hook economy_note_ticket (economy.c), which the lifted code calls and the cleaned body keeps; its dword at +0 goes to 0xBFBB, 0x5C3A, 0xBAD4 and 0x6FB8. Byte ds:[0xBB37] = 1.
 - For i < ds:[0x444C] (signed), the 20-byte record at ds:0x438E + 20*i gets 0xFFFE, 0, 0xFFFF, 0, 0.
 - fn_04FB8(far ds:0xB91C, far ds:0x4384, 0xC8): a 200-byte copy (also seen in fn_1D0A0 save_period_snapshot).
 - Then more words to 0 or 0xFFFF, memset(ds:0xBB24, 1, 0x14), fn_0C596(), and the last words (0x6BFE, 0x6864/0x6860/0x6862, 0x5EE1, 0x5852, 0x5858 = 0xFFFF; 0xBF24, 0x685C, 0x5854/0x5856, 0x585A/0x585C = 0).
