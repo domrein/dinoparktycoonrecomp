@@ -215,14 +215,14 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0B0C3(CPU *cpu)
+void blit_transparent_to_bitmap(CPU *cpu)
 {
     uint16_t stride, y;
     uint32_t product;
     int mirror;
 
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0B0C3");
+    RECOMP_ENTER("blit_transparent_to_bitmap");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -301,3 +301,5 @@ void fn_0B0C3(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_0B0C3(CPU *cpu) { blit_transparent_to_bitmap(cpu); }
