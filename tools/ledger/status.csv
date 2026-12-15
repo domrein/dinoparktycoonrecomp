@@ -7,11 +7,11 @@ address,status,name,note
 0x04801,named,is_path_separator,cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim
 0x00419,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x005E0,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x0163F,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x0172F,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x01736,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x0173E,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
-0x01AE8,host-recheck,,pre-playbook host body in longmath.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x0163F,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags (callers reload CX and recompute flags); docs/examples/longmath.md
+0x0172F,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; Deviations: BX flags div0 returns 0 INT32_MIN/-1 quotient returns 0; docs/examples/longmath.md
+0x01736,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; oracle is the 0x1749 body not the missed tail-jmp; Deviations shared with fn_0172F; docs/examples/longmath.md
+0x0173E,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; Deviations: BX flags div0 returns 0; docs/examples/longmath.md
+0x01AE8,cleaned-verified,,host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md
 0x02A04,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x02A35,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x02FA6,host-recheck,,pre-playbook host body in dino_impl.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
