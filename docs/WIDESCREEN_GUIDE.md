@@ -250,7 +250,7 @@ example, the ledger stops at a body's last instruction differently).
 | 119 | fn_1D0A0 | lifted | C | 1 | 52 | 1 | 13 | 289 |
 | 120 | fn_0AE54 | named (`draw_sheet_cell`) | A | 1 | 119 | 1 | 0 | 292 |
 | 121 | fn_290BC | lifted | C | 1 | 342 | 2 | 6 | 421 |
-| 122 | fn_1DD42 | lifted | C | 1 | 84 | 3 | 1 | 508 |
+| 122 | fn_1DD42 | named (`tally_table_changes`) | C | 1 | 84 | 3 | 1 | 508 |
 | 123 | fn_24DF9 | lifted | C | 1 | 80 | 6 | 6 | 638 |
 | 124 | fn_0BDD6 | lifted | A | 1 | 92 | 6 | 2 | 640 |
 | 125 | fn_1CE0B | lifted | C | 1 | 323 | 7 | 1 | 675 |
