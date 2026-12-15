@@ -50,19 +50,19 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x7BC3 | `DG_CURSOR_H` | byte | cursor height. fn_071EF stores a font byte here (`mov byte ds:[0x7BC3], al`). fn_06A12 zero-extends it, adds the saved y, and if that signed sum is greater than 200 replaces the height with `0xC8 - y` | fn_071EF write, fn_06A12 read | traced |
 | 0xA9, 0xAB, 0xAD | `DG_CURSOR_X`, `DG_CURSOR_Y`, `DG_CURSOR_W` | words | saved cursor left, top, and width. fn_06939 stores them after drawing and then sets 0xAF to 1. fn_06A12 passes them to the restore blit | fn_06939 write, fn_06A12 read | traced |
 | 0xAF | `DG_CURSOR_SAVED` | word | nonzero when a cursor background is waiting. fn_06939 sets 1. fn_06A12 does nothing when it is 0; otherwise it stores 0 and blits. The 200 clip (`cmp ax, 0xC8`) stays as it is | fn_06939 write, fn_06A12 read and clear | traced |
-| 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6 | survey | likely |
+| 0xA27E | (video-mode flag) | word | written 1 and 0 by fn_0F033 / fn_0F0C5 (recomp_007.c:6167, 6267, 6500, 6600); tested at ~33 sites. When nonzero, fn_0B099 shifts the stride right by 2 (Mode X) and the cursor routines use slots 0xA2C2/0xA2C6. fn_0FD31 tests it: nonzero stores 0 at 0x4292 and calls slot 0xA296 for windows 0, 1, and 2 with rows 0 and 0xC7; zero calls that slot once for window 0 with the same rows, then calls slot 0xA292 | survey; clear_fullscreen.c | likely |
 | 0xA240 / 0xA242 | (offscreen buffer far ptr) | far ptr | fn_0EC68 adds 0xFA00 (64000) + 4 to it; fn_0F033 pushes it as a far pointer argument and then stores a new dx:ax into it | survey; recomp_007.c fn_0F033 | uncertain |
 | 0xA244..0xA2C8 | (graphics driver table) | far ptrs | far pointers, most installed by fn_0F033 (the §mov word ds:[0xA2xx]§ run before recomp_007.c:6167); 0xA244..0xA250 and 0xA260 are set elsewhere. The 0-mode branch overwrites some slots (e.g. 0xA2C6 -> 0F0B:0009), called with `call far word ds:[slot]` (`dispatch_far`). Slot map below | survey | likely |
 | 0xA0BF / 0xA0C1, 0xA0C3 / 0xA0C5 | (buffers) | far ptrs | passed to slot 0xA2AE with 640x200 (0xA0BF) and 320x200 (0xA0C3) by fn_0F033/fn_0F0C5. On the zero-mode path fn_0FD31 pushes 0xA0C3/0xA0C5, then 0 and 0xC7, through slot 0xA292, and pushes 0xA0BF/0xA0C1 the same way when those two words are not both 0 | survey; clear_fullscreen.c | uncertain |
 | 0xA288 | (right clip bound?) | word | fn_10224 writes 0x13F right after setting the stride to 0x140 (recomp_008.c:1823) | survey | uncertain |
-| 0x4292 | ? | byte | set to 0 before the full-screen clears in fn_0FB30/fn_0FD31. fn_0FDC1 reads it on the mode-nonzero path: the byte argument 0 passes it through, and a nonzero argument passes 1 when this byte is 0 and 0 otherwise | fn_0FDC1 | traced |
+| 0x4292 | (dirty-map select) | byte | fn_0C434 turns it into a word: 1 when the byte is 0, otherwise 0. That word times 0x208 picks ds:0x93E3 or ds:0x91DB. fn_0C33E and fn_0C3F6 flip the byte around the call so both maps are marked. Set to 0 before the full-screen clears in fn_0FB30/fn_0FD31; fn_0FD31 stores 0 when ds:[0xA27E] != 0, before the three slot 0xA296 clears of rows 0..0xC7. fn_0FDC1 reads it on the mode-nonzero path: the byte argument 0 passes it through, and a nonzero argument passes 1 when this byte is 0 and 0 otherwise | fn_0FDC1; fn_0C434; survey; clear_fullscreen.c | traced |
 | 0x3C4A | ? | byte | fn_0FDC1 compares it with 1, 4, and 2. A match divides x by 8, 4, or 2 and adds the remainder to the width | fn_0FDC1 | traced |
 | 0x91DB / 0x93E3 | (dirty tiles) | 40 by 13 bytes, two maps | fn_0C434 stores 1 at `ds:[bx+0x91DB]`. The index is the map word times 0x208, plus the row times 40, plus the column. Columns stop at 40 and rows at 13. A rectangle is rejected when the clamped x is signed >= 0x280 or the clamped y is signed >= 0xC8 | fn_0C434 | traced |
-| 0xBA4C / 0xBA4E | (title logo x / y) | word | title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey | uncertain |
-| 0xBE54 | (centered text x) | word | (0x140 - width) / 2 in fn_18C96, fn_18D26, fn_18E2B, fn_18E69 | survey | uncertain |
-| 0x5850 | (slide position) | word | fn_18952 sets it to 0xE. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_title_logo.c | uncertain |
-| 0xBB1A | ? | word | fn_18952 sets it to 0. Other title-screen code stores constants and increments it | recomp_010.c | uncertain |
-| 0xBB42 | ? | word | fn_18952 sets it to 0x1E. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
+| 0xBA4C / 0xBA4E | (title logo x / y) | word | fn_18952 writes x = 0xA0 - (font width word >> 1) and y = 0xBE, not 0x64 - h/2. fn_18C2B writes x = 0xA0 - (font width word >> 1) and y = 0x34, not 0x64 - h/2. Other title screens write 0xA0 - w/2 and 0x64 - h/2 (fn_1872E etc., fn_189BD) | survey; place_title_logo.c; place_title_logo_slide.c | uncertain |
+| 0xBE54 | (centered text x) | word | fn_18E2B writes (0x140 - font width word) >> 1. The same formula appears in fn_18C96, fn_18D26, and fn_18E69 | survey; place_centered_text.c | uncertain |
+| 0x5850 | (slide position) | word | fn_18952 sets it to 0xE. fn_18C2B sets it to 0x2. fn_18E2B copies that centered x here. fn_18E69 sets it to 0x140 and compares it with 0x140; probably a slide-in animation | survey; place_title_logo.c; place_title_logo_slide.c; place_centered_text.c | uncertain |
+| 0xBB1A | ? | word | fn_18952 and fn_18C2B set it to 0. Other title-screen code stores constants and increments it | recomp_010.c | uncertain |
+| 0xBB42 | ? | word | fn_18952 and fn_18C2B set it to 0x1E. fn_18E2B sets it to 0x168. Other title-screen code stores constants, increments it, and compares it with many thresholds | recomp_010.c; recomp_013.c | uncertain |
 | 0xBA92 | ? | word | fn_18E2B sets it to 0. fn_18E69 reads it | recomp_010.c | uncertain |
 | 0xBE52 | ? | word | fn_18E2B sets it to 0x32 | place_centered_text.c | uncertain |
 | 0xBE58 | ? | word | fn_18E2B sets it to 0xFFFF | place_centered_text.c | uncertain |
@@ -74,11 +74,11 @@ confidence, and who added it. When an entry moves to **traced**, add the
 
 | Location | Proposed name | Meaning | Evidence | Confidence |
 |---|---|---|---|---|
-| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header | traced (vline.c documents it) |
-| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2. fn_0A4C0's segment-0 path reads the first word as the destination segment of its 0x140 vertical line | survey; vline.c header; fn_0A4C0 image | traced |
+| cs:[0x2C] | plane stride | bytes per row in one plane (Mode X: width / 4). Written by fn_09429 (`[bp+6] >> 2`, recomp_005.c:4101) and fn_0B099 (arg, >> 2 when ds:[0xA27E] != 0, recomp_006.c:4100). fn_0A1C5 reads it twice and clears (stride * inclusive row span) >> 1 words at segment 0xA000. fn_092F8 reads it and copies bytes-per-row spans out of segment 0xA000, advancing the source by the stride. fn_0933A reads it and copies bytes-per-row spans into segment 0xA000, advancing the destination by the stride. fn_0A172 reads it as the Mode X getpixel row stride: the byte is at (x >> 2) + y * stride. fn_096C6 reads it twice and clears (stride * inclusive row span) bytes in the window segment. fn_0920E reads it once and advances the source by that stride after each row. fn_09283 reads it once and advances the destination by that stride. fn_0995A copies it to cs:[0x2A] and multiplies y by that copy. Read at 30 sites in 19 primitives and by vline.c. Callers of fn_0B099 pass 0x140 (31 sites) or 0x280 (25 sites) | survey; vline.c header; clear_vga_rows.c; copy_vga_rows.c; copy_rows_to_vga.c; mode_x_getpixel.c; clear_mode_x_rows.c; copy_window_to_vga.c | traced (vline.c documents it) |
+| cs:[0x2E] | window-segment table | 4 segment entries plus A000, built by fn_09429 (recomp_005.c:4160-4204), indexed by window word x 2. fn_0A4C0's segment-0 path reads the first word as the destination segment of its 0x140 vertical line. fn_0A172 indexes it with [bp+6] << 1 and reads the pixel through that segment. fn_096C6 indexes it with [bp+6] << 1 and clears through that segment. fn_0920E indexes it with [bp+6] << 1 and copies from that segment. fn_09283 indexes it with [bp+6] << 1 and copies into that segment. fn_0A41E's screen path (far segment 0) loads the first entry into DS. fn_0A379's screen path (far segment 0) loads the first entry into ES. fn_0995A loads source DS and destination ES from (window << 1) + 0x2E | survey; vline.c header; fn_0A4C0 image; mode_x_getpixel.c; clear_mode_x_rows.c; copy_window_to_vga.c | traced |
 | cs:[0xA] | row offset scratch | low word of top x stride (vline.c) | vline.c | traced |
-| cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F | survey | uncertain |
-| cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits. fn_0A4C0's nonzero-segment path stores the inclusive unsigned row count here and reads it back as the loop CX; the segment-0 path does not write it | survey; fn_0A4C0 image | traced for fn_0A4C0 |
+| cs:[0x2A] | (stride copy) | `mov cs:[0x2A], ax` right after reading cs:[0x2C] in fn_09729, fn_09848, fn_0995A, fn_0A648, fn_0A905, fn_0AF6F. fn_0995A then uses the copy as the MUL operand and as the packed-copy length | survey | uncertain |
+| cs:[0x1C] | (buffer row width) | set to 0x140 when the destination segment is 0 (fn_0ACEC recomp_006.c:3662, fn_0AE54 :3811); written in many blits. fn_0A4C0's nonzero-segment path stores the inclusive unsigned row count here and reads it back as the loop CX; the segment-0 path does not write it. fn_0A41E's bitmap path writes the inclusive horizontal span here and reads it back; its screen path does not. fn_0A379's bitmap path writes the inclusive horizontal span here and reads it back; its screen path does not. fn_0995A stores the width argument shifted right twice | survey; fn_0A4C0 image | traced for fn_0A4C0 |
 | cs:[0x1E] | (row count scratch) | fn_0995A stores the row-count argument. The packed path multiplies it by the stride. The row path decrements it | fn_0995A | traced |
 
 ## Graphics driver table slots (ds:[slot] -> target)
@@ -96,10 +96,10 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA25C | 0x09C8E | ? (sprite blit family) |
 | 0xA28A | 0x0A172 | Mode X getpixel. fn_0A172 returns the byte at (x >> 2) + y * stride, plane x & 3. fn_0F033 also stores 091D:117C (fn_0A34C) here on another path |
 | 0xA28E | 0x0AF6F | ? |
-| 0xA292 | 0x0A561 | ? |
-| 0xA296 | 0x096C6 | Mode X row-span clear. fn_096C6 clears (stride * inclusive span) bytes, map mask 0x0F, bit mask 0xFF. fn_0F033 also stores 091D:0FF5 (fn_0A1C5) here on another path |
+| 0xA292 | 0x0A561 | fn_0FD31 calls this slot on the zero-mode path with a far pointer and the words 0 and 0xC7. What the callee does is still unknown |
+| 0xA296 | 0x096C6 | Mode X row-span clear. fn_096C6 clears (stride * inclusive span) bytes, map mask 0x0F, bit mask 0xFF. fn_0F033 also stores 091D:0FF5 (fn_0A1C5) here on another path. fn_0FD31 calls it with windows 0, 1, and 2 and rows 0 and 0xC7 when ds:[0xA27E] != 0, and with window 0 only when that word is 0. The bottom row 0xC7 was not changed |
 | 0xA29A | 0x09ACB | sprite blit, clips bottom to 199 |
-| 0xA29E | 0x0995A | fn_0FDC1 calls it when ds:[0xA27E] is nonzero |
+| 0xA29E | 0x0995A | Mode X rectangle copy between two window segments. fn_0F033 and fn_0F0C5 store 091D:078A here when ds:[0x3C4A] is 4. fn_0FDC1 is the slot caller, when ds:[0xA27E] is nonzero |
 | 0xA2A2 | 0x09848 | fn_0FDC1 calls it in mode 0 when the byte argument is 0 |
 | 0xA2A6 | 0x09501 | ? |
 | 0xA2AA | 0x101F0 | ? |
@@ -108,8 +108,8 @@ The meanings are "likely" at best; confirm when you clean one.
 | 0xA2B6 | 0x0A648 | sprite/copy, clips bottom to 199, A000 path |
 | 0xA2BA | 0x0AC38 | ? |
 | 0xA2BE | 0x0EB09 (seg 0D88) | ? |
-| 0xA2C2 | 0x09283 | copy screen -> buffer (Mode X), used by cursor save. fn_06A12 calls it while clearing `DG_CURSOR_SAVED` (Mode X restore path) |
-| 0xA2C6 | 0x0920E | copy buffer -> screen (Mode X), used by cursor restore |
+| 0xA2C2 | 0x09283 | copy segment 0xA000 -> window (Mode X). fn_09283 copies packed bytes at 0xA000 into the strided window. Map mask 0x0F02. Graphics-controller mode byte is masked with 0xFC and then ORed with 1. Cursor save calls this slot. fn_06A12 calls it while clearing `DG_CURSOR_SAVED` (Mode X restore path) |
+| 0xA2C6 | 0x0920E | copy window -> 0xA000 (Mode X). fn_0920E copies a strided rectangle from the window segment into packed bytes at 0xA000. Map mask 0x0F02. Graphics-controller mode byte is masked with 0xFC and then ORed with 1. Cursor restore calls this slot |
 
 ## Segments
 
