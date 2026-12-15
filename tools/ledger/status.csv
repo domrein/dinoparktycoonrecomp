@@ -20,3 +20,4 @@ address,status,name,note
 0x115FC,host-recheck,checkbox,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x129CD,host-recheck,run_dialog,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
 0x13712,host-recheck,set_control,pre-playbook host body in dialog.c; re-check against the current standard (fidelity test of observable behavior vs the lifted asm, deviations documented)
+0x0A1C5,named,clear_vga_rows,cleaned body in clear_vga_rows.c; name inferred from clearing a word span in segment 0xA000 using the plane stride; fn_0A1C5 is the shim; fidelity fn_0A1C5_test 347 cases; deviations: none
