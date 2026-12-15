@@ -9,6 +9,9 @@
  * indexed by the window word. cs:[0xA] receives the low half of
  * top * stride. A product whose high half is exactly 1 uses the next
  * 64K of that window, which is what the lift did.
+ *
+ * Deviations from the lifted body are in docs/examples/fn_09626.md.
+ * A negative top is clipped, and a zero-length span draws nothing.
  */
 #include "vline.h"
 #include "gen/recomp_all.h"
