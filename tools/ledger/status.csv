@@ -58,3 +58,4 @@ address,status,name,note
 0x18C2B,named,place_title_logo_slide,cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none
 0x18952,named,place_title_logo,cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none
 0x0A905,named,draw_rle_sprite_unclipped,cleaned body in draw_rle_sprite_unclipped.c; name inferred (run-length sprite decoder; bitmap or 0xA000 screen; mirror and top-row skip); fn_0A905 is the shim; fidelity fn_0A905_test 4000 cases; deviations: none
+0x0F905,named,fill_rect_rows,cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept
