@@ -31,7 +31,7 @@ A scan of `SEG_2EE1` found no `E8` whose target is `0x2FCF9`. The image has no f
 
 `ds:[0x749C]` is the XMS driver entry, and `ds:[0x7498]` is the handle from allocate:
 
-- `fn_2FE4B` (`recomp_015.c:456`) does `INT 2Fh` `AX = 0x4300`. If `AL == 0x80` it does `AX = 0x4310` and stores `BX` at `0x749C` and `ES` at `0x749E` (`recomp_015.c:464`). That is the XMS install check and "get driver address" (`ES:BX`).
+- `fn_2FE4B` (`recomp_015.c:446`) does `INT 2Fh` `AX = 0x4300`. If `AL == 0x80` it does `AX = 0x4310` and stores `BX` at `0x749C` and `ES` at `0x749E` (`recomp_015.c:454`). That is the XMS install check and "get driver address" (`ES:BX`).
 - `fn_2FCAB` (`recomp_015.c:271`) calls that entry with `AH = 0x09` and, when `AX != 0`, stores `DX` at `0x7498` (`recomp_015.c:277`). `AH = 0x09` is allocate extended-memory block; success returns the handle in `DX`.
 - This function loads that handle into `DX` and calls the same entry with `AH = 0x0A`, free extended-memory block. It does not read the driver's result.
 
@@ -41,10 +41,18 @@ The far call reads the pointer after the two pushes, so a stack slot that lands 
 
 No direct caller. Dispatch entry `{0x2FCF9, fn_2FCF9}`. Nothing in this tree narrows which registers matter, so the fidelity test compares the full CPU, the whole memory image, and the far-call log (segment, offset, and `SP` after the two pushes).
 
-## Plan
+## Results
 
-Verbatim lifted copy against itself, then a cleaned body that keeps the load, the `AH = 0x0A` byte move, the same push-then-`dispatch_far` order, and the near `SP += 2`. Intended deviations: none. The `0xFFFF` return IP stays; it is the lift's far-call stand-in, and the driver `retf` pops it unread.
+`src/recomp/fn_2FCF9_test.c`, 140 cases (12 directed, 128 random) on the shared harness. Directed cases cover handle 0, 1, `0x8000` and `0xFFFF`, a zero far pointer and an all-ones far pointer, `AL` 0 and `0xFF`, `DS` 0 and `0xFFFF`, `SP` wrapping through 0, return IP 0 and `0xFFFF`, flags with `DF` set, and one case where `DS == SS` so a push covers the pointer. Each case checks the far-call log (one `F` event, segment and offset after the pushes, `SP` at entry minus 4) and, on a scratch image, exit `AH = 0x0A` with the entry `AL`, `DX` equal to the handle, `CS = SEG_2EE1`, `SP` at entry minus 2, planted `IP`, unchanged flags, and the two pushed words (`0xFFFF` at entry minus 4, `SEG_2EE1` at entry minus 2). The harness stub records the call and does not pop the frame; the game's `dispatch_far` drops those four bytes on a miss, and a hit's `retf` drops them. `make test`: 86/86. The game links `xms_free_emb.o` and a 15 s `SDL_VIDEODRIVER=dummy` boot loaded the image, font, `vars.dat`, economy (admission 500), EMS (2048 KB, one allocate), and music, with no error, fail, or fatal line.
+
+## Deviations from original
+
+None. The far return IP is the lift's `0xFFFF` stand-in, the same one every indirect far call in this tree pushes. The driver `retf` pops it unread.
 
 ## Name
 
-`xms_free_emb`, inferred from behavior. Evidence is the image plus the two neighbours above. No symbol or direct caller supplies the name.
+`xms_free_emb`, inferred from behavior. Evidence: the image is `mov dx, [0x7498]` / `mov ah, 0x0A` / `call far [0x749C]` / `ret`. `AH = 0x0A` is XMS free-extended-memory-block, and `DX` is the handle `fn_2FCAB` stored after allocate (`AH = 0x09`) when `AX != 0`. The slot is the entry `fn_2FE4B` stored from `INT 2Fh` `AX = 0x4310`. No symbol or direct caller supplies the name. Dispatch is `{0x2FCF9, xms_free_emb}`. `fn_2FCF9` is the shim.
+
+## Open questions
+
+None.
