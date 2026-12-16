@@ -49,17 +49,19 @@ A second `call word ds:[bx+0x4]` at recomp_014.c:4407 dispatches in SEG_2E79, so
 
 Dispatch can still enter, so the test compares the full CPU, the full memory image, and the event log.
 
-## Plan
+## Test
 
-Fidelity test first, against a verbatim lifted copy. Directed cases cover a zero count, a shift that sets CF and OF on the second `shl` (DX 0x400: the << 5 result is 0x8000, the << 6 result is 0, and `clc` leaves OF set), and a BX whose offsets wrap. Then a readable body. No new dgroup define: both stores are BX-relative.
+`src/recomp/fn_2FB80_test.c`, 748 cases (648 directed, 100 random) on `src/recomp/test/harness.h`. Directed cases cover a zero count, a shift that sets CF and OF on the second `shl` (DX 0x400: the << 5 result is 0x8000, the << 6 result is 0, and `clc` leaves OF set), and a BX whose offsets wrap. Compared: every CPU field, the whole memory image, and the event log. `make test: 86/86 tests ran`. Headless boot (`SDL_VIDEODRIVER=dummy`, 15 s) loaded the image, set admission 500, and played 878 music events / 6646 ticks.
 
 ## Deviations from original
 
-None intended. Both shifts stay shifts, and `clc` stays.
+None. Both shifts stay shifts, and `clc` stays.
 
 ## Name
 
-`grant_file_pages`, inferred from behavior. Not used as a C function yet. The file driver reports success (CF clear) and records the whole request, which the caller reads back with `shr` 5. The EMS record's matching slot (`fn_2FA1A`) allocates pages and stores the same two scales.
+`grant_file_pages`, inferred from behavior. The body is `grant_file_pages` in `src/recomp/grant_file_pages.c:34`. `fn_2FB80` at line 49 is the shim. Dispatch is `{0x2FB80, grant_file_pages}`. Call sites stay on `fn_2FB80`.
+
+The file driver reports success (CF clear) and records the whole request, which the caller reads back with `shr` 5. The EMS record's matching slot (`fn_2FA1A`) allocates pages and stores the same two scales.
 
 ## Open questions
 
