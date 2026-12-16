@@ -8,7 +8,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_07C26
+#define CLEANED clear_key_ring
 
 static void lifted_fn_07C26(CPU *cpu)
 {

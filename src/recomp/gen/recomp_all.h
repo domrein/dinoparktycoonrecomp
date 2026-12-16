@@ -367,6 +367,7 @@ void fn_07AC8(CPU *cpu);
 void fn_07B7F(CPU *cpu);
 void fn_07BA2(CPU *cpu);
 void fn_07C11(CPU *cpu);
+void clear_key_ring(CPU *cpu); /* 0x07C26; name inferred from behavior, fn_07C26 is its shim */
 void fn_07C26(CPU *cpu);
 void fn_07C38(CPU *cpu);
 void fn_07C6F(CPU *cpu);

@@ -320,7 +320,7 @@ static const DispEntry g_disp[947] = {
   {0x07B7F, fn_07B7F},
   {0x07BA2, fn_07BA2},
   {0x07C11, fn_07C11},
-  {0x07C26, fn_07C26},
+  {0x07C26, clear_key_ring},
   {0x07C38, fn_07C38},
   {0x07C6F, fn_07C6F},
   {0x07CAC, fn_07CAC},

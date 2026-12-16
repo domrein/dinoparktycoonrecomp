@@ -1,5 +1,8 @@
 /*
- * fn_07C26.c - cleaned body of fn_07C26 (linear 0x07C26).
+ * clear_key_ring.c - cleaned body of fn_07C26 (linear 0x07C26).
+ *
+ * The name clear_key_ring is inferred from behavior. fn_07C26 is a
+ * one-line shim.
  *
  * Far, SEG_07AC, no arguments. Zeroes the scancode-ring producer index
  * (DG_KEY_TAIL, ds:0x144) and the consumer index (DG_KEY_HEAD, ds:0x146)
@@ -29,12 +32,12 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_07C26(CPU *cpu)
+void clear_key_ring(CPU *cpu)
 {
     uint16_t saved_ds;
 
     cpu->cs = SEG_07AC;
-    RECOMP_ENTER("fn_07C26");
+    RECOMP_ENTER("clear_key_ring");
     push16(cpu, cpu->ds);
     cpu->ax = 0x3020;
     cpu->ds = cpu->ax;
@@ -45,3 +48,5 @@ void fn_07C26(CPU *cpu)
     cpu->ds = saved_ds;
     far_return(cpu);
 }
+
+void fn_07C26(CPU *cpu) { clear_key_ring(cpu); }
