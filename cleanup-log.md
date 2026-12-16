@@ -1423,3 +1423,15 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_03478 bdos
+
+| | |
+|---|---|
+| Functions | `fn_03478` `0x03478`, named `bdos` |
+| File | `src/recomp/bdos.c` |
+| Status | `named` |
+| Test | `fn_03478_test`, 568 cases, in `make test` |
+| Docs | `docs/examples/fn_03478.md` |
+
+DOS helper: AH from the low byte of the first argument, DX from the second, AL from the low byte of the third, then int 21h. The one caller is fn_029A5, which passes 0x54, 0, 0 and then discards AX. Deviations: none.
