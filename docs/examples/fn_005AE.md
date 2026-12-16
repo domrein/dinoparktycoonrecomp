@@ -30,17 +30,17 @@ One far call, `9A AE 05 00 00`, at linear 0x08810. That is `fn_087F5` (recomp_00
 
 Dispatch can still enter, and the interrupt result comes back in the registers, so the test compares the full CPU, the full memory image, and the event log.
 
-## Plan
+## Test
 
-Fidelity test first, against a verbatim lifted copy. The harness `int_handler` records the vector and AX, then BX, CX, DX, and DS, and returns scripted AX, BX, CX, DX, and CF. Directed cases cover both arguments, a wrapping stack, and a real return address that dispatches. Then a readable body. No new dgroup define.
+`src/recomp/fn_005AE_test.c`, 775 cases (675 directed, 100 random) on `src/recomp/test/harness.h`. The harness `int_handler` records the vector and AX, then BX, CX, DX, and DS, and returns scripted AX, BX, CX, DX, and CF. Directed cases cover both arguments, a wrapping stack (entry SP 0xFFFE), and a real return address that dispatches. Compared: every CPU field, the whole memory image, and the event log. `make test: 86/86 tests ran`. Headless boot (`SDL_VIDEODRIVER=dummy`, 15 s) loaded the image, set admission 500, and played 878 music events / 6646 ticks.
 
 ## Deviations from original
 
-None intended. The service number stays 0x070F, and both arguments stay in BX and CX.
+None. The service number stays 0x070F, and both arguments stay in BX and CX.
 
 ## Name
 
-`ail_call_070F`, inferred from behavior. Not used as a C function yet. Same shape as `ail_call_0703` (fn_00502) and `ail_call_0705` (fn_00530).
+`ail_call_070F`, inferred from behavior. The body is `ail_call_070F` in `src/recomp/ail_call_070F.c:34`. `fn_005AE` at line 54 is the shim. Dispatch is `{0x005AE, ail_call_070F}`. Call sites stay on `fn_005AE`. Same shape as `ail_call_0703` (fn_00502) and `ail_call_0705` (fn_00530).
 
 ## Open questions
 
