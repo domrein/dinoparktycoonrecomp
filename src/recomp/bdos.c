@@ -1,9 +1,12 @@
 /*
- * fn_03478.c - cleaned body of fn_03478 (linear 0x03478).
+ * bdos.c - cleaned body of fn_03478 (linear 0x03478).
  *
  * Far, SEG_0000. AH is the low byte of the first argument, AL the low
  * byte of the third, DX the second argument, then int 21h. pop bp
  * restores the caller and retf leaves the three argument words.
+ *
+ * The name bdos is inferred from behavior (no symbols or debug info).
+ * fn_03478 is a one-line shim.
  *
  * src/recomp/fn_03478_test.c runs a verbatim lifted copy beside this body.
  */
@@ -25,10 +28,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_03478(CPU *cpu)
+void bdos(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_03478");
+    RECOMP_ENTER("bdos");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->ah = (uint8_t)arg16(cpu, 6);
@@ -38,3 +41,5 @@ void fn_03478(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_03478(CPU *cpu) { bdos(cpu); }

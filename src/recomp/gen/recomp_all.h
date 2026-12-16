@@ -235,6 +235,7 @@ void fn_0338F(CPU *cpu);
 void fn_033BB(CPU *cpu);
 void fn_033F2(CPU *cpu);
 void fn_03467(CPU *cpu);
+void bdos(CPU *cpu); /* 0x03478; name inferred from behavior, fn_03478 is its shim */
 void fn_03478(CPU *cpu);
 void fn_03488(CPU *cpu);
 void fn_034A5(CPU *cpu);
