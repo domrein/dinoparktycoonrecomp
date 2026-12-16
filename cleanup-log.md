@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_2FB80 grant_file_pages
+
+| | |
+|---|---|
+| Functions | `fn_2FB80` `0x2FB80`, named `grant_file_pages` |
+| File | `src/recomp/grant_file_pages.c` |
+| Status | `named` |
+| Test | `fn_2FB80_test`, 748 cases, in `make test` |
+| Docs | `docs/examples/fn_2FB80.md` |
+
+File-driver slot: stores DX<<5 at [bx+0xC] and DX<<6 at [bx+0xA], then clears CF. Caller: fn_2EE1A through call word ds:[bx+0x4].
+
+Deviations: none.
