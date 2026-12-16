@@ -34,7 +34,8 @@
  *
  * DG_CENTER_X is the word fn_256B5 sets to
  * (0x140 - the word at DG_FONT+0x258) >> 1, a centered x on the
- * 320-wide screen before scroll. fn_24896 adds DG_SCROLL to it.
+ * 320-wide screen before scroll. store_scrolled_x (fn_24896) adds
+ * DG_SCROLL to it. The name is inferred from that formula.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
