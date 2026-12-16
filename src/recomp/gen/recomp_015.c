@@ -40,20 +40,6 @@ L_fn_2FB3E_00003F:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2FB80(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FB80");
-    cpu->ax = (uint16_t)(cpu->dx);           /* mov ax, dx */
-    cpu->cl = (uint8_t)(0x5);                /* mov cl, 0x5 */
-    { uint16_t _v = cpu->ax; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->ax = (uint16_t)(_r); } } /* shl ax, cl */
-    mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx + 0xC), (uint16_t)(cpu->ax)); /* mov word ds:[bx+0xC], ax */
-    { uint16_t _v = cpu->ax; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->ax = (uint16_t)(_r); } } /* shl ax, 0x1 */
-    mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx + 0xA), (uint16_t)(cpu->ax)); /* mov word ds:[bx+0xA], ax */
-    cpu->flags &= ~FLAG_CF;                  /* clc */
-    cpu->sp += 2; return;                    /* ret */
-}
-
 void fn_2FB90(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;
