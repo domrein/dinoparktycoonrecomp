@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_24896
+#define CLEANED store_scrolled_x
 
 static void lifted_fn_24896(CPU *cpu)
 {

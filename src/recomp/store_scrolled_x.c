@@ -1,5 +1,8 @@
 /*
- * fn_24896.c - cleaned body of fn_24896 (linear 0x24896).
+ * store_scrolled_x.c - cleaned body of fn_24896 (linear 0x24896).
+ *
+ * The name store_scrolled_x is inferred from behavior. fn_24896 is a
+ * one-line shim.
  *
  * Far, SEG_234B, no arguments. Stack check, then
  * es:[bx+0x6EF] = DG_CENTER_X + DG_SCROLL, where bx:es is the far
@@ -29,13 +32,13 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_24896(CPU *cpu)
+void store_scrolled_x(CPU *cpu)
 {
     uint16_t obj;
     uint16_t obj_seg;
 
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_24896");
+    RECOMP_ENTER("store_scrolled_x");
     /* Compiler stack check. The overflow call runs when the limit is
      * not above SP. The compare's flags are replaced by the add. */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_STACK_LIM), cpu->sp);
@@ -53,3 +56,5 @@ void fn_24896(CPU *cpu)
     mem_write16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x6EF), cpu->ax);
     far_return(cpu);
 }
+
+void fn_24896(CPU *cpu) { store_scrolled_x(cpu); }

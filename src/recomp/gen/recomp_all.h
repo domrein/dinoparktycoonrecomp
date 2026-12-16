@@ -878,6 +878,7 @@ void fn_24626(CPU *cpu);
 void fn_24646(CPU *cpu);
 void fn_24781(CPU *cpu);
 void fn_247FA(CPU *cpu);
+void store_scrolled_x(CPU *cpu); /* 0x24896; name inferred from behavior, fn_24896 is its shim */
 void fn_24896(CPU *cpu);
 void fn_248B2(CPU *cpu);
 void fn_24D83(CPU *cpu);
