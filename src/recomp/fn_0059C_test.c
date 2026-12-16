@@ -6,7 +6,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0059C_lifted
+#define CLEANED fn_0059C
 
 static void fn_0059C_lifted(CPU *cpu)
 {
