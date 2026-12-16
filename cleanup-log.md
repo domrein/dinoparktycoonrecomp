@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_24896 store_scrolled_x
+
+| | |
+|---|---|
+| Functions | `fn_24896` `0x24896`, named `store_scrolled_x` |
+| File | `src/recomp/store_scrolled_x.c` |
+| Status | `named` |
+| Test | `fn_24896_test`, 577 cases, in `make test` |
+| Docs | `docs/examples/fn_24896.md` |
+
+Stores DG_CENTER_X + DG_SCROLL at the far object ds:0x91D1, offset 0x6EF. Callers: fn_248B2, fn_2508C, fn_256B5. fn_247FA's dead tail past retf is left.
+
+Deviations: none.
