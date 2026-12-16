@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_005AE ail_call_070F
+
+| | |
+|---|---|
+| Functions | `fn_005AE` `0x005AE`, named `ail_call_070F` |
+| File | `src/recomp/ail_call_070F.c` |
+| Status | `named` |
+| Test | `fn_005AE_test`, 775 cases, in `make test` |
+| Docs | `docs/examples/fn_005AE.md` |
+
+AIL thunk: AX=0x070F, BX=ss:[bp+6], CX=ss:[bp+8], int 0x66, BP restored, retf. One caller, fn_087F5, drops the arguments and does not read AX. Host answers this service with AX 0.
+
+Deviations: none.
