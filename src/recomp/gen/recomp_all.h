@@ -1033,6 +1033,7 @@ void fn_2FA5B(CPU *cpu);
 void fn_2FAC1(CPU *cpu);
 void fn_2FB1A(CPU *cpu);
 void fn_2FB3E(CPU *cpu);
+void grant_file_pages(CPU *cpu); /* 0x2FB80; name inferred from behavior, fn_2FB80 is its shim */
 void fn_2FB80(CPU *cpu);
 void fn_2FB90(CPU *cpu);
 void fn_2FB9B(CPU *cpu);

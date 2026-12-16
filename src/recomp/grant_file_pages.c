@@ -1,5 +1,8 @@
 /*
- * fn_2FB80.c - cleaned body of fn_2FB80 (linear 0x2FB80).
+ * grant_file_pages.c - cleaned body of fn_2FB80 (linear 0x2FB80).
+ *
+ * The name grant_file_pages is inferred from behavior. fn_2FB80 is a
+ * one-line shim.
  *
  * Near, SEG_2EE1, no arguments. AX becomes DX << 6. ds:[bx+0xC] gets
  * DX << 5 and ds:[bx+0xA] gets DX << 6. CL is left at 5. clc clears CF
@@ -28,10 +31,10 @@
 //     cpu->sp += 2; return;                    /* ret */
 // }
 
-void fn_2FB80(CPU *cpu)
+void grant_file_pages(CPU *cpu)
 {
     cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FB80");
+    RECOMP_ENTER("grant_file_pages");
     cpu->ax = cpu->dx;
     cpu->cl = 5;
     cpu->ax = shl16(cpu, cpu->ax, cpu->cl);
@@ -42,3 +45,5 @@ void fn_2FB80(CPU *cpu)
     cpu->flags = (uint16_t)(cpu->flags & ~FLAG_CF);
     near_return(cpu);
 }
+
+void fn_2FB80(CPU *cpu) { grant_file_pages(cpu); }

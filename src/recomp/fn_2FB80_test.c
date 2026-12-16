@@ -7,7 +7,7 @@
 #include "test/harness.h"
 #include "x86ops.h"
 
-#define CLEANED fn_2FB80
+#define CLEANED grant_file_pages
 
 static void fn_2FB80_lifted(CPU *cpu)
 {
