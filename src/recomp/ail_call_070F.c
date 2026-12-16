@@ -1,5 +1,8 @@
 /*
- * fn_005AE.c - cleaned body of fn_005AE (linear 0x005AE).
+ * ail_call_070F.c - cleaned body of fn_005AE (linear 0x005AE).
+ *
+ * The name ail_call_070F is inferred from behavior. fn_005AE is a
+ * one-line shim.
  *
  * Far AIL thunk. AX = 0x070F, BX = ss:[bp+6], CX = ss:[bp+8], then
  * int 0x66. BP is restored. retf pops the return address and does not
@@ -28,13 +31,13 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_005AE(CPU *cpu)
+void ail_call_070F(CPU *cpu)
 {
     uint16_t bx;
     uint16_t cx;
 
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_005AE");
+    RECOMP_ENTER("ail_call_070F");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     bx = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6));
@@ -47,3 +50,5 @@ void fn_005AE(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_005AE(CPU *cpu) { ail_call_070F(cpu); }

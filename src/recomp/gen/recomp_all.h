@@ -72,6 +72,7 @@ void fn_00530(CPU *cpu);
 void fn_00536(CPU *cpu);
 void fn_0054C(CPU *cpu);
 void fn_0059C(CPU *cpu);
+void ail_call_070F(CPU *cpu); /* 0x005AE; name inferred from behavior, fn_005AE is its shim */
 void fn_005AE(CPU *cpu);
 void fn_005C0(CPU *cpu);
 void fn_005E0(CPU *cpu);
