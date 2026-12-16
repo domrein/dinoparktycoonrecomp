@@ -14,7 +14,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED lifted_fn_03478
+#define CLEANED fn_03478
 
 void dos_int21(CPU *cpu) { int_handler(cpu, 0x21); }
 
