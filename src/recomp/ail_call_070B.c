@@ -1,5 +1,8 @@
 /*
- * fn_0059C.c - cleaned body of fn_0059C (linear 0x0059C).
+ * ail_call_070B.c - cleaned body of fn_0059C (linear 0x0059C).
+ *
+ * The name ail_call_070B is inferred from behavior. fn_0059C is a
+ * one-line shim.
  *
  * Far AIL thunk. AX = 0x070B, then int 0x66. retf pops the return
  * address and does not write CS. No arguments and no stack check.
@@ -31,11 +34,13 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_0059C(CPU *cpu)
+void ail_call_070B(CPU *cpu)
 {
     cpu->cs = SEG_0000;
-    RECOMP_ENTER("fn_0059C");
+    RECOMP_ENTER("ail_call_070B");
     cpu->ax = 0x070B;
     int_handler(cpu, 0x66);
     far_return(cpu);
 }
+
+void fn_0059C(CPU *cpu) { ail_call_070B(cpu); }
