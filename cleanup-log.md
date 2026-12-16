@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_0059C ail_call_070B
+
+| | |
+|---|---|
+| Functions | `fn_0059C` `0x0059C`, named `ail_call_070B` |
+| File | `src/recomp/ail_call_070B.c` |
+| Status | `named` |
+| Test | `fn_0059C_test`, 227 cases, in `make test` |
+| Docs | `docs/examples/fn_0059C.md` |
+
+AIL thunk: AX=0x070B, int 0x66, retf. One caller, fn_089F8, does not read AX or the flags. Two thunks after retf (0x070C, 0x070E) have no caller and are not compiled. Host answers this service with AX 0.
+
+Deviations: none.
