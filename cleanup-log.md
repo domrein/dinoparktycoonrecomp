@@ -1423,3 +1423,17 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-15 — fn_07C26 clear_key_ring
+
+| | |
+|---|---|
+| Functions | `fn_07C26` `0x07C26`, named `clear_key_ring` |
+| File | `src/recomp/clear_key_ring.c` |
+| Status | `named` |
+| Test | `fn_07C26_test`, 256 cases, in `make test` |
+| Docs | `docs/examples/fn_07C26.md` |
+
+Zeroes the scancode-ring producer index at ds:0x144 and the consumer index at ds:0x146. Equal indices mean empty. The buffer at 0x148 and the held-key bytes at 0x158 are left alone. Callers: fn_13638 and text_edit. fn_07C11's dead tail past retf is left.
+
+Deviations: none.
