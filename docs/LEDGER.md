@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 863 |
+| Status `lifted` | 862 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 72 |
+| Status `named` | 73 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 296 (229 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 296 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -71,12 +71,12 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 32 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
 | 33 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
 | 34 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 35 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 36 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 37 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 38 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 39 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
-| 40 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 35 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 36 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 37 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 38 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 39 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 40 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 671 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 670 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 366 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 803 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 672 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 365 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 802 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 671 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
-| 5 | 0x2BB56 | lifted | 367 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 704 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 787 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 788 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 789 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 705 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 366 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 703 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 786 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 787 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 788 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 704 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -116,6 +116,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x002B5 | ail_call_0689 | named | ail_call_0689.c:43; ail_call_0689.c:52 | cleaned body in ail_call_0689.c; name inferred (mov ax |
 | 0x0033A | ail_call_068F | named | ail_call_068F.c:43; ail_call_068F.c:52 | cleaned body in ail_call_068F.c; name inferred (mov ax |
 | 0x00419 |  | cleaned-verified | dino_impl.c:183 | host re-check; fidelity fn_00419_test; Deviations: does not load DIGPAK; always AX=1; DX=0; DF; cs slots; docs/examples/fn_00419.md |
+| 0x00502 | ail_call_0703 | named | ail_call_0703.c:33; ail_call_0703.c:53 | cleaned body in ail_call_0703.c; name inferred from int 0x66 service 0x0703 with BX=[bp+6] and CX=[bp+8]; fn_00502 is the shim; fidelity fn_00502_test 775 cases; deviations: none |
 | 0x00530 | ail_call_0705 | named | ail_call_0705.c:43; ail_call_0705.c:52 | cleaned body in ail_call_0705.c; name inferred (mov ax |
 | 0x005E0 |  | cleaned-verified | dino_impl.c:198 | host re-check; fidelity fn_00419_test; Deviations: does not load MIDPAK; always AX=1; DX=0; DF; cs slots; docs/examples/fn_00419.md |
 | 0x00AEA | far_strlen | named | far_strlen.c:85; far_strlen.c:126 | cleaned-verified (PR #5); name inferred from behavior; fn_00AEA is the shim |
