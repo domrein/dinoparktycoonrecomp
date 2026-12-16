@@ -31,6 +31,10 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_CENTER_X is the word fn_256B5 sets to
+ * (0x140 - the word at DG_FONT+0x258) >> 1, a centered x on the
+ * 320-wide screen before scroll. fn_24896 adds DG_SCROLL to it.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +60,6 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_CENTER_X     0xBB22
 
 #endif
