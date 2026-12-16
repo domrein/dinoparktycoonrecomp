@@ -33,9 +33,10 @@
  * fn_071EF stores from the font and fn_06A12 clips against 200.
  *
  * DG_KEY_TAIL is the scancode-ring producer index. DG_KEY_HEAD is the
- * consumer index. fn_07C26 stores 0 in both, which empties the ring
- * (fn_07BA2 returns 0 when they are equal). The 16-byte buffer at
- * 0x148 and the held-key bytes at 0x158 are not part of this pair.
+ * consumer index. clear_key_ring (fn_07C26) stores 0 in both, which
+ * empties the ring (fn_07BA2 returns 0 when they are equal). The
+ * 16-byte buffer at 0x148 and the held-key bytes at 0x158 are not
+ * part of this pair.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
