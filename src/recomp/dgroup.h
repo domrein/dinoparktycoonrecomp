@@ -31,6 +31,11 @@
  * cursor. DG_CURSOR_SAVED is set to 1 then; fn_06A12 clears it and
  * blits that rectangle back. DG_CURSOR_H is the cursor height byte
  * fn_071EF stores from the font and fn_06A12 clips against 200.
+ *
+ * DG_KEY_TAIL is the scancode-ring producer index. DG_KEY_HEAD is the
+ * consumer index. fn_07C26 stores 0 in both, which empties the ring
+ * (fn_07BA2 returns 0 when they are equal). The 16-byte buffer at
+ * 0x148 and the held-key bytes at 0x158 are not part of this pair.
  */
 #ifndef DINO_DGROUP_H
 #define DINO_DGROUP_H
@@ -56,5 +61,7 @@
 #define DG_CURSOR_W     0x00AD
 #define DG_CURSOR_SAVED 0x00AF
 #define DG_CURSOR_H     0x7BC3
+#define DG_KEY_TAIL     0x144
+#define DG_KEY_HEAD     0x146
 
 #endif

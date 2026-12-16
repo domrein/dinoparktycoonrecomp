@@ -490,20 +490,6 @@ L_fn_07C11_000053:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_07C26(CPU *cpu)
-{
-    cpu->cs = SEG_07AC;
-    RECOMP_ENTER("fn_07C26");
-    push16(cpu, cpu->ds);                    /* push ds */
-    cpu->ax = (uint16_t)(0x3020);            /* mov ax, 0x3020 */
-    cpu->ds = (uint16_t)(cpu->ax);           /* mov ds, ax */
-    cpu->ax = (uint16_t)(0x0);               /* mov ax, 0x0 */
-    mem_write16(cpu, cpu->ds, 0x144, (uint16_t)(cpu->ax)); /* mov word ds:[0x144], ax */
-    mem_write16(cpu, cpu->ds, 0x146, (uint16_t)(cpu->ax)); /* mov word ds:[0x146], ax */
-    cpu->ds = (uint16_t)(pop16(cpu));        /* pop ds */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_07C38(CPU *cpu)
 {
     cpu->cs = SEG_07C3;
