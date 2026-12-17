@@ -1757,86 +1757,101 @@ Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCR
 
 Deviations: none.
 
-## 2026-12-15 — fn_10C86 init_text_system
+## 2026-12-15 — fn_10AE8 load_font
 
 | | |
 |---|---|
+| Functions | `fn_10AE8` `0x10AE8`, named `load_font` |
+| File | `src/recomp/load_font.c` |
+| Status | `named` |
+| Test | `fn_10AE8_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_10AE8.md` |
+
+Font loader: 0x92-byte records at ds:0xA2EE, glyph sheet W,H + 8x8 cells, width = rightmost set column + 1. No screen constant; the survey hit belongs to fn_10C86.
+
+Deviations: none.
+## 2026-12-15 — fn_10C86 init_text_system
 | Functions | `fn_10C86` `0x10C86`, named `init_text_system` |
 | File | `src/recomp/init_text_system.c` |
-| Status | `named` |
 | Test | `fn_10C86_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_10C86.md` |
-
 Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
 
 Deviations: none.
 
-## 2026-12-15 — fn_18D26 start_park_view
+## 2026-12-15 — fn_17777 setup_park_screen
 
 | | |
 |---|---|
+| Functions | `fn_17777` `0x17777`, named `setup_park_screen` |
+| File | `src/recomp/setup_park_screen.c` |
+| Status | `named` |
+| Test | `fn_17777_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_17777.md` |
+
+Park screen setup. Hotspot x2 = WORLD_RIGHT 0x27F (640-wide world - 1), world coordinates.
+
+Deviations: none.
+## 2026-12-15 — fn_18D26 start_park_view
 | Functions | `fn_18D26` `0x18D26`, named `start_park_view` |
 | File | `src/recomp/start_park_view.c` |
-| Status | `named` |
 | Test | `fn_18D26_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_18D26.md` |
-
 Park view entry. No screen constant; DG_SCROLL reset to 0. Callback table ds:0x97DF..0x97F5 set.
-
-Deviations: none.
-
 ## 2026-12-15 — fn_1E2C1 start_period_view
-
-| | |
-|---|---|
 | Functions | `fn_1E2C1` `0x1E2C1`, named `start_period_view` |
 | File | `src/recomp/start_period_view.c` |
-| Status | `named` |
 | Test | `fn_1E2C1_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_1E2C1.md` |
-
 Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL_MAX 0x140 (DG_SCROLL/0x3C58 right end).
-
-Deviations: none.
-
 ## 2026-12-15 — fn_1F360 start_view3
-
-| | |
-|---|---|
 | Functions | `fn_1F360` `0x1F360`, named `start_view3` |
 | File | `src/recomp/start_view3.c` |
-| Status | `named` |
 | Test | `fn_1F360_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_1F360.md` |
-
 View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
 
 Deviations: none.
 
-## 2026-12-15 — fn_271F1 run_picker_screen
+## 2026-12-15 — fn_0CDDB run_game_state_machine
 
 | | |
 |---|---|
+| Functions | `fn_0CDDB` `0x0CDDB`, named `run_game_state_machine` |
+| File | `src/recomp/run_game_state_machine.c` |
+| Status | `named` |
+| Test | `fn_0CDDB_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0CDDB.md` |
+
+Top-level state machine; jump table (21 words at cs:0x8AB) became a switch. Full-screen rect SCREEN_RIGHT 0x13F / SCREEN_BOTTOM 0xC7 to fn_10032.
+
+Deviations: none observable (jump table at cs:0x8AB as a switch over the same constant entries; unreachable duplicate jmp at 0x12E not represented).
+## 2026-12-15 — fn_271F1 run_picker_screen
 | Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
 | File | `src/recomp/run_picker_screen.c` |
-| Status | `named` |
 | Test | `fn_271F1_test`, 4000 cases, in `make test` |
 | Docs | `docs/examples/fn_271F1.md` |
-
 Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
 
 Deviations: none.
 
-## 2026-12-15 — fn_28C00 state10_hotspot_handler
+## 2026-12-15 — fn_20A85 setup_screen_hotspots
 
 | | |
 |---|---|
+| Functions | `fn_20A85` `0x20A85`, named `setup_screen_hotspots` |
+| File | `src/recomp/setup_screen_hotspots.c` |
+| Status | `named` |
+| Test | `fn_20A85_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_20A85.md` |
+
+Screen control setup. set_cursor_rect(0, 0, SCREEN_W 0x140, SCREEN_H 0xC8).
+
+Deviations: none.
+## 2026-12-15 — fn_28C00 state10_hotspot_handler
 | Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
 | File | `src/recomp/state10_hotspot_handler.c` |
-| Status | `named` |
 | Test | `fn_28C00_test`, 6000 cases, in `make test` |
 | Docs | `docs/examples/fn_28C00.md` |
-
 State-10 hotspot handler; jump table (8 words at cs:0x125C) became a switch. 0xC8 is a copy length (TABLE_BYTES), not screen height. Open question: 27B0:126C (linear 0x28D6C), the handler fn_28DF1 puts in slot 0x97F3, has no dispatch entry; the lift misdecodes it as fn_28C00's tail.
-
 Deviations: none observable (jump table at cs:0x125C as a switch; unreachable duplicate jmps and the misdecoded tail of the separate handler 27B0:126C not represented).
