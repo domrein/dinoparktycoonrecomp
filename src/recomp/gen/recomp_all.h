@@ -700,6 +700,7 @@ void fn_17198(CPU *cpu);
 void fn_17257(CPU *cpu);
 void fn_176EC(CPU *cpu);
 void fn_17751(CPU *cpu);
+void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
 void fn_17777(CPU *cpu);
 void fn_17874(CPU *cpu);
 void fn_17951(CPU *cpu);

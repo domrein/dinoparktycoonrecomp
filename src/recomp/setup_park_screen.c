@@ -455,10 +455,10 @@ static void walk_table(CPU *cpu)
     }
 }
 
-void fn_17777(CPU *cpu)
+void setup_park_screen(CPU *cpu)
 {
     cpu->cs = SEG_13C5;
-    RECOMP_ENTER("fn_17777");
+    RECOMP_ENTER("setup_park_screen");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -524,3 +524,5 @@ void fn_17777(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_17777(CPU *cpu) { setup_park_screen(cpu); }

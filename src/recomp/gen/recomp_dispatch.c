@@ -601,7 +601,7 @@ static const DispEntry g_disp[947] = {
   {0x17257, fn_17257},
   {0x176EC, fn_176EC},
   {0x17751, fn_17751},
-  {0x17777, fn_17777},
+  {0x17777, setup_park_screen},
   {0x17874, fn_17874},
   {0x17951, fn_17951},
   {0x17A17, fn_17A17},
