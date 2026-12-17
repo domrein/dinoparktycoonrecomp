@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1DE25
+#define CLEANED setup_view_hotspots
 
 static void fn_1DE25_lifted(CPU *cpu)
 {

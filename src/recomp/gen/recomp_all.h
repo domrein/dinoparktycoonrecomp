@@ -824,6 +824,7 @@ void fn_1DAC2(CPU *cpu);
 void fn_1DBE5(CPU *cpu);
 void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_1DD42 is its shim */
 void fn_1DD42(CPU *cpu);
+void setup_view_hotspots(CPU *cpu); /* 0x1DE25; name inferred from behavior, fn_1DE25 is its shim */
 void fn_1DE25(CPU *cpu);
 void fn_1DFF3(CPU *cpu);
 void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */

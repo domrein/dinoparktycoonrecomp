@@ -22,6 +22,9 @@
  *
  * Finally ds:[0x3C58] = DG_SCROLL.
  *
+ * The name setup_view_hotspots is inferred from behavior (no symbols or debug info).
+ * fn_1DE25 is a one-line shim.
+ *
  * src/recomp/fn_1DE25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -341,10 +344,10 @@ static void call_0BF31(CPU *cpu, uint16_t id)
     far_call(cpu, fn_0BF31, 4);
 }
 
-void fn_1DE25(CPU *cpu)
+void setup_view_hotspots(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1DE25");
+    RECOMP_ENTER("setup_view_hotspots");
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_1D0A);
 
@@ -433,3 +436,5 @@ void fn_1DE25(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1DE25(CPU *cpu) { setup_view_hotspots(cpu); }
