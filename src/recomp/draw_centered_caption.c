@@ -17,6 +17,9 @@
  *
  * 0xC7, 0x27F and 0x13F are screen / world edges, kept as in the image.
  *
+ * The name draw_centered_caption is inferred from behavior (no symbols or debug info).
+ * fn_1E47D is a one-line shim.
+ *
  * src/recomp/fn_1E47D_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -193,10 +196,10 @@ static uint16_t sar16_1(CPU *cpu, uint16_t value)
     return (uint16_t)r;
 }
 
-void fn_1E47D(CPU *cpu)
+void draw_centered_caption(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1E47D");
+    RECOMP_ENTER("draw_centered_caption");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x1A);  /* [bp-0x1A] buffer, [bp-6..-2] */
@@ -262,3 +265,5 @@ void fn_1E47D(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1E47D(CPU *cpu) { draw_centered_caption(cpu); }

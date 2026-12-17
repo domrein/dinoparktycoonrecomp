@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1E47D
+#define CLEANED draw_centered_caption
 
 static void fn_1E47D_lifted(CPU *cpu)
 {
