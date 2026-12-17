@@ -24,6 +24,9 @@
  * final retf are flush_keys_reset_cursor (fn_0B299), a separate entry; they
  * are not part of this body.
  *
+ * The name blit_transparent_to_bitmap_clipped is inferred from behavior (no symbols or debug info).
+ * fn_0B198 is a one-line shim.
+ *
  * src/recomp/fn_0B198_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -213,10 +216,10 @@ static void normalize(CPU *cpu, uint16_t *seg, uint16_t *off)
     *off = and16(cpu, *off, 0xF);
 }
 
-void fn_0B198(CPU *cpu)
+void blit_transparent_to_bitmap_clipped(CPU *cpu)
 {
     cpu->cs = SEG_091D;
-    RECOMP_ENTER("fn_0B198");
+    RECOMP_ENTER("blit_transparent_to_bitmap_clipped");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->es);
@@ -312,3 +315,5 @@ void fn_0B198(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0B198(CPU *cpu) { blit_transparent_to_bitmap_clipped(cpu); }

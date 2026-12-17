@@ -17,7 +17,7 @@ FID_FAR_STUB(fn_07BA2, 0x07BA2)   /* only in the unreachable tail of the lifted 
 FID_FAR_STUB(fn_071BA, 0x071BA)
 FID_FAR_STUB(fn_0765B, 0x0765B)
 
-#define CLEANED fn_0B198
+#define CLEANED blit_transparent_to_bitmap_clipped
 
 static void fn_0B198_lifted(CPU *cpu)
 {
