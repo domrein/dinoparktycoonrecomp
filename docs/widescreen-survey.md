@@ -321,3 +321,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_24ECF | assign_slot_item | src/recomp/assign_slot_item.c | survey hit 0xC8 is message number 200 passed to fn_195ED (string table), not the screen height; named MSG_SLOT_FULL | no |
 | fn_24646 | open_item_screen | src/recomp/open_item_screen.c | sets DG_SCROLL and ds:0x3C58 to 0x140 (scroll 320 = world 640 - screen 320) after saving the old scroll in ds:0x6870; named SCROLL_MAX_320 | no |
 | fn_271F1 | run_picker_screen | src/recomp/run_picker_screen.c | DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world in a 320 viewport) when sel == -1, else 0; becomes WORLD_W - SCREEN_W | no |
+| fn_20A85 | setup_screen_hotspots | src/recomp/setup_screen_hotspots.c | set_cursor_rect(0, 0, SCREEN_W 0x140, SCREEN_H 0xC8): cursor limited to the full screen; becomes screen width/height | no |
