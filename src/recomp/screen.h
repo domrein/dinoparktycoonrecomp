@@ -45,7 +45,7 @@
 #define TILE_PX           16
 #define SCREEN_TILE_COLS  (SCREEN_W / TILE_PX)                  /* 20 = 0x14 */
 #define SCREEN_TILE_ROWS  ((SCREEN_H + TILE_PX - 1) / TILE_PX)  /* 13 = 0xD */
-#define TILE_COLS_SHOWN   (SCREEN_W / TILE_PX + 1)              /* 21 = 0x15: partial column when scrolled */
+#define TILE_COLS_SHOWN   (((SCREEN_W + TILE_PX - 1) / TILE_PX) + 1) /* 21 at 320; covers both partial edges */
 #define WORLD_TILE_COLS   (WORLD_W / TILE_PX)                   /* 40 = 0x28 */
 
 /* Mouse driver units: x is reported in a virtual screen twice the pixel

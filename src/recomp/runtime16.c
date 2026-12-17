@@ -198,9 +198,16 @@ unsigned long g_port_reads[8];   /* 3DA, 3C5, 3CF, 3C9, other */
  * Chained (13h) writes stay in cpu->mem so the flat path keeps working; only
  * unchained ones are split out into planes.
  */
-#define VGA_LOW  0xA0000u
-#define VGA_HIGH 0xB0000u
-static uint8_t g_plane[4][0x10000];
+int g_vga_w = VGA_MIN_W;
+static int g_resize_pending;
+static int g_resize_old_w = VGA_MIN_W;
+
+/* 128 KB per plane (0xA0000..0xBFFFF, full VGA address space) holds
+ * all four Mode X windows (0..3) without overlap up to 640x200. */
+#define VGA_LOW        0xA0000u
+#define VGA_HIGH       0xC0000u
+#define VGA_PLANE_SIZE (VGA_HIGH - VGA_LOW)
+static uint8_t g_plane[4][VGA_PLANE_SIZE];
 static int g_chain4 = 1;                   /* mode 13h until told otherwise */
 static uint8_t g_read_plane;               /* Graphics reg 4: read map select */
 /* Graphics Controller registers, and the four latches.
@@ -655,7 +662,7 @@ unsigned long vga_ticks(void)
  * Chained, that is just the VGA window. Unchained, pixel (x,y) lives in plane
  * x&3 at offset y*80 + x/4 -- four planes of 80 bytes per row rather than one
  * run of 320. */
-static uint8_t g_compose[VGA_W * VGA_H];
+static uint8_t g_compose[VGA_MAX_W * VGA_H];
 
 static const uint8_t *vga_frame(CPU *cpu)
 {
@@ -665,10 +672,11 @@ static const uint8_t *vga_frame(CPU *cpu)
      * plane, so it is a plane offset, and the row width is the Offset register
      * doubled. */
     unsigned start = ((unsigned)g_crtc[0x0C] << 8) | g_crtc[0x0D];
-    unsigned row   = g_crtc[0x13] ? (unsigned)g_crtc[0x13] * 2 : VGA_W / 4;
+    unsigned row   = g_crtc[0x13] ? (unsigned)g_crtc[0x13] * 2 : (unsigned)VGA_W / 4;
     for (int y = 0; y < VGA_H; y++)
         for (int x = 0; x < VGA_W; x++) {
-            unsigned off = (start + y * row + (unsigned)(x >> 2)) & 0xFFFF;
+            unsigned off = start + (unsigned)y * row + (unsigned)(x >> 2);
+            if (off >= VGA_PLANE_SIZE) off %= VGA_PLANE_SIZE;
             g_compose[y * VGA_W + x] = g_plane[x & 3][off];
         }
     return g_compose;
@@ -677,14 +685,16 @@ static const uint8_t *vga_frame(CPU *cpu)
 void vga_plot(CPU *cpu, int x, int y, uint8_t color)
 {
     if (!cpu || !cpu->mem) return;
-    if ((unsigned)x >= VGA_W || (unsigned)y >= VGA_H) return;
+    if ((unsigned)x >= (unsigned)VGA_W || (unsigned)y >= (unsigned)VGA_H) return;
     if (g_chain4) {
-        cpu->mem[VGA_BASE + (unsigned)y * VGA_W + (unsigned)x] = color;
+        unsigned off = (unsigned)y * (unsigned)VGA_W + (unsigned)x;
+        if (off < 0x10000u) cpu->mem[VGA_BASE + off] = color;
         return;
     }
     unsigned start = ((unsigned)g_crtc[0x0C] << 8) | g_crtc[0x0D];
-    unsigned row   = g_crtc[0x13] ? (unsigned)g_crtc[0x13] * 2 : VGA_W / 4;
-    unsigned off   = (start + (unsigned)y * row + (unsigned)(x >> 2)) & 0xFFFF;
+    unsigned row   = g_crtc[0x13] ? (unsigned)g_crtc[0x13] * 2 : (unsigned)VGA_W / 4;
+    unsigned off   = start + (unsigned)y * row + (unsigned)(x >> 2);
+    if (off >= VGA_PLANE_SIZE) off %= VGA_PLANE_SIZE;
     g_plane[x & 3][off] = color;
 }
 
@@ -694,9 +704,10 @@ void vga_plot(CPU *cpu, int x, int y, uint8_t color)
  * fill, in practice. A frame is worth keeping if it uses a lot of distinct
  * indices, which a cleared screen does not, so track the best seen and write
  * that at the end alongside the palette in force. */
-static uint8_t g_best_frame[VGA_W * VGA_H];
+static uint8_t g_best_frame[VGA_MAX_W * VGA_H];
 static uint8_t g_best_pal[768];
 static int g_best_distinct;
+static int g_best_w = VGA_MIN_W;
 
 void vga_sample(CPU *cpu)
 {
@@ -708,7 +719,8 @@ void vga_sample(CPU *cpu)
         if (!seen[f[i]]) { seen[f[i]] = 1; distinct++; }
     if (distinct <= g_best_distinct) return;
     g_best_distinct = distinct;
-    memcpy(g_best_frame, f, sizeof g_best_frame);
+    g_best_w = VGA_W;
+    memcpy(g_best_frame, f, (size_t)VGA_W * VGA_H);
     memcpy(g_best_pal, g_palette, sizeof g_best_pal);
 }
 
@@ -750,9 +762,9 @@ void vga_best_dump(const char *path)
     }
     fprintf(stderr, "[best] richest frame seen used %d distinct indices -> %s\n",
             g_best_distinct, path);
-    vga_write_bmp(path, g_best_frame, VGA_W, VGA_H, g_best_pal);
+    vga_write_bmp(path, g_best_frame, g_best_w, VGA_H, g_best_pal);
     FILE *r = fopen("work/best_frame.raw", "wb");
-    if (r) { fwrite(g_best_frame, 1, sizeof g_best_frame, r); fclose(r); }
+    if (r) { fwrite(g_best_frame, 1, (size_t)g_best_w * VGA_H, r); fclose(r); }
     r = fopen("work/best_frame.pal", "wb");
     if (r) { fwrite(g_best_pal, 1, sizeof g_best_pal, r); fclose(r); }
 }
@@ -782,12 +794,15 @@ static void film_note(const uint8_t *frame)
     vga_write_bmp(path, frame, VGA_W, VGA_H, (const uint8_t *)g_palette);
 }
 
+static void vga_apply_resize_to_guest(CPU *cpu);
+
 void vga_flush(CPU *cpu)
 {
     if (!g_vga_live) return;
+    if (g_resize_pending) vga_apply_resize_to_guest(cpu);
     const uint8_t *src = vga_frame(cpu);
-    static uint8_t shown[VGA_W * VGA_H];
-    memcpy(shown, src, sizeof shown);
+    static uint8_t shown[VGA_MAX_W * VGA_H];
+    memcpy(shown, src, (size_t)VGA_W * VGA_H);
     settings_paint(shown);
     film_note(shown);
     vga_window_present(shown, (const uint8_t *)g_palette);
@@ -2040,7 +2055,46 @@ static void click_script(int *x, int *y, int *b)
 /* The mouse driver reports x in its virtual screen, which for the 320-wide
  * graphics modes is twice the pixel width: 0..VGA_W*2-1 = 0..639 for 320
  * pixels, one pixel being two units. y is in real lines, 0..VGA_H-1. */
-static int g_m_xmin, g_m_xmax = VGA_W * 2 - 1, g_m_ymin, g_m_ymax = VGA_H - 1;
+static int g_m_xmin, g_m_xmax = VGA_MIN_W * 2 - 1, g_m_ymin, g_m_ymax = VGA_H - 1;
+
+void vga_notify_resize(int new_w, int live_resize)
+{
+    if (new_w < VGA_MIN_W) new_w = VGA_MIN_W;
+    if (new_w > VGA_MAX_W) new_w = VGA_MAX_W;
+    new_w &= ~7;
+    if (new_w == g_vga_w) return;
+    if (!g_resize_pending) g_resize_old_w = g_vga_w;
+    g_vga_w = new_w;
+    g_m_xmax = new_w * 2 - 1;
+    if (live_resize) g_resize_pending = 1;
+}
+
+static void vga_apply_resize_to_guest(CPU *cpu)
+{
+    g_resize_pending = 0;
+    if (!cpu || !cpu->mem) return;
+    int old_w = g_resize_old_w;
+    int new_w = g_vga_w;
+    if (g_crtc[0x13] != 0)
+        g_crtc[0x13] = (uint8_t)(new_w / 8);
+    /* Update Mode X plane stride cs:[0x2C] if it currently holds the screen stride. */
+    uint16_t cur_stride = mem_read16(cpu, 0x091D, 0x2C);
+    if (cur_stride == (uint16_t)(old_w / 4))
+        mem_write16(cpu, 0x091D, 0x2C, (uint16_t)(new_w / 4));
+    /* Sync DGROUP cursor bounds, scroll clamp, and invalidate window scroll cache. */
+    uint16_t dg = 0x3020;
+    uint16_t cur_xmax = mem_read16(cpu, dg, 0x7BCC);
+    if (cur_xmax == (uint16_t)old_w)
+        mem_write16(cpu, dg, 0x7BCC, (uint16_t)new_w);
+    int scroll_max = VGA_MAX_W - new_w;
+    int16_t sc = (int16_t)mem_read16(cpu, dg, 0x3DEE);
+    if (sc > scroll_max) {
+        mem_write16(cpu, dg, 0x3DEE, (uint16_t)scroll_max);
+        mem_write16(cpu, dg, 0x3C58, (uint16_t)scroll_max);
+    }
+    mem_write16(cpu, dg, 0x3D13, 0xFFFF);
+    mem_write16(cpu, dg, 0x3D15, 0xFFFF);
+}
 static int g_m_lastx, g_m_lasty;                /* for the motion counters */
 /* Press and release counts since each was last asked for, with where they
  * happened. A menu reads these rather than the live button state: by the time
@@ -2234,7 +2288,7 @@ void int_handler(CPU *cpu, int vec) {
                     if (cpu->al == 0x13) {
                         g_window_tried = 1;
                         g_vga_live = vga_window_open("DinoPark", VGA_W, VGA_H);
-                        memset(&cpu->mem[VGA_BASE], 0, VGA_W * VGA_H);
+                        memset(&cpu->mem[VGA_BASE], 0, 0x10000);
                     }
                     break;
                 case 0x0F:                          /* get current mode */

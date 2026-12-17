@@ -21,6 +21,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
 //
@@ -174,6 +177,9 @@ void enter_park_view(CPU *cpu)
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_13C5);
 
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(1);
+#endif
     cpu->ax = dsw(cpu, 0x3F60);
     mem_write16(cpu, cpu->ds, 0xA4D2, cpu->ax);
     push16(cpu, cpu->ds);
@@ -229,6 +235,9 @@ void enter_park_view(CPU *cpu)
     far_call(cpu, fn_08F75, 0);
     push16(cpu, dsw(cpu, 0xA4D2));
     far_call(cpu, fn_0E659, 2);
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(0);
+#endif
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
