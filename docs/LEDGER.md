@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 844 |
+| Status `lifted` | 843 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 90 |
+| Status `named` | 91 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 309 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 310 (228 still lifted) |
 | In a recursive cycle | 49 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 784 | 18 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 675 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 783 | 18 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 674 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 697 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 771 | 17 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 772 | 17 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 773 | 17 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 698 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 696 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 770 | 17 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 771 | 17 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 772 | 17 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 697 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -213,6 +213,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1DD42 | tally_table_changes | named | tally_table_changes.c:158; tally_table_changes.c:236 | cleaned body in tally_table_changes.c; name inferred (10-entry table at ds:0x4384 vs saved copy ds:0xB91C); widescreen hit 0xC8 is a 200-byte copy length (false positive); fn_1DD42 is the shim; fidelity fn_1DD42_test 3000 cases; deviations: none |
 | 0x1E2C1 | start_period_view | named | start_period_view.c:303; start_period_view.c:370 | cleaned body in start_period_view.c; name inferred (save_period_snapshot |
 | 0x1E47D | draw_centered_caption | named | draw_centered_caption.c:199; draw_centered_caption.c:269 | cleaned body in draw_centered_caption.c; name inferred (strcpy |
+| 0x1EA48 | update_object_animations | named | update_object_animations.c:414; update_object_animations.c:561 | cleaned body in update_object_animations.c; name inferred (4-state animation machine over 0x36-byte records at ds:0x5D1F |
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:139; shift_objects_d_e_by_viewport.c:195 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
