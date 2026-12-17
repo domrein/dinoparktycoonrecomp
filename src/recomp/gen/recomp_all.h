@@ -649,6 +649,7 @@ void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
 void fn_12F32(CPU *cpu);
 void fn_1303B(CPU *cpu);
+void message_box(CPU *cpu); /* 0x130A0; name inferred from behavior, fn_130A0 is its shim */
 void fn_130A0(CPU *cpu);
 void fn_132F8(CPU *cpu);
 void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_13336 is its shim */
