@@ -192,6 +192,10 @@ void redraw_dirty_tile(CPU *cpu)
         cpu->ax = (uint16_t)(cpu->si + local(cpu, -0xA));
         if (!((int16_t)cpu->ax < (int16_t)VIEWPORT_W)) {           /* clip on the right */
             cpu->ax = (uint16_t)(VIEWPORT_W - cpu->si);
+#ifdef DINO_DYNAMIC_VGA
+            if ((int16_t)cpu->ax <= 0)
+                goto done;
+#endif
             set_local(cpu, -0xA, cpu->ax);
         }
 
@@ -210,6 +214,9 @@ void redraw_dirty_tile(CPU *cpu)
         cpu->sp = flags_add16(cpu, cpu->sp, 0xE);
     }
 
+#ifdef DINO_DYNAMIC_VGA
+done:
+#endif
     cpu->al = 0;
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);

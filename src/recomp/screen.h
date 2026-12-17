@@ -20,6 +20,13 @@
 #define SCREEN_H          VGA_H                   /* 200 = 0xC8: viewport height */
 #define WORLD_W           640                     /* 0x280: park map, 40 tiles x 16 px */
 
+/* Full-screen .PIC art is always 320x200, whatever the viewport width.
+ * The park map is built from two such pictures side by side
+ * (fn_0F033 places half i at x = i * PIC_W in window 2). */
+#define PIC_W             320                     /* 0x140 */
+#define PIC_H             200                     /* 0xC8 */
+#define PIC_PIXELS        (PIC_W * PIC_H)         /* 64000 = 0xFA00 */
+
 /* Edges (last pixel). */
 #define SCREEN_RIGHT      (SCREEN_W - 1)          /* 319 = 0x13F */
 #define SCREEN_BOTTOM     (SCREEN_H - 1)          /* 199 = 0xC7 */

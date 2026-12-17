@@ -132,7 +132,7 @@ static void put(uint8_t *fb, int x, int y, uint8_t c)
         vga_plot(g_vis, x, y, c);
         return;
     }
-    if ((unsigned)x >= W || (unsigned)y >= H) return;
+    if ((unsigned)x >= (unsigned)W || (unsigned)y >= (unsigned)H) return;
     fb[y * W + x] = c;
 }
 

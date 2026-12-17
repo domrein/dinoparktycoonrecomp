@@ -178,7 +178,7 @@ void enter_park_view(CPU *cpu)
     stack_check(cpu, SEG_13C5);
 
 #ifdef DINO_DYNAMIC_VGA
-    vga_set_wide_screen(1);
+    vga_set_wide_screen(cpu, 1);
 #endif
     cpu->ax = dsw(cpu, 0x3F60);
     mem_write16(cpu, cpu->ds, 0xA4D2, cpu->ax);
@@ -236,7 +236,7 @@ void enter_park_view(CPU *cpu)
     push16(cpu, dsw(cpu, 0xA4D2));
     far_call(cpu, fn_0E659, 2);
 #ifdef DINO_DYNAMIC_VGA
-    vga_set_wide_screen(0);
+    vga_set_wide_screen(cpu, 0);
 #endif
     cpu->si = pop16(cpu);
     far_return(cpu);

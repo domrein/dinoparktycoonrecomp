@@ -794,7 +794,6 @@ static void film_note(const uint8_t *frame)
     vga_write_bmp(path, frame, VGA_W, VGA_H, (const uint8_t *)g_palette);
 }
 
-static void vga_apply_resize_to_guest(CPU *cpu);
 
 void vga_flush(CPU *cpu)
 {
@@ -2069,8 +2068,9 @@ void vga_notify_resize(int new_w, int live_resize)
     if (live_resize) g_resize_pending = 1;
 }
 
-static void vga_apply_resize_to_guest(CPU *cpu)
+void vga_apply_resize_to_guest(CPU *cpu)
 {
+    if (!g_resize_pending) return;
     g_resize_pending = 0;
     if (!cpu || !cpu->mem) return;
     int old_w = g_resize_old_w;
