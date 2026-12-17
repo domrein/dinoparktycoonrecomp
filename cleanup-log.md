@@ -1471,6 +1471,20 @@ Clamped buffer blit: refreshes a cached far pointer (fn_10DBC), clamps
 (x, y) so the ds:[0xA2E8] buffer fits 320x200 (0x140/0xC8, named
 SCREEN_W_320 / SCREEN_H_200), blits it with fn_0FB30 and marks
 (x + DG_SCROLL, y, w, h) dirty with fn_0C3F6 or fn_0C434.
+## 2026-12-17 — fn_24DF9 draw_page2_message_panel
+
+| | |
+|---|---|
+| Functions | `fn_24DF9` `0x24DF9`, named `draw_page2_message_panel` |
+| File | `src/recomp/draw_page2_message_panel.c` |
+| Status | `named` |
+| Test | `fn_24DF9_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24DF9.md` |
+
+Page 2 message panel: fill_rect_on_page(2, 334, 161, 200, 27, 0xFA),
+optional string (fn_1101A, result of fn_10FD9 in ds:[0xBB0E], else 1),
+optional image (fn_10224), dirty rect (fn_0C33E). The survey's 0xC8 is
+the panel width; x 334 is a page-2 coordinate.
 
 Deviations: none.
 
