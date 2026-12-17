@@ -615,6 +615,7 @@ void fn_10F77(CPU *cpu);
 void fn_10FD9(CPU *cpu);
 void fn_10FFA(CPU *cpu);
 void fn_1101A(CPU *cpu);
+void draw_text(CPU *cpu); /* 0x11049; name inferred from behavior, fn_11049 is its shim */
 void fn_11049(CPU *cpu);
 void wrap_text_lines(CPU *cpu); /* 0x1127F; name inferred from behavior, fn_1127F is its shim */
 void fn_1127F(CPU *cpu);
