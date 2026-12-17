@@ -727,7 +727,7 @@ static const DispEntry g_disp[947] = {
   {0x1ECE4, fn_1ECE4},
   {0x1EFD9, fn_1EFD9},
   {0x1F1E2, fn_1F1E2},
-  {0x1F360, fn_1F360},
+  {0x1F360, start_view3},
   {0x1F47F, fn_1F47F},
   {0x1F5FF, fn_1F5FF},
   {0x1F6A5, fn_1F6A5},
