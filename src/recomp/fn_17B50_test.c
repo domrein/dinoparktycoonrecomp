@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_17B50
+#define CLEANED enter_park_view
 
 static void fn_17B50_lifted(CPU *cpu)
 {

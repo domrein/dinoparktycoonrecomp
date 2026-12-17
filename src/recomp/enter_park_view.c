@@ -14,6 +14,9 @@
  * ds:[0x3F60] - 1); fn_17198(i) for i = 0..9 (push cs / call near);
  * fn_08F75; fn_0E659(ds:[0xA4D2]).
  *
+ * The name enter_park_view is inferred from behavior (no symbols or debug info).
+ * fn_17B50 is a one-line shim.
+ *
  * src/recomp/fn_17B50_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -163,10 +166,10 @@ static void load_handle(CPU *cpu, uint16_t name, uint16_t dst)
     mem_write16(cpu, cpu->ds, dst, cpu->ax);
 }
 
-void fn_17B50(CPU *cpu)
+void enter_park_view(CPU *cpu)
 {
     cpu->cs = SEG_13C5;
-    RECOMP_ENTER("fn_17B50");
+    RECOMP_ENTER("enter_park_view");
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_13C5);
 
@@ -228,3 +231,5 @@ void fn_17B50(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_17B50(CPU *cpu) { enter_park_view(cpu); }
