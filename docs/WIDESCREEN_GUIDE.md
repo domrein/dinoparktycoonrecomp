@@ -150,7 +150,7 @@ example, the ledger stops at a body's last instruction differently).
 | 19 | fn_18E69 | lifted | BCD | 7 | 263 | 22 | 0 | 913 |
 | 20 | fn_22A6D | lifted | AC | 7 | 993 | 25 | 0 | 927 |
 | 21 | fn_0FD31 | lifted | C | 6 | 57 | 0 | 2 | 19 |
-| 22 | fn_130A0 | lifted | CD | 6 | 220 | 4 | 1 | 557 |
+| 22 | fn_130A0 | named (`message_box`) | CD | 6 | 220 | 4 | 1 | 557 |
 | 23 | fn_06C43 | lifted | AB | 5 | 283 | 11 | 5 | 738 |
 | 24 | fn_28063 | lifted | B | 5 | 608 | 15 | 0 | 831 |
 | 25 | fn_17257 | lifted | AC | 5 | 446 | 16 | 6 | 841 |
