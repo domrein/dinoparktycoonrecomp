@@ -606,6 +606,7 @@ void fn_10AE8(CPU *cpu);
 void fn_10C86(CPU *cpu);
 void fn_10D19(CPU *cpu);
 void fn_10DBC(CPU *cpu);
+void blit_buffer_clamped_to_screen(CPU *cpu); /* 0x10E25; name inferred from behavior, fn_10E25 is its shim */
 void fn_10E25(CPU *cpu);
 void fn_10EEB(CPU *cpu);
 void fn_10F17(CPU *cpu);

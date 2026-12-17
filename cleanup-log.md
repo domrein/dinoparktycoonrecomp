@@ -1457,6 +1457,20 @@ The bytes after its retf are a separate entry point with its own dispatch
 entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
 0, so it holds a scroll/screen width of 320.
 
+## 2026-12-17 — fn_10E25 blit_buffer_clamped_to_screen
+
+| | |
+|---|---|
+| Functions | `fn_10E25` `0x10E25`, named `blit_buffer_clamped_to_screen` |
+| File | `src/recomp/blit_buffer_clamped_to_screen.c` |
+| Status | `named` |
+| Test | `fn_10E25_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_10E25.md` |
+
+Clamped buffer blit: refreshes a cached far pointer (fn_10DBC), clamps
+(x, y) so the ds:[0xA2E8] buffer fits 320x200 (0x140/0xC8, named
+SCREEN_W_320 / SCREEN_H_200), blits it with fn_0FB30 and marks
+(x + DG_SCROLL, y, w, h) dirty with fn_0C3F6 or fn_0C434.
 ## 2026-12-17 — fn_24DF9 draw_page2_message_panel
 
 | | |
