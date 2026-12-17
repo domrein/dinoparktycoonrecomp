@@ -311,3 +311,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_06A8D | draw_mouse_cursor | src/recomp/draw_mouse_cursor.c | cursor rectangle cut so top + height <= 0xC8 (screen height 200), named SCREEN_H_200; right limit is the global ds:[0x7BCC] | no |
 | fn_06C43 | update_cursor | src/recomp/update_cursor.c | set_plane_stride(SCREEN_W 0x140) before cursor blits; old and new cursor heights cut at SCREEN_H (0xC8) - y; hotspot test at DG_SCROLL + x (world). Must follow the screen size | no |
 | fn_10C86 | init_text_system | src/recomp/init_text_system.c | ds:[0xA2DE] = 0xC8 is the width of the 200x10 text scratch bitmap (0x7D4 bytes), named TEXT_BMP_W. Not a screen constant (false positive) | no |
+| fn_17777 | setup_park_screen | src/recomp/setup_park_screen.c | hotspot rect (0x25F, 0x91)-(WORLD_RIGHT 0x27F, 0xAF) at the right edge of the 640-wide world; must follow WORLD_W - 1 if the world widens (not the viewport) | no |
