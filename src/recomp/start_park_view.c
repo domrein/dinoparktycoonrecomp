@@ -197,10 +197,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_18D26(CPU *cpu)
+void start_park_view(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18D26");
+    RECOMP_ENTER("start_park_view");
 
     flags_cmp16(cpu, g(cpu, STACK_LIMIT), cpu->sp);
     if (!cc_a(cpu))
@@ -262,3 +262,5 @@ void fn_18D26(CPU *cpu)
     call(cpu, fn_0E659, 0x2);
     retf_no_cs(cpu);
 }
+
+void fn_18D26(CPU *cpu) { start_park_view(cpu); }
