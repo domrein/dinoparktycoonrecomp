@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 845 |
+| Status `lifted` | 844 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 89 |
+| Status `named` | 90 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 309 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 310 (228 still lifted) |
 | In a recursive cycle | 49 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -43,12 +43,12 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 4 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
 | 5 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
 | 6 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 7 | 0x0C5D0 |  | 0 | 5 | 8 | no | no |  |
+| 7 | 0x0C5D0 |  | 0 | 5 | 7 | no | no |  |
 | 8 | 0x127EA |  | 0 | 5 | 0 | no | no |  |
 | 9 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
 | 10 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 11 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 12 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
+| 12 | 0x0C596 |  | 0 | 6 | 15 | yes | no |  |
 | 13 | 0x10F4A |  | 0 | 6 | 27 | no | no |  |
 | 14 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 15 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
@@ -100,7 +100,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
 | 2 | 0x2DC93 | lifted | 785 | 18 | no | 811 | 2 | TEDS |
 | 3 | 0x28FF0 | lifted | 674 | 11 | no | 423 | 2 | T |
-| 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
+| 4 | 0x290BC | named |  | 1 | no |  | 5 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | lifted | 698 | 12 | no | 191 | 1 | SE |
 | 7 | 0x2D817 | lifted | 772 | 17 | no | 296 | 1 | TSE |
@@ -177,8 +177,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0C1F6 | refresh_back_window | named | refresh_back_window.c:201; refresh_back_window.c:304 | cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:214; mark_dirty_tiles.c:320 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0C4EE | draw_centred_image3 | named | draw_centred_image3.c:225; draw_centred_image3.c:289 | cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224 |
-| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:1906 | name only; body still lifted |
-| 0x0D1FE | escape_menu | lifted | recomp_007.c:2180 | name only; body still lifted |
+| 0x0CDDB | run_game_state_machine | named | run_game_state_machine.c:410; run_game_state_machine.c:445 | cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0 |
+| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:1683 | name only; body still lifted |
+| 0x0D1FE | escape_menu | lifted | recomp_007.c:1957 | name only; body still lifted |
 | 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:254; fill_rect_cols.c:363 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:228; fill_rect_rows.c:332 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FA1E | fill_rect_on_page | named | fill_rect_on_page.c:222; fill_rect_on_page.c:327 | cleaned body in fill_rect_on_page.c; name inferred (page-selected filled rectangle; Mode X slot 0xA258 hlines with stride 0x280/0x140 for page 2 |

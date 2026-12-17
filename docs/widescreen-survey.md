@@ -316,3 +316,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_18D26 | start_park_view | src/recomp/start_park_view.c | none in this body (DG_SCROLL = 0, the left end). The survey's 0x140 is in place_centered_text (fn_18E2B) | no |
 | fn_1E2C1 | start_period_view | src/recomp/start_period_view.c | set_plane_stride(WORLD_W 0x280) for two screen setups, then set_plane_stride(SCREEN_W 0x140); DG_SCROLL = ds:0x3C58 = SCROLL_MAX 0x140 (640 - 320) on one branch. Scroll clamp site | no |
 | fn_1F360 | start_view3 | src/recomp/start_view3.c | none in this body (DG_SCROLL = 0). The survey's stride 0x280/0x140 hits are in fn_1F47F, the routine after its retf | no |
+| fn_0CDDB | run_game_state_machine | src/recomp/run_game_state_machine.c | full-screen rectangle (0, 0)-(SCREEN_RIGHT 0x13F, SCREEN_BOTTOM 0xC7) passed to fn_10032 at startup; becomes width-1/height-1 | no |

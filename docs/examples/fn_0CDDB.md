@@ -57,3 +57,17 @@ The test compares everything.
 ## Plan
 
 Test first, with every callee stubbed (SP and arguments recorded, AX and DX scrambled). The stubs move the state word: any state 0..0x16, a random word, or 0x63. fn_08F75 quits with probability 1/4, so every case ends. fn_0C5D0 returns zero or nonzero. The real table is placed at cs:0x8AB for the lifted copy. The font pointer, the flag at 0x3DFC and the stack-check outcome are randomised.
+
+## Results
+
+src/recomp/fn_0CDDB_test.c: 3000 cases pass. Full CPU, full memory and the event log match. Six mutations each fail the test: states 15 and 16 swapped, state 11 writing 7, the state-18 tail calls swapped, case 20 moved to 21, state 19 doing nothing, and the bottom edge 0xC8.
+
+## Widescreen
+
+- Full-screen rectangle (0, 0)-(SCREEN_RIGHT 0x13F, SCREEN_BOTTOM 0xC7) passed to fn_10032 at startup. These are named in run_game_state_machine.c, with values unchanged. In step 3 they should become screen width - 1 and screen height - 1.
+- No resolution check. The state routines it dispatches carry their own constants. Survey: fn_17B50 (320 to fn_09429), fn_1B793 (320/640 strides, 200), fn_18824/fn_18B26 (centre 160), fn_18D26 (the 0x140 sits in fn_18E2B), fn_1E2C1 (strides, scroll max).
+- fn_0CCD7 calls the same setup routines (fn_0B299, fn_0FD31, fn_17B50, fn_18824...). It looks like a twin of this loop and should be checked alongside it.
+
+## Deviations from original
+
+None observable. The jump table became a switch over the same 21 constant entries. The unreachable duplicate jmp is not represented.
