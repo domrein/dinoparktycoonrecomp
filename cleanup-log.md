@@ -1810,6 +1810,22 @@ Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL
 | Test | `fn_1F360_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_1F360.md` |
 View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
+
+Deviations: none.
+
+## 2026-12-15 — fn_0CDDB run_game_state_machine
+
+| | |
+|---|---|
+| Functions | `fn_0CDDB` `0x0CDDB`, named `run_game_state_machine` |
+| File | `src/recomp/run_game_state_machine.c` |
+| Status | `named` |
+| Test | `fn_0CDDB_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0CDDB.md` |
+
+Top-level state machine; jump table (21 words at cs:0x8AB) became a switch. Full-screen rect SCREEN_RIGHT 0x13F / SCREEN_BOTTOM 0xC7 to fn_10032.
+
+Deviations: none observable (jump table at cs:0x8AB as a switch over the same constant entries; unreachable duplicate jmp at 0x12E not represented).
 ## 2026-12-15 — fn_271F1 run_picker_screen
 | Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
 | File | `src/recomp/run_picker_screen.c` |

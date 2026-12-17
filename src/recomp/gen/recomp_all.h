@@ -536,6 +536,7 @@ void fn_0C6A6(CPU *cpu);
 void fn_0CC2C(CPU *cpu);
 void fn_0CC83(CPU *cpu);
 void fn_0CCD7(CPU *cpu);
+void run_game_state_machine(CPU *cpu); /* 0x0CDDB; name inferred from behavior, fn_0CDDB is its shim */
 void fn_0CDDB(CPU *cpu);
 void fn_0CF75(CPU *cpu);
 void fn_0CF9D(CPU *cpu);
