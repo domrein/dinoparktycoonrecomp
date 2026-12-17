@@ -13,7 +13,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_28C00_lifted
+#define CLEANED fn_28C00
 
 static const uint16_t table[8] = { 0x1247, 0x11A9, 0x1257, 0x124F, 0x121E, 0x1257, 0x1257, 0x11E9 };
 
