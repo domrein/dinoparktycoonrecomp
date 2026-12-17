@@ -605,6 +605,7 @@ void fn_10606(CPU *cpu);
 void fn_10903(CPU *cpu);
 void fn_1092C(CPU *cpu);
 void fn_10942(CPU *cpu);
+void load_font(CPU *cpu); /* 0x10AE8; name inferred from behavior, fn_10AE8 is its shim */
 void fn_10AE8(CPU *cpu);
 void fn_10C86(CPU *cpu);
 void fn_10D19(CPU *cpu);

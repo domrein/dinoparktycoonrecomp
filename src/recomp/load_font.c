@@ -415,12 +415,12 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_10AE8(CPU *cpu)
+void load_font(CPU *cpu)
 {
     int16_t half;
 
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_10AE8");
+    RECOMP_ENTER("load_font");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -549,3 +549,5 @@ void fn_10AE8(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_10AE8(CPU *cpu) { load_font(cpu); }
