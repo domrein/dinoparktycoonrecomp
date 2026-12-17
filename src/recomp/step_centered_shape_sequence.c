@@ -20,6 +20,9 @@
  * The lift's dead "mov sp, bp / pop bp / retf" after the step-0 return is not
  * represented (unreachable).
  *
+ * The name step_centered_shape_sequence is inferred from behavior (no symbols or debug info).
+ * fn_189BD is a one-line shim.
+ *
  * src/recomp/fn_189BD_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -396,10 +399,10 @@ static void draw_step(CPU *cpu, uint16_t arg0, int arg0_is_step)
 
 static void step_inc(CPU *cpu) { dsput(cpu, 0xBB1A, inc16(cpu, dsw(cpu, 0xBB1A))); }
 
-void fn_189BD(CPU *cpu)
+void step_centered_shape_sequence(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_189BD");
+    RECOMP_ENTER("step_centered_shape_sequence");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);    /* rec far pointer */
@@ -498,3 +501,5 @@ done:
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_189BD(CPU *cpu) { step_centered_shape_sequence(cpu); }

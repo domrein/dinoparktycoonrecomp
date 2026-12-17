@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_189BD
+#define CLEANED step_centered_shape_sequence
 
 static void fn_189BD_lifted(CPU *cpu)
 {
