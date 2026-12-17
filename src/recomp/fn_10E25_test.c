@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_10E25
+#define CLEANED blit_buffer_clamped_to_screen
 
 static void fn_10E25_lifted(CPU *cpu)
 {

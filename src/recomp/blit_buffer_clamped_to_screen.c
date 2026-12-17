@@ -26,6 +26,9 @@
  * Widescreen: 0x140 (screen width 320) and 0xC8 (screen height 200) are
  * the clamp limits, named SCREEN_W_320 and SCREEN_H_200 below.
  *
+ * The name blit_buffer_clamped_to_screen is inferred from behavior (no symbols or debug info).
+ * fn_10E25 is a one-line shim.
+ *
  * src/recomp/fn_10E25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -186,10 +189,10 @@ static void push_rect(CPU *cpu)
     push16(cpu, cpu->si);
 }
 
-void fn_10E25(CPU *cpu)
+void blit_buffer_clamped_to_screen(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_10E25");
+    RECOMP_ENTER("blit_buffer_clamped_to_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->si);
@@ -247,3 +250,5 @@ void fn_10E25(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_10E25(CPU *cpu) { blit_buffer_clamped_to_screen(cpu); }
