@@ -1,4 +1,5 @@
 address,status,name,note
+0x1DE25,named,setup_view_hotspots,cleaned body in setup_view_hotspots.c; name inferred (stride 0x140, hotspot tables, page by DG_SCROLL == 0, slot states); fn_1DE25 is the shim; fidelity fn_1DE25_test 3000 cases; deviations: none; 0x140 stride kept
 0x1872E,named,update_title_intro_frame,cleaned body in update_title_intro_frame.c; name inferred (frame counter ds:0xBB1A: sounds at 1 and 25, draw below 27, layered draw at 27, mode 0x12 after 360); fn_1872E is the shim; fidelity fn_1872E_test 4000 cases; deviations: none; widescreen: no screen constant in body (0xA0 hit is in place_title_logo)
 0x130A0,named,message_box,cleaned body in message_box.c; name inferred (wrapped text + button + picture item centred on (0xA0; 0x64); run_dialog); fn_130A0 is the shim; fidelity fn_130A0_test 3000 cases; deviations: none
 0x0B198,named,blit_transparent_to_bitmap_clipped,cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none

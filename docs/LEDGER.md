@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 832 |
+| Status `lifted` | 831 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 102 |
+| Status `named` | 103 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
@@ -56,7 +56,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 17 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 18 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 19 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 20 | 0x0BB0B |  | 0 | 7 | 43 | yes | no |  |
+| 20 | 0x0BB0B |  | 0 | 7 | 42 | yes | no |  |
 | 21 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
 | 22 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 | 23 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
@@ -82,7 +82,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 15 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 14 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 3 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
@@ -98,14 +98,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 777 | 18 | no | 811 | 2 | TEDS |
+| 2 | 0x2DC93 | lifted | 776 | 18 | no | 811 | 2 | TEDS |
 | 3 | 0x28FF0 | lifted | 672 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | lifted | 693 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 765 | 17 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 766 | 17 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 767 | 17 | no | 386 | 1 | D |
+| 7 | 0x2D817 | lifted | 764 | 17 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 765 | 17 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 766 | 17 | no | 386 | 1 | D |
 | 10 | 0x2C335 | lifted | 694 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
@@ -217,6 +217,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1CA93 | draw_objects_to_wide_buffer | named | draw_objects_to_wide_buffer.c:161; draw_objects_to_wide_buffer.c:227 | cleaned body in draw_objects_to_wide_buffer.c; name inferred (stride 0x280; draw table ds:0x585E via fn_10224 + mark dirty fn_0C33E; reset stride 0x140); fn_1CA93 is the shim; fidelity fn_1CA93_test 3000 cases; deviations: none |
 | 0x1D0A0 | save_period_snapshot | named | save_period_snapshot.c:127; save_period_snapshot.c:157 | cleaned body in save_period_snapshot.c; name inferred (copies 0x5C3A dword |
 | 0x1DD42 | tally_table_changes | named | tally_table_changes.c:158; tally_table_changes.c:236 | cleaned body in tally_table_changes.c; name inferred (10-entry table at ds:0x4384 vs saved copy ds:0xB91C); widescreen hit 0xC8 is a 200-byte copy length (false positive); fn_1DD42 is the shim; fidelity fn_1DD42_test 3000 cases; deviations: none |
+| 0x1DE25 | setup_view_hotspots | named | setup_view_hotspots.c:347; setup_view_hotspots.c:440 | cleaned body in setup_view_hotspots.c; name inferred (stride 0x140 |
 | 0x1E2C1 | start_period_view | named | start_period_view.c:303; start_period_view.c:370 | cleaned body in start_period_view.c; name inferred (save_period_snapshot |
 | 0x1E47D | draw_centered_caption | named | draw_centered_caption.c:199; draw_centered_caption.c:269 | cleaned body in draw_centered_caption.c; name inferred (strcpy |
 | 0x1EA48 | update_object_animations | named | update_object_animations.c:414; update_object_animations.c:561 | cleaned body in update_object_animations.c; name inferred (4-state animation machine over 0x36-byte records at ds:0x5D1F |
