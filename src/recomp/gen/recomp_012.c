@@ -1054,55 +1054,6 @@ L_fn_20A2A_000066:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_20A85(CPU *cpu)
-{
-    cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_20A85");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_20A85_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_202C); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_20A85_00000B:;
-    push16(cpu, SEG_202C); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0BB0B(cpu);                           /* call 0B29:087B */
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_202C); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0B354(cpu);                           /* call 0B29:00C4 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
-    cpu->ax = (uint16_t)(0xB);               /* mov ax, 0xB */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->ds);                    /* push ds */
-    cpu->ax = (uint16_t)(0x617E);            /* mov ax, 0x617E */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_202C);                   /* push cs */
-    push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_20A2A(cpu);                           /* call 0xFFA5 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x6)); /* add sp, 0x6 */
-    cpu->ax = (uint16_t)(0xFFFF);            /* mov ax, 0xFFFF */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x2);               /* mov ax, 0x2 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xA);               /* mov ax, 0xA */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_202C); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0BCB4(cpu);                           /* call 0B29:0A24 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
-    cpu->ax = (uint16_t)(0xC8);              /* mov ax, 0xC8 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x140);             /* mov ax, 0x140 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_202C); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_0765B(cpu);                           /* call 0693:0D2B */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
-
 void fn_20ADE(CPU *cpu)
 {
     cpu->cs = SEG_202C;

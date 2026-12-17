@@ -1826,12 +1826,44 @@ Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL
 | Test | `fn_1F360_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_1F360.md` |
 View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
+
+Deviations: none.
+
+## 2026-12-15 — fn_0CDDB run_game_state_machine
+
+| | |
+|---|---|
+| Functions | `fn_0CDDB` `0x0CDDB`, named `run_game_state_machine` |
+| File | `src/recomp/run_game_state_machine.c` |
+| Status | `named` |
+| Test | `fn_0CDDB_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0CDDB.md` |
+
+Top-level state machine; jump table (21 words at cs:0x8AB) became a switch. Full-screen rect SCREEN_RIGHT 0x13F / SCREEN_BOTTOM 0xC7 to fn_10032.
+
+Deviations: none observable (jump table at cs:0x8AB as a switch over the same constant entries; unreachable duplicate jmp at 0x12E not represented).
 ## 2026-12-15 — fn_271F1 run_picker_screen
 | Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
 | File | `src/recomp/run_picker_screen.c` |
 | Test | `fn_271F1_test`, 4000 cases, in `make test` |
 | Docs | `docs/examples/fn_271F1.md` |
 Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
+
+Deviations: none.
+
+## 2026-12-15 — fn_20A85 setup_screen_hotspots
+
+| | |
+|---|---|
+| Functions | `fn_20A85` `0x20A85`, named `setup_screen_hotspots` |
+| File | `src/recomp/setup_screen_hotspots.c` |
+| Status | `named` |
+| Test | `fn_20A85_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_20A85.md` |
+
+Screen control setup. set_cursor_rect(0, 0, SCREEN_W 0x140, SCREEN_H 0xC8).
+
+Deviations: none.
 ## 2026-12-15 — fn_28C00 state10_hotspot_handler
 | Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
 | File | `src/recomp/state10_hotspot_handler.c` |
