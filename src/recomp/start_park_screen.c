@@ -23,6 +23,9 @@
  * size. The survey's 0xA0 hit is not in this body (the current gen has
  * mov dx, 0xA0 in fn_1872E and fn_189BD).
  *
+ * The name start_park_screen is inferred from behavior (no symbols or debug info).
+ * fn_18824 is a one-line shim.
+ *
  * src/recomp/fn_18824_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -195,10 +198,10 @@ static void push_ax(CPU *cpu, uint16_t v)
     push16(cpu, cpu->ax);
 }
 
-void fn_18824(CPU *cpu)
+void start_park_screen(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18824");
+    RECOMP_ENTER("start_park_screen");
     stack_check(cpu, SEG_17E5);
 
     set_ds(cpu, 0x3C69, 3);
@@ -271,3 +274,5 @@ void fn_18824(CPU *cpu)
     drop(cpu, 2);
     far_return(cpu);
 }
+
+void fn_18824(CPU *cpu) { start_park_screen(cpu); }

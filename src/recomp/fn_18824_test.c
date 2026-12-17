@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_18824
+#define CLEANED start_park_screen
 
 static void fn_18824_lifted(CPU *cpu)
 {
