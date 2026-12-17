@@ -451,10 +451,6 @@ bin/fn_28C00_test: src/recomp/fn_28C00_test.c src/recomp/state10_hotspot_handler
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/state10_hotspot_handler.c src/recomp/fn_28C00_test.c
 
-bin/fn_1F360_test: src/recomp/fn_1F360_test.c src/recomp/start_view3.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
-	mkdir -p bin
-	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/start_view3.c src/recomp/fn_1F360_test.c
-
 bin/fn_1FFA3_test: src/recomp/fn_1FFA3_test.c src/recomp/update_flyby_critter.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/update_flyby_critter.c src/recomp/fn_1FFA3_test.c
