@@ -42,6 +42,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -499,10 +500,10 @@ void show_message_box(CPU *cpu)
 
     /* Centre on (160, 100). */
     cpu->ax = local(cpu, BOX_W);
-    centre_on(cpu, 0xA0);
+    centre_on(cpu, SCREEN_CX);
     set_local(cpu, BOX_X, cpu->dx);
     cpu->ax = local(cpu, BOX_H);
-    centre_on(cpu, 0x64);
+    centre_on(cpu, SCREEN_CY);
     cpu->di = cpu->dx;
 
     /* Dialog header. */
@@ -545,7 +546,7 @@ void show_message_box(CPU *cpu)
         les_item(cpu);
         item_w(cpu, 8, cpu->ax);
         cpu->ax = mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 8));
-        centre_on(cpu, 0xA0);
+        centre_on(cpu, SCREEN_CX);
         item_w(cpu, 4, cpu->dx);
         item_w(cpu, 6, cpu->di);
         cpu->ax = local(cpu, LINE_H);
@@ -568,7 +569,7 @@ void show_message_box(CPU *cpu)
     cpu->ax = mem_read16(cpu, cpu->ds, 0x95F7);
     half(cpu);
     imul16(cpu, local(cpu, BOX_X));
-    cpu->dx = flags_sub16(cpu, 0xA0, cpu->ax);
+    cpu->dx = flags_sub16(cpu, SCREEN_CX, cpu->ax);
     set_local(cpu, BOX_X, cpu->dx);
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)), 0);
     if (!zf(cpu)) {

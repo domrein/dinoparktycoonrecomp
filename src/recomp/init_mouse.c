@@ -43,6 +43,7 @@
  * shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -316,17 +317,17 @@ void init_mouse(CPU *cpu)
 
     set_local(cpu, REGS_AX, 7);               /* x range 0..639 (320 px doubled) */
     set_local(cpu, REGS_CX, 0);
-    set_local(cpu, REGS_DX, 0x27F);
+    set_local(cpu, REGS_DX, MOUSE_X_MAX);
     int86_33(cpu);
 
     set_local(cpu, REGS_AX, 8);               /* y range 0..199 */
     set_local(cpu, REGS_CX, 0);
-    set_local(cpu, REGS_DX, 0xC7);
+    set_local(cpu, REGS_DX, SCREEN_BOTTOM);
     int86_33(cpu);
 
     set_local(cpu, REGS_AX, 4);               /* position: screen centre */
-    set_local(cpu, REGS_CX, 0x140);
-    set_local(cpu, REGS_DX, 0x64);
+    set_local(cpu, REGS_CX, MOUSE_CX);
+    set_local(cpu, REGS_DX, SCREEN_CY);
     int86_33(cpu);
 
     set_local(cpu, REGS_AX, 0x1A);            /* sensitivity */

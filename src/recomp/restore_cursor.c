@@ -18,6 +18,7 @@
  * dispatch entry for 0x06A12 points at restore_cursor.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 static void retf(CPU *cpu)
 {
@@ -109,9 +110,9 @@ void restore_cursor(CPU *cpu)
      * is not trimmed. The 0xC8 bound is unchanged. */
     cpu->ax = mem_read16(cpu, cpu->ds, DG_CURSOR_Y);
     cpu->ax = flags_add16(cpu, cpu->ax, cpu->si);
-    flags_cmp16(cpu, cpu->ax, 0xC8);
+    flags_cmp16(cpu, cpu->ax, SCREEN_H);
     if (!cc_le(cpu)) {
-        cpu->ax = 0xC8;
+        cpu->ax = SCREEN_H;
         cpu->ax = flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, DG_CURSOR_Y));
         cpu->si = cpu->ax;
     }

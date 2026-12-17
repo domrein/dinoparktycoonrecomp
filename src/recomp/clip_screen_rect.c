@@ -21,6 +21,7 @@
  * clip_screen_rect.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -263,7 +264,7 @@ void clip_screen_rect(CPU *cpu)
         fn_031FF(cpu);
     }
 
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xA)), 0xC7);
+    flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xA)), SCREEN_BOTTOM);
     if (!cc_le(cpu))
         goto reject;
     y = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xA));
@@ -271,7 +272,7 @@ void clip_screen_rect(CPU *cpu)
     cpu->ax = flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)));
     if (!cc_ge(cpu))
         goto reject;
-    flags_cmp16(cpu, cpu->si, 0x13F);
+    flags_cmp16(cpu, cpu->si, SCREEN_RIGHT);
     if (!cc_le(cpu))
         goto reject;
     cpu->ax = cpu->si;
@@ -282,17 +283,17 @@ void clip_screen_rect(CPU *cpu)
     y = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xA));
     cpu->ax = y;
     cpu->ax = flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)));
-    flags_cmp16(cpu, cpu->ax, 0xC8);
+    flags_cmp16(cpu, cpu->ax, SCREEN_H);
     if (!cc_le(cpu)) {
-        cpu->ax = 0xC8;
+        cpu->ax = SCREEN_H;
         cpu->ax = flags_sub16(cpu, cpu->ax, y);
         mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE), cpu->ax);
     }
     cpu->ax = cpu->si;
     cpu->ax = flags_add16(cpu, cpu->ax, cpu->di);
-    flags_cmp16(cpu, cpu->ax, 0x140);
+    flags_cmp16(cpu, cpu->ax, SCREEN_W);
     if (!cc_le(cpu)) {
-        cpu->ax = 0x140;
+        cpu->ax = SCREEN_W;
         cpu->ax = flags_sub16(cpu, cpu->ax, cpu->si);
         cpu->di = cpu->ax;
     }

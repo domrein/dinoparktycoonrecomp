@@ -41,6 +41,7 @@
  * copy. fn_09A10 is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -232,9 +233,9 @@ void copy_wide_to_mode_x(CPU *cpu)
     cpu->ax = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x12));
     mem_write16(cpu, SEG_091D, 0x1E, cpu->ax);
     cpu->ax = flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)));
-    flags_cmp16(cpu, cpu->ax, 0xC8);
+    flags_cmp16(cpu, cpu->ax, SCREEN_H);
     if (!cc_le(cpu)) {
-        cpu->ax = 0xC8;
+        cpu->ax = SCREEN_H;
         cpu->ax = flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE)));
         mem_write16(cpu, SEG_091D, 0x1E, cpu->ax);
     }

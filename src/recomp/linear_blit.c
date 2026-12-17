@@ -32,6 +32,7 @@
  * shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -224,7 +225,7 @@ void linear_blit(CPU *cpu)
     cpu->di = flags_add16(cpu, cpu->di, cpu->ax);
     cpu->ax = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x14));
     cpu->bp = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x12));
-    cpu->dx = 0x140;
+    cpu->dx = SCREEN_W;
     cpu->dx = flags_sub16(cpu, cpu->dx, cpu->bp);
     cpu->bx = cpu->cx;
     cpu->bx = flags_sub16(cpu, cpu->bx, cpu->bp);

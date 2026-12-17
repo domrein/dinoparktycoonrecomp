@@ -30,6 +30,7 @@
  * fn_18C2B is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_010.c), kept for review:
 //
@@ -96,7 +97,7 @@ void place_title_logo_slide(CPU *cpu)
     cpu->es = mem_read16(cpu, cpu->ds, (uint16_t)(DG_FONT + 2));
     cpu->ax = mem_read16(cpu, cpu->es, cpu->bx);
     shr_ax_1(cpu);
-    cpu->dx = 0xA0;
+    cpu->dx = SCREEN_CX;
     cpu->dx = flags_sub16(cpu, cpu->dx, cpu->ax);
     mem_write16(cpu, cpu->ds, 0xBA4C, cpu->dx);
     mem_write16(cpu, cpu->ds, 0xBA4E, 0x34);

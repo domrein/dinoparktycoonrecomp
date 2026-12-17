@@ -33,6 +33,7 @@
  * at mark_dirty_tiles.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -254,9 +255,9 @@ void mark_dirty_tiles(CPU *cpu)
 
     /* Reject the whole rectangle. The y compare is skipped when x fails,
      * so the exit flags on that path are the x compare. */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ss, x_slot), 0x280);
+    flags_cmp16(cpu, mem_read16(cpu, cpu->ss, x_slot), WORLD_W);
     if (!cc_ge(cpu)) {
-        flags_cmp16(cpu, mem_read16(cpu, cpu->ss, y_slot), 0xC8);
+        flags_cmp16(cpu, mem_read16(cpu, cpu->ss, y_slot), SCREEN_H);
         if (!cc_ge(cpu)) {
             cpu->ax = map_word(cpu);
             mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 6), cpu->ax);

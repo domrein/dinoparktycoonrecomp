@@ -36,6 +36,7 @@
  * at linear_vline.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -214,8 +215,8 @@ void linear_vline(CPU *cpu)
         cpu->ax = mem_read16(cpu, SEG_091D, 0x2E);
         cpu->es = cpu->ax;
         cpu->ax = color;
-        cpu->bx = 0x13F;
-        column(cpu, span, 0x13F);
+        cpu->bx = (SCREEN_W - 1);
+        column(cpu, span, SCREEN_W - 1);
     } else {
         /* Bitmap. Anchor Y is bp+0xC, even when that is the higher one. */
         uint16_t off = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6));
