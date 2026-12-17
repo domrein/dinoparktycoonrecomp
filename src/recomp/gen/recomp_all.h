@@ -598,6 +598,7 @@ void fn_1005A(CPU *cpu);
 void copy_wide_rect_to_screen(CPU *cpu); /* 0x10176; name inferred from behavior, fn_10176 is its shim */
 void fn_10176(CPU *cpu);
 void fn_101F0(CPU *cpu);
+void draw_shape_clipped(CPU *cpu); /* 0x10224; name inferred from behavior, fn_10224 is its shim */
 void fn_10224(CPU *cpu);
 void draw_sprite_clipped(CPU *cpu); /* 0x10606; name inferred from behavior, fn_10606 is its shim */
 void fn_10606(CPU *cpu);

@@ -1485,6 +1485,21 @@ Page 2 message panel: fill_rect_on_page(2, 334, 161, 200, 27, 0xFA),
 optional string (fn_1101A, result of fn_10FD9 in ds:[0xBB0E], else 1),
 optional image (fn_10224), dirty rect (fn_0C33E). The survey's 0xC8 is
 the panel width; x 334 is a page-2 coordinate.
+## 2026-12-15 — fn_10224 draw_shape_clipped
+
+| | |
+|---|---|
+| Functions | `fn_10224` `0x10224`, named `draw_shape_clipped` |
+| File | `src/recomp/draw_shape_clipped.c` |
+| Status | `named` |
+| Test | `fn_10224_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_10224.md` |
+
+Clipped shape draw: record N (0x19 bytes) of the DG_FONT table at (x, y),
+optional mirror, clipped against ds:[0xA282..0xA288] (top, left, bottom,
+right). Mode 2 sets the right edge to 0x27F and the stride to 0x280; the
+Mode X path restores 0x140 and 0x13F (the no-driver path leaves 0x27F).
+Locks the record's data around one of four draw slots.
 ## 2026-12-17 — fn_06A8D draw_mouse_cursor
 
 | | |
