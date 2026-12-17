@@ -481,7 +481,7 @@ static const DispEntry g_disp[947] = {
   {0x0EB09, fn_0EB09},
   {0x0EB32, show_fatal_error},
   {0x0EC2D, fn_0EC2D},
-  {0x0EC68, fn_0EC68},
+  {0x0EC68, draw_library_picture},
   {0x0EEDB, fn_0EEDB},
   {0x0F01D, fn_0F01D},
   {0x0F033, fn_0F033},
