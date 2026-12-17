@@ -1781,3 +1781,17 @@ Deviations: none.
 Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
 
 Deviations: none.
+
+## 2026-12-15 — fn_28C00 state10_hotspot_handler
+
+| | |
+|---|---|
+| Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
+| File | `src/recomp/state10_hotspot_handler.c` |
+| Status | `named` |
+| Test | `fn_28C00_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_28C00.md` |
+
+State-10 hotspot handler; jump table (8 words at cs:0x125C) became a switch. 0xC8 is a copy length (TABLE_BYTES), not screen height. Open question: 27B0:126C (linear 0x28D6C), the handler fn_28DF1 puts in slot 0x97F3, has no dispatch entry; the lift misdecodes it as fn_28C00's tail.
+
+Deviations: none observable (jump table at cs:0x125C as a switch; unreachable duplicate jmps and the misdecoded tail of the separate handler 27B0:126C not represented).
