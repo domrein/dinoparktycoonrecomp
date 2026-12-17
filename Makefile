@@ -113,8 +113,21 @@ SRC := src/boot.c \
        src/recomp/draw_mouse_cursor.c \
        src/recomp/update_cursor.c \
        src/recomp/draw_objects_to_wide_buffer.c \
+       src/recomp/update_scroll_arrows_and_target.c \
        src/recomp/init_text_system.c \
        src/recomp/setup_park_screen.c \
+       src/recomp/update_object_animations.c \
+       src/recomp/start_park_view.c \
+       src/recomp/start_period_view.c \
+       src/recomp/load_picture.c \
+       src/recomp/draw_centered_caption.c \
+       src/recomp/start_view3.c \
+       src/recomp/assign_slot_item.c \
+       src/recomp/open_item_screen.c \
+       src/recomp/return_to_park_screen.c \
+       src/recomp/run_picker_screen.c \
+       src/recomp/animate_image_drop.c \
+       src/recomp/state10_hotspot_handler.c \
        $(wildcard src/recomp/gen/recomp_*.c)
 
 OBJ := $(patsubst src/%.c,bin/%.o,$(SRC))
@@ -382,6 +395,14 @@ bin/fn_10224_test: src/recomp/fn_10224_test.c src/recomp/draw_shape_clipped.c sr
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_shape_clipped.c src/recomp/fn_10224_test.c
 
+bin/fn_1E47D_test: src/recomp/fn_1E47D_test.c src/recomp/draw_centered_caption.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/draw_centered_caption.c src/recomp/fn_1E47D_test.c
+
+bin/fn_0E7F5_test: src/recomp/fn_0E7F5_test.c src/recomp/load_picture.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/load_picture.c src/recomp/fn_0E7F5_test.c
+
 # Every logic test binary. `make test` builds and runs exactly this list, and
 # then fails unless the number of tests that ran equals the number listed here.
 # Add a new test by adding its binary here (and its build rule above).
@@ -396,6 +417,30 @@ bin/fn_0B0C3_test: src/recomp/fn_0B0C3_test.c src/recomp/blit_transparent_to_bit
 bin/fn_0B299_test: src/recomp/fn_0B299_test.c src/recomp/flush_keys_reset_cursor.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/flush_keys_reset_cursor.c src/recomp/fn_0B299_test.c
+
+bin/fn_24646_test: src/recomp/fn_24646_test.c src/recomp/open_item_screen.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/open_item_screen.c src/recomp/fn_24646_test.c
+
+bin/fn_256B5_test: src/recomp/fn_256B5_test.c src/recomp/return_to_park_screen.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/return_to_park_screen.c src/recomp/fn_256B5_test.c
+
+bin/fn_271F1_test: src/recomp/fn_271F1_test.c src/recomp/run_picker_screen.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/run_picker_screen.c src/recomp/fn_271F1_test.c
+
+bin/fn_18C96_test: src/recomp/fn_18C96_test.c src/recomp/animate_image_drop.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/animate_image_drop.c src/recomp/fn_18C96_test.c
+
+bin/fn_28C00_test: src/recomp/fn_28C00_test.c src/recomp/state10_hotspot_handler.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/state10_hotspot_handler.c src/recomp/fn_28C00_test.c
+
+bin/fn_1F360_test: src/recomp/fn_1F360_test.c src/recomp/start_view3.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/start_view3.c src/recomp/fn_1F360_test.c
 
 bin/fn_1FFA3_test: src/recomp/fn_1FFA3_test.c src/recomp/update_flyby_critter.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
@@ -425,6 +470,10 @@ bin/fn_06C43_test: src/recomp/fn_06C43_test.c src/recomp/update_cursor.c src/rec
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/update_cursor.c src/recomp/fn_06C43_test.c
 
+bin/fn_17C46_test: src/recomp/fn_17C46_test.c src/recomp/update_scroll_arrows_and_target.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/update_scroll_arrows_and_target.c src/recomp/fn_17C46_test.c
+
 bin/fn_10C86_test: src/recomp/fn_10C86_test.c src/recomp/init_text_system.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/init_text_system.c src/recomp/fn_10C86_test.c
@@ -433,7 +482,15 @@ bin/fn_17777_test: src/recomp/fn_17777_test.c src/recomp/setup_park_screen.c src
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/setup_park_screen.c src/recomp/fn_17777_test.c
 
-TESTS := bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test bin/fn_0016A_test bin/fn_026B9_test bin/fn_02C4B_test bin/fn_002B5_test bin/fn_0033A_test bin/fn_00530_test bin/fn_09848_test bin/fn_0B0C3_test bin/fn_0A648_test bin/fn_0F905_test bin/fn_0AF6F_test bin/fn_0A905_test bin/fn_0FB30_test bin/fn_1D0A0_test bin/fn_09729_test bin/fn_1EC32_test bin/fn_06B67_test bin/fn_07488_test bin/fn_10176_test bin/fn_0B299_test bin/fn_0F7E9_test bin/fn_0AE54_test bin/fn_09ACB_test bin/fn_0FA1E_test bin/fn_17D62_test bin/fn_0C1F6_test bin/fn_1C1DC_test bin/fn_1127F_test bin/fn_0BCB4_test bin/fn_12D5F_test bin/fn_290BC_test bin/fn_13336_test bin/fn_0A207_test bin/fn_08FB5_test bin/fn_10606_test bin/fn_1DD42_test bin/fn_0C4EE_test bin/fn_11049_test bin/fn_1FFA3_test bin/fn_0B198_test bin/fn_06939_test bin/fn_10224_test bin/fn_24DF9_test bin/fn_1005A_test bin/fn_10E25_test bin/fn_06C43_test bin/fn_06A8D_test bin/fn_1CA93_test bin/fn_10C86_test bin/fn_17777_test
+TESTS := bin/longmath_test bin/longmath_fidelity_test bin/vline_test bin/fn_04801_test bin/is_path_separator_test bin/near_strlen_plain_test bin/fn_01DD7_test bin/far_strlen_plain_test bin/fn_00AEA_test bin/far_strlen_or_zero_plain_test bin/fn_05EE3_test bin/fn_01AFF_test bin/long_shr_plain_test bin/fn_017DD_test bin/fn_09626_test bin/set_control_test bin/checkbox_test bin/run_dialog_test bin/fn_05BE8_test bin/fn_00419_test bin/fn_02FA6_test bin/fn_02A04_test bin/fn_0B099_test bin/fn_09429_test bin/fn_0765B_test bin/fn_0FDC1_test bin/fn_0A34C_test bin/fn_06A12_test bin/fn_09078_test bin/fn_0A4C0_test bin/fn_0C434_test bin/fn_27075_test bin/fn_18952_test bin/fn_18C2B_test bin/fn_18E2B_test bin/fn_0A1C5_test bin/fn_092F8_test bin/fn_0933A_test bin/fn_0A172_test bin/fn_096C6_test bin/fn_0FD31_test bin/fn_0920E_test bin/fn_09283_test bin/fn_0A2D2_test bin/fn_0A41E_test bin/fn_0A379_test bin/fn_0995A_test bin/fn_09A10_test bin/fn_0016A_test bin/fn_026B9_test bin/fn_02C4B_test bin/fn_002B5_test bin/fn_0033A_test bin/fn_00530_test bin/fn_09848_test bin/fn_0B0C3_test bin/fn_0A648_test bin/fn_0F905_test bin/fn_0AF6F_test bin/fn_0A905_test bin/fn_0FB30_test bin/fn_1D0A0_test bin/fn_09729_test bin/fn_1EC32_test bin/fn_06B67_test bin/fn_07488_test bin/fn_10176_test bin/fn_0B299_test bin/fn_0F7E9_test bin/fn_0AE54_test bin/fn_09ACB_test bin/fn_0FA1E_test bin/fn_17D62_test bin/fn_0C1F6_test bin/fn_1C1DC_test bin/fn_1127F_test bin/fn_0BCB4_test bin/fn_12D5F_test bin/fn_290BC_test bin/fn_13336_test bin/fn_0A207_test bin/fn_08FB5_test bin/fn_10606_test bin/fn_1DD42_test bin/fn_0C4EE_test bin/fn_11049_test bin/fn_1FFA3_test bin/fn_0B198_test bin/fn_06939_test bin/fn_10224_test bin/fn_24DF9_test bin/fn_1005A_test bin/fn_10E25_test bin/fn_06C43_test bin/fn_06A8D_test bin/fn_1E47D_test bin/fn_1CA93_test bin/fn_10C86_test bin/fn_17C46_test bin/fn_18D26_test bin/fn_1E2C1_test bin/fn_0E7F5_test bin/fn_1F360_test bin/fn_1EA48_test bin/fn_24ECF_test bin/fn_24646_test bin/fn_256B5_test bin/fn_271F1_test bin/fn_18C96_test bin/fn_28C00_test bin/fn_17777_test
+bin/fn_1EA48_test: src/recomp/fn_1EA48_test.c src/recomp/update_object_animations.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/update_object_animations.c src/recomp/fn_1EA48_test.c
+bin/fn_18D26_test: src/recomp/fn_18D26_test.c src/recomp/start_park_view.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/start_park_view.c src/recomp/fn_18D26_test.c
+bin/fn_1E2C1_test: src/recomp/fn_1E2C1_test.c src/recomp/start_period_view.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/start_period_view.c src/recomp/fn_1E2C1_test.c
+bin/fn_24ECF_test: src/recomp/fn_24ECF_test.c src/recomp/assign_slot_item.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/assign_slot_item.c src/recomp/fn_24ECF_test.c
 bin/fn_07488_test: src/recomp/fn_07488_test.c src/recomp/init_mouse.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/init_mouse.c src/recomp/fn_07488_test.c
