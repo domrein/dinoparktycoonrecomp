@@ -950,6 +950,7 @@ void fn_262B0(CPU *cpu);
 void fn_26319(CPU *cpu);
 void start_picture_screen(CPU *cpu); /* 0x26398; name inferred from behavior, fn_26398 is its shim */
 void fn_26398(CPU *cpu);
+void enter_text_screen(CPU *cpu); /* 0x26544; name inferred from behavior, fn_26544 is its shim */
 void fn_26544(CPU *cpu);
 void fn_266F3(CPU *cpu);
 void fn_26707(CPU *cpu);
