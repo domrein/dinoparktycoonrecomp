@@ -303,7 +303,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_MODEX_DRIVER 0xA27E
 #define DG_WINDOW_SEL   0x4292    /* byte */
 #define DG_GLYPH_FN     0xA28E    /* far: default glyph routine */
-#define DG_FONT         0xA2DA    /* far: current font */
+#define DG_TEXT_FONT         0xA2DA    /* far: current font */
 #define MODE_TABLE      0x0791    /* cs: jump table, modes -2..4 */
 #define ALT_GLYPH_SEG   0x091D    /* glyph routine 091D:1B6B for modes -2/-1 */
 #define ALT_GLYPH_OFF   0x1B6B
@@ -502,8 +502,8 @@ void draw_text(CPU *cpu)
     }
 
     /* Font: lock it; the result goes to font+4/+6. */
-    cpu->ax = mem_read16(cpu, cpu->ds, DG_FONT + 2);
-    cpu->dx = mem_read16(cpu, cpu->ds, DG_FONT);
+    cpu->ax = mem_read16(cpu, cpu->ds, DG_TEXT_FONT + 2);
+    cpu->dx = mem_read16(cpu, cpu->ds, DG_TEXT_FONT);
     set_local16(cpu, 0x10, cpu->ax);
     set_local16(cpu, 0x12, cpu->dx);
     call_with_font(cpu, fn_2F498);
