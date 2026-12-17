@@ -908,6 +908,7 @@ void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
 void fn_251CE(CPU *cpu);
 void fn_25216(CPU *cpu);
+void return_to_park_screen(CPU *cpu); /* 0x256B5; name inferred from behavior, fn_256B5 is its shim */
 void fn_256B5(CPU *cpu);
 void fn_25852(CPU *cpu);
 void fn_258BB(CPU *cpu);
