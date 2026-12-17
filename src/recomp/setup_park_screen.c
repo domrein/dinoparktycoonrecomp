@@ -34,6 +34,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
 //
@@ -357,7 +358,6 @@
 // }
 
 enum {
-    WORLD_RIGHT = 0x27F,    /* 639 = 640-wide world - 1: hotspot right edge (step 3: screen.h WORLD_W - 1) */
     HOT_LEFT = 0x25F,       /* WORLD_RIGHT - 32 */
     HOT_TOP = 0x91, HOT_BOTTOM = 0xAF, HOT_ID = 0x64, HOT_NAME = 0x5620,
 

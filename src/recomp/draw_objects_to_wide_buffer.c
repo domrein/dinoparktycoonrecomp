@@ -22,6 +22,7 @@
  * src/recomp/fn_1CA93_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
@@ -168,7 +169,7 @@ void draw_objects_to_wide_buffer(CPU *cpu)
     push16(cpu, cpu->si);
     push16(cpu, cpu->di);
     stack_check(cpu, SEG_1B5D);
-    set_stride(cpu, 0x280);                          /* screen: WORLD_W 640 stride */
+    set_stride(cpu, WORLD_W);                          /* screen: WORLD_W 640 stride */
 
     for (cpu->si = and16(cpu, cpu->si, 0);; cpu->si = inc16(cpu, cpu->si)) {
         flags_cmp16(cpu, cpu->si, mem_read16(cpu, cpu->ds, 0x589A));
@@ -216,7 +217,7 @@ void draw_objects_to_wide_buffer(CPU *cpu)
         pop_args(cpu, 0x8);
     }
 
-    set_stride(cpu, 0x140);                          /* screen: SCREEN_W 320 stride reset */
+    set_stride(cpu, SCREEN_W);                          /* screen: SCREEN_W 320 stride reset */
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);
     cpu->sp = cpu->bp;

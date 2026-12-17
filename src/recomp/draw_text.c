@@ -39,6 +39,7 @@
  * src/recomp/fn_11049_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -308,8 +309,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define ALT_GLYPH_SEG   0x091D    /* glyph routine 091D:1B6B for modes -2/-1 */
 #define ALT_GLYPH_OFF   0x1B6B
 
-#define WORLD_WIDTH     0x280     /* 640: right clip and world stride */
-#define SCREEN_STRIDE   0x140     /* 320 */
+#define WORLD_WIDTH     WORLD_W /* 640: right clip and world stride */
 #define LEFT_CLIP       0xFFF8    /* -8 */
 
 static uint16_t local16(CPU *cpu, uint16_t neg)

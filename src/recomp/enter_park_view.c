@@ -20,6 +20,7 @@
  * src/recomp/fn_17B50_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
 //
@@ -135,7 +136,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define SCREEN_WIDTH    0x140     /* 320: screen width (window stride) */
+#define SCREEN_WIDTH    SCREEN_W /* 320: screen width (window stride) */
 #define WINDOW_LINES    0xC9      /* 201: screen height 200 + 1 (window lines) */
 
 static uint16_t dsw(CPU *cpu, uint16_t off) { return mem_read16(cpu, cpu->ds, off); }

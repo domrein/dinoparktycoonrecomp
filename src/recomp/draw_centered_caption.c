@@ -23,6 +23,7 @@
  * src/recomp/fn_1E47D_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -148,9 +149,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define SCREEN_BOTTOM   0xC7      /* 199: screen bottom edge (200 - 1) */
-#define WORLD_RIGHT     0x27F     /* 639: world right edge (640 - 1) */
-#define SCREEN_RIGHT    0x13F     /* 319: screen right edge (320 - 1) */
 #define COLOUR_ON       0xFD
 #define COLOUR_OFF      0xF5
 #define DG_CAPTION_SRC  0xBAD4    /* far: argument for fn_21D62 */

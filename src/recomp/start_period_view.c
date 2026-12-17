@@ -34,6 +34,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -190,9 +191,6 @@
 // }
 
 enum {
-    WORLD_W    = 0x280, /* world width 640: double-width stride (step 3: screen.h) */
-    SCREEN_W   = 0x140, /* screen width 320: stride (step 3: screen.h) */
-    SCROLL_MAX = 0x140, /* 320 = WORLD_W - SCREEN_W: scroll right end (step 3: screen.h) */
 
     VIEW_MODE = 0x3C69, FLAG_3C62 = 0x3C62, FLAG_685E = 0x685E,
     SCROLL_MIRROR = 0x3C58, DIRTY_MAP = 0x4292, LEVEL = 0x3F60,

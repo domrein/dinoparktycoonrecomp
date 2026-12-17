@@ -26,6 +26,7 @@
  * src/recomp/fn_1F47F_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
@@ -278,7 +279,7 @@ void refresh_selection_panel(CPU *cpu)
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x5EE1), 0xFFFF);
     if (cc_ne(cpu)) {
-        cpu->ax = 0x280;                             /* screen: WORLD_W 640 stride */
+        cpu->ax = WORLD_W;                             /* screen: WORLD_W 640 stride */
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_1D0A, fn_0B099);          /* set_plane_stride(640) */
         pop_args(cpu, 0x2);
@@ -294,7 +295,7 @@ void refresh_selection_panel(CPU *cpu)
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_1D0A, fn_0EC68);
         pop_args(cpu, 0xA);
-        cpu->ax = 0x140;                             /* screen: SCREEN_W 320 stride reset */
+        cpu->ax = SCREEN_W;                             /* screen: SCREEN_W 320 stride reset */
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_1D0A, fn_0B099);          /* set_plane_stride(320) */
         pop_args(cpu, 0x2);

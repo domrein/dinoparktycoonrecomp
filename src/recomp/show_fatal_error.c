@@ -21,6 +21,7 @@
  *
  * src/recomp/fn_0EB32_test.c runs a verbatim lifted copy beside this body.
  */
+#include "screen.h"
 #include "gen/recomp_all.h"
 #include "clean_ops.h"
 
@@ -157,7 +158,7 @@
 /* fn_0FC7D(sel, 0, 0xC7) as the lift pushes it: AX = 0xC7, 0, then AL = sel. */
 static void call_0FC7D(CPU *cpu, uint8_t sel)
 {
-    cpu->ax = 0xC7;                                  /* screen: SCREEN_H - 1 (0xC7), last row */
+    cpu->ax = SCREEN_BOTTOM;                                  /* screen: SCREEN_H - 1 (0xC7), last row */
     push16(cpu, cpu->ax);
     cpu->ax = logic16(cpu, 0);                 /* xor ax, ax */
     push16(cpu, cpu->ax);

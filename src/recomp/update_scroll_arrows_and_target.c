@@ -31,6 +31,7 @@
  *
  * src/recomp/fn_17C46_test.c runs a verbatim lifted copy beside this body.
  */
+#include "screen.h"
 #include "gen/recomp_all.h"
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
@@ -171,7 +172,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 
 /* Screen constants (step 3 routes these through screen.h). */
 #define CENTER_X_160   0xA0    /* screen centre x 160: left/right half picks the direction */
-#define SCROLL_MAX_320 0x140   /* maximum horizontal scroll 320 (world 640 - screen 320) */
+#define SCROLL_MAX_320 SCROLL_MAX   /* maximum horizontal scroll 320 (world 640 - screen 320) */
 
 #define SCROLL_STEP   0x97DD   /* word: scroll step this frame (inferred) */
 #define SCROLL_TARGET 0x3C58   /* word: scroll target / mirror of DG_SCROLL */

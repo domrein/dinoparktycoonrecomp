@@ -36,6 +36,7 @@
  * src/recomp/fn_06A8D_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -258,7 +259,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #include "settings.h"
 
 /* Screen constant (step 3 routes it through screen.h). */
-#define SCREEN_H_200 0xC8    /* screen height 200: cursor bottom clip */
+#define SCREEN_H_200 SCREEN_H /* screen height 200: cursor bottom clip */
 
 #define L_HEIGHT 0x2   /* [bp-2] cursor height, cut at the screen bottom */
 #define L_TOP    0x4   /* [bp-4] cursor top */

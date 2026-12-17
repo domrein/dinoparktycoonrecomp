@@ -28,6 +28,7 @@
  *
  * src/recomp/fn_24646_test.c runs a verbatim lifted copy beside this body.
  */
+#include "screen.h"
 #include "gen/recomp_all.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
@@ -210,7 +211,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Screen constant (step 3 routes it through screen.h). */
-#define SCROLL_MAX_320 0x140   /* scroll 320 = world 640 - screen 320 (right half) */
+#define SCROLL_MAX_320 SCROLL_MAX   /* scroll 320 = world 640 - screen 320 (right half) */
 
 #define BUTTON_ROWS 0x5B04     /* 16-byte button rows (inferred) */
 #define BUTTON_ID0  0x1388     /* first button id (5000) */

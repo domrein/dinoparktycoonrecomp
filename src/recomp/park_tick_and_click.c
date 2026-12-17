@@ -51,6 +51,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -458,7 +459,6 @@
 // }
 
 enum {
-    SCREEN_W = 0x140,       /* 320 = screen width: right clip of the strip (step 3: screen.h) */
 
     MSG_LOCKED = 0xDE, MSG_TABLE_FULL = 0xC7, MSG_ASK_1 = 0xCF, MSG_ASK_2 = 0x19,  /* message numbers, not sizes */
 

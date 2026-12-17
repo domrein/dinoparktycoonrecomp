@@ -41,6 +41,7 @@
  * src/recomp/fn_09ACB_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -253,7 +254,7 @@ static void far_return(CPU *cpu)
 }
 
 /* Last screen row the sprite may reach. Widescreen: unchanged. */
-#define SCREEN_LAST_ROW 0xC7
+#define SCREEN_LAST_ROW SCREEN_BOTTOM
 
 static uint16_t arg(CPU *cpu, uint16_t off)
 {

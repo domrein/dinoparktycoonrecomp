@@ -29,6 +29,7 @@
  * src/recomp/fn_0F7E9_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -209,8 +210,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_VLINE_SLOT   0xA254    /* far slot: Mode X vertical line */
 #define WINDOW_TABLE    0x084D    /* cs: jump table, modes 0..3 */
 
-#define WORLD_STRIDE    0x280     /* 640 */
-#define SCREEN_STRIDE   0x140     /* 320 */
 
 static void call_set_plane_stride(CPU *cpu, uint16_t stride)
 {
