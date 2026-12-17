@@ -560,6 +560,7 @@ void fn_0E359(CPU *cpu);
 void fn_0E4CB(CPU *cpu);
 void fn_0E659(CPU *cpu);
 void fn_0E7C8(CPU *cpu);
+void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 is its shim */
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void fn_0EB09(CPU *cpu);
