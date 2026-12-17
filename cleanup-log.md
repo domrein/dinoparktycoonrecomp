@@ -1252,6 +1252,24 @@ Deviations: none.
 
 The image copy is 203 bytes at file offset 0xEA07, one copy, previous byte the `retf` of `fn_0A1C5`. Destination segment `0xA000`, the `0x140` row step, and the signed clip against `0xC8` were not changed. The high half of source y times the stride adds `0x1000` to DS once per unit. Deviations: none.
 
+## 2026-12-15 — fn_11049 draw_text
+
+| | |
+|---|---|
+| Functions | `fn_11049` `0x11049`, named `draw_text` |
+| File | `src/recomp/draw_text.c` |
+| Status | `named` |
+| Test | `fn_11049_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_11049.md` |
+
+Text draw: up to N characters of a far string at (x, y) through the glyph
+routine ds:[0xA28E] (091D:1B6B for modes -2/-1), target by mode (jump table
+at cs:[0x0791], now a switch), font locked through fn_2F498 / fn_2F5A7.
+Drawn only when -8 < x < 0x280 - width; returns the end x. Mode 2 sets the
+stride to 0x280 and back to 0x140. All constants kept.
+
+Deviations: none.
+
 ### Open questions
 
 - `decomp/fn_09570` is already pushed and is still lifted on this branch (Next-40 order 1).
