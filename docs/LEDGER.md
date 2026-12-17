@@ -9,15 +9,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 822 |
+| Status `lifted` | 821 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 112 |
+| Status `named` | 113 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 327 (228 still lifted) |
-| In a recursive cycle | 44 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 328 (228 still lifted) |
+| In a recursive cycle | 43 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (60 still lifted) |
 | Max depth | 21 |
@@ -48,7 +48,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 9 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
 | 10 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 11 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 12 | 0x0C596 |  | 0 | 6 | 14 | yes | no |  |
+| 12 | 0x0C596 |  | 0 | 6 | 13 | yes | no |  |
 | 13 | 0x10F4A |  | 0 | 6 | 26 | no | no |  |
 | 14 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 15 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
@@ -56,7 +56,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 17 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 18 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 19 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 20 | 0x0BB0B |  | 0 | 7 | 38 | yes | no |  |
+| 20 | 0x0BB0B |  | 0 | 7 | 37 | yes | no |  |
 | 21 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
 | 22 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 | 23 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
@@ -82,7 +82,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 13 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 12 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 2 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 2 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
@@ -98,7 +98,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 771 | 17 | no | 811 | 1 | TEDS |
+| 2 | 0x2DC93 | lifted | 770 | 17 | no | 811 | 1 | TEDS |
 | 3 | 0x28FF0 | lifted | 670 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
@@ -231,6 +231,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:139; shift_objects_d_e_by_viewport.c:195 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
+| 0x208E6 | enter_picture_view | named | enter_picture_view.c:211; enter_picture_view.c:315 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A85 | setup_screen_hotspots | named | setup_screen_hotspots.c:105; setup_screen_hotspots.c:136 | cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B |
 | 0x24646 | open_item_screen | named | open_item_screen.c:243; open_item_screen.c:355 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
