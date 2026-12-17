@@ -444,9 +444,12 @@ bin/fn_20A85_test: src/recomp/fn_20A85_test.c src/recomp/setup_screen_hotspots.c
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/setup_screen_hotspots.c src/recomp/fn_20A85_test.c
 
 bin/fn_10AE8_test: src/recomp/fn_10AE8_test.c src/recomp/load_font.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
-bin/fn_1F360_test: src/recomp/fn_1F360_test.c src/recomp/start_view3.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	mkdir -p bin
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/load_font.c src/recomp/fn_10AE8_test.c
+
+bin/fn_1F360_test: src/recomp/fn_1F360_test.c src/recomp/start_view3.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
+	mkdir -p bin
+	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/start_view3.c src/recomp/fn_1F360_test.c
 
 bin/fn_256B5_test: src/recomp/fn_256B5_test.c src/recomp/return_to_park_screen.c src/recomp/test/harness.h src/recomp/cpu.h src/recomp/gen/recomp_all.h
 	$(CC) -std=c17 -O1 -Wall -Wextra -Isrc/recomp -o $@ src/recomp/return_to_park_screen.c src/recomp/fn_256B5_test.c
