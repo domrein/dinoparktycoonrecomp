@@ -8,7 +8,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_20A85_lifted
+#define CLEANED fn_20A85
 
 static void stub(CPU *cpu, uint32_t tag, int n)
 {
