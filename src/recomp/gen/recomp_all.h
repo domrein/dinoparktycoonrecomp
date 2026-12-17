@@ -568,6 +568,7 @@ void fn_0EB09(CPU *cpu);
 void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
+void draw_library_picture(CPU *cpu); /* 0x0EC68; name inferred from behavior, fn_0EC68 is its shim */
 void fn_0EC68(CPU *cpu);
 void fn_0EEDB(CPU *cpu);
 void fn_0F01D(CPU *cpu);

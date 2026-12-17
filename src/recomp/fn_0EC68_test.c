@@ -44,7 +44,7 @@ FID_FAR_STUB(fn_0B099, 0x0B099)
 FID_FAR_STUB(fn_09729, 0x09729)
 FID_FAR_STUB(fn_0B198, 0x0B198)
 
-#define CLEANED fn_0EC68
+#define CLEANED draw_library_picture
 
 static void fn_0EC68_lifted(CPU *cpu)
 {

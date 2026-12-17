@@ -32,6 +32,9 @@
  *               : fn_0B198(buf, 0, 0, far ds:[0xA0BF], x, y, w, h)
  *   set_plane_stride(0x140)
  *
+ * The name draw_library_picture is inferred from behavior (no symbols or debug info).
+ * fn_0EC68 is a one-line shim.
+ *
  * src/recomp/fn_0EC68_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -341,10 +344,10 @@ static uint16_t read_ptr_word(CPU *cpu)
     return mem_read16(cpu, cpu->es, cpu->bx);
 }
 
-void fn_0EC68(CPU *cpu)
+void draw_library_picture(CPU *cpu)
 {
     cpu->cs = SEG_0D88;
-    RECOMP_ENTER("fn_0EC68");
+    RECOMP_ENTER("draw_library_picture");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x78);
@@ -557,3 +560,5 @@ void fn_0EC68(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0EC68(CPU *cpu) { draw_library_picture(cpu); }
