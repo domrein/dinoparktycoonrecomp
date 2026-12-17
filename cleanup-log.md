@@ -1596,6 +1596,23 @@ survey's 0xC8 is a message number (MSG_SLOT_FULL).
 
 Deviations: none.
 
+## 2026-12-15 — fn_1BA8F start_day_report
+
+| | |
+|---|---|
+| Functions | `fn_1BA8F` `0x1BA8F`, named `start_day_report` |
+| File | `src/recomp/start_day_report.c` |
+| Status | `named` |
+| Test | `fn_1BA8F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1BA8F.md` |
+
+Day report setup: set_plane_stride(0x140), per-record flags, counts over
+the park tables, message type 0..6 or none, panel position (centre of a
+per-type rect, or x = 0xC8 for type 6) and voice clip, then day/night from
+the hour (9..20) with a palette copy by day.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
