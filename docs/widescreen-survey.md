@@ -320,3 +320,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_1F360 | start_view3 | src/recomp/start_view3.c | none in this body (DG_SCROLL = 0). The survey's stride 0x280/0x140 hits are in fn_1F47F, the routine after its retf | no |
 | fn_24ECF | assign_slot_item | src/recomp/assign_slot_item.c | survey hit 0xC8 is message number 200 passed to fn_195ED (string table), not the screen height; named MSG_SLOT_FULL | no |
 | fn_24646 | open_item_screen | src/recomp/open_item_screen.c | sets DG_SCROLL and ds:0x3C58 to 0x140 (scroll 320 = world 640 - screen 320) after saving the old scroll in ds:0x6870; named SCROLL_MAX_320 | no |
+| fn_271F1 | run_picker_screen | src/recomp/run_picker_screen.c | DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world in a 320 viewport) when sel == -1, else 0; becomes WORLD_W - SCREEN_W | no |
