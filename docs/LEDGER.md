@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 843 |
+| Status `lifted` | 842 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 91 |
+| Status `named` | 92 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 310 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 311 (228 still lifted) |
 | In a recursive cycle | 49 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (62 still lifted) |
+| Balance-relevant (survey) | 65 (61 still lifted) |
 | Max depth | 23 |
 
 ## Columns
@@ -98,14 +98,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 783 | 18 | no | 811 | 2 | TEDS |
+| 2 | 0x2DC93 | lifted | 782 | 18 | no | 811 | 2 | TEDS |
 | 3 | 0x28FF0 | lifted | 674 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | lifted | 696 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 770 | 17 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 771 | 17 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 772 | 17 | no | 386 | 1 | D |
+| 7 | 0x2D817 | lifted | 769 | 17 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 770 | 17 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 771 | 17 | no | 386 | 1 | D |
 | 10 | 0x2C335 | lifted | 697 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
@@ -218,5 +218,6 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
+| 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |

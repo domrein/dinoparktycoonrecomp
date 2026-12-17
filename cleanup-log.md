@@ -1579,6 +1579,20 @@ to the end of the work buffer (tag ds:[0x4112]) or report an unknown tag,
 close; then width, height, optional palette, header and decode into
 ds:[0xA240] + 4, optional copy to a destination. Ends with a flag-only
 cmp of the height against 0xC8 (200) when there is no Mode X driver.
+## 2026-12-17 — fn_24ECF assign_slot_item
+
+| | |
+|---|---|
+| Functions | `fn_24ECF` `0x24ECF`, named `assign_slot_item` |
+| File | `src/recomp/assign_slot_item.c` |
+| Status | `named` |
+| Test | `fn_24ECF_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24ECF.md` |
+
+Slot item assignment: add/remove/swap the item in a 20-byte record at
+ds:0xB91C, messages 0x68/0xC8 via show_message_box when refused,
+panel redraw via draw_page2_message_panel, fn_1D253(slot). The
+survey's 0xC8 is a message number (MSG_SLOT_FULL).
 
 Deviations: none.
 
