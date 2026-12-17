@@ -878,6 +878,7 @@ void fn_2078E(CPU *cpu);
 void fn_20817(CPU *cpu);
 void enter_picture_view(CPU *cpu); /* 0x208E6; name inferred from behavior, fn_208E6 is its shim */
 void fn_208E6(CPU *cpu);
+void add_hotspot_list(CPU *cpu); /* 0x20A2A; name inferred from behavior, fn_20A2A is its shim */
 void fn_20A2A(CPU *cpu);
 void setup_screen_hotspots(CPU *cpu); /* 0x20A85; name inferred from behavior, fn_20A85 is its shim */
 void fn_20A85(CPU *cpu);

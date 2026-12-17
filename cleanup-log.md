@@ -1751,6 +1751,22 @@ blit 0x140 x 0xC8 into window 2, set_plane_stride(0x140), DG_SCROLL = 0.
 
 Deviations: none.
 
+## 2026-12-15 — fn_20A2A add_hotspot_list
+
+| | |
+|---|---|
+| Functions | `fn_20A2A` `0x20A2A`, named `add_hotspot_list` |
+| File | `src/recomp/add_hotspot_list.c` |
+| Status | `named` |
+| Test | `fn_20A2A_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_20A2A.md` |
+
+Hotspot list registration: for i < count (signed) push the seven words
+of each 16-byte record and call fn_0B977. The survey's 0x140 / 0xC8 for
+this function are the lifted tail of fn_20A85, not part of it.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
