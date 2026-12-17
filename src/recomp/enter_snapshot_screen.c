@@ -22,6 +22,7 @@
  * src/recomp/fn_23373_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
@@ -230,15 +231,15 @@ void enter_snapshot_screen(CPU *cpu)
     far_call(cpu, SEG_202C, fn_0E7F5);
     pop_args(cpu, 0xE);
 
-    cpu->ax = 0x280;                                 /* screen: WORLD_W 640 stride */
+    cpu->ax = WORLD_W;                                 /* screen: WORLD_W 640 stride */
     push16(cpu, cpu->ax);
     far_call(cpu, SEG_202C, fn_0B099);              /* set_plane_stride(640) */
     pop_args(cpu, 0x2);
     cpu->al = 0x2;                                  /* blit 320 x 200 from the offscreen buffer */
     push16(cpu, cpu->ax);
-    cpu->ax = 0xC8;                                  /* screen: SCREEN_H 200, blit height */
+    cpu->ax = SCREEN_H;                                  /* screen: SCREEN_H 200, blit height */
     push16(cpu, cpu->ax);
-    cpu->ax = 0x140;                                 /* screen: SCREEN_W 320 (blit width / stride reset) */
+    cpu->ax = SCREEN_W;                                 /* screen: SCREEN_W 320 (blit width / stride reset) */
     push16(cpu, cpu->ax);
     cpu->ax = logic16(cpu, 0);
     push16(cpu, cpu->ax);
@@ -249,7 +250,7 @@ void enter_snapshot_screen(CPU *cpu)
     push16(cpu, mem_read16(cpu, cpu->ds, 0xA240));
     far_call(cpu, SEG_202C, fn_0FB30);              /* blit_rect_to_window */
     pop_args(cpu, 0x12);
-    cpu->ax = 0x140;                                 /* screen: SCREEN_W 320 (blit width / stride reset) */
+    cpu->ax = SCREEN_W;                                 /* screen: SCREEN_W 320 (blit width / stride reset) */
     push16(cpu, cpu->ax);
     far_call(cpu, SEG_202C, fn_0B099);              /* set_plane_stride(320) */
     pop_args(cpu, 0x2);

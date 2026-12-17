@@ -23,6 +23,7 @@
  * src/recomp/fn_26398_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
 //
@@ -211,8 +212,8 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define SCREEN_W_320   0x140   /* 320: screen width (full-screen blit width) */
-#define SCREEN_H_200   0xC8    /* 200: screen height (full-screen blit height) */
+#define SCREEN_W_320   SCREEN_W /* 320: screen width (full-screen blit width) */
+#define SCREEN_H_200   SCREEN_H /* 200: screen height (full-screen blit height) */
 #define REQ_X_A0       0xA0    /* 160: request-block word ds:[0xBE50]; equals the
                                   centering x (320 / 2) but its use is not traced */
 

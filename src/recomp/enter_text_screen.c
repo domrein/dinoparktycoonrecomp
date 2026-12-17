@@ -30,6 +30,7 @@
  * src/recomp/fn_26544_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_013.c), kept for review:
@@ -266,9 +267,9 @@ void enter_text_screen(CPU *cpu)
 
     cpu->al = 0x2;                                  /* blit the offscreen picture */
     push16(cpu, cpu->ax);
-    cpu->ax = 0xC8;                                 /* screen: SCREEN_H 200, blit height */
+    cpu->ax = SCREEN_H;                                 /* screen: SCREEN_H 200, blit height */
     push16(cpu, cpu->ax);
-    cpu->ax = 0x140;                                /* screen: SCREEN_W 320, blit width */
+    cpu->ax = SCREEN_W;                                /* screen: SCREEN_W 320, blit width */
     push16(cpu, cpu->ax);
     cpu->ax = logic16(cpu, 0);
     push16(cpu, cpu->ax);
