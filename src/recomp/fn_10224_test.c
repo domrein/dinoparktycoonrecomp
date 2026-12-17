@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_10224
+#define CLEANED draw_shape_clipped
 
 static void fn_10224_lifted(CPU *cpu)
 {

@@ -22,6 +22,9 @@
  * (Mode X: ds:[0xA29A] clipped / ds:[0xA25C] whole; buffer: ds:[0xA2B6]
  * clipped / ds:[0xA260] whole) and unlocked (fn_2F5A7).
  *
+ * The name draw_shape_clipped is inferred from behavior (no symbols or debug info).
+ * fn_10224 is a one-line shim.
+ *
  * src/recomp/fn_10224_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -578,10 +581,10 @@ static void finish(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_10224(CPU *cpu)
+void draw_shape_clipped(CPU *cpu)
 {
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_10224");
+    RECOMP_ENTER("draw_shape_clipped");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x18);
@@ -813,3 +816,5 @@ void fn_10224(CPU *cpu)
     cpu->sp = flags_add16(cpu, cpu->sp, 4);
     finish(cpu);
 }
+
+void fn_10224(CPU *cpu) { draw_shape_clipped(cpu); }
