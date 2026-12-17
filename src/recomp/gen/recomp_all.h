@@ -862,6 +862,7 @@ void fn_2078E(CPU *cpu);
 void fn_20817(CPU *cpu);
 void fn_208E6(CPU *cpu);
 void fn_20A2A(CPU *cpu);
+void setup_screen_hotspots(CPU *cpu); /* 0x20A85; name inferred from behavior, fn_20A85 is its shim */
 void fn_20A85(CPU *cpu);
 void fn_20ADE(CPU *cpu);
 void fn_20BF0(CPU *cpu);

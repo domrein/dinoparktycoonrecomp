@@ -102,10 +102,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_20A85(CPU *cpu)
+void setup_screen_hotspots(CPU *cpu)
 {
     cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_20A85");
+    RECOMP_ENTER("setup_screen_hotspots");
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, STACK_LIMIT), cpu->sp);
     if (!cc_a(cpu))
@@ -132,3 +132,5 @@ void fn_20A85(CPU *cpu)
     call(cpu, fn_0765B, 0x8);                   /* set_cursor_rect(0, 0, 320, 200) */
     retf_no_cs(cpu);
 }
+
+void fn_20A85(CPU *cpu) { setup_screen_hotspots(cpu); }

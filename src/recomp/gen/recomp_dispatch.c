@@ -746,7 +746,7 @@ static const DispEntry g_disp[947] = {
   {0x20817, fn_20817},
   {0x208E6, fn_208E6},
   {0x20A2A, fn_20A2A},
-  {0x20A85, fn_20A85},
+  {0x20A85, setup_screen_hotspots},
   {0x20ADE, fn_20ADE},
   {0x20BF0, fn_20BF0},
   {0x20C80, fn_20C80},
