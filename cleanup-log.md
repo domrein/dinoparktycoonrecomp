@@ -1644,6 +1644,22 @@ copy length), reloads five resources, draws the first view.
 
 Deviations: none.
 
+## 2026-12-17 — fn_18C96 animate_image_drop
+
+| | |
+|---|---|
+| Functions | `fn_18C96` `0x18C96`, named `animate_image_drop` |
+| File | `src/recomp/animate_image_drop.c` |
+| Status | `named` |
+| Test | `fn_18C96_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_18C96.md` |
+
+Image drop animation: y += speed++ until y reaches 200 - height
+(0xC8 named SCREEN_H_200), sound on landing, then a countdown at
+ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
