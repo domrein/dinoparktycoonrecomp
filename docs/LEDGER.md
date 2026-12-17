@@ -11,10 +11,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 855 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 78 |
+| Status `named` | 79 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
-| Status `host-recheck` | 1 |
+| Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 300 (228 still lifted) |
 | In a recursive cycle | 52 |
@@ -185,7 +185,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0FDC1 | clip_screen_rect | named | clip_screen_rect.c:244; clip_screen_rect.c:376 | cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none |
 | 0x1005A | present_page | named | present_page.c:342; present_page.c:382 | cleaned body in present_page.c; name inferred (fn_06A8D; Mode X slot 0xA2A6 window by page with page-3 dirty-byte flip; linear slot 0xA2A2 full SCREEN_W x SCREEN_H copy for page 2 or 20x13 dirty-tile copy from maps 0x91DB/0x93E3 for page 3; restore_cursor_flip); fn_1005A is the shim; fidelity fn_1005A_test 4000 cases; deviations: none (unreachable duplicate jmp not represented); screen constants named SCREEN_W/SCREEN_H/TILE_COLS/TILE_ROWS |
 | 0x10176 | copy_wide_rect_to_screen | named | copy_wide_rect_to_screen.c:85; copy_wide_rect_to_screen.c:143 | cleaned body in copy_wide_rect_to_screen.c; name inferred (stride 0x280 around fn_09A10 / fn_0AA8F; restores 0x140); fn_10176 is the shim; fidelity fn_10176_test 3000 cases; deviations: none |
-| 0x10224 |  | host-recheck | draw_shape_clipped.c:581 |  |
+| 0x10224 | draw_shape_clipped | named | draw_shape_clipped.c:584; draw_shape_clipped.c:820 | cleaned body in draw_shape_clipped.c; name inferred (0x19-byte DG_FONT record drawn with clip vs 0xA282..0xA288 and mirror); fn_10224 is the shim; fidelity fn_10224_test 3000 cases; deviations: none; 0x27F/0x13F clip edges and 0x280/0x140 strides kept |
 | 0x10606 | draw_sprite_clipped | named | draw_sprite_clipped.c:469; draw_sprite_clipped.c:643 | cleaned body in draw_sprite_clipped.c; name inferred (clip rect 0xA282..0xA288 |
 | 0x11049 | draw_text | named | draw_text.c:386; draw_text.c:575 | cleaned body in draw_text.c; name inferred (glyph loop with font[0x12+c]+1 advance; returns end x); fn_11049 is the shim; fidelity fn_11049_test 3000 cases; deviations: none; 0x280 clip and 0x280/0x140 strides kept |
 | 0x1127F | wrap_text_lines | named | wrap_text_lines.c:316; wrap_text_lines.c:479 | cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps) |
