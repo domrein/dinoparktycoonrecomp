@@ -215,7 +215,7 @@ example, the ledger stops at a body's last instruction differently).
 | 84 | fn_1FFA3 | lifted | B | 2 | 203 | 6 | 1 | 641 |
 | 85 | fn_29FEE | lifted | C | 2 | 702 | 9 | 1 | 709 |
 | 86 | fn_1005A | lifted | C | 2 | 108 | 10 | 5 | 719 |
-| 87 | fn_1F47F | lifted | A | 2 | 157 | 12 | 2 | 763 |
+| 87 | fn_1F47F | named (`refresh_selection_panel`) | A | 2 | 157 | 12 | 2 | 763 |
 | 88 | fn_1BA8F | lifted | AC | 2 | 264 | 12 | 0 | 766 |
 | 89 | fn_1D253 | lifted | A | 2 | 400 | 12 | 5 | 767 |
 | 90 | fn_1DE25 | lifted | AC | 2 | 178 | 14 | 1 | 815 |
