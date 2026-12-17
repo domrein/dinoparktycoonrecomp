@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_24ECF
+#define CLEANED assign_slot_item
 
 static void fn_24ECF_lifted(CPU *cpu)
 {

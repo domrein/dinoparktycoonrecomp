@@ -25,6 +25,9 @@
  * Widescreen: no screen constant. The survey hit 0xC8 is a message
  * number (string 200 through fn_195ED), named MSG_SLOT_FULL.
  *
+ * The name assign_slot_item is inferred from behavior (no symbols or debug info).
+ * fn_24ECF is a one-line shim.
+ *
  * src/recomp/fn_24ECF_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -266,10 +269,10 @@ static void show_message(CPU *cpu, uint16_t id)
     drop(cpu, 0xA);
 }
 
-void fn_24ECF(CPU *cpu)
+void assign_slot_item(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_24ECF");
+    RECOMP_ENTER("assign_slot_item");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x6A);
@@ -367,3 +370,5 @@ void fn_24ECF(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_24ECF(CPU *cpu) { assign_slot_item(cpu); }
