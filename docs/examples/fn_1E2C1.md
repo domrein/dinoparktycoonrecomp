@@ -56,3 +56,32 @@ Far calls at recomp_007.c:1524 and :1747 (fn_0CCD7 and fn_0CDDB), plus the dispa
 ## Plan
 
 Test first, with all 15 callees stubbed. Each stub records SP and its arguments and returns a scripted DX:AX. The dirty-map byte, ds:[0xBA96] and the level word are randomised.
+
+## Results
+
+src/recomp/fn_1E2C1_test.c: 2000 cases pass. Full CPU, full memory and the event log match. Three mutations each fail the test: scroll 0x13F, the first screen's third argument set to 0, and a callback offset off by one.
+
+## Widescreen
+
+These named constants all keep their original values:
+
+| Name | Value | Meaning | Used for |
+|---|---|---|---|
+| `WORLD_W` | 0x280 | world width 640 | stride while both screens are set up |
+| `SCREEN_W` | 0x140 | screen width 320 | stride afterwards |
+| `SCROLL_MAX` | 0x140 | 640 - 320 | DG_SCROLL and ds:0x3C58 at the right end |
+
+SCROLL_MAX is one of the roughly 15 scroll-clamp sites the guide lists.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`start_period_view`, inferred. It begins with save_period_snapshot and takes its branch on ds:[0xBA96], the value that snapshot copies from ds:[0x6FAE]. What the view shows is not known. No symbol.
+
+## Open questions
+
+- The meaning of ds:[0x3C62] = 1 and ds:[0x685E], and what ds:[0xBA96] == -1 (no snapshot?) selects.
+- The screens ds:0x6009 and ds:0x6016, and the resources ds:0x6022, 0x602B and 0x6038.
