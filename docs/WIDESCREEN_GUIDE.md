@@ -154,7 +154,7 @@ example, the ledger stops at a body's last instruction differently).
 | 23 | fn_06C43 | lifted | AB | 5 | 283 | 11 | 5 | 738 |
 | 24 | fn_28063 | lifted | B | 5 | 608 | 15 | 0 | 831 |
 | 25 | fn_17257 | lifted | AC | 5 | 446 | 16 | 6 | 841 |
-| 26 | fn_23373 | lifted | AC | 5 | 112 | 20 | 2 | 860 |
+| 26 | fn_23373 | named (`enter_snapshot_screen`) | AC | 5 | 112 | 20 | 2 | 860 |
 | 27 | fn_23B05 | lifted | C | 5 | 1069 | 21 | 0 | 894 |
 | 28 | fn_09A10 | lifted | AB | 4 | 84 | 0 | 1 | 26 |
 | 29 | fn_0A207 | lifted | AB | 4 | 98 | 0 | 0 | 28 |
