@@ -1596,6 +1596,23 @@ survey's 0xC8 is a message number (MSG_SLOT_FULL).
 
 Deviations: none.
 
+## 2026-12-17 — fn_24646 open_item_screen
+
+| | |
+|---|---|
+| Functions | `fn_24646` `0x24646`, named `open_item_screen` |
+| File | `src/recomp/open_item_screen.c` |
+| Status | `named` |
+| Test | `fn_24646_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24646.md` |
+
+Item screen setup: saves DG_SCROLL in ds:0x6870, sets DG_SCROLL and
+ds:0x3C58 to 0x140 (SCROLL_MAX_320), creates ten buttons from
+ds:0x5B04, disables unavailable ones, lays out the bottom bar and
+shows the selected item panel.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
