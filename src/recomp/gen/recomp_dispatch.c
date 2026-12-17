@@ -845,7 +845,7 @@ static const DispEntry g_disp[947] = {
   {0x28063, fn_28063},
   {0x2873B, fn_2873B},
   {0x28A6E, fn_28A6E},
-  {0x28C00, fn_28C00},
+  {0x28C00, state10_hotspot_handler},
   {0x28DF1, fn_28DF1},
   {0x28FF0, fn_28FF0},
   {0x290BC, reset_park_session_state},
