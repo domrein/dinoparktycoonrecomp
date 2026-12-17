@@ -22,7 +22,7 @@ FID_FAR_STUB(fn_0B73A, 0x0B73A)
 FID_FAR_STUB(fn_08F75, 0x08F75)
 FID_FAR_STUB(fn_0E659, 0x0E659)
 
-#define CLEANED fn_18B26
+#define CLEANED enter_screen_mode_2
 
 static void fn_18B26_lifted(CPU *cpu)
 {

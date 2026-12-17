@@ -15,6 +15,9 @@
  *   fn_0B354(0); fn_0B73A(1, ds:[0x3F60] - 1); fn_0B354(1); fn_08F75();
  *   fn_0E659(ds:[0x3F60] - 1)
  *
+ * The name enter_screen_mode_2 is inferred from behavior (no symbols or debug info).
+ * fn_18B26 is a one-line shim.
+ *
  * src/recomp/fn_18B26_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -159,12 +162,12 @@ static void set_handlers(CPU *cpu, const uint16_t w[12])
         mem_write16(cpu, cpu->ds, at[k], w[k]);
 }
 
-void fn_18B26(CPU *cpu)
+void enter_screen_mode_2(CPU *cpu)
 {
     static const uint16_t handlers[12] = { 0x17E5, 0xB6D, 0x1B5D, 0xC0C, 0x1B5D, 0xCD6,
                                            0x17E5, 0xB3A, 0x17E5, 0xB02, 0x0, 0x0 };
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18B26");
+    RECOMP_ENTER("enter_screen_mode_2");
     stack_check(cpu, SEG_17E5);
     mem_write16(cpu, cpu->ds, 0x3C69, 0x2);         /* screen mode 2 */
     push16(cpu, cpu->ds);
@@ -216,3 +219,5 @@ void fn_18B26(CPU *cpu)
     pop_args(cpu, 0x2);
     far_return(cpu);
 }
+
+void fn_18B26(CPU *cpu) { enter_screen_mode_2(cpu); }
