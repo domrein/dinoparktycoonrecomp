@@ -21,6 +21,7 @@
  *
  * src/recomp/fn_2745B_test.c runs a verbatim lifted copy beside this body.
  */
+#include "screen.h"
 #include "gen/recomp_all.h"
 #include "clean_ops.h"
 
@@ -217,9 +218,9 @@ void scroll_park_view(CPU *cpu)
     if (!cc_ge(cpu)) {
         mem_write16(cpu, cpu->ds, 0x3DEE, 0x0);     /* screen: DG_SCROLL min 0 */
     } else {
-        flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), 0x140);   /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
+        flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), SCROLL_MAX);   /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
         if (!cc_le(cpu))
-            mem_write16(cpu, cpu->ds, 0x3DEE, 0x140);                /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
+            mem_write16(cpu, cpu->ds, 0x3DEE, SCROLL_MAX);                /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
     }
     cpu->ax = mem_read16(cpu, cpu->ds, 0x3DEE);
     mem_write16(cpu, cpu->ds, 0x3C58, cpu->ax);
