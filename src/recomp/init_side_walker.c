@@ -25,6 +25,7 @@
  * src/recomp/fn_25AAD_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
@@ -250,7 +251,7 @@ void init_side_walker(CPU *cpu)
         set_field(cpu, 0x4, 0x131);                  /* screen: start x 305 (right entry), assumes SCREEN_W 320 */
     }
     load_record(cpu);
-    set_field(cpu, 0xA, 0xC8);                       /* screen: SCREEN_H 200 */
+    set_field(cpu, 0xA, SCREEN_H);                       /* screen: SCREEN_H 200 */
     cpu->ax = cpu->si;
     cpu->ax = shl16(cpu, cpu->ax, 0x1);
     cpu->ax = flags_add16(cpu, cpu->ax, cpu->si);

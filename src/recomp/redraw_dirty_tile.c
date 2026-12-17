@@ -28,6 +28,7 @@
  * src/recomp/fn_17D62_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
 //
@@ -138,7 +139,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Viewport right edge in pixels. Widescreen: unchanged. */
-#define VIEWPORT_W 0x140
+#define VIEWPORT_W SCREEN_W
 
 static uint16_t local(CPU *cpu, int off) { return mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + off)); }
 static void set_local(CPU *cpu, int off, uint16_t v) { mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp + off), v); }

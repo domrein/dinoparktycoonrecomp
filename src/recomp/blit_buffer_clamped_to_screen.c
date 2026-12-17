@@ -32,6 +32,7 @@
  * src/recomp/fn_10E25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -154,8 +155,8 @@ static void far_return(CPU *cpu)
 }
 
 /* Screen constants (step 3 routes these through screen.h). */
-#define SCREEN_W_320 0x140   /* screen width 320: x clamp limit */
-#define SCREEN_H_200 0xC8    /* screen height 200: y clamp limit */
+#define SCREEN_W_320 SCREEN_W /* screen width 320: x clamp limit */
+#define SCREEN_H_200 SCREEN_H /* screen height 200: y clamp limit */
 
 #define BUF_W   0xA2E0   /* word: buffer width (inferred) */
 #define BUF_H   0xA2E2   /* word: buffer height (inferred) */

@@ -30,6 +30,7 @@
  * src/recomp/fn_0E7F5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -319,7 +320,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_WORK_BUF      0xA240   /* far: picture work buffer */
 #define WORK_BUF_END     0xFDEC   /* offset where the raw data is placed from the end */
 #define PALETTE_BYTES    0x300    /* 256 * 3 */
-#define SCREEN_HEIGHT    0xC8     /* 200: screen height */
+#define SCREEN_HEIGHT    SCREEN_H /* 200: screen height */
 
 static uint16_t local16(CPU *cpu, uint16_t neg)
 {

@@ -26,6 +26,7 @@
  * src/recomp/fn_0C1F6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -153,13 +154,9 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_WINDOW_SCROLL 0x3D13   /* word[2]: scroll each window was drawn at */
 #define DG_TILE_SLOT     0x97DF   /* far slot: per-tile update (window, x, y) */
 
-#define WORLD_STRIDE     0x280    /* 640 */
-#define SCREEN_STRIDE    0x140    /* 320 */
-#define SCREEN_WIDTH     0x140    /* 320 */
-#define SCREEN_HEIGHT    0xC8     /* 200 */
-#define TILE_COLS_SHOWN  0x15     /* 21 = 320 / 16 + 1 */
-#define TILE_ROWS_SHOWN  0xD      /* 13 = ceil(200 / 16) */
-#define WORLD_TILE_COLS  0x28     /* 40 = 640 / 16 */
+#define SCREEN_WIDTH     SCREEN_W /* 320 */
+#define SCREEN_HEIGHT    SCREEN_H /* 200 */
+#define TILE_ROWS_SHOWN  SCREEN_TILE_ROWS /* 13 = ceil(200 / 16) */
 
 static void call_set_plane_stride(CPU *cpu, uint16_t stride)
 {

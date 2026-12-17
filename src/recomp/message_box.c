@@ -36,6 +36,7 @@
  * src/recomp/fn_130A0_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
@@ -384,7 +385,7 @@ void message_box(CPU *cpu)
     cpu->ax = flags_add16(cpu, cpu->ax, 0x10);
     set_bp16(cpu, -0x6, cpu->ax);                       /* height */
     set_bp16(cpu, -0x4, flags_add16(cpu, bp16(cpu, -0x4), 0x8));   /* width */
-    cpu->di = centre(cpu, cpu->ax, 0x64);            /* screen: SCREEN_CY 100, vertical centering */
+    cpu->di = centre(cpu, cpu->ax, SCREEN_CY);            /* screen: SCREEN_CY 100, vertical centering */
     set_bp16(cpu, DIALOG + 0x8, cpu->di);
     cpu->ax = bp16(cpu, -0x8);
     cpu->ax = flags_add16(cpu, cpu->ax, 0x2);
@@ -415,7 +416,7 @@ void message_box(CPU *cpu)
         pop_args(cpu, 0x6);
         load_item(cpu);
         set_item(cpu, 0x8, cpu->ax);
-        set_item(cpu, 0x4, centre(cpu, item(cpu, 0x8), 0xA0)); /* screen: SCREEN_CX 160, horizontal centering */
+        set_item(cpu, 0x4, centre(cpu, item(cpu, 0x8), SCREEN_CX)); /* screen: SCREEN_CX 160, horizontal centering */
         set_item(cpu, 0x6, cpu->di);
         cpu->ax = bp16(cpu, -0xA);
         set_item(cpu, 0xA, cpu->ax);
@@ -448,7 +449,7 @@ void message_box(CPU *cpu)
     cpu->ax = bp16(cpu, -0x4);
     cpu->ax = flags_add16(cpu, cpu->ax, 0xFFF6);
     set_item(cpu, 0x8, cpu->ax);
-    set_item(cpu, 0x4, centre(cpu, item(cpu, 0x8), 0xA0)); /* screen: SCREEN_CX 160, horizontal centering */
+    set_item(cpu, 0x4, centre(cpu, item(cpu, 0x8), SCREEN_CX)); /* screen: SCREEN_CX 160, horizontal centering */
     set_item(cpu, 0x6, cpu->di);
     far_call(cpu, SEG_10AE, fn_10F4A);
     cpu->ax = flags_add16(cpu, cpu->ax, 0x2);
@@ -461,7 +462,7 @@ void message_box(CPU *cpu)
     cpu->di = flags_add16(cpu, cpu->di, cpu->ax);
 
     /* Type-6 item: word 2, no text, ds:[0x95F7] x ds:[0x95F5], centred. */
-    set_bp16(cpu, -0x2, centre(cpu, mem_read16(cpu, cpu->ds, 0x95F7), 0xA0)); /* screen: SCREEN_CX 160, horizontal centering */
+    set_bp16(cpu, -0x2, centre(cpu, mem_read16(cpu, cpu->ds, 0x95F7), SCREEN_CX)); /* screen: SCREEN_CX 160, horizontal centering */
     select_item(cpu);
     cpu->si = inc16(cpu, cpu->si);
     load_item(cpu);
@@ -481,7 +482,7 @@ void message_box(CPU *cpu)
     /* The box: width, x centred on 160, height = bottom - top + 10. */
     cpu->ax = bp16(cpu, -0x4);
     set_bp16(cpu, DIALOG + 0xA, cpu->ax);
-    set_bp16(cpu, DIALOG + 0x6, centre(cpu, cpu->ax, 0xA0)); /* screen: SCREEN_CX 160, horizontal centering */
+    set_bp16(cpu, DIALOG + 0x6, centre(cpu, cpu->ax, SCREEN_CX)); /* screen: SCREEN_CX 160, horizontal centering */
     cpu->ax = cpu->di;
     cpu->ax = flags_sub16(cpu, cpu->ax, bp16(cpu, DIALOG + 0x8));
     cpu->ax = flags_add16(cpu, cpu->ax, 0xA);

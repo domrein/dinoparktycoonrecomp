@@ -20,6 +20,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
 //
@@ -73,8 +74,6 @@
 // }
 
 enum {
-    SCREEN_W = 0x140,       /* 320 = screen width: cursor rect width (step 3: screen.h) */
-    SCREEN_H = 0xC8,        /* 200 = screen height: cursor rect height (step 3: screen.h) */
 
     HOT_TABLE = 0x617E, HOT_COUNT = 0xB, STACK_LIMIT = 0x3DE4
 };

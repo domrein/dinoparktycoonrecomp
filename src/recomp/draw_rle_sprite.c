@@ -36,6 +36,7 @@
  * src/recomp/fn_0A648_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -399,7 +400,7 @@
 #define CS_STRIDE_COPY 0x2A
 #define CS_PLANE_STRIDE 0x2C
 
-#define SCREEN_BOTTOM_CLIP 0xC7   /* 199: the image's last screen row */
+#define SCREEN_BOTTOM_CLIP SCREEN_BOTTOM /* 199: the image's last screen row */
 
 static uint16_t csw(CPU *cpu, uint16_t off) { return mem_read16(cpu, SEG_091D, off); }
 static void set_csw(CPU *cpu, uint16_t off, uint16_t v) { mem_write16(cpu, SEG_091D, off, v); }

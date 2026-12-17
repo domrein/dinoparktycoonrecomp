@@ -30,6 +30,7 @@
  * src/recomp/fn_1EC32_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -134,7 +135,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* The 320-pixel viewport width this code shifts by. Widescreen: unchanged. */
-#define VIEWPORT_W 0x140
+#define VIEWPORT_W SCREEN_W
 
 void shift_objects_d_e_by_viewport(CPU *cpu)
 {

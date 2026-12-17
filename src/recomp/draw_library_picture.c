@@ -38,6 +38,7 @@
  * src/recomp/fn_0EC68_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
@@ -436,7 +437,7 @@ void draw_library_picture(CPU *cpu)
         if (cc_e(cpu)) {
             read_local(cpu, -0x1E, 0x1, 0x4);       /* fread(&size, 4, 1, f) */
             set_bp16(cpu, -0x26, 0x0);
-            set_bp16(cpu, -0x28, 0xFA00);            /* screen: SCREEN_W * SCREEN_H = 64000 buffer size */
+            set_bp16(cpu, -0x28, SCREEN_PIXELS);            /* screen: SCREEN_W * SCREEN_H = 64000 buffer size */
             cpu->ax = mem_read16(cpu, cpu->ds, 0xA242);   /* dest = end of buffer - size */
             cpu->dx = mem_read16(cpu, cpu->ds, 0xA240);
             cpu->dx = flags_add16(cpu, cpu->dx, bp16(cpu, -0x28));
@@ -515,7 +516,7 @@ void draw_library_picture(CPU *cpu)
         far_call(cpu, SEG_0D88, fn_0E7C8);          /* push cs / call near */
         pop_args(cpu, 0x8);
 
-        cpu->ax = 0x280;                             /* screen: WORLD_W 640 stride */
+        cpu->ax = WORLD_W;                             /* screen: WORLD_W 640 stride */
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_0D88, fn_0B099);          /* set_plane_stride(640) */
         pop_args(cpu, 0x2);
@@ -549,7 +550,7 @@ void draw_library_picture(CPU *cpu)
             far_call(cpu, SEG_0D88, fn_0B198);      /* clipped transparent bitmap blit */
             pop_args(cpu, 0x14);
         }
-        cpu->ax = 0x140;                             /* screen: SCREEN_W 320 stride reset */
+        cpu->ax = SCREEN_W;                             /* screen: SCREEN_W 320 stride reset */
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_0D88, fn_0B099);          /* set_plane_stride(320) */
         pop_args(cpu, 0x2);
