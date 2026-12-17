@@ -228,10 +228,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_06939(CPU *cpu)
+void save_under_cursor(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_06939");
+    RECOMP_ENTER("save_under_cursor");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -324,3 +324,5 @@ void fn_06939(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_06939(CPU *cpu) { save_under_cursor(cpu); }
