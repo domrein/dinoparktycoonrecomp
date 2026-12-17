@@ -1776,6 +1776,22 @@ Deviations: none.
 | Test | `fn_10C86_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_10C86.md` |
 Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
+
+Deviations: none.
+
+## 2026-12-15 — fn_17777 setup_park_screen
+
+| | |
+|---|---|
+| Functions | `fn_17777` `0x17777`, named `setup_park_screen` |
+| File | `src/recomp/setup_park_screen.c` |
+| Status | `named` |
+| Test | `fn_17777_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_17777.md` |
+
+Park screen setup. Hotspot x2 = WORLD_RIGHT 0x27F (640-wide world - 1), world coordinates.
+
+Deviations: none.
 ## 2026-12-15 — fn_18D26 start_park_view
 | Functions | `fn_18D26` `0x18D26`, named `start_park_view` |
 | File | `src/recomp/start_park_view.c` |
