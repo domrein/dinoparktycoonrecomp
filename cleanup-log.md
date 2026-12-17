@@ -1596,6 +1596,20 @@ survey's 0xC8 is a message number (MSG_SLOT_FULL).
 
 Deviations: none.
 
+## 2026-12-15 — fn_1BA8F start_day_report
+
+| | |
+|---|---|
+| Functions | `fn_1BA8F` `0x1BA8F`, named `start_day_report` |
+| File | `src/recomp/start_day_report.c` |
+| Status | `named` |
+| Test | `fn_1BA8F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1BA8F.md` |
+
+Day report setup: set_plane_stride(0x140), per-record flags, counts over
+the park tables, message type 0..6 or none, panel position (centre of a
+per-type rect, or x = 0xC8 for type 6) and voice clip, then day/night from
+the hour (9..20) with a palette copy by day.
 ## 2026-12-17 — fn_24646 open_item_screen
 
 | | |
@@ -1610,6 +1624,39 @@ Item screen setup: saves DG_SCROLL in ds:0x6870, sets DG_SCROLL and
 ds:0x3C58 to 0x140 (SCROLL_MAX_320), creates ten buttons from
 ds:0x5B04, disables unavailable ones, lays out the bottom bar and
 shows the selected item panel.
+
+Deviations: none.
+
+## 2026-12-17 — fn_256B5 return_to_park_screen
+
+| | |
+|---|---|
+| Functions | `fn_256B5` `0x256B5`, named `return_to_park_screen` |
+| File | `src/recomp/return_to_park_screen.c` |
+| Status | `named` |
+| Test | `fn_256B5_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_256B5.md` |
+
+Return to park screen: restores the scroll saved in ds:0x6870,
+centres x = (320 - w) / 2 into ds:0xBB22 (0x140 named SCREEN_W_320),
+installs six handlers, copies the 200-byte slot table back (0xC8 is a
+copy length), reloads five resources, draws the first view.
+
+Deviations: none.
+
+## 2026-12-17 — fn_18C96 animate_image_drop
+
+| | |
+|---|---|
+| Functions | `fn_18C96` `0x18C96`, named `animate_image_drop` |
+| File | `src/recomp/animate_image_drop.c` |
+| Status | `named` |
+| Test | `fn_18C96_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_18C96.md` |
+
+Image drop animation: y += speed++ until y reaches 200 - height
+(0xC8 named SCREEN_H_200), sound on landing, then a countdown at
+ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
 
 Deviations: none.
 
@@ -1734,3 +1781,31 @@ Deviations: none.
 View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
 
 Deviations: none.
+
+## 2026-12-15 — fn_271F1 run_picker_screen
+
+| | |
+|---|---|
+| Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
+| File | `src/recomp/run_picker_screen.c` |
+| Status | `named` |
+| Test | `fn_271F1_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_271F1.md` |
+
+Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
+
+Deviations: none.
+
+## 2026-12-15 — fn_28C00 state10_hotspot_handler
+
+| | |
+|---|---|
+| Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
+| File | `src/recomp/state10_hotspot_handler.c` |
+| Status | `named` |
+| Test | `fn_28C00_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_28C00.md` |
+
+State-10 hotspot handler; jump table (8 words at cs:0x125C) became a switch. 0xC8 is a copy length (TABLE_BYTES), not screen height. Open question: 27B0:126C (linear 0x28D6C), the handler fn_28DF1 puts in slot 0x97F3, has no dispatch entry; the lift misdecodes it as fn_28C00's tail.
+
+Deviations: none observable (jump table at cs:0x125C as a switch; unreachable duplicate jmps and the misdecoded tail of the separate handler 27B0:126C not represented).

@@ -564,6 +564,7 @@ void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 i
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void fn_0EB09(CPU *cpu);
+void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
 void fn_0EC68(CPU *cpu);
@@ -732,6 +733,7 @@ void fn_18B26(CPU *cpu);
 void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior, fn_18C2B is its shim */
 void fn_18C2B(CPU *cpu);
 void fn_18C63(CPU *cpu);
+void animate_image_drop(CPU *cpu); /* 0x18C96; name inferred from behavior, fn_18C96 is its shim */
 void fn_18C96(CPU *cpu);
 void start_park_view(CPU *cpu); /* 0x18D26; name inferred from behavior, fn_18D26 is its shim */
 void fn_18D26(CPU *cpu);
@@ -793,6 +795,7 @@ void fn_1B55B(CPU *cpu);
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
 void fn_1B793(CPU *cpu);
+void start_day_report(CPU *cpu); /* 0x1BA8F; name inferred from behavior, fn_1BA8F is its shim */
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
@@ -909,6 +912,7 @@ void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
 void fn_251CE(CPU *cpu);
 void fn_25216(CPU *cpu);
+void return_to_park_screen(CPU *cpu); /* 0x256B5; name inferred from behavior, fn_256B5 is its shim */
 void fn_256B5(CPU *cpu);
 void fn_25852(CPU *cpu);
 void fn_258BB(CPU *cpu);
@@ -936,6 +940,7 @@ void sync_park_scroll(CPU *cpu);  /* 0x27075; name inferred from behavior, fn_27
 void fn_27075(CPU *cpu);
 void fn_2709F(CPU *cpu);
 void fn_2710D(CPU *cpu);
+void run_picker_screen(CPU *cpu); /* 0x271F1; name inferred from behavior, fn_271F1 is its shim */
 void fn_271F1(CPU *cpu);
 void fn_2742F(CPU *cpu);
 void fn_2744B(CPU *cpu);
@@ -966,6 +971,7 @@ void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
 void fn_2873B(CPU *cpu);
 void fn_28A6E(CPU *cpu);
+void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior, fn_28C00 is its shim */
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
