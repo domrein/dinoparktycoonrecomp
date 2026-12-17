@@ -1,4 +1,5 @@
 address,status,name,note
+0x25AAD,named,init_side_walker,cleaned body in init_side_walker.c; name inferred (random side x 0x6E/+1 or 0x131/-1; y 0xC8; lane 0x60 - height +-1); fn_25AAD is the shim; fidelity fn_25AAD_test 3000 cases; dead tail after retf dropped; deviations: none
 0x130A0,named,message_box,cleaned body in message_box.c; name inferred (wrapped text + button + picture item centred on (0xA0; 0x64); run_dialog); fn_130A0 is the shim; fidelity fn_130A0_test 3000 cases; deviations: none
 0x0B198,named,blit_transparent_to_bitmap_clipped,cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none
 0x0ACEC,blocked,,stopped on the timing guardrail: busy-waits on port 0x3DA (vertical retrace) before the DAC upload; post-retf entry sets cs:[0x1C]=0x140 when the destination segment is 0; question for Paul in cleanup-log.md Open questions
