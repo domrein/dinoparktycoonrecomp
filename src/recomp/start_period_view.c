@@ -300,10 +300,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_1E2C1(CPU *cpu)
+void start_period_view(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1E2C1");
+    RECOMP_ENTER("start_period_view");
 
     flags_cmp16(cpu, g(cpu, STACK_LIMIT), cpu->sp);
     if (!cc_a(cpu))
@@ -366,3 +366,5 @@ void fn_1E2C1(CPU *cpu)
     call(cpu, fn_0E659, 0x2);
     retf_no_cs(cpu);
 }
+
+void fn_1E2C1(CPU *cpu) { start_period_view(cpu); }
