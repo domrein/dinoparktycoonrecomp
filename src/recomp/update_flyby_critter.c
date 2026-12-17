@@ -492,10 +492,10 @@ static void finish(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_1FFA3(CPU *cpu)
+void update_flyby_critter(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1FFA3");
+    RECOMP_ENTER("update_flyby_critter");
 
     push16(cpu, cpu->si);
     flags_cmp16(cpu, g(cpu, STACK_LIMIT), cpu->sp);
@@ -565,3 +565,5 @@ void fn_1FFA3(CPU *cpu)
     }
     finish(cpu);
 }
+
+void fn_1FFA3(CPU *cpu) { update_flyby_critter(cpu); }
