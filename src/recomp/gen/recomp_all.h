@@ -563,6 +563,7 @@ void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 i
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void fn_0EB09(CPU *cpu);
+void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
 void fn_0EC68(CPU *cpu);
