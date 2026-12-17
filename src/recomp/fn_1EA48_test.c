@@ -15,7 +15,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1EA48
+#define CLEANED update_object_animations
 
 static void fn_1EA48_lifted(CPU *cpu)
 {

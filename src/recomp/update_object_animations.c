@@ -35,6 +35,9 @@
  *
  * Widescreen: no screen constant in this body.
  *
+ * The name update_object_animations is inferred from behavior (no symbols or debug info).
+ * fn_1EA48 is a one-line shim.
+ *
  * src/recomp/fn_1EA48_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -408,11 +411,11 @@ static void draw_frame(CPU *cpu)
     cpu->sp = flags_add16(cpu, cpu->sp, 0xA);
 }
 
-void fn_1EA48(CPU *cpu)
+void update_object_animations(CPU *cpu)
 {
     int16_t v;
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1EA48");
+    RECOMP_ENTER("update_object_animations");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0xA);
@@ -554,3 +557,5 @@ void fn_1EA48(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1EA48(CPU *cpu) { update_object_animations(cpu); }
