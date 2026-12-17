@@ -334,6 +334,7 @@ void fn_06885(CPU *cpu);
 void fn_068C1(CPU *cpu);
 void fn_068C4(CPU *cpu);
 void fn_06901(CPU *cpu);
+void save_under_cursor(CPU *cpu); /* 0x06939; name inferred from behavior, fn_06939 is its shim */
 void fn_06939(CPU *cpu);
 void fn_06A12(CPU *cpu);
 void restore_cursor(CPU *cpu);  /* 0x06A12; name inferred from behavior, fn_06A12 is its shim */
