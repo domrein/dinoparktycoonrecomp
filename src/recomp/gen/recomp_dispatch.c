@@ -452,7 +452,7 @@ static const DispEntry g_disp[947] = {
   {0x0CC2C, fn_0CC2C},
   {0x0CC83, fn_0CC83},
   {0x0CCD7, fn_0CCD7},
-  {0x0CDDB, fn_0CDDB},
+  {0x0CDDB, run_game_state_machine},
   {0x0CF75, fn_0CF75},
   {0x0CF9D, fn_0CF9D},
   {0x0CFCC, escape_menu_callback},

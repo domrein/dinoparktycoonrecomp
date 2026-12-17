@@ -407,10 +407,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_0CDDB(CPU *cpu)
+void run_game_state_machine(CPU *cpu)
 {
     cpu->cs = SEG_0C6A;
-    RECOMP_ENTER("fn_0CDDB");
+    RECOMP_ENTER("run_game_state_machine");
 
     flags_cmp16(cpu, g(cpu, STACK_LIMIT), cpu->sp);
     if (!cc_a(cpu))
@@ -441,3 +441,5 @@ void fn_0CDDB(CPU *cpu)
     call(cpu, fn_10EEB, 0);
     retf_no_cs(cpu);
 }
+
+void fn_0CDDB(CPU *cpu) { run_game_state_machine(cpu); }
