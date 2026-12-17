@@ -273,3 +273,21 @@ example, the ledger stops at a body's last instruction differently).
 | 142 | fn_28C00 | lifted | C | 1 | 177 | 22 | 0 | 911 |
 
 Per-hit detail (line, asm, role) for every row: [widescreen-survey.md](widescreen-survey.md), "All findings, grouped by function".
+
+## 5. Slice 1: left lifted, constants only
+
+These slice-1 functions are large game logic (more than ~400 instructions, or
+heavy category C with many callees). Per section 2 they stay lifted; step 3
+touches only the constants below, through `screen.h`, if they must change.
+Line numbers are in the lifted files as of this commit. Values are unchanged.
+
+| Function | Insns | Cat. | Why lifted | Screen constants (file:line) |
+|---|---|---|---|---|
+| fn_09C8E | 591 | A | large plane/stride blitter | no literals; reads the plane stride `cs:[0x2C]` (recomp_006.c:41, 61, 100), so it follows fn_0B099 |
+| fn_1446A | 549 | A | large game logic | recomp_009.c:1715 `0x140` SCREEN_W stride to fn_0B099; 1797 `0x64` argument (role not traced) |
+| fn_23B05 | 1069 | C | very large game logic | recomp_012.c:6807, 6945, 6974, 7129 `0xC8` (survey: height 200 argument, not re-checked); 7338 `0x140` SCREEN_W argument; 6529 / 6567 `0x64` (compare / argument, not centering as far as read) |
+| fn_0CCD7 | 235 | C | game-state dispatcher: 38 callees, 20 call sites | recomp_007.c:1416 `0x13F` SCREEN_W - 1, 1418 `0xC7` SCREEN_H - 1 (full-screen rectangle) |
+| fn_1C2A6 (park_frame) | 372 | B | per-frame park loop | recomp_011.c:1732, 1740, 2061 `scroll + 0x140` = right edge of the visible window (SCREEN_W) |
+| fn_1DFF3 | 390 | ABC | 37 calls / 27 callees, 9 mul/div, a second routine after its retf | recomp_011.c:4933, 5163 DG_SCROLL = `0x140` (scroll max); 4974 DG_SCROLL == `0x140`; 5089 `0x280` WORLD_W stride to fn_0B099; 5120 `0x140` SCREEN_W stride reset. Not screen: 4822 / 5003 `0xC8` is a 200-byte copy size (fn_04F90 / fn_04FB8 between ds:0xB91C and ds:0x4384), 4877 `0x64` is an id compare (0x64..0x66) |
+| fn_1D253 | 400 | A | 32 calls / 21 callees | recomp_011.c:3042 `0x280` WORLD_W stride to fn_0B099; 3338 `0x140` SCREEN_W stride reset |
+| fn_17257 | 446 | AC | 28 calls / 16 callees, 6 callers | recomp_009.c:6850 `0x280` WORLD_W stride; 7336 `0x140` SCREEN_W stride reset; 7341 `0x13F` / 7343 `0xC7` full-screen clip (SCREEN_W - 1, SCREEN_H - 1); 6899 `0x140` width argument; 6912 `0x64` y argument next to x 0x15B (layout, not centering) |
