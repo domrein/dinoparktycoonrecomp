@@ -824,6 +824,7 @@ void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_
 void fn_1DD42(CPU *cpu);
 void fn_1DE25(CPU *cpu);
 void fn_1DFF3(CPU *cpu);
+void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */
 void fn_1E2C1(CPU *cpu);
 void fn_1E440(CPU *cpu);
 void fn_1E47D(CPU *cpu);
