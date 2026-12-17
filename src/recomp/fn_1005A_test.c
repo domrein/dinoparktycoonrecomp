@@ -12,7 +12,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_1005A_lifted
+#define CLEANED fn_1005A
 
 static void stub(CPU *cpu, uint32_t tag)
 {
