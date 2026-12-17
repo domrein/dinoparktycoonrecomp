@@ -1660,6 +1660,23 @@ ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
 
 Deviations: none.
 
+## 2026-12-17 — fn_1872E update_title_intro_frame
+
+| | |
+|---|---|
+| Functions | `fn_1872E` `0x1872E`, named `update_title_intro_frame` |
+| File | `src/recomp/update_title_intro_frame.c` |
+| Status | `named` |
+| Test | `fn_1872E_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1872E.md` |
+
+Title intro frame: counter ds:0xBB1A plays sounds at frames 1 and 25,
+draws frame N below 27, layered draw at 27 (ds:0x3C69 = 1), mode
+ds:0x3C5C = 0x12 after 360. No screen constant in the body; the
+survey's 0xA0 hit is past the retf in place_title_logo.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
