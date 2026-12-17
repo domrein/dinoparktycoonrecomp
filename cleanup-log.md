@@ -1767,6 +1767,22 @@ this function are the lifted tail of fn_20A85, not part of it.
 
 Deviations: none.
 
+## 2026-12-15 — fn_26398 start_picture_screen
+
+| | |
+|---|---|
+| Functions | `fn_26398` `0x26398`, named `start_picture_screen` |
+| File | `src/recomp/start_picture_screen.c` |
+| Status | `named` |
+| Test | `fn_26398_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_26398.md` |
+
+Picture screen entry: request block at ds:0xBE46 (0xBE50 = 0xA0), picture
+ds:0x6A3F, full 0x140 x 0xC8 blit into window 2, screen ds:0x6A49, text
+box via fn_10224 / fn_26C68, draw slots, DG_SCROLL = 0.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
