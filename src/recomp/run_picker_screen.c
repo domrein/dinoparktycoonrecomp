@@ -454,10 +454,10 @@ static void show(CPU *cpu)
     call(cpu, fn_0B354, 0x2);
 }
 
-void fn_271F1(CPU *cpu)
+void run_picker_screen(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_271F1");
+    RECOMP_ENTER("run_picker_screen");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -513,3 +513,5 @@ void fn_271F1(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_271F1(CPU *cpu) { run_picker_screen(cpu); }
