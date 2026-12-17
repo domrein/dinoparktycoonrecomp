@@ -738,6 +738,7 @@ void place_title_logo(CPU *cpu);  /* 0x18952; name inferred from behavior, fn_18
 void fn_18952(CPU *cpu);
 void fn_1898A(CPU *cpu);
 void fn_189BD(CPU *cpu);
+void enter_screen_mode_2(CPU *cpu); /* 0x18B26; name inferred from behavior, fn_18B26 is its shim */
 void fn_18B26(CPU *cpu);
 void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior, fn_18C2B is its shim */
 void fn_18C2B(CPU *cpu);

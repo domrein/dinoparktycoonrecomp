@@ -265,7 +265,7 @@ example, the ledger stops at a body's last instruction differently).
 | 134 | fn_24646 | lifted | B | 1 | 124 | 16 | 2 | 839 |
 | 135 | fn_17777 | lifted | B | 1 | 264 | 17 | 4 | 844 |
 | 136 | fn_17B50 | lifted | A | 1 | 76 | 20 | 2 | 855 |
-| 137 | fn_18B26 | lifted | D | 1 | 95 | 20 | 2 | 856 |
+| 137 | fn_18B26 | named (`enter_screen_mode_2`) | D | 1 | 95 | 20 | 2 | 856 |
 | 138 | fn_18D26 | lifted | D | 1 | 96 | 20 | 2 | 857 |
 | 139 | fn_18824 | lifted | D | 1 | 109 | 20 | 2 | 858 |
 | 140 | fn_271F1 | lifted | B | 1 | 196 | 21 | 4 | 887 |
