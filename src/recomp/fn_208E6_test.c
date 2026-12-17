@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_208E6
+#define CLEANED enter_picture_view
 
 static void fn_208E6_lifted(CPU *cpu)
 {

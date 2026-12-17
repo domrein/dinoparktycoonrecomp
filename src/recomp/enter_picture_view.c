@@ -15,6 +15,9 @@
  * ds:[0xBA90] = ds:[0x6FCB]; fn_0C596; fn_0B73A(5, ds:[0x3F60] - 1);
  * fn_0C5AC; fn_08F75; fn_0E659(ds:[0x3F60] - 1).
  *
+ * The name enter_picture_view is inferred from behavior (no symbols or debug info).
+ * fn_208E6 is a one-line shim.
+ *
  * src/recomp/fn_208E6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -205,10 +208,10 @@ static void call_set_plane_stride(CPU *cpu, uint16_t stride)
     far_call(cpu, fn_0B099, 2);
 }
 
-void fn_208E6(CPU *cpu)
+void enter_picture_view(CPU *cpu)
 {
     cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_208E6");
+    RECOMP_ENTER("enter_picture_view");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 2);
@@ -308,3 +311,5 @@ void fn_208E6(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_208E6(CPU *cpu) { enter_picture_view(cpu); }
