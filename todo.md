@@ -248,10 +248,15 @@ not stretched.
   `types.pic`, `sizes.pic`, `ages.pic`, `evol.pic`, `theories.pic`, and
   `recons.pic`.
 
-- [ ] Park. Draw past column 320. The scroll is `ds:0x3DEE` and stops at
-  `0x140` (`recomp_011.c`). A wide view draws that same park past the old
-  edge and maps the mouse across it. Where a picture stops, the strip
-  continues: the view tiles outward, and generated art fills the gaps.
+- [x] Park. Draw past column 320 (`c532159`, PR #154). Defaults to 16:9
+  (424x200) and resizes dynamically across 320..640x200 as the SDL window
+  resizes, mapping the mouse and scroll (`ds:0x3DEE`, `0..640-SCREEN_W`)
+  across the full park width while keeping 320x200 art screens centered.
+
+- [ ] Re-center the bottom `JUN`/thumbs-up icon bar on live mid-park window
+  resize (`layout_bottom_icon_bar` currently runs only on park screen entry,
+  so live resize leaves those hotspots at the previous horizontal offset until
+  re-entering the park view).
 
 - [ ] Mall. `mall.pic`, the way into the shops.
 
