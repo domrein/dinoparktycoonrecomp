@@ -453,10 +453,10 @@ static void on_click(CPU *cpu)
     }
 }
 
-void fn_28C00(CPU *cpu)
+void state10_hotspot_handler(CPU *cpu)
 {
     cpu->cs = SEG_27B0;
-    RECOMP_ENTER("fn_28C00");
+    RECOMP_ENTER("state10_hotspot_handler");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -475,3 +475,5 @@ void fn_28C00(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_28C00(CPU *cpu) { state10_hotspot_handler(cpu); }
