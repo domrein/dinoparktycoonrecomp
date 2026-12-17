@@ -23,6 +23,9 @@
  * Widescreen: 0xC8 is the screen height (200), the floor, named
  * SCREEN_H_200.
  *
+ * The name animate_image_drop is inferred from behavior (no symbols or debug info).
+ * fn_18C96 is a one-line shim.
+ *
  * src/recomp/fn_18C96_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -246,10 +249,10 @@ static void far_call(CPU *cpu, void (*fn)(CPU *))
     fn(cpu);
 }
 
-void fn_18C96(CPU *cpu)
+void animate_image_drop(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_18C96");
+    RECOMP_ENTER("animate_image_drop");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x2);
@@ -301,3 +304,5 @@ void fn_18C96(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_18C96(CPU *cpu) { animate_image_drop(cpu); }

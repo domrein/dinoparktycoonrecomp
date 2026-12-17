@@ -627,7 +627,7 @@ static const DispEntry g_disp[947] = {
   {0x18B26, fn_18B26},
   {0x18C2B, place_title_logo_slide},
   {0x18C63, fn_18C63},
-  {0x18C96, fn_18C96},
+  {0x18C96, animate_image_drop},
   {0x18D26, start_park_view},
   {0x18E2B, place_centered_text},
   {0x18E69, fn_18E69},

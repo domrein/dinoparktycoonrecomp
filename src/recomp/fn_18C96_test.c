@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_18C96
+#define CLEANED animate_image_drop
 
 static void fn_18C96_lifted(CPU *cpu)
 {
