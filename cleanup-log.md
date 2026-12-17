@@ -1485,6 +1485,21 @@ Page 2 message panel: fill_rect_on_page(2, 334, 161, 200, 27, 0xFA),
 optional string (fn_1101A, result of fn_10FD9 in ds:[0xBB0E], else 1),
 optional image (fn_10224), dirty rect (fn_0C33E). The survey's 0xC8 is
 the panel width; x 334 is a page-2 coordinate.
+## 2026-12-17 — fn_06A8D draw_mouse_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06A8D` `0x06A8D`, named `draw_mouse_cursor` |
+| File | `src/recomp/draw_mouse_cursor.c` |
+| Status | `named` |
+| Test | `fn_06A8D_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_06A8D.md` |
+
+Mouse cursor draw: rectangle top/height from ds:0x7BBC/0x7BC0/0x7BC3
+cut at 200 rows (0xC8, named SCREEN_H_200), left/width cut at
+ds:[0x7BCC]; saves under it through slot 0xA2C6 (Mode X) or 0xA24C
+(linear), draws with fn_072B0(3), stores the rect at ds:0xB1..0xB5.
+Keeps the settings_paint_under_cursor host hook.
 
 Deviations: none.
 
