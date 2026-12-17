@@ -605,7 +605,7 @@ static const DispEntry g_disp[947] = {
   {0x17874, fn_17874},
   {0x17951, fn_17951},
   {0x17A17, fn_17A17},
-  {0x17AA6, fn_17AA6},
+  {0x17AA6, handle_scroll_view_event},
   {0x17B50, fn_17B50},
   {0x17C46, update_scroll_arrows_and_target},
   {0x17D62, redraw_dirty_tile},
