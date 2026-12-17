@@ -9,15 +9,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 824 |
+| Status `lifted` | 823 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 110 |
+| Status `named` | 111 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 326 (228 still lifted) |
-| In a recursive cycle | 45 |
+| In a recursive cycle | 44 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (61 still lifted) |
 | Max depth | 21 |
@@ -83,7 +83,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x0B099 | named |  | 0 | yes |  | 13 | A |
-| 2 | 0x09429 | named |  | 0 | yes |  | 3 | A |
+| 2 | 0x09429 | named |  | 0 | yes |  | 2 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 2 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
 | 5 | 0x17C46 | named |  | 8 | no |  | 3 | B |
@@ -98,7 +98,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 773 | 17 | no | 811 | 1 | TEDS |
+| 2 | 0x2DC93 | lifted | 772 | 17 | no | 811 | 1 | TEDS |
 | 3 | 0x28FF0 | lifted | 671 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
@@ -207,6 +207,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:249; handle_scroll_view_event.c:313 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
+| 0x17B50 | enter_park_view | named | enter_park_view.c:169; enter_park_view.c:235 | cleaned body in enter_park_view.c; name inferred (park screen |
 | 0x17C46 | update_scroll_arrows_and_target | named | update_scroll_arrows_and_target.c:204; update_scroll_arrows_and_target.c:304 | cleaned body in update_scroll_arrows_and_target.c; name inferred (step 0/8/16 |
 | 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:146; redraw_dirty_tile.c:220 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |
 | 0x1872E | update_title_intro_frame | named | update_title_intro_frame.c:326; update_title_intro_frame.c:407 | cleaned body in update_title_intro_frame.c; name inferred (frame counter ds:0xBB1A: sounds at 1 and 25 |
