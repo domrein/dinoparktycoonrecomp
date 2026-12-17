@@ -27,7 +27,7 @@ FID_FAR_STUB(fn_1834F, 0x1834F)
 FID_FAR_STUB(fn_10032, 0x10032)
 FID_FAR_STUB(fn_25AAD, 0x25AAD)
 
-#define CLEANED fn_25C25
+#define CLEANED tick_walkers
 
 static void fn_25C25_lifted(CPU *cpu)
 {

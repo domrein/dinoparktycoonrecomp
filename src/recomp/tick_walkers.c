@@ -25,6 +25,9 @@
  * roll is fn_01B4D() (looks like rand). The idiv divisors are the constants
  * 10 and 200, so the lift's divide-error path cannot be taken.
  *
+ * The name tick_walkers is inferred from behavior (no symbols or debug info).
+ * fn_25C25 is a one-line shim.
+ *
  * src/recomp/fn_25C25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -284,10 +287,10 @@ static void set_clip(CPU *cpu, uint16_t a, uint16_t b, uint16_t c, uint16_t d)
     pop_args(cpu, 0x8);
 }
 
-void fn_25C25(CPU *cpu)
+void tick_walkers(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_25C25");
+    RECOMP_ENTER("tick_walkers");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0xD2);
@@ -458,3 +461,5 @@ void fn_25C25(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_25C25(CPU *cpu) { tick_walkers(cpu); }
