@@ -228,7 +228,7 @@ example, the ledger stops at a body's last instruction differently).
 | 97 | fn_2745B | named (`scroll_park_view`) | B | 2 | 123 | 21 | 0 | 882 |
 | 98 | fn_0CDDB | lifted | C | 2 | 132 | 21 | 1 | 883 |
 | 99 | fn_18C96 | lifted | D | 2 | 146 | 21 | 0 | 884 |
-| 100 | fn_25C25 | lifted | C | 2 | 178 | 21 | 0 | 886 |
+| 100 | fn_25C25 | named (`tick_walkers`) | C | 2 | 178 | 21 | 0 | 886 |
 | 101 | fn_29A05 | lifted | D | 2 | 502 | 21 | 3 | 892 |
 | 102 | fn_20A85 | lifted | C | 2 | 36 | 22 | 2 | 907 |
 | 103 | fn_17AA6 | lifted | A | 2 | 137 | 22 | 0 | 908 |
