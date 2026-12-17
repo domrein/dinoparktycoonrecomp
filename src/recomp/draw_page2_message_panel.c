@@ -25,6 +25,9 @@
  * Widescreen: no screen constant. The panel position and size are fixed
  * page-2 coordinates (named below for step 3).
  *
+ * The name draw_page2_message_panel is inferred from behavior (no symbols or debug info).
+ * fn_24DF9 is a one-line shim.
+ *
  * src/recomp/fn_24DF9_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -190,10 +193,10 @@ static void push_rect(CPU *cpu)
     push16(cpu, cpu->si);
 }
 
-void fn_24DF9(CPU *cpu)
+void draw_page2_message_panel(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_24DF9");
+    RECOMP_ENTER("draw_page2_message_panel");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x4);
@@ -275,3 +278,5 @@ void fn_24DF9(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_24DF9(CPU *cpu) { draw_page2_message_panel(cpu); }

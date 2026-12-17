@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_24DF9
+#define CLEANED draw_page2_message_panel
 
 static void fn_24DF9_lifted(CPU *cpu)
 {
