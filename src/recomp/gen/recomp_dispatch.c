@@ -513,7 +513,7 @@ static const DispEntry g_disp[947] = {
   {0x1092C, fn_1092C},
   {0x10942, fn_10942},
   {0x10AE8, fn_10AE8},
-  {0x10C86, fn_10C86},
+  {0x10C86, init_text_system},
   {0x10D19, fn_10D19},
   {0x10DBC, fn_10DBC},
   {0x10E25, blit_buffer_clamped_to_screen},
