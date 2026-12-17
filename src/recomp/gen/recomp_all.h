@@ -967,6 +967,7 @@ void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
 void fn_2873B(CPU *cpu);
 void fn_28A6E(CPU *cpu);
+void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior, fn_28C00 is its shim */
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
