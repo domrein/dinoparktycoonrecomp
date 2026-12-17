@@ -704,10 +704,10 @@ static void body(CPU *cpu)
     redraw_cursor(cpu);
 }
 
-void fn_06C43(CPU *cpu)
+void update_cursor(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_06C43");
+    RECOMP_ENTER("update_cursor");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -726,3 +726,5 @@ void fn_06C43(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_06C43(CPU *cpu) { update_cursor(cpu); }
