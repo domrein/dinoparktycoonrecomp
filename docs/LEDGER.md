@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 860 |
+| Status `lifted` | 859 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 74 |
+| Status `named` | 75 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 298 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 299 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -49,7 +49,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 10 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 11 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 12 | 0x0C596 |  | 0 | 6 | 16 | yes | no |  |
-| 13 | 0x10F4A |  | 0 | 6 | 28 | no | no |  |
+| 13 | 0x10F4A |  | 0 | 6 | 27 | no | no |  |
 | 14 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 15 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
 | 16 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 3 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 668 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 667 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 364 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 800 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 669 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 799 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 668 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 365 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 701 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 784 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 785 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 786 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 702 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 700 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 783 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 784 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 785 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 701 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -188,6 +188,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
 | 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
 | 0x12D5F | draw_bevel_panel | named | draw_bevel_panel.c:282; draw_bevel_panel.c:383 | cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none |
+| 0x130A0 | message_box | named | message_box.c:341; message_box.c:503 | cleaned body in message_box.c; name inferred (wrapped text + button + picture item centred on (0xA0; 0x64); run_dialog); fn_130A0 is the shim; fidelity fn_130A0_test 3000 cases; deviations: none |
 | 0x13336 | show_message_box | named | show_message_box.c:435; show_message_box.c:595 | cleaned body in show_message_box.c; name inferred (wrap + centre on 0xA0/0x64 + buttons + run_dialog; result in ds:[0x42A6]); fn_13336 is the shim; fidelity fn_13336_test 3000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:384 | name only; body still lifted |
