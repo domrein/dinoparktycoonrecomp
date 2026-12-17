@@ -232,7 +232,7 @@ example, the ledger stops at a body's last instruction differently).
 | 101 | fn_29A05 | lifted | D | 2 | 502 | 21 | 3 | 892 |
 | 102 | fn_20A85 | lifted | C | 2 | 36 | 22 | 2 | 907 |
 | 103 | fn_17AA6 | lifted | A | 2 | 137 | 22 | 0 | 908 |
-| 104 | fn_26544 | lifted | C | 2 | 152 | 22 | 1 | 910 |
+| 104 | fn_26544 | named (`enter_text_screen`) | C | 2 | 152 | 22 | 1 | 910 |
 | 105 | fn_2220C | lifted | BC | 2 | 764 | 23 | 2 | 922 |
 | 106 | fn_27075 | lifted | B | 1 | 13 | 0 | 0 | 10 |
 | 107 | fn_18952 | lifted | D | 1 | 15 | 0 | 0 | 11 |
