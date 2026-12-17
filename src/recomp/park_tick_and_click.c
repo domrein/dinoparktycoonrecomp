@@ -798,10 +798,10 @@ static void on_click(CPU *cpu, uint16_t id)
     }
 }
 
-void fn_1C6F8(CPU *cpu)
+void park_tick_and_click(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("fn_1C6F8");
+    RECOMP_ENTER("park_tick_and_click");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -850,3 +850,5 @@ void fn_1C6F8(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_1C6F8(CPU *cpu) { park_tick_and_click(cpu); }

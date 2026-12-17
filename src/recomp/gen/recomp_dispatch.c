@@ -692,7 +692,7 @@ static const DispEntry g_disp[947] = {
   {0x1C1DC, redraw_dirty_tile_world},
   {0x1C27D, fn_1C27D},
   {0x1C2A6, park_frame},
-  {0x1C6F8, fn_1C6F8},
+  {0x1C6F8, park_tick_and_click},
   {0x1CA93, draw_objects_to_wide_buffer},
   {0x1CB77, fn_1CB77},
   {0x1CD27, fn_1CD27},
