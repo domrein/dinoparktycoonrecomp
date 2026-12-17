@@ -711,6 +711,7 @@ void fn_17777(CPU *cpu);
 void fn_17874(CPU *cpu);
 void fn_17951(CPU *cpu);
 void fn_17A17(CPU *cpu);
+void handle_scroll_view_event(CPU *cpu); /* 0x17AA6; name inferred from behavior, fn_17AA6 is its shim */
 void fn_17AA6(CPU *cpu);
 void enter_park_view(CPU *cpu); /* 0x17B50; name inferred from behavior, fn_17B50 is its shim */
 void fn_17B50(CPU *cpu);
