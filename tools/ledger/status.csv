@@ -1,4 +1,5 @@
 address,status,name,note
+0x24DF9,named,draw_page2_message_panel,cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334,161 on page 2, optional string and image, ds:[0xBB0E]); fn_24DF9 is the shim; fidelity fn_24DF9_test 4000 cases; deviations: none; widescreen: 0xC8 is a panel width, not the screen height
 0x0B198,named,blit_transparent_to_bitmap_clipped,cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none
 0x0ACEC,blocked,,stopped on the timing guardrail: busy-waits on port 0x3DA (vertical retrace) before the DAC upload; post-retf entry sets cs:[0x1C]=0x140 when the destination segment is 0; question for Paul in cleanup-log.md Open questions
 0x0C4EE,named,draw_centred_image3,cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224, stride 0x140, dirty rect via fn_0C33E; skipped when ds:[0x3C5E]==0xFFFF); fn_0C4EE is the shim; fidelity fn_0C4EE_test 4000 cases; deviations: none

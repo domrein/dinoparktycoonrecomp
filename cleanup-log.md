@@ -1439,6 +1439,23 @@ The bytes after its retf are a separate entry point with its own dispatch
 entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
 0, so it holds a scroll/screen width of 320.
 
+## 2026-12-17 — fn_24DF9 draw_page2_message_panel
+
+| | |
+|---|---|
+| Functions | `fn_24DF9` `0x24DF9`, named `draw_page2_message_panel` |
+| File | `src/recomp/draw_page2_message_panel.c` |
+| Status | `named` |
+| Test | `fn_24DF9_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24DF9.md` |
+
+Page 2 message panel: fill_rect_on_page(2, 334, 161, 200, 27, 0xFA),
+optional string (fn_1101A, result of fn_10FD9 in ds:[0xBB0E], else 1),
+optional image (fn_10224), dirty rect (fn_0C33E). The survey's 0xC8 is
+the panel width; x 334 is a page-2 coordinate.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
