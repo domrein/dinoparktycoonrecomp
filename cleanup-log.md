@@ -1735,6 +1735,22 @@ is in fn_1872E / fn_189BD.
 
 Deviations: none.
 
+## 2026-12-15 — fn_208E6 enter_picture_view
+
+| | |
+|---|---|
+| Functions | `fn_208E6` `0x208E6`, named `enter_picture_view` |
+| File | `src/recomp/enter_picture_view.c` |
+| Status | `named` |
+| Test | `fn_208E6_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_208E6.md` |
+
+Picture view entry: screen ds:0x64AC, both windows cleared, six draw
+slots, load_picture(ds:0x64B8), set_plane_stride(0x280), full-screen
+blit 0x140 x 0xC8 into window 2, set_plane_stride(0x140), DG_SCROLL = 0.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
