@@ -6,6 +6,7 @@
  * services are logged-and-stubbed; we fill them in as the boot demands them.
  */
 #include "runtime16.h"
+#include "vga_size.h"
 #include "video.h"
 #include "music.h"
 #include "ems.h"
@@ -166,8 +167,6 @@ static uint8_t g_palette[256][3];
  * plane emulation is involved. (An unchained/Mode-X screen would need the map
  * mask honoured on write; nothing has asked for one yet.) */
 #define VGA_BASE 0xA0000u
-#define VGA_W 320
-#define VGA_H 200
 /* DOS heap. Everything below is taken: the image runs to 0x3D0C0 and the stack
  * sits just above it, so allocations come from the gap between the stack top
  * and the PSP. A bump allocator is enough -- the game frees at exit, if ever. */
@@ -931,7 +930,7 @@ void heap_dump(CPU *cpu)
 
 void fb_scan(CPU *cpu, const char *path)
 {
-    const uint32_t SIZE = 320u * 200u;
+    const uint32_t SIZE = (uint32_t)VGA_W * VGA_H;
     uint32_t best_at = 0;
     long best_score = 0;
 
@@ -959,13 +958,13 @@ void fb_scan(CPU *cpu, const char *path)
      * palette yet, every index maps to black and the BMP looks empty even when
      * there is a picture sitting right there. */
     { FILE *r = fopen("work/fb_scan.raw", "wb");
-      if (r) { fwrite(&cpu->mem[best_at], 1, 320 * 200, r); fclose(r); } }
+      if (r) { fwrite(&cpu->mem[best_at], 1, (size_t)VGA_W * VGA_H, r); fclose(r); } }
     { FILE *r = fopen("work/fb_scan.pal", "wb");
       if (r) { fwrite(g_palette, 1, sizeof g_palette, r); fclose(r); } }
     { int pal_set = 0;
       for (size_t i = 0; i < sizeof g_palette; i++) if (((uint8_t *)g_palette)[i]) { pal_set = 1; break; }
       fprintf(stderr, "[fb] DAC palette %s\n", pal_set ? "programmed" : "still all zero"); }
-    vga_write_bmp(path, &cpu->mem[best_at], 320, 200, (const uint8_t *)g_palette);
+    vga_write_bmp(path, &cpu->mem[best_at], VGA_W, VGA_H, (const uint8_t *)g_palette);
 }
 
 void vga_snapshot(CPU *cpu, const char *path)
@@ -2038,7 +2037,10 @@ static void click_script(int *x, int *y, int *b)
     if (phase >= CLICK_HOVER && phase < CLICK_HOVER + CLICK_HOLD) *b = 1;
 }
 
-static int g_m_xmin, g_m_xmax = 639, g_m_ymin, g_m_ymax = 199;
+/* The mouse driver reports x in its virtual screen, which for the 320-wide
+ * graphics modes is twice the pixel width: 0..VGA_W*2-1 = 0..639 for 320
+ * pixels, one pixel being two units. y is in real lines, 0..VGA_H-1. */
+static int g_m_xmin, g_m_xmax = VGA_W * 2 - 1, g_m_ymin, g_m_ymax = VGA_H - 1;
 static int g_m_lastx, g_m_lasty;                /* for the motion counters */
 /* Press and release counts since each was last asked for, with where they
  * happened. A menu reads these rather than the live button state: by the time
@@ -2072,7 +2074,7 @@ static void mouse33(CPU *cpu)
         if (!(b & mask) && (g_m_prev & mask)) { g_m_rel[i]++;   g_m_rx[i] = x * 2; g_m_ry[i] = y; }
     }
     g_m_prev = b;
-    x *= 2;                                      /* 320 pixels across 640 units */
+    x *= 2;                                      /* pixels -> mouse units: VGA_W pixels across VGA_W*2 units */
     if (x < g_m_xmin) x = g_m_xmin; else if (x > g_m_xmax) x = g_m_xmax;
     if (y < g_m_ymin) y = g_m_ymin; else if (y > g_m_ymax) y = g_m_ymax;
 
@@ -2081,7 +2083,7 @@ static void mouse33(CPU *cpu)
             cpu->ax = 0xFFFF;                    /* installed */
             cpu->bx = 2;                         /* two buttons */
             g_m_xmin = g_m_ymin = 0;
-            g_m_xmax = 639; g_m_ymax = VGA_H - 1;
+            g_m_xmax = VGA_W * 2 - 1; g_m_ymax = VGA_H - 1;
             trace("[MOUSE] reset -> present\n");
             break;
         case 0x0001: case 0x0002: break;         /* show / hide the driver cursor */

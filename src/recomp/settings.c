@@ -15,6 +15,7 @@
  * display and keeps the picture at 4:3.
  */
 #include "settings.h"
+#include "vga_size.h"
 #include "gen/recomp_all.h"
 #include "economy.h"
 #include "video.h"
@@ -29,7 +30,8 @@
 #include <sys/stat.h>
 #endif
 
-enum { W = 320, H = 200 };
+/* The overlay and the title-screen probes address the VGA_W x VGA_H frame. */
+enum { W = VGA_W, H = VGA_H };
 
 /* 5-wide glyphs. Bit 4 is the left column. */
 static const uint8_t GLYPH[26][7] = {
