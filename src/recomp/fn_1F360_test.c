@@ -11,7 +11,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_1F360_lifted
+#define CLEANED fn_1F360
 
 static void stub(CPU *cpu, uint32_t tag, int n)
 {
