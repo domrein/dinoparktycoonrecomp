@@ -591,6 +591,7 @@ void clip_screen_rect(CPU *cpu);  /* 0x0FDC1; name inferred from behavior, fn_0F
 void fn_0FEF3(CPU *cpu);
 void fn_0FF69(CPU *cpu);
 void fn_10032(CPU *cpu);
+void present_page(CPU *cpu); /* 0x1005A; name inferred from behavior, fn_1005A is its shim */
 void fn_1005A(CPU *cpu);
 void copy_wide_rect_to_screen(CPU *cpu); /* 0x10176; name inferred from behavior, fn_10176 is its shim */
 void fn_10176(CPU *cpu);

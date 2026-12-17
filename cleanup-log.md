@@ -1525,3 +1525,17 @@ Deviations: none.
 Save under cursor (pairs with restore_cursor). Bottom clip on SCREEN_H 0xC8 (named), right clip from the pointer rect ds:[0x7BCC]. Kept the host hook settings_paint_under_cursor that was patched into the lifted body.
 
 Deviations: none.
+
+## 2026-12-15 — fn_1005A present_page
+
+| | |
+|---|---|
+| Functions | `fn_1005A` `0x1005A`, named `present_page` |
+| File | `src/recomp/present_page.c` |
+| Status | `named` |
+| Test | `fn_1005A_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1005A.md` |
+
+Present page. Named SCREEN_W 0x140 / SCREEN_H 0xC8 (full copy) and TILE_COLS 0x14 / TILE_ROWS 0xD (dirty-tile grid; maps are 20 bytes per row, 0x208 bytes each).
+
+Deviations: none.
