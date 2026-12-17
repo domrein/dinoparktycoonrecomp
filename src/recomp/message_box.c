@@ -30,6 +30,9 @@
  * The calls through push cs / call near are the lift's far calls into this
  * segment; they are written as far_call here.
  *
+ * The name message_box is inferred from behavior (no symbols or debug info).
+ * fn_130A0 is a one-line shim.
+ *
  * src/recomp/fn_130A0_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -335,10 +338,10 @@ static uint16_t line_word(CPU *cpu, int array)
     return mem_read16(cpu, cpu->ss, cpu->bx);
 }
 
-void fn_130A0(CPU *cpu)
+void message_box(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_130A0");
+    RECOMP_ENTER("message_box");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x42A);
@@ -496,3 +499,5 @@ void fn_130A0(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_130A0(CPU *cpu) { message_box(cpu); }

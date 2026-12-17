@@ -28,7 +28,7 @@ void fn_1127F(CPU *cpu)
     fid_stub(cpu, 0x1127F, 1);
 }
 
-#define CLEANED fn_130A0
+#define CLEANED message_box
 
 static void fn_130A0_lifted(CPU *cpu)
 {
