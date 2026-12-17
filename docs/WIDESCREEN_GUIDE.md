@@ -185,7 +185,7 @@ example, the ledger stops at a body's last instruction differently).
 | 54 | fn_10224 | lifted | AB | 3 | 359 | 4 | 25 | 560 |
 | 55 | fn_0C4EE | lifted | AD | 3 | 102 | 5 | 5 | 606 |
 | 56 | fn_0EB32 | named (`show_fatal_error`) | C | 3 | 100 | 10 | 0 | 718 |
-| 57 | fn_0EC68 | lifted | AC | 3 | 237 | 11 | 8 | 737 |
+| 57 | fn_0EC68 | named (`draw_library_picture`) | AC | 3 | 237 | 11 | 8 | 737 |
 | 58 | fn_2A79F | lifted | C | 3 | 885 | 11 | 2 | 740 |
 | 59 | fn_1E2C1 | lifted | AB | 3 | 121 | 20 | 2 | 861 |
 | 60 | fn_1FCA3 | lifted | BC | 3 | 545 | 21 | 0 | 893 |
