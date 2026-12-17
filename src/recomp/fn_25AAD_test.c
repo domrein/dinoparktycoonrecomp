@@ -20,7 +20,7 @@ FID_FAR_STUB(fn_0BB0B, 0x0BB0B)   /* only in the unreachable tail of the lifted 
 FID_FAR_STUB(fn_0BCB4, 0x0BCB4)   /* only in the unreachable tail of the lifted copy */
 FID_FAR_STUB(fn_0B977, 0x0B977)   /* only in the unreachable tail of the lifted copy */
 
-#define CLEANED fn_25AAD
+#define CLEANED init_side_walker
 
 static void fn_25AAD_lifted(CPU *cpu)
 {

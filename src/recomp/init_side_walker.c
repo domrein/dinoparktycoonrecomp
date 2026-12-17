@@ -19,6 +19,9 @@
  * code cannot run from this entry (the retf returns first) and there is no
  * dispatch entry or call to 0x25B76, so the cleaned body ends at the retf.
  *
+ * The name init_side_walker is inferred from behavior (no symbols or debug info).
+ * fn_25AAD is a one-line shim.
+ *
  * src/recomp/fn_25AAD_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -212,10 +215,10 @@ static void set_field(CPU *cpu, uint16_t off, uint16_t v)
     mem_write16(cpu, cpu->es, (uint16_t)(cpu->bx + off), v);
 }
 
-void fn_25AAD(CPU *cpu)
+void init_side_walker(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_25AAD");
+    RECOMP_ENTER("init_side_walker");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);
@@ -291,3 +294,5 @@ void fn_25AAD(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_25AAD(CPU *cpu) { init_side_walker(cpu); }
