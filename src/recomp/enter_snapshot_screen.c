@@ -16,6 +16,9 @@
  *   ds:[0xBAF2 + i * 2] = (byte ds:[0xBFBA] != 0) for i = 0..7
  *   fn_0C596(); fn_0B73A(6, ds:[0x3F60] - 1); fn_08F75(); fn_0C5AC()
  *
+ * The name enter_snapshot_screen is inferred from behavior (no symbols or debug info).
+ * fn_23373 is a one-line shim.
+ *
  * src/recomp/fn_23373_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -199,12 +202,12 @@ static void set_handlers(CPU *cpu, const uint16_t w[12])
         mem_write16(cpu, cpu->ds, at[k], w[k]);
 }
 
-void fn_23373(CPU *cpu)
+void enter_snapshot_screen(CPU *cpu)
 {
     static const uint16_t handlers[12] = { 0x202C, 0x2728, 0x13C5, 0x4112, 0x1B5D, 0xCD6,
                                            0x202C, 0x27AD, 0x202C, 0x263B, 0x202C, 0x26A4 };
     cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_23373");
+    RECOMP_ENTER("enter_snapshot_screen");
     push16(cpu, cpu->si);
     stack_check(cpu, SEG_202C);
     far_call(cpu, SEG_202C, fn_1D0A0);              /* save_period_snapshot */
@@ -293,3 +296,5 @@ void fn_23373(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_23373(CPU *cpu) { enter_snapshot_screen(cpu); }

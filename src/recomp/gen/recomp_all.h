@@ -901,6 +901,7 @@ void fn_22964(CPU *cpu);
 void fn_229E8(CPU *cpu);
 void fn_22A4B(CPU *cpu);
 void fn_22A6D(CPU *cpu);
+void enter_snapshot_screen(CPU *cpu); /* 0x23373; name inferred from behavior, fn_23373 is its shim */
 void fn_23373(CPU *cpu);
 void fn_234B8(CPU *cpu);
 void fn_23514(CPU *cpu);

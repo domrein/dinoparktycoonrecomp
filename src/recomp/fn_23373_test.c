@@ -25,7 +25,7 @@ FID_FAR_STUB(fn_0B73A, 0x0B73A)
 FID_FAR_STUB(fn_08F75, 0x08F75)
 FID_FAR_STUB(fn_0C5AC, 0x0C5AC)
 
-#define CLEANED fn_23373
+#define CLEANED enter_snapshot_screen
 
 static void fn_23373_lifted(CPU *cpu)
 {
