@@ -1705,6 +1705,20 @@ Scroll view event handler: fn_0B099(320) stride (0x140 named
 SCREEN_W_320), type-3 events by id (>= 1000 to fn_271F1 with the 64-byte
 table entry at ds:0xABFA, 2 = mode 1, 100 = mode 0xA), then fn_17C46 and
 two fn_2F28C frees when ds:0x3C5C != 0xFFFF. Returns 1.
+## 2026-12-17 — fn_18824 start_park_screen
+
+| | |
+|---|---|
+| Functions | `fn_18824` `0x18824`, named `start_park_screen` |
+| File | `src/recomp/start_park_screen.c` |
+| Status | `named` |
+| Test | `fn_18824_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_18824.md` |
+
+Park screen start: straight-line setup (mode word 3, handler table at
+ds:0x97DF, fn_0F033, two resources to ds:0xBA98/0xBA9C, bottom bar,
+DG_SCROLL = 0, first view). No screen constant; the survey's 0xA0 hit
+is in fn_1872E / fn_189BD.
 
 Deviations: none.
 
