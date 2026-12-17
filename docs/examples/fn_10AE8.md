@@ -33,3 +33,30 @@ Test first, with these stubs:
 - fn_2F498: a pointer into test memory
 - fn_0E7F5: writes a random glyph sheet, mostly multiples of 8, sometimes odd sizes, with sparse pixels
 - fn_2F5A7: records the call
+
+## Results
+
+src/recomp/fn_10AE8_test.c: 1500 cases pass. Full CPU, full memory and the event log match.
+
+Four mutations each fail the test:
+- width = c instead of c + 1
+- 7 lines instead of 8
+- loaded flag = 2
+- the AL=1 argument changed to 2
+
+## Widescreen
+
+None in this body. The survey's 0xC8 belongs to fn_10C86 (next in the slice). There, ds:[0xA2DE] = 200 is the width of a 200x10 text scratch bitmap (0x7D4 = 2004 bytes), which matches wrap_text_lines' default width of 200. It is not the screen height.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`load_font`, inferred. No symbol.
+
+## Open questions
+
+- fn_0E7F5's arguments 0x42CA (a resource file name in DGROUP?), AL 0 / AL 1 and n are not traced.
+- Record field +0x8 (0x2008) is the allocation size: a 2004-byte sheet plus a header?

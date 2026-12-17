@@ -1583,3 +1583,17 @@ Deviations: none.
 Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCREEN_H 0xC8 (both height clips). Double click = same hotspot within 9 ticks (ds:[0x258] dword vs ds:[0xA0]). Two host hooks kept.
 
 Deviations: none.
+
+## 2026-12-15 — fn_10AE8 load_font
+
+| | |
+|---|---|
+| Functions | `fn_10AE8` `0x10AE8`, named `load_font` |
+| File | `src/recomp/load_font.c` |
+| Status | `named` |
+| Test | `fn_10AE8_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_10AE8.md` |
+
+Font loader: 0x92-byte records at ds:0xA2EE, glyph sheet W,H + 8x8 cells, width = rightmost set column + 1. No screen constant; the survey hit belongs to fn_10C86.
+
+Deviations: none.
