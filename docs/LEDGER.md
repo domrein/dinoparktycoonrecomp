@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 819 |
+| Status `lifted` | 818 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 115 |
+| Status `named` | 116 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 330 (228 still lifted) |
-| In a recursive cycle | 43 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 331 (228 still lifted) |
+| In a recursive cycle | 41 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (60 still lifted) |
+| Balance-relevant (survey) | 65 (59 still lifted) |
 | Max depth | 21 |
 
 ## Columns
@@ -49,7 +49,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 10 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 11 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 12 | 0x0C596 |  | 0 | 6 | 13 | yes | no |  |
-| 13 | 0x10F4A |  | 0 | 6 | 26 | no | no |  |
+| 13 | 0x10F4A |  | 0 | 6 | 25 | no | no |  |
 | 14 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 15 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
 | 16 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
@@ -98,14 +98,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 768 | 17 | no | 811 | 1 | TEDS |
+| 2 | 0x2DC93 | lifted | 767 | 17 | no | 811 | 1 | TEDS |
 | 3 | 0x28FF0 | lifted | 675 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | lifted | 694 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 757 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 758 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 759 | 16 | no | 386 | 1 | D |
+| 7 | 0x2D817 | lifted | 756 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 757 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 758 | 16 | no | 386 | 1 | D |
 | 10 | 0x2C335 | lifted | 695 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
@@ -235,6 +235,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
 | 0x208E6 | enter_picture_view | named | enter_picture_view.c:211; enter_picture_view.c:315 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A85 | setup_screen_hotspots | named | setup_screen_hotspots.c:105; setup_screen_hotspots.c:136 | cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B |
+| 0x236F5 | refresh_store_tab | named | refresh_store_tab.c:381; refresh_store_tab.c:541 | cleaned body in refresh_store_tab.c; name inferred (DG_SCROLL = 0; settings compare via fn_04F90; switch on tab ds:[0x685C]; buttons 9/2 via fn_0BF31); fn_236F5 is the shim; fidelity fn_236F5_test 3000 cases; jump-table bytes after retf dropped; deviations: none |
 | 0x24646 | open_item_screen | named | open_item_screen.c:243; open_item_screen.c:355 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |

@@ -260,7 +260,7 @@ example, the ledger stops at a body's last instruction differently).
 | 129 | fn_10AE8 | lifted | C | 1 | 193 | 12 | 1 | 764 |
 | 130 | fn_10C86 | lifted | C | 1 | 50 | 13 | 2 | 802 |
 | 131 | fn_24ECF | lifted | C | 1 | 127 | 13 | 2 | 803 |
-| 132 | fn_236F5 | lifted | C | 1 | 229 | 14 | 2 | 816 |
+| 132 | fn_236F5 | named (`refresh_store_tab`) | C | 1 | 229 | 14 | 2 | 816 |
 | 133 | fn_1446A | lifted | A | 1 | 549 | 14 | 0 | 820 |
 | 134 | fn_24646 | lifted | B | 1 | 124 | 16 | 2 | 839 |
 | 135 | fn_17777 | lifted | B | 1 | 264 | 17 | 4 | 844 |
