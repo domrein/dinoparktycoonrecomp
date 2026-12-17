@@ -1457,6 +1457,20 @@ The bytes after its retf are a separate entry point with its own dispatch
 entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
 0, so it holds a scroll/screen width of 320.
 
+## 2026-12-17 — fn_10E25 blit_buffer_clamped_to_screen
+
+| | |
+|---|---|
+| Functions | `fn_10E25` `0x10E25`, named `blit_buffer_clamped_to_screen` |
+| File | `src/recomp/blit_buffer_clamped_to_screen.c` |
+| Status | `named` |
+| Test | `fn_10E25_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_10E25.md` |
+
+Clamped buffer blit: refreshes a cached far pointer (fn_10DBC), clamps
+(x, y) so the ds:[0xA2E8] buffer fits 320x200 (0x140/0xC8, named
+SCREEN_W_320 / SCREEN_H_200), blits it with fn_0FB30 and marks
+(x + DG_SCROLL, y, w, h) dirty with fn_0C3F6 or fn_0C434.
 ## 2026-12-17 — fn_24DF9 draw_page2_message_panel
 
 | | |
@@ -1538,5 +1552,19 @@ Deviations: none.
 | Docs | `docs/examples/fn_1005A.md` |
 
 Present page. Named SCREEN_W 0x140 / SCREEN_H 0xC8 (full copy) and TILE_COLS 0x14 / TILE_ROWS 0xD (dirty-tile grid; maps are 20 bytes per row, 0x208 bytes each).
+
+Deviations: none.
+
+## 2026-12-15 — fn_06C43 update_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06C43` `0x06C43`, named `update_cursor` |
+| File | `src/recomp/update_cursor.c` |
+| Status | `named` |
+| Test | `fn_06C43_test`, 8000 cases, in `make test` |
+| Docs | `docs/examples/fn_06C43.md` |
+
+Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCREEN_H 0xC8 (both height clips). Double click = same hotspot within 9 ticks (ds:[0x258] dword vs ds:[0xA0]). Two host hooks kept.
 
 Deviations: none.

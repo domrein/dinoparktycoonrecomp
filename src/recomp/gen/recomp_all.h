@@ -341,6 +341,7 @@ void restore_cursor(CPU *cpu);  /* 0x06A12; name inferred from behavior, fn_06A1
 void fn_06A8D(CPU *cpu);
 void restore_cursor_flip(CPU *cpu); /* 0x06B67; name inferred from behavior, fn_06B67 is its shim */
 void fn_06B67(CPU *cpu);
+void update_cursor(CPU *cpu); /* 0x06C43; name inferred from behavior, fn_06C43 is its shim */
 void fn_06C43(CPU *cpu);
 void fn_06F48(CPU *cpu);
 void fn_06FB3(CPU *cpu);
@@ -607,6 +608,7 @@ void fn_10AE8(CPU *cpu);
 void fn_10C86(CPU *cpu);
 void fn_10D19(CPU *cpu);
 void fn_10DBC(CPU *cpu);
+void blit_buffer_clamped_to_screen(CPU *cpu); /* 0x10E25; name inferred from behavior, fn_10E25 is its shim */
 void fn_10E25(CPU *cpu);
 void fn_10EEB(CPU *cpu);
 void fn_10F17(CPU *cpu);
