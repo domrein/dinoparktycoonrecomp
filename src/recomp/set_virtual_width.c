@@ -25,6 +25,7 @@
  * 0x09429 points at set_virtual_width.
  */
 #include "gen/recomp_all.h"
+#include "vga_size.h"
 
 // Old lifted code (src/recomp/gen/recomp_005.c), kept for review:
 //
@@ -352,6 +353,11 @@ void set_virtual_width(CPU *cpu)
     }
 
     windows = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 8));
+#ifdef DINO_DYNAMIC_VGA
+    /* Space pages for VGA_MAX_W (640px) so Windows 0, 1 and 2 never overlap
+     * and Window 2 (the 640px world map) stays put across dynamic resizes. */
+    cpu->ax = (uint16_t)(VGA_MAX_W / 4);
+#endif
     cpu->cx = windows;
     mul16(cpu, cpu->cx);
     paragraphs(cpu);

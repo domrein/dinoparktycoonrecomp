@@ -179,7 +179,6 @@
 
 enum {
     TILE      = 0x10,   /* dirty-tile size in pixels */
-    TILE_COLS = SCREEN_TILE_COLS,   /* 20 = SCREEN_W / 16: dirty-tile columns (and map row length) */
     TILE_ROWS = SCREEN_TILE_ROWS,    /* 13 = SCREEN_H / 16 rounded up: dirty-tile rows */
 
     MODE_X = 0xA27E, DIRTY_MAP = 0x4292,
@@ -302,7 +301,7 @@ static void copy_dirty_tiles(CPU *cpu)
         flags_logic16(cpu, 0);              /* xor di, di */
         cpu->di = 0;                        /* column */
         for (;;) {
-            flags_cmp16(cpu, cpu->di, TILE_COLS);           /* columns: screen width / 16 */
+            flags_cmp16(cpu, cpu->di, SCREEN_TILE_COLS);           /* columns: screen width / 16 */
             if (!cc_l(cpu))
                 break;
             if (map_byte_set(cpu, MAP0_PTR) || map_byte_set(cpu, MAP1_PTR)) {

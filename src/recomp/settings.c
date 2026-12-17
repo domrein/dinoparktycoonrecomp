@@ -31,7 +31,8 @@
 #endif
 
 /* The overlay and the title-screen probes address the VGA_W x VGA_H frame. */
-enum { W = VGA_W, H = VGA_H };
+#define W VGA_W
+#define H VGA_H
 
 /* 5-wide glyphs. Bit 4 is the left column. */
 static const uint8_t GLYPH[26][7] = {
@@ -131,7 +132,7 @@ static void put(uint8_t *fb, int x, int y, uint8_t c)
         vga_plot(g_vis, x, y, c);
         return;
     }
-    if ((unsigned)x >= W || (unsigned)y >= H) return;
+    if ((unsigned)x >= (unsigned)W || (unsigned)y >= (unsigned)H) return;
     fb[y * W + x] = c;
 }
 
@@ -167,7 +168,7 @@ static int inside(Box b, int x, int y)
 }
 
 /* Top-right corner, clear of the title plaques. */
-static Box ham_btn(void) { return (Box){294, 3, 20, 16}; }
+static Box ham_btn(void) { return (Box){W - 26, 3, 20, 16}; }
 
 static void place_rows(void)
 {

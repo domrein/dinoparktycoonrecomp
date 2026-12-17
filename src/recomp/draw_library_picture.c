@@ -437,7 +437,7 @@ void draw_library_picture(CPU *cpu)
         if (cc_e(cpu)) {
             read_local(cpu, -0x1E, 0x1, 0x4);       /* fread(&size, 4, 1, f) */
             set_bp16(cpu, -0x26, 0x0);
-            set_bp16(cpu, -0x28, SCREEN_PIXELS);            /* screen: SCREEN_W * SCREEN_H = 64000 buffer size */
+            set_bp16(cpu, -0x28, 0xFA00);                   /* fixed 64,000-byte .PIC scratch buffer at ds:[0xA240] */
             cpu->ax = mem_read16(cpu, cpu->ds, 0xA242);   /* dest = end of buffer - size */
             cpu->dx = mem_read16(cpu, cpu->ds, 0xA240);
             cpu->dx = flags_add16(cpu, cpu->dx, bp16(cpu, -0x28));

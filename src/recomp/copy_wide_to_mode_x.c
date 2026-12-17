@@ -263,7 +263,7 @@ void copy_wide_to_mode_x(CPU *cpu)
     shr_ax_1(cpu);
     cpu->di = cpu->ax;
     cpu->ax = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE));
-    cpu->cx = 0x50;
+    cpu->cx = (uint16_t)(SCREEN_W / 4);
     mul_ax(cpu, cpu->cx);
     cpu->ax = flags_add16(cpu, cpu->ax, cpu->di);
     cpu->di = cpu->ax;
@@ -296,7 +296,7 @@ void copy_wide_to_mode_x(CPU *cpu)
         }
         cpu->di = pop16(cpu);
         cpu->si = pop16(cpu);
-        cpu->di = (uint16_t)flags_adc(cpu, cpu->di, 0x50, 16);
+        cpu->di = (uint16_t)flags_adc(cpu, cpu->di, (uint16_t)(SCREEN_W / 4), 16);
         cpu->flags = (uint16_t)(cpu->flags & ~FLAG_CF);
         cpu->si = (uint16_t)flags_adc(cpu, cpu->si, mem_read16(cpu, SEG_091D, 0x2C), 16);
         if (!cc_ae(cpu)) {

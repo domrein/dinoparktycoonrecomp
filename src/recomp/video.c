@@ -258,11 +258,78 @@ static SDL_Window   *g_win;
 static SDL_Renderer *g_ren;
 static SDL_Texture  *g_tex;
 static int g_w, g_h;
+static int g_win_w, g_win_h;
+static int g_screen_wide;
 static SDL_Rect g_view;
 static int g_mx, g_my, g_mbtn;
 static uint8_t g_keyq[64];
 static int g_keyq_head, g_keyq_tail;
-static uint8_t g_rgb[VGA_W * VGA_H * 3];
+static uint8_t g_rgb[VGA_MAX_W * VGA_H * 3];
+
+/* Target logical VGA width for a window of size (win_w, win_h).
+ * Original 320x200 on 4:3 has 5:6 pixel aspect (height = 1.2 * width), so
+ * matching the window aspect gives logical_w = 240 * win_w / win_h.
+ * Round to a multiple of 8 so CRTC Offset (width >> 3) and Mode X paragraph
+ * page alignment are exact. */
+static int target_vga_w(int win_w, int win_h)
+{
+    if (!settings_wide() || !g_screen_wide || win_w <= 0 || win_h <= 0) return VGA_MIN_W;
+    int w = (240 * win_w + win_h / 2) / win_h;
+    w = (w + 4) & ~7;
+    if (w < VGA_MIN_W) w = VGA_MIN_W;
+    if (w > VGA_MAX_W) w = VGA_MAX_W;
+    return w;
+}
+
+static int env_win_size(int *out_w, int *out_h)
+{
+    const char *e = getenv("DINO_WIN_SIZE");
+    int w = 0, h = 0;
+    if (!e || sscanf(e, "%dx%d", &w, &h) != 2 || w < 320 || h < 200) return 0;
+    *out_w = w; *out_h = h;
+    return 1;
+}
+
+static void update_viewport(int win_w, int win_h, int live_resize)
+{
+    if (!g_ren || win_w <= 0 || win_h <= 0) return;
+    g_win_w = win_w; g_win_h = win_h;
+    int new_w = target_vga_w(win_w, win_h);
+    if (new_w != g_w || !g_tex) {
+        if (g_tex) SDL_DestroyTexture(g_tex);
+        g_tex = SDL_CreateTexture(g_ren, SDL_PIXELFORMAT_RGB24,
+                                  SDL_TEXTUREACCESS_STREAMING, new_w, g_h);
+        g_w = new_w;
+        vga_notify_resize(g_w, live_resize);
+    }
+    SDL_RenderSetLogicalSize(g_ren, win_w, win_h);
+    int aspect_w = g_w * kScaleX;
+    int aspect_h = g_h * kScaleY;
+    int pw = win_w;
+    int ph = pw * aspect_h / aspect_w;
+    if (ph > win_h) {
+        ph = win_h;
+        pw = ph * aspect_w / aspect_h;
+    }
+    g_view.x = (win_w - pw) / 2;
+    g_view.y = (win_h - ph) / 2;
+    g_view.w = pw;
+    g_view.h = ph;
+}
+
+void vga_set_wide_screen(struct CPU *cpu, int allow_wide)
+{
+    int next = allow_wide ? 1 : 0;
+    if (next == g_screen_wide) return;
+    g_screen_wide = next;
+    if (g_win && g_ren && g_win_w > 0 && g_win_h > 0) {
+        update_viewport(g_win_w, g_win_h, 1);
+        if (cpu) vga_apply_resize_to_guest(cpu);
+        fprintf(stderr, "[wide] screen=%s window %dx%d vga %dx%d picture %dx%d at %d,%d\n",
+                g_screen_wide ? "park" : "art320", g_win_w, g_win_h, g_w, g_h,
+                g_view.w, g_view.h, g_view.x, g_view.y);
+    }
+}
 
 static void push_key(uint8_t sc)
 {
@@ -362,69 +429,58 @@ int vga_window_open(const char *title, int w, int h)
         return 0;
     }
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+    int init_w = w * kScaleX, init_h = h * kScaleY;
+    if (!env_win_size(&init_w, &init_h) && settings_wide()) {
+        init_w = 1280; init_h = 720;
+    }
     g_win = SDL_CreateWindow(title ? title : "DinoPark",
                              SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                             w * kScaleX, h * kScaleY,
-                             SDL_WINDOW_ALLOW_HIGHDPI);
+                             init_w, init_h,
+                             SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     if (!g_win) { fprintf(stderr, "SDL_CreateWindow: %s\n", SDL_GetError()); return 0; }
     g_ren = SDL_CreateRenderer(g_win, -1, SDL_RENDERER_ACCELERATED);
     if (!g_ren) g_ren = SDL_CreateRenderer(g_win, -1, 0);
     if (!g_ren) { fprintf(stderr, "SDL_CreateRenderer: %s\n", SDL_GetError()); return 0; }
-    SDL_RenderSetLogicalSize(g_ren, w * kScaleX, h * kScaleY);
-    g_tex = SDL_CreateTexture(g_ren, SDL_PIXELFORMAT_RGB24,
-                              SDL_TEXTUREACCESS_STREAMING, w, h);
-    if (!g_tex) { fprintf(stderr, "SDL_CreateTexture: %s\n", SDL_GetError()); return 0; }
-    g_w = w; g_h = h;
+    g_w = 0; g_h = h;
     SDL_ShowCursor(SDL_DISABLE);
     SDL_SetRenderDrawColor(g_ren, 0, 0, 0, 255);
     vga_apply_layout();
+    if (!g_tex) { fprintf(stderr, "SDL_CreateTexture: %s\n", SDL_GetError()); return 0; }
     return 1;
 }
 
 void vga_apply_layout(void)
 {
-    if (!g_win || !g_ren || !g_w || !g_h) return;
+    if (!g_win || !g_ren || !g_h) return;
     int wide = settings_wide();
-    int aspect_w = g_w * kScaleX;
-    int aspect_h = g_h * kScaleY;
-    int win_w = aspect_w;
-    int win_h = aspect_h;
-    int pos_x = SDL_WINDOWPOS_CENTERED;
-    int pos_y = SDL_WINDOWPOS_CENTERED;
-    if (wide) {
+    int win_w = VGA_MIN_W * kScaleX;
+    int win_h = g_h * kScaleY;
+    if (env_win_size(&win_w, &win_h)) {
+        /* Explicit window size from DINO_WIN_SIZE. */
+    } else if (wide) {
+        win_w = 1280; win_h = 720;
         int idx = SDL_GetWindowDisplayIndex(g_win);
         if (idx < 0) idx = 0;
         SDL_Rect b;
         if (SDL_GetDisplayUsableBounds(idx, &b) == 0 && b.w > 0 && b.h > 0) {
-            win_w = b.w;
-            win_h = b.h;
-            pos_x = b.x;
-            pos_y = b.y;
+            if (b.w >= 1600 && b.h >= 960) { win_w = 1600; win_h = 900; }
+            else if (b.w < win_w || b.h < win_h) {
+                win_w = b.w;
+                win_h = win_w * 9 / 16;
+                if (win_h > b.h) { win_h = b.h; win_w = win_h * 16 / 9; }
+            }
         }
     }
-    /* The title bar sits outside the client. A bordered window sized to the
-     * usable bounds would hang off the bottom of the screen, so widescreen
-     * drops the border and the 4:3 window puts it back. */
-    SDL_SetWindowBordered(g_win, wide ? SDL_FALSE : SDL_TRUE);
+    SDL_SetWindowBordered(g_win, SDL_TRUE);
     SDL_SetWindowSize(g_win, win_w, win_h);
-    SDL_SetWindowPosition(g_win, pos_x, pos_y);
+    SDL_SetWindowPosition(g_win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 #if defined(__APPLE__)
     mac_activate();
 #endif
     SDL_RaiseWindow(g_win);
-    SDL_RenderSetLogicalSize(g_ren, win_w, win_h);
-    int pw = win_w;
-    int ph = pw * aspect_h / aspect_w;
-    if (ph > win_h) {
-        ph = win_h;
-        pw = ph * aspect_w / aspect_h;
-    }
-    g_view.x = (win_w - pw) / 2;
-    g_view.y = (win_h - ph) / 2;
-    g_view.w = pw;
-    g_view.h = ph;
-    fprintf(stderr, "[wide] %s window %dx%d picture %dx%d at %d,%d\n",
-            wide ? "on" : "off", win_w, win_h, pw, ph, g_view.x, g_view.y);
+    update_viewport(win_w, win_h, g_screen_wide);
+    fprintf(stderr, "[wide] %s window %dx%d vga %dx%d picture %dx%d at %d,%d\n",
+            wide ? "on" : "off", win_w, win_h, g_w, g_h, g_view.w, g_view.h, g_view.x, g_view.y);
 }
 
 int vga_window_pump(void)
@@ -439,6 +495,12 @@ int vga_window_pump(void)
         if (ev.type == SDL_QUIT
             || (ev.type == SDL_WINDOWEVENT && ev.window.event == SDL_WINDOWEVENT_CLOSE)) {
             quit = 1;
+            continue;
+        }
+        if (ev.type == SDL_WINDOWEVENT
+            && (ev.window.event == SDL_WINDOWEVENT_RESIZED
+                || ev.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)) {
+            update_viewport(ev.window.data1, ev.window.data2, 1);
             continue;
         }
         if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {

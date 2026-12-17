@@ -20,6 +20,16 @@ int  vga_window_open(const char *title, int w, int h);
  * window exists. */
 void vga_apply_layout(void);
 
+struct CPU;
+
+/* Notify the runtime that the logical VGA width changed (window open/resize). */
+void vga_notify_resize(int new_w, int live_resize);
+void vga_apply_resize_to_guest(struct CPU *cpu);
+
+/* Enable dynamic widescreen width (320..640) for the scrolling park view,
+ * or lock to centered 320x200 for fixed-layout 320x200 art screens. */
+void vga_set_wide_screen(struct CPU *cpu, int allow_wide);
+
 /* Copy a w*h byte framebuffer to the window through pal6. */
 void vga_window_present(const uint8_t *pixels, const uint8_t *pal6);
 
