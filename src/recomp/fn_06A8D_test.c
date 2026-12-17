@@ -27,7 +27,7 @@ void dispatch_far(CPU *cpu, unsigned seg, unsigned off)
         fid_rec(cpu, 'A', (uint32_t)k, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->sp + 4 + 2 * k)));
 }
 
-#define CLEANED fn_06A8D
+#define CLEANED draw_mouse_cursor
 
 static void fn_06A8D_lifted(CPU *cpu)
 {

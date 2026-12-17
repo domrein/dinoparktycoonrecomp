@@ -30,6 +30,9 @@
  * SCREEN_H_200. The right limit is the variable ds:[0x7BCC], not a
  * constant.
  *
+ * The name draw_mouse_cursor is inferred from behavior (no symbols or debug info).
+ * fn_06A8D is a one-line shim.
+ *
  * src/recomp/fn_06A8D_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -280,10 +283,10 @@ static void call_slot(CPU *cpu, uint16_t slot)
     dispatch_far(cpu, mem_read16(cpu, cpu->ds, (uint16_t)(slot + 2)), mem_read16(cpu, cpu->ds, slot));
 }
 
-void fn_06A8D(CPU *cpu)
+void draw_mouse_cursor(CPU *cpu)
 {
     cpu->cs = SEG_0693;
-    RECOMP_ENTER("fn_06A8D");
+    RECOMP_ENTER("draw_mouse_cursor");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x4);
@@ -358,3 +361,5 @@ void fn_06A8D(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_06A8D(CPU *cpu) { draw_mouse_cursor(cpu); }

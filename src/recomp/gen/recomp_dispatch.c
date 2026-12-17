@@ -293,7 +293,7 @@ static const DispEntry g_disp[947] = {
   {0x06901, fn_06901},
   {0x06939, save_under_cursor},
   {0x06A12, restore_cursor},
-  {0x06A8D, fn_06A8D},
+  {0x06A8D, draw_mouse_cursor},
   {0x06B67, restore_cursor_flip},
   {0x06C43, fn_06C43},
   {0x06F48, fn_06F48},
