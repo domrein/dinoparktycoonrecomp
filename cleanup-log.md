@@ -1832,6 +1832,22 @@ Deviations: none observable (jump table at cs:0x8AB as a switch over the same co
 | Test | `fn_271F1_test`, 4000 cases, in `make test` |
 | Docs | `docs/examples/fn_271F1.md` |
 Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
+
+Deviations: none.
+
+## 2026-12-15 — fn_20A85 setup_screen_hotspots
+
+| | |
+|---|---|
+| Functions | `fn_20A85` `0x20A85`, named `setup_screen_hotspots` |
+| File | `src/recomp/setup_screen_hotspots.c` |
+| Status | `named` |
+| Test | `fn_20A85_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_20A85.md` |
+
+Screen control setup. set_cursor_rect(0, 0, SCREEN_W 0x140, SCREEN_H 0xC8).
+
+Deviations: none.
 ## 2026-12-15 — fn_28C00 state10_hotspot_handler
 | Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
 | File | `src/recomp/state10_hotspot_handler.c` |
