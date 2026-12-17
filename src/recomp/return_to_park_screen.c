@@ -37,6 +37,7 @@
  * src/recomp/fn_256B5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
 //
@@ -220,7 +221,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Screen constant (step 3 routes it through screen.h). */
-#define SCREEN_W_320 0x140   /* screen width 320: centring (320 - w) / 2 */
+#define SCREEN_W_320 SCREEN_W /* screen width 320: centring (320 - w) / 2 */
 /* Not a screen constant. */
 #define COPY_LEN_200 0xC8    /* 200-byte copy ds:0x4384 -> ds:0xB91C, not the screen height */
 

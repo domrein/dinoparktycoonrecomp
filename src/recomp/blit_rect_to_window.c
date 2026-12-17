@@ -31,6 +31,7 @@
  * src/recomp/fn_0FB30_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -373,8 +374,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_SLOT_BUFFER_BLIT 0xA2B2
 #define WINDOW_TABLE    0x0BC5        /* cs: jump table, four near targets */
 
-#define WORLD_STRIDE    0x280         /* 640 */
-#define SCREEN_STRIDE   0x140         /* 320 */
 
 static void call_slot(CPU *cpu, uint16_t slot)
 {

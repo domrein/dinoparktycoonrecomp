@@ -39,6 +39,7 @@
  * shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -177,11 +178,9 @@
 // }
 
 enum {
-    SCREEN_W  = 0x140,  /* screen width 320: full-screen copy width (step 3: screen.h) */
-    SCREEN_H  = 0xC8,   /* screen height 200: full-screen copy height (step 3: screen.h) */
     TILE      = 0x10,   /* dirty-tile size in pixels */
-    TILE_COLS = 0x14,   /* 20 = SCREEN_W / 16: dirty-tile columns (and map row length) */
-    TILE_ROWS = 0xD,    /* 13 = SCREEN_H / 16 rounded up: dirty-tile rows */
+    TILE_COLS = SCREEN_TILE_COLS,   /* 20 = SCREEN_W / 16: dirty-tile columns (and map row length) */
+    TILE_ROWS = SCREEN_TILE_ROWS,    /* 13 = SCREEN_H / 16 rounded up: dirty-tile rows */
 
     MODE_X = 0xA27E, DIRTY_MAP = 0x4292,
     MAP0 = 0x91DB, MAP1 = 0x93E3,

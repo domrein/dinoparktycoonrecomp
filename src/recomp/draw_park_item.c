@@ -21,6 +21,7 @@
  * src/recomp/fn_0BDD6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
@@ -207,7 +208,7 @@ void draw_park_item(CPU *cpu)
 
     flags_cmp16(cpu, bp16(cpu, 0xE), 0x0);
     if (cc_e(cpu)) {                          /* mode 0: overlay picture 0x20 */
-        cpu->ax = 0x140;                             /* screen: SCREEN_W 320 stride */
+        cpu->ax = SCREEN_W;                             /* screen: SCREEN_W 320 stride */
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_0B29, fn_0B099);    /* set_plane_stride */
         pop_args(cpu, 0x2);

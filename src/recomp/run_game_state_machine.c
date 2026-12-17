@@ -44,6 +44,7 @@
  * a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -271,8 +272,6 @@
 // }
 
 enum {
-    SCREEN_RIGHT  = 0x13F,  /* 319 = screen width - 1: right edge (step 3: screen.h) */
-    SCREEN_BOTTOM = 0xC7,   /* 199 = screen height - 1: bottom edge (step 3: screen.h) */
 
     STATE = 0x3C5C, STATE_QUIT = 0x63, STATE_MAX = 0x14,
     BTN_W = 0x95F7, BTN_H = 0x95F5, VAL_9964 = 0x9964, FLAG_3DFC = 0x3DFC,

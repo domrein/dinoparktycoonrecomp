@@ -39,6 +39,7 @@
  * src/recomp/fn_1BA8F_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -384,7 +385,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define SCREEN_STRIDE   0x140     /* 320: screen width (plane stride) */
 #define DG_REPORT_TYPE  0x584E    /* word: message type or 0xFFFF */
 #define DG_DAYTIME      0x5848    /* word: 0 by day (9..20 h), 1 at night */
 #define TYPE6_PANEL_X   0xC8      /* x of the type-6 panel (200; not a screen size) */

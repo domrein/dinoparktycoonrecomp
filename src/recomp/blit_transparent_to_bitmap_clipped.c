@@ -30,6 +30,7 @@
  * src/recomp/fn_0B198_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
@@ -274,9 +275,9 @@ void blit_transparent_to_bitmap_clipped(CPU *cpu)
     cpu->dx = bp16(cpu, 0x18);
     cpu->cx = cpu->dx;
     cpu->cx = flags_add16(cpu, cpu->cx, bp16(cpu, 0x14));
-    flags_cmp16(cpu, cpu->cx, 0xC8);                 /* screen: SCREEN_H 200, row clip */
+    flags_cmp16(cpu, cpu->cx, SCREEN_H);                 /* screen: SCREEN_H 200, row clip */
     if (!cc_le(cpu)) {
-        cpu->dx = 0xC8;                              /* screen: SCREEN_H 200, row clip */
+        cpu->dx = SCREEN_H;                              /* screen: SCREEN_H 200, row clip */
         cpu->dx = flags_sub16(cpu, cpu->dx, bp16(cpu, 0x14));
     }
 

@@ -29,6 +29,7 @@
  * src/recomp/fn_18C96_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_010.c), kept for review:
 //
@@ -232,7 +233,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Screen constant (step 3 routes it through screen.h). */
-#define SCREEN_H_200 0xC8   /* screen height 200: the image rests at 200 - height */
+#define SCREEN_H_200 SCREEN_H /* screen height 200: the image rests at 200 - height */
 
 #define DROP_Y     0xBA4E   /* word: image y (inferred) */
 #define DROP_X     0xBA4C   /* word: image x (inferred) */

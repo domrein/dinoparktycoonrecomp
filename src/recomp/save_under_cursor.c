@@ -40,6 +40,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -195,7 +196,6 @@
 extern void settings_paint_under_cursor(CPU *cpu);
 
 enum {
-    SCREEN_H = 0xC8,    /* screen height 200: cursor bottom clip (step 3: screen.h) */
 
     MOUSE_X = 0x7BBA, MOUSE_Y = 0x7BBC,
     HOT_X = 0x7BBE, HOT_Y = 0x7BC0,

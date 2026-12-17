@@ -28,6 +28,7 @@
  * src/recomp/fn_1DE25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -262,7 +263,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define SCREEN_STRIDE   0x140     /* 320: screen width (plane stride) */
 #define COMPARE_BYTES   0xC8      /* 200: fn_04F90 byte count (not a screen size) */
 #define DG_SCROLL_MIRROR 0x3C58
 

@@ -30,6 +30,7 @@
  * src/recomp/fn_17AA6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_009.c), kept for review:
 //
@@ -230,7 +231,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Screen constant (step 3 routes it through screen.h). */
-#define SCREEN_W_320 0x140   /* screen width 320, passed to fn_0B099 as the row stride */
+#define SCREEN_W_320 SCREEN_W /* screen width 320, passed to fn_0B099 as the row stride */
 
 #define MODE      0x3C5C     /* word: screen mode request, 0xFFFF = none (inferred) */
 #define EV_CLICK  3          /* event type handled here (inferred) */

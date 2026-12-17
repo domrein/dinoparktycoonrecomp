@@ -26,6 +26,7 @@
  * src/recomp/fn_06B67_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -141,7 +142,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_MODEX_DRIVER  0xA27E
 #define DG_WINDOW_SEL    0x4292   /* byte */
 #define DG_CURSOR_HELD   0x4295
-#define SCREEN_HEIGHT    0xC8     /* 200 */
+#define SCREEN_HEIGHT    SCREEN_H /* 200 */
 
 static uint16_t dsw(CPU *cpu, uint16_t off) { return mem_read16(cpu, cpu->ds, off); }
 

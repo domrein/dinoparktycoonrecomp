@@ -21,6 +21,7 @@
  * src/recomp/fn_208E6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
 //
@@ -172,10 +173,8 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define WORLD_STRIDE    0x280     /* 640: world width (plane stride) */
-#define SCREEN_STRIDE   0x140     /* 320: screen width (plane stride) */
-#define SCREEN_WIDTH    0x140     /* 320: blit width, full screen */
-#define SCREEN_HEIGHT   0xC8      /* 200: blit height, full screen */
+#define SCREEN_WIDTH    SCREEN_W /* 320: blit width, full screen */
+#define SCREEN_HEIGHT   SCREEN_H /* 200: blit height, full screen */
 
 static uint16_t dsw(CPU *cpu, uint16_t off) { return mem_read16(cpu, cpu->ds, off); }
 

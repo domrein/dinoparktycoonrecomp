@@ -28,6 +28,7 @@
  * src/recomp/fn_10224_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -455,10 +456,6 @@ static void stack_check(CPU *cpu, uint16_t cs)
 #define DG_CLIP_RIGHT   0xA288
 #define SHAPE_SIZE      0x19      /* bytes per DG_FONT record */
 
-#define WORLD_RIGHT     0x27F     /* 639: world right edge (640 - 1) */
-#define SCREEN_RIGHT    0x13F     /* 319: screen right edge (320 - 1) */
-#define WORLD_STRIDE    0x280     /* 640: world width */
-#define SCREEN_STRIDE   0x140     /* 320: screen width */
 
 /* Locals (negative bp offsets). */
 #define L_BUF_SEG   0x2

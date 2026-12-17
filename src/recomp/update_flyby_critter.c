@@ -36,6 +36,7 @@
  * sprite depicts is not known). fn_1FFA3 is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -292,8 +293,6 @@
 // }
 
 enum {
-    SCREEN_W = 0x140,   /* screen width 320: right spawn edge (step 3: screen.h) */
-    SCREEN_H = 0xC8,    /* screen height 200: bottom spawn edge (step 3: screen.h) */
     MARGIN   = 0x14,    /* 20 px off-screen allowance; 0x154 = SCREEN_W + 20, 0xDC = SCREEN_H + 20 */
 
     STATE = 0x5EE7, TIMER = 0x5EDD,
