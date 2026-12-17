@@ -1,5 +1,6 @@
 /* video.c - see video.h. */
 #include "video.h"
+#include "vga_size.h"
 #include "settings.h"
 #include <stdio.h>
 #include <string.h>
@@ -261,7 +262,7 @@ static SDL_Rect g_view;
 static int g_mx, g_my, g_mbtn;
 static uint8_t g_keyq[64];
 static int g_keyq_head, g_keyq_tail;
-static uint8_t g_rgb[320 * 200 * 3];
+static uint8_t g_rgb[VGA_W * VGA_H * 3];
 
 static void push_key(uint8_t sc)
 {

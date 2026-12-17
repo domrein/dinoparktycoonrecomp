@@ -1457,6 +1457,20 @@ The bytes after its retf are a separate entry point with its own dispatch
 entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
 0, so it holds a scroll/screen width of 320.
 
+## 2026-12-17 — fn_10E25 blit_buffer_clamped_to_screen
+
+| | |
+|---|---|
+| Functions | `fn_10E25` `0x10E25`, named `blit_buffer_clamped_to_screen` |
+| File | `src/recomp/blit_buffer_clamped_to_screen.c` |
+| Status | `named` |
+| Test | `fn_10E25_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_10E25.md` |
+
+Clamped buffer blit: refreshes a cached far pointer (fn_10DBC), clamps
+(x, y) so the ds:[0xA2E8] buffer fits 320x200 (0x140/0xC8, named
+SCREEN_W_320 / SCREEN_H_200), blits it with fn_0FB30 and marks
+(x + DG_SCROLL, y, w, h) dirty with fn_0C3F6 or fn_0C434.
 ## 2026-12-17 — fn_24DF9 draw_page2_message_panel
 
 | | |
@@ -1471,6 +1485,178 @@ Page 2 message panel: fill_rect_on_page(2, 334, 161, 200, 27, 0xFA),
 optional string (fn_1101A, result of fn_10FD9 in ds:[0xBB0E], else 1),
 optional image (fn_10224), dirty rect (fn_0C33E). The survey's 0xC8 is
 the panel width; x 334 is a page-2 coordinate.
+## 2026-12-15 — fn_10224 draw_shape_clipped
+
+| | |
+|---|---|
+| Functions | `fn_10224` `0x10224`, named `draw_shape_clipped` |
+| File | `src/recomp/draw_shape_clipped.c` |
+| Status | `named` |
+| Test | `fn_10224_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_10224.md` |
+
+Clipped shape draw: record N (0x19 bytes) of the DG_FONT table at (x, y),
+optional mirror, clipped against ds:[0xA282..0xA288] (top, left, bottom,
+right). Mode 2 sets the right edge to 0x27F and the stride to 0x280; the
+Mode X path restores 0x140 and 0x13F (the no-driver path leaves 0x27F).
+Locks the record's data around one of four draw slots.
+## 2026-12-17 — fn_06A8D draw_mouse_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06A8D` `0x06A8D`, named `draw_mouse_cursor` |
+| File | `src/recomp/draw_mouse_cursor.c` |
+| Status | `named` |
+| Test | `fn_06A8D_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_06A8D.md` |
+
+Mouse cursor draw: rectangle top/height from ds:0x7BBC/0x7BC0/0x7BC3
+cut at 200 rows (0xC8, named SCREEN_H_200), left/width cut at
+ds:[0x7BCC]; saves under it through slot 0xA2C6 (Mode X) or 0xA24C
+(linear), draws with fn_072B0(3), stores the rect at ds:0xB1..0xB5.
+Keeps the settings_paint_under_cursor host hook.
+## 2026-12-17 — fn_17C46 update_scroll_arrows_and_target
+
+| | |
+|---|---|
+| Functions | `fn_17C46` `0x17C46`, named `update_scroll_arrows_and_target` |
+| File | `src/recomp/update_scroll_arrows_and_target.c` |
+| Status | `named` |
+| Test | `fn_17C46_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_17C46.md` |
+
+Scroll control update: step 0/8/16 from ds:0x9AAF/0x9AB9 and the
+argument, direction from mouse x < 160 (0xA0, CENTER_X_160), arrow
+state through fn_071EF, scroll target ds:0x3C58 = DG_SCROLL -/+ step
+within 0..0x140 (SCROLL_MAX_320).
+
+Deviations: none.
+
+## 2026-12-17 — fn_1EA48 update_object_animations
+
+| | |
+|---|---|
+| Functions | `fn_1EA48` `0x1EA48`, named `update_object_animations` |
+| File | `src/recomp/update_object_animations.c` |
+| Status | `named` |
+| Test | `fn_1EA48_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1EA48.md` |
+
+Object animation update: per object (ds:0x5D1F, 0x36 bytes) a
+four-state machine (random wait, frame loop, still, one-shot run with
+per-frame sounds), drawn with fn_0C392 on page 3. Jump table cs:0x1B8A
+replaced by a switch. The survey's 0x140 hits are in fn_1EC32 past
+the retf.
+## 2026-12-15 — fn_1E47D draw_centered_caption
+
+| | |
+|---|---|
+| Functions | `fn_1E47D` `0x1E47D`, named `draw_centered_caption` |
+| File | `src/recomp/draw_centered_caption.c` |
+| Status | `named` |
+| Test | `fn_1E47D_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1E47D.md` |
+
+Centred caption: colour by fn_0C5D0, clip rectangle set to (0, 0, 0xC7,
+0x27F) and then (0, 0, 0xC7, 0x13F), caption copied to a local buffer,
+centred as x + (width - text width) / 2 and drawn with fn_1101A, then
+fn_0C434 marks the span at x + DG_SCROLL.
+
+Deviations: none.
+
+## 2026-12-15 — fn_0E7F5 load_picture
+
+| | |
+|---|---|
+| Functions | `fn_0E7F5` `0x0E7F5`, named `load_picture` |
+| File | `src/recomp/load_picture.c` |
+| Status | `named` |
+| Test | `fn_0E7F5_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0E7F5.md` |
+
+Picture load: open, read the tag, seek through the index, read raw data
+to the end of the work buffer (tag ds:[0x4112]) or report an unknown tag,
+close; then width, height, optional palette, header and decode into
+ds:[0xA240] + 4, optional copy to a destination. Ends with a flag-only
+cmp of the height against 0xC8 (200) when there is no Mode X driver.
+## 2026-12-17 — fn_24ECF assign_slot_item
+
+| | |
+|---|---|
+| Functions | `fn_24ECF` `0x24ECF`, named `assign_slot_item` |
+| File | `src/recomp/assign_slot_item.c` |
+| Status | `named` |
+| Test | `fn_24ECF_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24ECF.md` |
+
+Slot item assignment: add/remove/swap the item in a 20-byte record at
+ds:0xB91C, messages 0x68/0xC8 via show_message_box when refused,
+panel redraw via draw_page2_message_panel, fn_1D253(slot). The
+survey's 0xC8 is a message number (MSG_SLOT_FULL).
+
+Deviations: none.
+
+## 2026-12-15 — fn_1BA8F start_day_report
+
+| | |
+|---|---|
+| Functions | `fn_1BA8F` `0x1BA8F`, named `start_day_report` |
+| File | `src/recomp/start_day_report.c` |
+| Status | `named` |
+| Test | `fn_1BA8F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1BA8F.md` |
+
+Day report setup: set_plane_stride(0x140), per-record flags, counts over
+the park tables, message type 0..6 or none, panel position (centre of a
+per-type rect, or x = 0xC8 for type 6) and voice clip, then day/night from
+the hour (9..20) with a palette copy by day.
+## 2026-12-17 — fn_24646 open_item_screen
+
+| | |
+|---|---|
+| Functions | `fn_24646` `0x24646`, named `open_item_screen` |
+| File | `src/recomp/open_item_screen.c` |
+| Status | `named` |
+| Test | `fn_24646_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24646.md` |
+
+Item screen setup: saves DG_SCROLL in ds:0x6870, sets DG_SCROLL and
+ds:0x3C58 to 0x140 (SCROLL_MAX_320), creates ten buttons from
+ds:0x5B04, disables unavailable ones, lays out the bottom bar and
+shows the selected item panel.
+
+Deviations: none.
+
+## 2026-12-17 — fn_256B5 return_to_park_screen
+
+| | |
+|---|---|
+| Functions | `fn_256B5` `0x256B5`, named `return_to_park_screen` |
+| File | `src/recomp/return_to_park_screen.c` |
+| Status | `named` |
+| Test | `fn_256B5_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_256B5.md` |
+
+Return to park screen: restores the scroll saved in ds:0x6870,
+centres x = (320 - w) / 2 into ds:0xBB22 (0x140 named SCREEN_W_320),
+installs six handlers, copies the 200-byte slot table back (0xC8 is a
+copy length), reloads five resources, draws the first view.
+
+Deviations: none.
+
+## 2026-12-17 — fn_18C96 animate_image_drop
+
+| | |
+|---|---|
+| Functions | `fn_18C96` `0x18C96`, named `animate_image_drop` |
+| File | `src/recomp/animate_image_drop.c` |
+| Status | `named` |
+| Test | `fn_18C96_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_18C96.md` |
+
+Image drop animation: y += speed++ until y reaches 200 - height
+(0xC8 named SCREEN_H_200), sound on landing, then a countdown at
+ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
 
 Deviations: none.
 
@@ -1525,3 +1711,101 @@ Deviations: none.
 Present page. Named SCREEN_W 0x140 / SCREEN_H 0xC8 (full copy) and TILE_COLS 0x14 / TILE_ROWS 0xD (dirty-tile grid; maps are 20 bytes per row, 0x208 bytes each).
 
 Deviations: none.
+
+## 2026-12-15 — fn_06C43 update_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06C43` `0x06C43`, named `update_cursor` |
+| File | `src/recomp/update_cursor.c` |
+| Status | `named` |
+| Test | `fn_06C43_test`, 8000 cases, in `make test` |
+| Docs | `docs/examples/fn_06C43.md` |
+
+Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCREEN_H 0xC8 (both height clips). Double click = same hotspot within 9 ticks (ds:[0x258] dword vs ds:[0xA0]). Two host hooks kept.
+
+Deviations: none.
+
+## 2026-12-15 — fn_10C86 init_text_system
+
+| | |
+|---|---|
+| Functions | `fn_10C86` `0x10C86`, named `init_text_system` |
+| File | `src/recomp/init_text_system.c` |
+| Status | `named` |
+| Test | `fn_10C86_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_10C86.md` |
+
+Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
+
+Deviations: none.
+
+## 2026-12-15 — fn_18D26 start_park_view
+
+| | |
+|---|---|
+| Functions | `fn_18D26` `0x18D26`, named `start_park_view` |
+| File | `src/recomp/start_park_view.c` |
+| Status | `named` |
+| Test | `fn_18D26_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_18D26.md` |
+
+Park view entry. No screen constant; DG_SCROLL reset to 0. Callback table ds:0x97DF..0x97F5 set.
+
+Deviations: none.
+
+## 2026-12-15 — fn_1E2C1 start_period_view
+
+| | |
+|---|---|
+| Functions | `fn_1E2C1` `0x1E2C1`, named `start_period_view` |
+| File | `src/recomp/start_period_view.c` |
+| Status | `named` |
+| Test | `fn_1E2C1_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_1E2C1.md` |
+
+Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL_MAX 0x140 (DG_SCROLL/0x3C58 right end).
+
+Deviations: none.
+
+## 2026-12-15 — fn_1F360 start_view3
+
+| | |
+|---|---|
+| Functions | `fn_1F360` `0x1F360`, named `start_view3` |
+| File | `src/recomp/start_view3.c` |
+| Status | `named` |
+| Test | `fn_1F360_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_1F360.md` |
+
+View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
+
+Deviations: none.
+
+## 2026-12-15 — fn_271F1 run_picker_screen
+
+| | |
+|---|---|
+| Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
+| File | `src/recomp/run_picker_screen.c` |
+| Status | `named` |
+| Test | `fn_271F1_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_271F1.md` |
+
+Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
+
+Deviations: none.
+
+## 2026-12-15 — fn_28C00 state10_hotspot_handler
+
+| | |
+|---|---|
+| Functions | `fn_28C00` `0x28C00`, named `state10_hotspot_handler` |
+| File | `src/recomp/state10_hotspot_handler.c` |
+| Status | `named` |
+| Test | `fn_28C00_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_28C00.md` |
+
+State-10 hotspot handler; jump table (8 words at cs:0x125C) became a switch. 0xC8 is a copy length (TABLE_BYTES), not screen height. Open question: 27B0:126C (linear 0x28D6C), the handler fn_28DF1 puts in slot 0x97F3, has no dispatch entry; the lift misdecodes it as fn_28C00's tail.
+
+Deviations: none observable (jump table at cs:0x125C as a switch; unreachable duplicate jmps and the misdecoded tail of the separate handler 27B0:126C not represented).

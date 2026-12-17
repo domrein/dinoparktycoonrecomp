@@ -35,12 +35,12 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0x3DE4 | `DG_STACK_LIM` | word | stack limit compared with SP in every prologue | dgroup.h | traced |
 | 0xA2D6 | `DG_DIALOG` | far ptr | dialog run_dialog is showing | dgroup.h | traced |
 | 0x42A8 | `DG_CTRLS` | far ptr table | control handlers by control type | dgroup.h | traced |
-| 0x3DEE | `DG_SCROLL` | word. fn_0C4EE (draw_centred_image3) passes DG_SCROLL + centred x to fn_0C33E as the dirty-rect x. | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
+| 0x3DEE | `DG_SCROLL` | word. fn_0C4EE (draw_centred_image3) passes DG_SCROLL + centred x to fn_0C33E as the dirty-rect x. fn_18D26 (start_park_view) resets it to 0 when entering the park view. fn_1E2C1 (start_period_view) sets it to 0 when ds:[0xBA96] == -1, else to SCROLL_MAX 0x140 together with 0x3C58. | park horizontal scroll in pixels, 0..0x140. A checkbox hit rect adds it to x | dgroup.h; set/clamped in fn_17C46, fn_271F1, fn_2745B and ~12 more (docs/widescreen-survey.md) | traced |
 | 0x3C58 | (scroll target / mirror) | word | written together with 0x3DEE at every "set scroll = 0x140" site. fn_27075 copies DG_SCROLL onto it on every path, and writes 0x140 to both when ds:[0xBB3E] is 0xFFFF. fn_17C46 adds ds:0x97DD to it and clamps it to 0x140 (recomp_009.c:8504-8506) | survey; fn_27075 | likely |
 | 0x97DD | (scroll step) | word | set to 0x10 in fn_17C46 (recomp_009.c:8440) and added to 0x3C58 | survey | uncertain |
 | 0xBB3E | ? | word | 0xFFFF makes fn_27075 set DG_SCROLL and ds:0x3C58 to 0x140. Any other value leaves DG_SCROLL as it was. fn_2710D writes, increments, and decrements the word and compares it with 0 and 0x13 | fn_27075; fn_2710D | uncertain |
 | 0xA8B8 | ? | word | fn_27075 sets it to 1 on every path, after copying the scroll into ds:0x3C58. Other screen paths store 1 here as well, and fn_1BDA2 compares it with 0 | fn_27075 | uncertain |
-| 0x97F9 | `DG_FONT` | far ptr | current font (fn_0DBF1). Title code reads `es:[bx]` of it as a width | dgroup.h | traced |
+| 0x97F9 | `DG_FONT` | far ptr | current font (fn_0DBF1). Title code reads `es:[bx]` of it as a width. fn_10224 (draw_shape_clipped) indexes it as 0x19-byte shape records (+0 width, +2 height, +3/+5 x extents, +8 y extent, +9/+0xD data far ptrs, +0x11 data offset, +0x15 resource handle) | dgroup.h | traced |
 | 0x9AAB | `DG_FONT_ID` | word | font id checkbox passes to fn_0DC3F | dgroup.h | traced |
 | 0x42A4 | `DG_PAINTING` | word | 1 while run_dialog walks its controls | dgroup.h | traced |
 | 0x429E | `DG_IN_DIALOG` | word | 1 while inside a dialog | dgroup.h | traced |
