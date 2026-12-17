@@ -1,4 +1,5 @@
 address,status,name,note
+0x10E25,named,blit_buffer_clamped_to_screen,cleaned body in blit_buffer_clamped_to_screen.c; name inferred (buffer ds:[0xA2E8] w/h ds:[0xA2E0]/[0xA2E2] clamped to 320x200, blit_rect_to_window, dirty rect at x + DG_SCROLL); fn_10E25 is the shim; fidelity fn_10E25_test 4000 cases; deviations: none; widescreen: 0x140/0xC8 clamp limits named
 0x0B198,named,blit_transparent_to_bitmap_clipped,cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none
 0x0ACEC,blocked,,stopped on the timing guardrail: busy-waits on port 0x3DA (vertical retrace) before the DAC upload; post-retf entry sets cs:[0x1C]=0x140 when the destination segment is 0; question for Paul in cleanup-log.md Open questions
 0x0C4EE,named,draw_centred_image3,cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224, stride 0x140, dirty rect via fn_0C33E; skipped when ds:[0x3C5E]==0xFFFF); fn_0C4EE is the shim; fidelity fn_0C4EE_test 4000 cases; deviations: none
