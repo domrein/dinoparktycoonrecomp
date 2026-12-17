@@ -109,7 +109,6 @@ SRC := src/boot.c \
        src/recomp/blit_buffer_clamped_to_screen.c \
        src/recomp/save_under_cursor.c \
        src/recomp/draw_text.c \
-       src/recomp/draw_page2_message_panel.c \
        src/recomp/present_page.c \
        src/recomp/draw_shape_clipped.c \
        src/recomp/draw_mouse_cursor.c \
