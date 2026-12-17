@@ -13,6 +13,9 @@
  * the bytes after its retf, which the lifter appended but which are the tail of
  * fn_20A85 (already cleaned as setup_screen_hotspots).
  *
+ * The name add_hotspot_list is inferred from behavior (no symbols or debug info).
+ * fn_20A2A is a one-line shim.
+ *
  * src/recomp/fn_20A2A_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -125,10 +128,10 @@ static void stack_check(CPU *cpu, uint16_t cs)
 
 #define REC_SIZE   0x10    /* bytes per hotspot record */
 
-void fn_20A2A(CPU *cpu)
+void add_hotspot_list(CPU *cpu)
 {
     cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_20A2A");
+    RECOMP_ENTER("add_hotspot_list");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);   /* 4-byte local: far list ptr */
@@ -169,3 +172,5 @@ void fn_20A2A(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_20A2A(CPU *cpu) { add_hotspot_list(cpu); }

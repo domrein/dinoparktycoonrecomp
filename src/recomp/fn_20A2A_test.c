@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_20A2A
+#define CLEANED add_hotspot_list
 
 static void fn_20A2A_lifted(CPU *cpu)
 {
