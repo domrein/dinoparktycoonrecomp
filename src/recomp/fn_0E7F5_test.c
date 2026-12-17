@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_0E7F5
+#define CLEANED load_picture
 
 static void fn_0E7F5_lifted(CPU *cpu)
 {

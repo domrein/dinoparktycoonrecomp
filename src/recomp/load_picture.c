@@ -24,6 +24,9 @@
  * compared with 0xC8 (200, screen height); only the flags of that compare
  * reach the caller.
  *
+ * The name load_picture is inferred from behavior (no symbols or debug info).
+ * fn_0E7F5 is a one-line shim.
+ *
  * src/recomp/fn_0E7F5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -402,10 +405,10 @@ static void write_header(CPU *cpu, uint16_t seg, uint16_t off, uint16_t width)
     cpu->sp = flags_add16(cpu, cpu->sp, 8);
 }
 
-void fn_0E7F5(CPU *cpu)
+void load_picture(CPU *cpu)
 {
     cpu->cs = SEG_0D88;
-    RECOMP_ENTER("fn_0E7F5");
+    RECOMP_ENTER("load_picture");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x6A);  /* [bp-0x6A] message buffer, locals */
@@ -588,3 +591,5 @@ void fn_0E7F5(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0E7F5(CPU *cpu) { load_picture(cpu); }
