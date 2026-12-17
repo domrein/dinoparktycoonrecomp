@@ -1627,6 +1627,23 @@ shows the selected item panel.
 
 Deviations: none.
 
+## 2026-12-17 — fn_256B5 return_to_park_screen
+
+| | |
+|---|---|
+| Functions | `fn_256B5` `0x256B5`, named `return_to_park_screen` |
+| File | `src/recomp/return_to_park_screen.c` |
+| Status | `named` |
+| Test | `fn_256B5_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_256B5.md` |
+
+Return to park screen: restores the scroll saved in ds:0x6870,
+centres x = (320 - w) / 2 into ds:0xBB22 (0x140 named SCREEN_W_320),
+installs six handlers, copies the 200-byte slot table back (0xC8 is a
+copy length), reloads five resources, draws the first view.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,

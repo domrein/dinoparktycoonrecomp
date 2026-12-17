@@ -9,15 +9,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 839 |
+| Status `lifted` | 838 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 95 |
+| Status `named` | 96 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 314 (228 still lifted) |
-| In a recursive cycle | 49 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 315 (228 still lifted) |
+| In a recursive cycle | 48 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (61 still lifted) |
 | Max depth | 23 |
@@ -56,7 +56,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 17 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 18 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 19 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 20 | 0x0BB0B |  | 0 | 7 | 46 | yes | no |  |
+| 20 | 0x0BB0B |  | 0 | 7 | 45 | yes | no |  |
 | 21 | 0x0C1E1 |  | 0 | 7 | 6 | yes | no |  |
 | 22 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 | 23 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
@@ -68,7 +68,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 29 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
 | 30 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
 | 31 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 32 | 0x24896 |  | 0 | 8 | 3 | yes | no |  |
+| 32 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
 | 33 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
 | 34 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
 | 35 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
@@ -98,7 +98,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 782 | 18 | no | 811 | 2 | TEDS |
+| 2 | 0x2DC93 | lifted | 781 | 18 | no | 811 | 2 | TEDS |
 | 3 | 0x28FF0 | lifted | 675 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
@@ -221,6 +221,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x24646 | open_item_screen | named | open_item_screen.c:243; open_item_screen.c:355 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |
+| 0x256B5 | return_to_park_screen | named | return_to_park_screen.c:255; return_to_park_screen.c:352 | cleaned body in return_to_park_screen.c; name inferred (restores scroll from ds:0x6870 |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
 | 0x271F1 | run_picker_screen | named | run_picker_screen.c:457; run_picker_screen.c:517 | cleaned body in run_picker_screen.c; name inferred (saves state 0x3C5E->0xBE44 |
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |
