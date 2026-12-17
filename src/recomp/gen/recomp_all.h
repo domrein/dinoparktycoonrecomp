@@ -855,6 +855,7 @@ void update_object_animations(CPU *cpu); /* 0x1EA48; name inferred from behavior
 void fn_1EA48(CPU *cpu);
 void shift_objects_d_e_by_viewport(CPU *cpu); /* 0x1EC32; name inferred from behavior, fn_1EC32 is its shim */
 void fn_1EC32(CPU *cpu);
+void handle_object_panel_control(CPU *cpu); /* 0x1ECE4; name inferred from behavior, fn_1ECE4 is its shim */
 void fn_1ECE4(CPU *cpu);
 void fn_1EFD9(CPU *cpu);
 void fn_1F1E2(CPU *cpu);

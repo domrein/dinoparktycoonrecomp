@@ -31,7 +31,7 @@ void fn_07793(CPU *cpu)
     mem_write16(cpu, cpu->ds, 0x9AAF, 0);
 }
 
-#define CLEANED fn_1ECE4
+#define CLEANED handle_object_panel_control
 
 static void fn_1ECE4_lifted(CPU *cpu)
 {

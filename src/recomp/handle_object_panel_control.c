@@ -29,6 +29,9 @@
  * calls in this segment. The bytes after the retf are the two jump tables
  * (the lift decodes them as instructions); they are not code.
  *
+ * The name handle_object_panel_control is inferred from behavior (no symbols or debug info).
+ * fn_1ECE4 is a one-line shim.
+ *
  * src/recomp/fn_1ECE4_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -490,10 +493,10 @@ static int control_target(CPU *cpu)
     return -1;
 }
 
-void fn_1ECE4(CPU *cpu)
+void handle_object_panel_control(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1ECE4");
+    RECOMP_ENTER("handle_object_panel_control");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);
@@ -656,3 +659,5 @@ void fn_1ECE4(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1ECE4(CPU *cpu) { handle_object_panel_control(cpu); }
