@@ -26,6 +26,9 @@
  * that falls into fn_23936); they cannot run, so the cleaned body ends at
  * the retf.
  *
+ * The name refresh_store_tab is inferred from behavior (no symbols or debug info).
+ * fn_236F5 is a one-line shim.
+ *
  * src/recomp/fn_236F5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -375,10 +378,10 @@ static void set_button(CPU *cpu, uint16_t id, int on)
     pop_args(cpu, 0x4);
 }
 
-void fn_236F5(CPU *cpu)
+void refresh_store_tab(CPU *cpu)
 {
     cpu->cs = SEG_202C;
-    RECOMP_ENTER("fn_236F5");
+    RECOMP_ENTER("refresh_store_tab");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x124);
@@ -534,3 +537,5 @@ void fn_236F5(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_236F5(CPU *cpu) { refresh_store_tab(cpu); }

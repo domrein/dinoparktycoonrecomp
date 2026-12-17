@@ -40,7 +40,7 @@ void fn_1127F(CPU *cpu)
     mem_write16(cpu, sg, o, (uint16_t)((fid_in_seed >> 3) % 5));
 }
 
-#define CLEANED fn_236F5
+#define CLEANED refresh_store_tab
 
 static void fn_236F5_lifted(CPU *cpu)
 {

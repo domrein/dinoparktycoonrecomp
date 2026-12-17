@@ -904,6 +904,7 @@ void fn_234B8(CPU *cpu);
 void fn_23514(CPU *cpu);
 void fn_235BF(CPU *cpu);
 void fn_2366D(CPU *cpu);
+void refresh_store_tab(CPU *cpu); /* 0x236F5; name inferred from behavior, fn_236F5 is its shim */
 void fn_236F5(CPU *cpu);
 void fn_23936(CPU *cpu);
 void fn_23AAE(CPU *cpu);

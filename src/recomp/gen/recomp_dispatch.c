@@ -770,7 +770,7 @@ static const DispEntry g_disp[947] = {
   {0x23514, fn_23514},
   {0x235BF, fn_235BF},
   {0x2366D, fn_2366D},
-  {0x236F5, fn_236F5},
+  {0x236F5, refresh_store_tab},
   {0x23936, fn_23936},
   {0x23AAE, fn_23AAE},
   {0x23B05, fn_23B05},
