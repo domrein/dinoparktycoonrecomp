@@ -1691,6 +1691,23 @@ compare length, not the screen height.
 
 Deviations: none.
 
+## 2026-12-17 — fn_17AA6 handle_scroll_view_event
+
+| | |
+|---|---|
+| Functions | `fn_17AA6` `0x17AA6`, named `handle_scroll_view_event` |
+| File | `src/recomp/handle_scroll_view_event.c` |
+| Status | `named` |
+| Test | `fn_17AA6_test`, 5000 cases, in `make test` |
+| Docs | `docs/examples/fn_17AA6.md` |
+
+Scroll view event handler: fn_0B099(320) stride (0x140 named
+SCREEN_W_320), type-3 events by id (>= 1000 to fn_271F1 with the 64-byte
+table entry at ds:0xABFA, 2 = mode 1, 100 = mode 0xA), then fn_17C46 and
+two fn_2F28C frees when ds:0x3C5C != 0xFFFF. Returns 1.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
