@@ -1462,3 +1462,17 @@ entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
 Flyby sprite state machine (0x5EE7 state, 0x5EDD countdown, 0xBA0E/0xBA0C pos, 0xBA02/04 vel, 0xBA06/08 target). Screen constants named: SCREEN_W 0x140, SCREEN_H 0xC8, bounds SCREEN_W+20 / SCREEN_H+20.
 
 Deviations: none.
+
+## 2026-12-15 — fn_06939 save_under_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06939` `0x06939`, named `save_under_cursor` |
+| File | `src/recomp/save_under_cursor.c` |
+| Status | `named` |
+| Test | `fn_06939_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_06939.md` |
+
+Save under cursor (pairs with restore_cursor). Bottom clip on SCREEN_H 0xC8 (named), right clip from the pointer rect ds:[0x7BCC]. Kept the host hook settings_paint_under_cursor that was patched into the lifted body.
+
+Deviations: none.
