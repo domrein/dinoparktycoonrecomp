@@ -900,6 +900,7 @@ void fn_248B2(CPU *cpu);
 void fn_24D83(CPU *cpu);
 void draw_page2_message_panel(CPU *cpu); /* 0x24DF9; name inferred from behavior, fn_24DF9 is its shim */
 void fn_24DF9(CPU *cpu);
+void assign_slot_item(CPU *cpu); /* 0x24ECF; name inferred from behavior, fn_24ECF is its shim */
 void fn_24ECF(CPU *cpu);
 void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
