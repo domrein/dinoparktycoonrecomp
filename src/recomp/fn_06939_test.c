@@ -13,7 +13,7 @@
 #define FID_STUB_031FF
 #include "test/harness.h"
 
-#define CLEANED fn_06939_lifted
+#define CLEANED fn_06939
 
 void settings_paint_under_cursor(CPU *cpu)
 {
