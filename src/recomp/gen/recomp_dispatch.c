@@ -724,7 +724,7 @@ static const DispEntry g_disp[947] = {
   {0x1E948, fn_1E948},
   {0x1EA48, update_object_animations},
   {0x1EC32, shift_objects_d_e_by_viewport},
-  {0x1ECE4, fn_1ECE4},
+  {0x1ECE4, handle_object_panel_control},
   {0x1EFD9, fn_1EFD9},
   {0x1F1E2, fn_1F1E2},
   {0x1F360, start_view3},

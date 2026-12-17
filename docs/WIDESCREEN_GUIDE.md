@@ -173,7 +173,7 @@ example, the ledger stops at a body's last instruction differently).
 | 42 | fn_189BD | lifted | BD | 4 | 227 | 21 | 0 | 889 |
 | 43 | fn_26C68 | lifted | BC | 4 | 411 | 21 | 4 | 891 |
 | 44 | fn_26E05 | lifted | BC | 4 | 232 | 22 | 1 | 912 |
-| 45 | fn_1ECE4 | lifted | B | 4 | 277 | 22 | 0 | 914 |
+| 45 | fn_1ECE4 | named (`handle_object_panel_control`) | B | 4 | 277 | 22 | 0 | 914 |
 | 46 | fn_1C6F8 | lifted | BC | 4 | 319 | 22 | 0 | 915 |
 | 47 | fn_0A1C5 | lifted | A | 3 | 35 | 0 | 0 | 14 |
 | 48 | fn_0B0C3 | lifted | A | 3 | 98 | 0 | 0 | 29 |
