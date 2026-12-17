@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_26398
+#define CLEANED start_picture_screen
 
 static void fn_26398_lifted(CPU *cpu)
 {

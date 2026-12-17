@@ -17,6 +17,9 @@
  * fn_0BCB4(6, 2, 7, -1); draw slots ds:[0x97DF..0x97F5]; fn_0C2EF;
  * DG_SCROLL = 0; fn_0B73A(0xB, ds:[0x3F60] - 1); fn_0E659(ds:[0x3F60] - 1).
  *
+ * The name start_picture_screen is inferred from behavior (no symbols or debug info).
+ * fn_26398 is a one-line shim.
+ *
  * src/recomp/fn_26398_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -234,10 +237,10 @@ static void set_slot(CPU *cpu, uint16_t slot, uint16_t seg, uint16_t off)
     dsput(cpu, slot, off);
 }
 
-void fn_26398(CPU *cpu)
+void start_picture_screen(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_26398");
+    RECOMP_ENTER("start_picture_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x2);    /* saved_3C5E */
@@ -373,3 +376,5 @@ void fn_26398(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_26398(CPU *cpu) { start_picture_screen(cpu); }
