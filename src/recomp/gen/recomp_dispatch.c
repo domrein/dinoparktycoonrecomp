@@ -736,7 +736,7 @@ static const DispEntry g_disp[947] = {
   {0x1FCA3, fn_1FCA3},
   {0x1FE28, fn_1FE28},
   {0x1FF1C, fn_1FF1C},
-  {0x1FFA3, fn_1FFA3},
+  {0x1FFA3, update_flyby_critter},
   {0x201E8, fn_201E8},
   {0x202CA, fn_202CA},
   {0x20319, fn_20319},
