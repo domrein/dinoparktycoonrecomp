@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 839 |
+| Status `lifted` | 838 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 95 |
+| Status `named` | 96 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 314 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 315 (228 still lifted) |
 | In a recursive cycle | 48 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (61 still lifted) |
@@ -56,7 +56,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 17 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 18 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 19 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 20 | 0x0BB0B |  | 0 | 7 | 45 | yes | no |  |
+| 20 | 0x0BB0B |  | 0 | 7 | 44 | yes | no |  |
 | 21 | 0x0C1E1 |  | 0 | 7 | 6 | yes | no |  |
 | 22 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 | 23 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
@@ -204,6 +204,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:146; redraw_dirty_tile.c:220 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |
 | 0x18952 | place_title_logo | named | place_title_logo.c:79; place_title_logo.c:109 | cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none |
 | 0x18C2B | place_title_logo_slide | named | place_title_logo_slide.c:80; place_title_logo_slide.c:110 | cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none |
+| 0x18C96 | animate_image_drop | named | animate_image_drop.c:252; animate_image_drop.c:308 | cleaned body in animate_image_drop.c; name inferred (image falls with growing speed to 200 - height |
 | 0x18D26 | start_park_view | named | start_park_view.c:200; start_park_view.c:266 | cleaned body in start_park_view.c; name inferred (ds:[0x3C69]=2 |
 | 0x18E2B | place_centered_text | named | place_centered_text.c:85; place_centered_text.c:116 | cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none |
 | 0x1C1DC | redraw_dirty_tile_world | named | redraw_dirty_tile_world.c:135; redraw_dirty_tile_world.c:210 | cleaned body in redraw_dirty_tile_world.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none |
