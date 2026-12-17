@@ -1,4 +1,5 @@
 #include "recomp_all.h"
+#include "screen.h"
 
 void fn_1834F(CPU *cpu)
 {
@@ -785,7 +786,7 @@ L_fn_18E69_00021A:;
     { int32_t _r = (int32_t)(int16_t)cpu->ax * (int16_t)cpu->dx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)((uint32_t)_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | ((uint32_t)_r != (uint32_t)(int32_t)(int16_t)_r ? FLAG_CF|FLAG_OF : 0); } /* imul dx */
     cpu->es = (uint16_t)(mem_read16(cpu, cpu->ds, 0x97FB)); /* mov es, word ds:[0x97FB] */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x97F9))); /* add ax, word ds:[0x97F9] */
-    cpu->dx = (uint16_t)(0x140);             /* mov dx, 0x140 */
+    cpu->dx = (uint16_t)(SCREEN_W);             /* mov dx, 0x140 */
     cpu->bx = (uint16_t)(cpu->ax);           /* mov bx, ax */
     cpu->dx = (uint16_t)(flags_sub16(cpu, cpu->dx, mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x19)))); /* sub dx, word es:[bx+0x19] */
     { uint16_t _v = cpu->dx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->dx = (uint16_t)(_r); } } /* shr dx, 0x1 */
@@ -820,7 +821,7 @@ L_fn_18E69_000274:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x5850)); /* mov ax, word ds:[0x5850] */
     flags_cmp16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0xBE54)); /* cmp ax, word ds:[0xBE54] */
     if (cc_ne(cpu)) goto L_fn_18E69_0002E7;  /* jne 0x02E7 */
-    cpu->ax = (uint16_t)(0x13F);             /* mov ax, 0x13F */
+    cpu->ax = (uint16_t)(SCREEN_RIGHT);             /* mov ax, 0x13F */
     push16(cpu, cpu->ax);                    /* push ax */
     cpu->ax = (uint16_t)(0x8B);              /* mov ax, 0x8B */
     push16(cpu, cpu->ax);                    /* push ax */
@@ -843,7 +844,7 @@ L_fn_18E69_000274:;
     push16(cpu, SEG_17E5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0C392(cpu);                           /* call 0B29:1102 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
-    cpu->ax = (uint16_t)(0x13F);             /* mov ax, 0x13F */
+    cpu->ax = (uint16_t)(SCREEN_RIGHT);             /* mov ax, 0x13F */
     push16(cpu, cpu->ax);                    /* push ax */
     cpu->ax = (uint16_t)(0xC8);              /* mov ax, 0xC8 */
     push16(cpu, cpu->ax);                    /* push ax */
@@ -1453,9 +1454,9 @@ L_fn_1941C_00008D:;
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0xBE58, (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ds, 0xBE58), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ds:[0xBE58] */
     cpu->al = (uint8_t)(0xF5);               /* mov al, 0xF5 */
     push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xC8);              /* mov ax, 0xC8 */
+    cpu->ax = (uint16_t)(SCREEN_H);              /* mov ax, 0xC8 */
     push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x140);             /* mov ax, 0x140 */
+    cpu->ax = (uint16_t)(SCREEN_W);             /* mov ax, 0x140 */
     push16(cpu, cpu->ax);                    /* push ax */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     push16(cpu, cpu->ax);                    /* push ax */
@@ -1467,9 +1468,9 @@ L_fn_1941C_00008D:;
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xC)); /* add sp, 0xC */
     cpu->al = (uint8_t)(0xF5);               /* mov al, 0xF5 */
     push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xC8);              /* mov ax, 0xC8 */
+    cpu->ax = (uint16_t)(SCREEN_H);              /* mov ax, 0xC8 */
     push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x140);             /* mov ax, 0x140 */
+    cpu->ax = (uint16_t)(SCREEN_W);             /* mov ax, 0x140 */
     push16(cpu, cpu->ax);                    /* push ax */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     push16(cpu, cpu->ax);                    /* push ax */
