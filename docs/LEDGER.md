@@ -9,9 +9,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 814 |
+| Status `lifted` | 813 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 120 |
+| Status `named` | 121 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
@@ -56,7 +56,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 17 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 18 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 19 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 20 | 0x0BB0B |  | 0 | 7 | 33 | yes | no |  |
+| 20 | 0x0BB0B |  | 0 | 7 | 32 | yes | no |  |
 | 21 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
 | 22 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
 | 23 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
@@ -214,6 +214,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1872E | update_title_intro_frame | named | update_title_intro_frame.c:326; update_title_intro_frame.c:407 | cleaned body in update_title_intro_frame.c; name inferred (frame counter ds:0xBB1A: sounds at 1 and 25 |
 | 0x18824 | start_park_screen | named | start_park_screen.c:201; start_park_screen.c:278 | cleaned body in start_park_screen.c; name inferred (mode 3 |
 | 0x18952 | place_title_logo | named | place_title_logo.c:79; place_title_logo.c:109 | cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none |
+| 0x189BD | step_centered_shape_sequence | named | step_centered_shape_sequence.c:402; step_centered_shape_sequence.c:505 | cleaned body in step_centered_shape_sequence.c; name inferred (step ds:[0xBB1A] via cs:0xCCE table -> switch |
 | 0x18B26 | enter_screen_mode_2 | named | enter_screen_mode_2.c:165; enter_screen_mode_2.c:223 | cleaned body in enter_screen_mode_2.c; name inferred (ds:[0x3C69] = 2; handlers at ds:0x97DF; ds:[0xBA98] = fn_08DB7(ds:0x56A0); DG_SCROLL = 0); fn_18B26 is the shim; fidelity fn_18B26_test 2000 cases; deviations: none |
 | 0x18C2B | place_title_logo_slide | named | place_title_logo_slide.c:80; place_title_logo_slide.c:110 | cleaned body in place_title_logo_slide.c; name inferred from the writes to the title-logo x and y words and the slide word; fn_18C2B is the shim; fidelity fn_18C2B_test 179 cases; deviations: none |
 | 0x18C96 | animate_image_drop | named | animate_image_drop.c:252; animate_image_drop.c:308 | cleaned body in animate_image_drop.c; name inferred (image falls with growing speed to 200 - height |
