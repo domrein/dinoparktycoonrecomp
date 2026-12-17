@@ -1734,3 +1734,17 @@ Deviations: none.
 View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
 
 Deviations: none.
+
+## 2026-12-15 — fn_271F1 run_picker_screen
+
+| | |
+|---|---|
+| Functions | `fn_271F1` `0x271F1`, named `run_picker_screen` |
+| File | `src/recomp/run_picker_screen.c` |
+| Status | `named` |
+| Test | `fn_271F1_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_271F1.md` |
+
+Picker screen. DG_SCROLL = SCROLL_MAX 0x140 (right half of the 640-wide world) when no selection; tail past retf is fn_2742F.
+
+Deviations: none.
