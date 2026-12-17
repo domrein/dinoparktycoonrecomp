@@ -24,6 +24,9 @@
  * ds:[0xA8B8] = 1, returns 0); it cannot run from this entry, so the cleaned
  * body ends at the retf.
  *
+ * The name enter_text_screen is inferred from behavior (no symbols or debug info).
+ * fn_26544 is a one-line shim.
+ *
  * src/recomp/fn_26544_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -219,12 +222,12 @@ static void set_handlers(CPU *cpu, const uint16_t w[12])
         mem_write16(cpu, cpu->ds, at[k], w[k]);
 }
 
-void fn_26544(CPU *cpu)
+void enter_text_screen(CPU *cpu)
 {
     static const uint16_t handlers[12] = { 0x2619, 0x100, 0x1B5D, 0xC0C, 0x1B5D, 0xCD6,
                                            0x2619, 0x30, 0x2619, 0x7, 0x2619, 0x189 };
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_26544");
+    RECOMP_ENTER("enter_text_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x2);
@@ -364,3 +367,5 @@ void fn_26544(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_26544(CPU *cpu) { enter_text_screen(cpu); }

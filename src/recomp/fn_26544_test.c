@@ -26,7 +26,7 @@ FID_FAR_STUB(fn_0B73A, 0x0B73A)
 FID_FAR_STUB(fn_08F75, 0x08F75)
 FID_FAR_STUB(fn_0E659, 0x0E659)
 
-#define CLEANED fn_26544
+#define CLEANED enter_text_screen
 
 static void fn_26544_lifted(CPU *cpu)
 {
