@@ -15,7 +15,7 @@ FID_FAR_STUB(fn_0B099, 0x0B099)
 FID_FAR_STUB(fn_10224, 0x10224)
 FID_FAR_STUB(fn_0C33E, 0x0C33E)
 
-#define CLEANED fn_1CA93
+#define CLEANED draw_objects_to_wide_buffer
 
 static void fn_1CA93_lifted(CPU *cpu)
 {

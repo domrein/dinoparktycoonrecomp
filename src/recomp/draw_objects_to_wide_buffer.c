@@ -16,6 +16,9 @@
  * offset is recomputed with imul si, 10 before each access, as the lift
  * does.
  *
+ * The name draw_objects_to_wide_buffer is inferred from behavior (no symbols or debug info).
+ * fn_1CA93 is a one-line shim.
+ *
  * src/recomp/fn_1CA93_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -155,10 +158,10 @@ static void set_stride(CPU *cpu, uint16_t width)
     pop_args(cpu, 0x2);
 }
 
-void fn_1CA93(CPU *cpu)
+void draw_objects_to_wide_buffer(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("fn_1CA93");
+    RECOMP_ENTER("draw_objects_to_wide_buffer");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);
@@ -220,3 +223,5 @@ void fn_1CA93(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1CA93(CPU *cpu) { draw_objects_to_wide_buffer(cpu); }

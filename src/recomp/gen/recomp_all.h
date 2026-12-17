@@ -794,6 +794,7 @@ void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);
 void park_frame(CPU *cpu); /* linear 0x1C2A6 */
 void fn_1C6F8(CPU *cpu);
+void draw_objects_to_wide_buffer(CPU *cpu); /* 0x1CA93; name inferred from behavior, fn_1CA93 is its shim */
 void fn_1CA93(CPU *cpu);
 void fn_1CB77(CPU *cpu);
 void fn_1CD27(CPU *cpu);
