@@ -1532,6 +1532,24 @@ within 0..0x140 (SCROLL_MAX_320).
 
 Deviations: none.
 
+## 2026-12-17 — fn_1EA48 update_object_animations
+
+| | |
+|---|---|
+| Functions | `fn_1EA48` `0x1EA48`, named `update_object_animations` |
+| File | `src/recomp/update_object_animations.c` |
+| Status | `named` |
+| Test | `fn_1EA48_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1EA48.md` |
+
+Object animation update: per object (ds:0x5D1F, 0x36 bytes) a
+four-state machine (random wait, frame loop, still, one-shot run with
+per-frame sounds), drawn with fn_0C392 on page 3. Jump table cs:0x1B8A
+replaced by a switch. The survey's 0x140 hits are in fn_1EC32 past
+the retf.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
