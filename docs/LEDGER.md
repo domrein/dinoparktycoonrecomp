@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 819 |
+| Status `lifted` | 818 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 115 |
+| Status `named` | 116 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 329 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 330 (228 still lifted) |
 | In a recursive cycle | 43 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (60 still lifted) |
@@ -82,7 +82,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x0B099 | named |  | 0 | yes |  | 11 | A |
+| 1 | 0x0B099 | named |  | 0 | yes |  | 10 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 2 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 1 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 367 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 769 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 676 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 768 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 675 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 368 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 695 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 758 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 759 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 760 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 696 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 694 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 757 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 758 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 759 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 695 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -231,6 +231,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1EA48 | update_object_animations | named | update_object_animations.c:414; update_object_animations.c:561 | cleaned body in update_object_animations.c; name inferred (4-state animation machine over 0x36-byte records at ds:0x5D1F |
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:139; shift_objects_d_e_by_viewport.c:195 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
+| 0x1F47F | refresh_selection_panel | named | refresh_selection_panel.c:259; refresh_selection_panel.c:383 | cleaned body in refresh_selection_panel.c; name inferred (sel ds:[0x5EE1] drives buttons 0x67..0x76 via fn_0BA53; stride 0x280 text fn_0EC68 then reset 0x140; row pictures ds:0xBA10); fn_1F47F is the shim; fidelity fn_1F47F_test 3000 cases; deviations: none |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
 | 0x208E6 | enter_picture_view | named | enter_picture_view.c:211; enter_picture_view.c:315 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A2A | add_hotspot_list | named | add_hotspot_list.c:131; add_hotspot_list.c:176 | cleaned body in add_hotspot_list.c; name inferred (loops count 16-byte records at a far ptr |
