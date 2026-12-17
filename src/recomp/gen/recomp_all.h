@@ -505,6 +505,7 @@ void fn_0BBB0(CPU *cpu);
 void fn_0BBF0(CPU *cpu);
 void layout_bottom_icon_bar(CPU *cpu); /* 0x0BCB4; name inferred from behavior, fn_0BCB4 is its shim */
 void fn_0BCB4(CPU *cpu);
+void draw_park_item(CPU *cpu); /* 0x0BDD6; name inferred from behavior, fn_0BDD6 is its shim */
 void fn_0BDD6(CPU *cpu);
 void fn_0BEB6(CPU *cpu);
 void fn_0BEEA(CPU *cpu);
@@ -563,6 +564,7 @@ void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 i
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void fn_0EB09(CPU *cpu);
+void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
 void fn_0EC68(CPU *cpu);
@@ -606,6 +608,7 @@ void fn_10606(CPU *cpu);
 void fn_10903(CPU *cpu);
 void fn_1092C(CPU *cpu);
 void fn_10942(CPU *cpu);
+void load_font(CPU *cpu); /* 0x10AE8; name inferred from behavior, fn_10AE8 is its shim */
 void fn_10AE8(CPU *cpu);
 void init_text_system(CPU *cpu); /* 0x10C86; name inferred from behavior, fn_10C86 is its shim */
 void fn_10C86(CPU *cpu);
@@ -647,6 +650,7 @@ void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
 void fn_12F32(CPU *cpu);
 void fn_1303B(CPU *cpu);
+void message_box(CPU *cpu); /* 0x130A0; name inferred from behavior, fn_130A0 is its shim */
 void fn_130A0(CPU *cpu);
 void fn_132F8(CPU *cpu);
 void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_13336 is its shim */
@@ -722,6 +726,7 @@ void fn_1834F(CPU *cpu);
 void fn_184C6(CPU *cpu);
 void fn_1863E(CPU *cpu);
 void fn_18662(CPU *cpu);
+void update_title_intro_frame(CPU *cpu); /* 0x1872E; name inferred from behavior, fn_1872E is its shim */
 void fn_1872E(CPU *cpu);
 void fn_18824(CPU *cpu);
 void place_title_logo(CPU *cpu);  /* 0x18952; name inferred from behavior, fn_18952 is its shim */
@@ -794,6 +799,7 @@ void fn_1B55B(CPU *cpu);
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
 void fn_1B793(CPU *cpu);
+void start_day_report(CPU *cpu); /* 0x1BA8F; name inferred from behavior, fn_1BA8F is its shim */
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
@@ -824,6 +830,7 @@ void fn_1DAC2(CPU *cpu);
 void fn_1DBE5(CPU *cpu);
 void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_1DD42 is its shim */
 void fn_1DD42(CPU *cpu);
+void setup_view_hotspots(CPU *cpu); /* 0x1DE25; name inferred from behavior, fn_1DE25 is its shim */
 void fn_1DE25(CPU *cpu);
 void fn_1DFF3(CPU *cpu);
 void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */

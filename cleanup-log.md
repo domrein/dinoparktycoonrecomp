@@ -1596,6 +1596,20 @@ survey's 0xC8 is a message number (MSG_SLOT_FULL).
 
 Deviations: none.
 
+## 2026-12-15 — fn_1BA8F start_day_report
+
+| | |
+|---|---|
+| Functions | `fn_1BA8F` `0x1BA8F`, named `start_day_report` |
+| File | `src/recomp/start_day_report.c` |
+| Status | `named` |
+| Test | `fn_1BA8F_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1BA8F.md` |
+
+Day report setup: set_plane_stride(0x140), per-record flags, counts over
+the park tables, message type 0..6 or none, panel position (centre of a
+per-type rect, or x = 0xC8 for type 6) and voice clip, then day/night from
+the hour (9..20) with a palette copy by day.
 ## 2026-12-17 — fn_24646 open_item_screen
 
 | | |
@@ -1643,6 +1657,37 @@ Deviations: none.
 Image drop animation: y += speed++ until y reaches 200 - height
 (0xC8 named SCREEN_H_200), sound on landing, then a countdown at
 ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
+
+Deviations: none.
+
+## 2026-12-17 — fn_1872E update_title_intro_frame
+
+| | |
+|---|---|
+| Functions | `fn_1872E` `0x1872E`, named `update_title_intro_frame` |
+| File | `src/recomp/update_title_intro_frame.c` |
+| Status | `named` |
+| Test | `fn_1872E_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_1872E.md` |
+
+Title intro frame: counter ds:0xBB1A plays sounds at frames 1 and 25,
+draws frame N below 27, layered draw at 27 (ds:0x3C69 = 1), mode
+ds:0x3C5C = 0x12 after 360. No screen constant in the body; the
+survey's 0xA0 hit is past the retf in place_title_logo.
+## 2026-12-15 — fn_1DE25 setup_view_hotspots
+
+| | |
+|---|---|
+| Functions | `fn_1DE25` `0x1DE25`, named `setup_view_hotspots` |
+| File | `src/recomp/setup_view_hotspots.c` |
+| Status | `named` |
+| Test | `fn_1DE25_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1DE25.md` |
+
+View hotspot setup: set_plane_stride(0x140), the two hotspot tables
+through fn_0B977 (plus button ids 0x1388 + i), page 9 at scroll 0 or page
+2 with slot states otherwise, then ds:[0x3C58] = DG_SCROLL. The 0xC8 is a
+compare length, not the screen height.
 
 Deviations: none.
 
@@ -1712,16 +1757,24 @@ Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCR
 
 Deviations: none.
 
-## 2026-12-15 — fn_10C86 init_text_system
+## 2026-12-15 — fn_10AE8 load_font
 
 | | |
 |---|---|
+| Functions | `fn_10AE8` `0x10AE8`, named `load_font` |
+| File | `src/recomp/load_font.c` |
+| Status | `named` |
+| Test | `fn_10AE8_test`, 1500 cases, in `make test` |
+| Docs | `docs/examples/fn_10AE8.md` |
+
+Font loader: 0x92-byte records at ds:0xA2EE, glyph sheet W,H + 8x8 cells, width = rightmost set column + 1. No screen constant; the survey hit belongs to fn_10C86.
+
+Deviations: none.
+## 2026-12-15 — fn_10C86 init_text_system
 | Functions | `fn_10C86` `0x10C86`, named `init_text_system` |
 | File | `src/recomp/init_text_system.c` |
-| Status | `named` |
 | Test | `fn_10C86_test`, 2000 cases, in `make test` |
 | Docs | `docs/examples/fn_10C86.md` |
-
 Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
 
 Deviations: none.
