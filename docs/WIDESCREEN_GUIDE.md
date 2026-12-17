@@ -291,3 +291,35 @@ Line numbers are in the lifted files as of this commit. Values are unchanged.
 | fn_1DFF3 | 390 | ABC | 37 calls / 27 callees, 9 mul/div, a second routine after its retf | recomp_011.c:4933, 5163 DG_SCROLL = `0x140` (scroll max); 4974 DG_SCROLL == `0x140`; 5089 `0x280` WORLD_W stride to fn_0B099; 5120 `0x140` SCREEN_W stride reset. Not screen: 4822 / 5003 `0xC8` is a 200-byte copy size (fn_04F90 / fn_04FB8 between ds:0xB91C and ds:0x4384), 4877 `0x64` is an id compare (0x64..0x66) |
 | fn_1D253 | 400 | A | 32 calls / 21 callees | recomp_011.c:3042 `0x280` WORLD_W stride to fn_0B099; 3338 `0x140` SCREEN_W stride reset |
 | fn_17257 | 446 | AC | 28 calls / 16 callees, 6 callers | recomp_009.c:6850 `0x280` WORLD_W stride; 7336 `0x140` SCREEN_W stride reset; 7341 `0x13F` / 7343 `0xC7` full-screen clip (SCREEN_W - 1, SCREEN_H - 1); 6899 `0x140` width argument; 6912 `0x64` y argument next to x 0x15B (layout, not centering) |
+
+## 6. Step 3 status: lifted sites routed through screen.h
+
+Step 3 is wired: cleaned files take their screen constants from
+src/recomp/screen.h (PRs #144, #146, #149, #152). This PR routes these
+lifted constants in src/recomp/gen/ (constants only; bodies stay lifted),
+with objdump identical. Names: see screen.h.
+
+| Function | Routed |
+|---|---|
+| fn_0B73A | full-screen rect 0x13F/0xC7 -> SCREEN_RIGHT/SCREEN_BOTTOM |
+| fn_0CCD7 | full-screen rect 0x13F/0xC7 -> SCREEN_RIGHT/SCREEN_BOTTOM |
+| escape_menu (fn_0D1FE) | centring 0xA0 - w/2 -> SCREEN_CX (x2) |
+| fn_0F033, fn_0F0C5 | stride 0x280/0x140 -> WORLD_STRIDE/SCREEN_STRIDE; full-screen 0xC8 x 0x140 -> SCREEN_H x SCREEN_W; fn_09429 args; row offset si * 0x140 -> SCREEN_W; bottom rows 0xC7 -> SCREEN_BOTTOM; 640 x 200 buffer to slot 0xA2AE -> WORLD_W x SCREEN_H |
+| fn_1446A, fn_1D253, fn_1DBE5 | stride arguments -> SCREEN_STRIDE/WORLD_STRIDE; fn_1DBE5 scroll compare -> SCROLL_MAX |
+| fn_17257 | strides; full-screen clip 0x13F/0xC7 |
+| fn_17E58 | stride; (0x140 - w) centring -> SCREEN_W; 0xC8 - h - 10 -> SCREEN_H; full-screen rects |
+| fn_18E69 | (0x140 - w) >> 1 centring -> SCREEN_W; right edge 0x13F -> SCREEN_RIGHT (x2) |
+| fn_1941C | full-screen 0xC8 x 0x140 rect arguments -> SCREEN_H x SCREEN_W (x2) |
+| fn_1B793, fn_22A6D | strides and full-screen rect; fn_22A6D scroll set -> SCROLL_MAX |
+| park_frame (fn_1C2A6), fn_248B2 | scroll + 0x140 = visible right edge -> SCREEN_W |
+| fn_1DFF3, fn_2220C, fn_23B05, fn_26C68, fn_26E05, fn_28063 | DG_SCROLL set/compare 0x140 -> SCROLL_MAX; fn_1DFF3 strides; fn_26C68/fn_26E05 full-screen rect |
+| fn_1FCA3 | flyby wrap ds:0xBA0E += 0x140, ds:0xBA0C += 0xC8 -> SCREEN_W/SCREEN_H (same as the cleaned update_flyby_critter) |
+| fn_29A05 | centring 0xA0 - w/2 -> SCREEN_CX, 0x64 - h/2 + 15 -> SCREEN_CY |
+
+Left as literals (not screen values, or role not settled):
+
+- 200-byte copy sizes 0xC8 (fn_04F90/fn_04FB8 with ds:0xB91C/0x4384/0xB9E4): fn_1DFF3, fn_1DBE5, fn_1CE0B, fn_1FCA3, fn_22A6D, fn_23B05 (the guide's "height 200" reading of its four 0xC8s was wrong: all are copy sizes), fn_25216, fn_28FF0, fn_29FEE, fn_2A79F.
+- id / message compares and arguments with 0x64: fn_1446A, fn_17257, fn_18E69, fn_1DFF3, fn_1FCA3 (idiv 100), fn_22A6D, fn_23B05, fn_25216, fn_29A05, fn_29FEE, fn_2A79F, escape_menu.
+- escape_menu [bp-6] = 0xC8: dialog width, not the screen height.
+- Ambiguous, left alone: fn_17257 0x140 width argument (recomp_009.c:6899); fn_17E58 0x64 at 7951/7959/8025 (y-ish values next to centring, not traced); fn_18E69 0xC8 at recomp_010.c:848 (pushed after right edge 0x13F, unclear if height or edge), ds:0xBB42 <= 0x140 and ds:0x5850 = 0x140 (slide start); fn_2220C 0xC8 with width 0x145 (cursor rect, recomp_012.c:3622) and 0x64 at 3652; fn_28063 0xC8 vertical clamp / 200 - h (recomp_013.c:3638-3665) and 0x64 at 3909.
+- fn_0ACEC: blocked, untouched. draw_sheet_cell cs:[0x1C] = 0x140: uncertain.

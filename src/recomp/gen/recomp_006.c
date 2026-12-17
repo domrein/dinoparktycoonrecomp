@@ -1,4 +1,5 @@
 #include "recomp_all.h"
+#include "screen.h"
 
 
 
@@ -2757,9 +2758,9 @@ L_fn_0B73A_000015:;
     push16(cpu, 0xFFFF);                     /* near call return addr */
     fn_0B2D4(cpu);                           /* call 0xFB9A */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
-    cpu->ax = (uint16_t)(0x13F);             /* mov ax, 0x13F */
+    cpu->ax = (uint16_t)(SCREEN_RIGHT);             /* mov ax, 0x13F */
     push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xC7);              /* mov ax, 0xC7 */
+    cpu->ax = (uint16_t)(SCREEN_BOTTOM);              /* mov ax, 0xC7 */
     push16(cpu, cpu->ax);                    /* push ax */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     push16(cpu, cpu->ax);                    /* push ax */
