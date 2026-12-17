@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_11049
+#define CLEANED draw_text
 
 static void fn_11049_lifted(CPU *cpu)
 {

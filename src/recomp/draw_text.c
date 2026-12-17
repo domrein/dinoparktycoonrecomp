@@ -33,6 +33,9 @@
  * kept as in the image. The bytes after the retf are the jump table, which
  * the lift also decoded as code; they are dropped.
  *
+ * The name draw_text is inferred from behavior (no symbols or debug info).
+ * fn_11049 is a one-line shim.
+ *
  * src/recomp/fn_11049_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -380,12 +383,12 @@ static void call_with_font(CPU *cpu, void (*fn)(CPU *))
     cpu->sp = flags_add16(cpu, cpu->sp, 4);
 }
 
-void fn_11049(CPU *cpu)
+void draw_text(CPU *cpu)
 {
     uint16_t target;
 
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_11049");
+    RECOMP_ENTER("draw_text");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x12);  /* locals: see the header */
@@ -568,3 +571,5 @@ void fn_11049(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_11049(CPU *cpu) { draw_text(cpu); }
