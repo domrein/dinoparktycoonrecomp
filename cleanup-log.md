@@ -1660,6 +1660,23 @@ ds:0xBB42 sets ds:0x3C5C = 0xE; draws with fn_0C392 each frame.
 
 Deviations: none.
 
+## 2026-12-15 — fn_1DE25 setup_view_hotspots
+
+| | |
+|---|---|
+| Functions | `fn_1DE25` `0x1DE25`, named `setup_view_hotspots` |
+| File | `src/recomp/setup_view_hotspots.c` |
+| Status | `named` |
+| Test | `fn_1DE25_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1DE25.md` |
+
+View hotspot setup: set_plane_stride(0x140), the two hotspot tables
+through fn_0B977 (plus button ids 0x1388 + i), page 9 at scroll 0 or page
+2 with slot states otherwise, then ds:[0x3C58] = DG_SCROLL. The 0xC8 is a
+compare length, not the screen height.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
