@@ -505,6 +505,7 @@ void fn_0BBB0(CPU *cpu);
 void fn_0BBF0(CPU *cpu);
 void layout_bottom_icon_bar(CPU *cpu); /* 0x0BCB4; name inferred from behavior, fn_0BCB4 is its shim */
 void fn_0BCB4(CPU *cpu);
+void draw_park_item(CPU *cpu); /* 0x0BDD6; name inferred from behavior, fn_0BDD6 is its shim */
 void fn_0BDD6(CPU *cpu);
 void fn_0BEB6(CPU *cpu);
 void fn_0BEEA(CPU *cpu);
@@ -559,9 +560,11 @@ void fn_0E359(CPU *cpu);
 void fn_0E4CB(CPU *cpu);
 void fn_0E659(CPU *cpu);
 void fn_0E7C8(CPU *cpu);
+void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 is its shim */
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void fn_0EB09(CPU *cpu);
+void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
 void fn_0EC68(CPU *cpu);
@@ -607,6 +610,7 @@ void fn_1092C(CPU *cpu);
 void fn_10942(CPU *cpu);
 void load_font(CPU *cpu); /* 0x10AE8; name inferred from behavior, fn_10AE8 is its shim */
 void fn_10AE8(CPU *cpu);
+void init_text_system(CPU *cpu); /* 0x10C86; name inferred from behavior, fn_10C86 is its shim */
 void fn_10C86(CPU *cpu);
 void fn_10D19(CPU *cpu);
 void fn_10DBC(CPU *cpu);
@@ -646,6 +650,7 @@ void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
 void fn_12F32(CPU *cpu);
 void fn_1303B(CPU *cpu);
+void message_box(CPU *cpu); /* 0x130A0; name inferred from behavior, fn_130A0 is its shim */
 void fn_130A0(CPU *cpu);
 void fn_132F8(CPU *cpu);
 void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_13336 is its shim */
@@ -706,6 +711,7 @@ void fn_17951(CPU *cpu);
 void fn_17A17(CPU *cpu);
 void fn_17AA6(CPU *cpu);
 void fn_17B50(CPU *cpu);
+void update_scroll_arrows_and_target(CPU *cpu); /* 0x17C46; name inferred from behavior, fn_17C46 is its shim */
 void fn_17C46(CPU *cpu);
 void redraw_dirty_tile(CPU *cpu); /* 0x17D62; name inferred from behavior, fn_17D62 is its shim */
 void fn_17D62(CPU *cpu);
@@ -729,7 +735,9 @@ void fn_18B26(CPU *cpu);
 void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior, fn_18C2B is its shim */
 void fn_18C2B(CPU *cpu);
 void fn_18C63(CPU *cpu);
+void animate_image_drop(CPU *cpu); /* 0x18C96; name inferred from behavior, fn_18C96 is its shim */
 void fn_18C96(CPU *cpu);
+void start_park_view(CPU *cpu); /* 0x18D26; name inferred from behavior, fn_18D26 is its shim */
 void fn_18D26(CPU *cpu);
 void place_centered_text(CPU *cpu);  /* 0x18E2B; name inferred from behavior, fn_18E2B is its shim */
 void fn_18E2B(CPU *cpu);
@@ -789,6 +797,7 @@ void fn_1B55B(CPU *cpu);
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
 void fn_1B793(CPU *cpu);
+void start_day_report(CPU *cpu); /* 0x1BA8F; name inferred from behavior, fn_1BA8F is its shim */
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
@@ -819,22 +828,27 @@ void fn_1DAC2(CPU *cpu);
 void fn_1DBE5(CPU *cpu);
 void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_1DD42 is its shim */
 void fn_1DD42(CPU *cpu);
+void setup_view_hotspots(CPU *cpu); /* 0x1DE25; name inferred from behavior, fn_1DE25 is its shim */
 void fn_1DE25(CPU *cpu);
 void fn_1DFF3(CPU *cpu);
+void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */
 void fn_1E2C1(CPU *cpu);
 void fn_1E440(CPU *cpu);
+void draw_centered_caption(CPU *cpu); /* 0x1E47D; name inferred from behavior, fn_1E47D is its shim */
 void fn_1E47D(CPU *cpu);
 void fn_1E556(CPU *cpu);
 void fn_1E5D8(CPU *cpu);
 void fn_1E6DB(CPU *cpu);
 void fn_1E74D(CPU *cpu);
 void fn_1E948(CPU *cpu);
+void update_object_animations(CPU *cpu); /* 0x1EA48; name inferred from behavior, fn_1EA48 is its shim */
 void fn_1EA48(CPU *cpu);
 void shift_objects_d_e_by_viewport(CPU *cpu); /* 0x1EC32; name inferred from behavior, fn_1EC32 is its shim */
 void fn_1EC32(CPU *cpu);
 void fn_1ECE4(CPU *cpu);
 void fn_1EFD9(CPU *cpu);
 void fn_1F1E2(CPU *cpu);
+void start_view3(CPU *cpu); /* 0x1F360; name inferred from behavior, fn_1F360 is its shim */
 void fn_1F360(CPU *cpu);
 void fn_1F47F(CPU *cpu);
 void fn_1F5FF(CPU *cpu);
@@ -886,6 +900,7 @@ void fn_23B05(CPU *cpu);
 void fn_243AE(CPU *cpu);
 void fn_24532(CPU *cpu);
 void fn_24626(CPU *cpu);
+void open_item_screen(CPU *cpu); /* 0x24646; name inferred from behavior, fn_24646 is its shim */
 void fn_24646(CPU *cpu);
 void fn_24781(CPU *cpu);
 void fn_247FA(CPU *cpu);
@@ -894,11 +909,13 @@ void fn_248B2(CPU *cpu);
 void fn_24D83(CPU *cpu);
 void draw_page2_message_panel(CPU *cpu); /* 0x24DF9; name inferred from behavior, fn_24DF9 is its shim */
 void fn_24DF9(CPU *cpu);
+void assign_slot_item(CPU *cpu); /* 0x24ECF; name inferred from behavior, fn_24ECF is its shim */
 void fn_24ECF(CPU *cpu);
 void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
 void fn_251CE(CPU *cpu);
 void fn_25216(CPU *cpu);
+void return_to_park_screen(CPU *cpu); /* 0x256B5; name inferred from behavior, fn_256B5 is its shim */
 void fn_256B5(CPU *cpu);
 void fn_25852(CPU *cpu);
 void fn_258BB(CPU *cpu);
@@ -926,6 +943,7 @@ void sync_park_scroll(CPU *cpu);  /* 0x27075; name inferred from behavior, fn_27
 void fn_27075(CPU *cpu);
 void fn_2709F(CPU *cpu);
 void fn_2710D(CPU *cpu);
+void run_picker_screen(CPU *cpu); /* 0x271F1; name inferred from behavior, fn_271F1 is its shim */
 void fn_271F1(CPU *cpu);
 void fn_2742F(CPU *cpu);
 void fn_2744B(CPU *cpu);
@@ -956,6 +974,7 @@ void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
 void fn_2873B(CPU *cpu);
 void fn_28A6E(CPU *cpu);
+void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior, fn_28C00 is its shim */
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
