@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1872E
+#define CLEANED update_title_intro_frame
 
 static void fn_1872E_lifted(CPU *cpu)
 {

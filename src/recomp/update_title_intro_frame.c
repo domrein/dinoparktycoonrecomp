@@ -26,6 +26,9 @@
  *
  * Widescreen: no screen constant in this body.
  *
+ * The name update_title_intro_frame is inferred from behavior (no symbols or debug info).
+ * fn_1872E is a one-line shim.
+ *
  * src/recomp/fn_1872E_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -320,10 +323,10 @@ static void push_ax(CPU *cpu, uint16_t v)
     push16(cpu, cpu->ax);
 }
 
-void fn_1872E(CPU *cpu)
+void update_title_intro_frame(CPU *cpu)
 {
     cpu->cs = SEG_17E5;
-    RECOMP_ENTER("fn_1872E");
+    RECOMP_ENTER("update_title_intro_frame");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     stack_check(cpu, SEG_17E5);
@@ -400,3 +403,5 @@ void fn_1872E(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1872E(CPU *cpu) { update_title_intro_frame(cpu); }

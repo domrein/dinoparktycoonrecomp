@@ -724,6 +724,7 @@ void fn_1834F(CPU *cpu);
 void fn_184C6(CPU *cpu);
 void fn_1863E(CPU *cpu);
 void fn_18662(CPU *cpu);
+void update_title_intro_frame(CPU *cpu); /* 0x1872E; name inferred from behavior, fn_1872E is its shim */
 void fn_1872E(CPU *cpu);
 void fn_18824(CPU *cpu);
 void place_title_logo(CPU *cpu);  /* 0x18952; name inferred from behavior, fn_18952 is its shim */
