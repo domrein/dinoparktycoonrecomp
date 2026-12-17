@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 856 |
+| Status `lifted` | 855 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 78 |
+| Status `named` | 79 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 300 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 301 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 3 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 644 | 9 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 643 | 9 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 364 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 796 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 679 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 795 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 678 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 365 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 702 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 780 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 781 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 782 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 703 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 701 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 779 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 780 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 781 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 702 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -183,6 +183,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0FB30 | blit_rect_to_window | named | blit_rect_to_window.c:441; blit_rect_to_window.c:530 | cleaned body in blit_rect_to_window.c; name inferred (mode byte picks Mode X window or buffer; slots 0xA2A2/0xA2B2); fn_0FB30 is the shim; fidelity fn_0FB30_test 3000 cases; deviations: none (unreachable past-retf tail not repeated); stride 0x280/0x140 kept |
 | 0x0FD31 | clear_fullscreen | named | clear_fullscreen.c:149; clear_fullscreen.c:189 | cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none |
 | 0x0FDC1 | clip_screen_rect | named | clip_screen_rect.c:244; clip_screen_rect.c:376 | cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none |
+| 0x1005A | present_page | named | present_page.c:342; present_page.c:382 | cleaned body in present_page.c; name inferred (fn_06A8D; Mode X slot 0xA2A6 window by page with page-3 dirty-byte flip; linear slot 0xA2A2 full SCREEN_W x SCREEN_H copy for page 2 or 20x13 dirty-tile copy from maps 0x91DB/0x93E3 for page 3; restore_cursor_flip); fn_1005A is the shim; fidelity fn_1005A_test 4000 cases; deviations: none (unreachable duplicate jmp not represented); screen constants named SCREEN_W/SCREEN_H/TILE_COLS/TILE_ROWS |
 | 0x10176 | copy_wide_rect_to_screen | named | copy_wide_rect_to_screen.c:85; copy_wide_rect_to_screen.c:143 | cleaned body in copy_wide_rect_to_screen.c; name inferred (stride 0x280 around fn_09A10 / fn_0AA8F; restores 0x140); fn_10176 is the shim; fidelity fn_10176_test 3000 cases; deviations: none |
 | 0x10606 | draw_sprite_clipped | named | draw_sprite_clipped.c:469; draw_sprite_clipped.c:643 | cleaned body in draw_sprite_clipped.c; name inferred (clip rect 0xA282..0xA288 |
 | 0x11049 | draw_text | named | draw_text.c:386; draw_text.c:575 | cleaned body in draw_text.c; name inferred (glyph loop with font[0x12+c]+1 advance; returns end x); fn_11049 is the shim; fidelity fn_11049_test 3000 cases; deviations: none; 0x280 clip and 0x280/0x140 strides kept |
