@@ -10,7 +10,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_256B5
+#define CLEANED return_to_park_screen
 
 static void fn_256B5_lifted(CPU *cpu)
 {

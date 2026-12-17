@@ -31,6 +31,9 @@
  * SCREEN_W_320. 0xC8 is a copy length (200 bytes), named COPY_LEN_200,
  * not the screen height.
  *
+ * The name return_to_park_screen is inferred from behavior (no symbols or debug info).
+ * fn_256B5 is a one-line shim.
+ *
  * src/recomp/fn_256B5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -249,10 +252,10 @@ static void load_resource(CPU *cpu, uint16_t name, uint16_t dst)
     set_ds(cpu, dst, cpu->ax);
 }
 
-void fn_256B5(CPU *cpu)
+void return_to_park_screen(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_256B5");
+    RECOMP_ENTER("return_to_park_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x2);
@@ -345,3 +348,5 @@ void fn_256B5(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_256B5(CPU *cpu) { return_to_park_screen(cpu); }
