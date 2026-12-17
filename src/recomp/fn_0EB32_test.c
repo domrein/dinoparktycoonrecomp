@@ -28,7 +28,7 @@ void fn_07BA2(CPU *cpu)
 FID_FAR_STUB(fn_0F4FE, 0x0F4FE)
 FID_FAR_STUB(fn_028C2, 0x028C2)
 
-#define CLEANED fn_0EB32
+#define CLEANED show_fatal_error
 
 static void fn_0EB32_lifted(CPU *cpu)
 {

@@ -16,6 +16,9 @@
  *   if key == 1: fn_0F4FE(ds:0x3FBC)
  *   fn_0FC7D(0, 0, 0xC7); fn_0FC7D(3, 0, 0xC7); fn_028C2(1); return 0.
  *
+ * The name show_fatal_error is inferred from behavior (no symbols or debug info).
+ * fn_0EB32 is a one-line shim.
+ *
  * src/recomp/fn_0EB32_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -171,10 +174,10 @@ static void push_far_ptr(CPU *cpu, uint16_t base)
     push16(cpu, mem_read16(cpu, cpu->ds, (uint16_t)(cpu->bx + base)));
 }
 
-void fn_0EB32(CPU *cpu)
+void show_fatal_error(CPU *cpu)
 {
     cpu->cs = SEG_0D88;
-    RECOMP_ENTER("fn_0EB32");
+    RECOMP_ENTER("show_fatal_error");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x3E);
@@ -262,3 +265,5 @@ void fn_0EB32(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0EB32(CPU *cpu) { show_fatal_error(cpu); }
