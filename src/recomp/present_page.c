@@ -339,10 +339,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_1005A(CPU *cpu)
+void present_page(CPU *cpu)
 {
     cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_1005A");
+    RECOMP_ENTER("present_page");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -378,3 +378,5 @@ void fn_1005A(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_1005A(CPU *cpu) { present_page(cpu); }
