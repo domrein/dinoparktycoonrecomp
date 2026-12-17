@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 861 |
+| Status `lifted` | 860 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 73 |
+| Status `named` | 74 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 297 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 298 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -84,9 +84,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x0B099 | named |  | 0 | yes |  | 23 | A |
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
-| 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
+| 3 | 0x0765B | named |  | 0 | yes |  | 3 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 669 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 668 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 365 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 801 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 670 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 364 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 800 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 669 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
-| 5 | 0x2BB56 | lifted | 366 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 702 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 785 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 786 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 787 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 703 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 365 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 701 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 784 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 785 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 786 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 702 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -168,6 +168,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0AF6F | blit_sprite_mode_x | named | blit_sprite_mode_x.c:226; blit_sprite_mode_x.c:337 | cleaned body in blit_sprite_mode_x.c; name inferred (planar bitmap blit with transparency/recolor); fn_0AF6F is the shim; fidelity fn_0AF6F_test 600 cases; deviations: none; widescreen: reads stride cs:[0x2C] |
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |
 | 0x0B0C3 | blit_transparent_to_bitmap | named | blit_transparent_to_bitmap.c:218; blit_transparent_to_bitmap.c:305 | cleaned body in blit_transparent_to_bitmap.c; name inferred (colour-0-transparent blit into a cs:[0x2C]-stride bitmap; mirror flag); fn_0B0C3 is the shim; fidelity fn_0B0C3_test 3000 cases; deviations: none |
+| 0x0B198 | blit_transparent_to_bitmap_clipped | named | blit_transparent_to_bitmap_clipped.c:219; blit_transparent_to_bitmap_clipped.c:319 | cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none |
 | 0x0B299 | flush_keys_reset_cursor | named | flush_keys_reset_cursor.c:84; flush_keys_reset_cursor.c:123 | cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0 |
 | 0x0BCB4 | layout_bottom_icon_bar | named | layout_bottom_icon_bar.c:222; layout_bottom_icon_bar.c:338 | cleaned body in layout_bottom_icon_bar.c; name inferred (panel at y 0xC8 - h - 1 |
 | 0x0C1F6 | refresh_back_window | named | refresh_back_window.c:201; refresh_back_window.c:304 | cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept |

@@ -145,7 +145,7 @@ example, the ledger stops at a body's last instruction differently).
 | 14 | fn_1EA48 | lifted | B | 12 | 232 | 12 | 0 | 765 |
 | 15 | fn_0F0C5 | lifted | AC | 9 | 296 | 14 | 1 | 817 |
 | 16 | fn_0FB30 | lifted | AC | 8 | 275 | 1 | 10 | 295 |
-| 17 | fn_0B198 | lifted | ABCD | 7 | 142 | 2 | 2 | 419 |
+| 17 | fn_0B198 | named (`blit_transparent_to_bitmap_clipped`) | ABCD | 7 | 142 | 2 | 2 | 419 |
 | 18 | fn_1DFF3 | lifted | ABC | 7 | 390 | 21 | 0 | 890 |
 | 19 | fn_18E69 | lifted | BCD | 7 | 263 | 22 | 0 | 913 |
 | 20 | fn_22A6D | lifted | AC | 7 | 993 | 25 | 0 | 927 |

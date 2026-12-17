@@ -402,7 +402,7 @@ static const DispEntry g_disp[947] = {
   {0x0AF6F, blit_sprite_mode_x},
   {0x0B099, set_plane_stride},
   {0x0B0C3, blit_transparent_to_bitmap},
-  {0x0B198, fn_0B198},
+  {0x0B198, blit_transparent_to_bitmap_clipped},
   {0x0B299, flush_keys_reset_cursor},
   {0x0B2D4, fn_0B2D4},
   {0x0B332, fn_0B332},
