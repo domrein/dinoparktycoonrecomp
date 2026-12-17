@@ -26,6 +26,9 @@
  * scroll (320 = world width 640 - screen width 320). Named CENTER_X_160
  * and SCROLL_MAX_320.
  *
+ * The name update_scroll_arrows_and_target is inferred from behavior (no symbols or debug info).
+ * fn_17C46 is a one-line shim.
+ *
  * src/recomp/fn_17C46_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -198,11 +201,11 @@ static int at_scroll_limit(CPU *cpu)
     return dsw(cpu, SCROLL_LEFT) == 0;
 }
 
-void fn_17C46(CPU *cpu)
+void update_scroll_arrows_and_target(CPU *cpu)
 {
     int go;
     cpu->cs = SEG_13C5;
-    RECOMP_ENTER("fn_17C46");
+    RECOMP_ENTER("update_scroll_arrows_and_target");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x4);
@@ -297,3 +300,5 @@ void fn_17C46(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_17C46(CPU *cpu) { update_scroll_arrows_and_target(cpu); }

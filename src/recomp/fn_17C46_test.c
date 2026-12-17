@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_17C46
+#define CLEANED update_scroll_arrows_and_target
 
 static void fn_17C46_lifted(CPU *cpu)
 {
