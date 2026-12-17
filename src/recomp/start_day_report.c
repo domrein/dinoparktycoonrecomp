@@ -33,6 +33,9 @@
  *    ds:[0x9B52] and to ds:[0x9B4F] (fn_04FB8).
  * 8. fn_0F5C8; fn_1CB77 (push cs / call near).
  *
+ * The name start_day_report is inferred from behavior (no symbols or debug info).
+ * fn_1BA8F is a one-line shim.
+ *
  * src/recomp/fn_1BA8F_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -562,10 +565,10 @@ static void finish(CPU *cpu)
     far_return(cpu);
 }
 
-void fn_1BA8F(CPU *cpu)
+void start_day_report(CPU *cpu)
 {
     cpu->cs = SEG_1B5D;
-    RECOMP_ENTER("fn_1BA8F");
+    RECOMP_ENTER("start_day_report");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x16);
@@ -734,3 +737,5 @@ void fn_1BA8F(CPU *cpu)
     near_call(cpu, fn_1CB77);
     finish(cpu);
 }
+
+void fn_1BA8F(CPU *cpu) { start_day_report(cpu); }

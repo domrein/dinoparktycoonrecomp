@@ -12,7 +12,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_1BA8F
+#define CLEANED start_day_report
 
 static void fn_1BA8F_lifted(CPU *cpu)
 {

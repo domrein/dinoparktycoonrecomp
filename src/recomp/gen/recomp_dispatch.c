@@ -686,7 +686,7 @@ static const DispEntry g_disp[947] = {
   {0x1B5D1, fn_1B5D1},
   {0x1B677, fn_1B677},
   {0x1B793, fn_1B793},
-  {0x1BA8F, fn_1BA8F},
+  {0x1BA8F, start_day_report},
   {0x1BDA2, fn_1BDA2},
   {0x1C161, fn_1C161},
   {0x1C1DC, redraw_dirty_tile_world},
