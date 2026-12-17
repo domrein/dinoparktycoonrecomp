@@ -936,6 +936,7 @@ void sync_park_scroll(CPU *cpu);  /* 0x27075; name inferred from behavior, fn_27
 void fn_27075(CPU *cpu);
 void fn_2709F(CPU *cpu);
 void fn_2710D(CPU *cpu);
+void run_picker_screen(CPU *cpu); /* 0x271F1; name inferred from behavior, fn_271F1 is its shim */
 void fn_271F1(CPU *cpu);
 void fn_2742F(CPU *cpu);
 void fn_2744B(CPU *cpu);
