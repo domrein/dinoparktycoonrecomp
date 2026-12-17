@@ -1600,3 +1600,17 @@ Deviations: none.
 Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCREEN_H 0xC8 (both height clips). Double click = same hotspot within 9 ticks (ds:[0x258] dword vs ds:[0xA0]). Two host hooks kept.
 
 Deviations: none.
+
+## 2026-12-15 — fn_10C86 init_text_system
+
+| | |
+|---|---|
+| Functions | `fn_10C86` `0x10C86`, named `init_text_system` |
+| File | `src/recomp/init_text_system.c` |
+| Status | `named` |
+| Test | `fn_10C86_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_10C86.md` |
+
+Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
+
+Deviations: none.
