@@ -421,10 +421,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_1F360(CPU *cpu)
+void start_view3(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1F360");
+    RECOMP_ENTER("start_view3");
 
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
@@ -490,3 +490,5 @@ void fn_1F360(CPU *cpu)
     cpu->bp = pop16(cpu);
     retf_no_cs(cpu);
 }
+
+void fn_1F360(CPU *cpu) { start_view3(cpu); }
