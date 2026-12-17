@@ -15,6 +15,9 @@
  * to 0x140 and picture 0x20 is drawn the same way on top. The push cs /
  * call near pairs are far calls within segment 0B29 (written far_call).
  *
+ * The name draw_park_item is inferred from behavior (no symbols or debug info).
+ * fn_0BDD6 is a one-line shim.
+ *
  * src/recomp/fn_0BDD6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -171,10 +174,10 @@ static void draw_picture(CPU *cpu, int use_ax_picture, uint16_t picture_word)
     pop_args(cpu, 0xA);
 }
 
-void fn_0BDD6(CPU *cpu)
+void draw_park_item(CPU *cpu)
 {
     cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0BDD6");
+    RECOMP_ENTER("draw_park_item");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = flags_sub16(cpu, cpu->sp, 0x4);
@@ -217,3 +220,5 @@ void fn_0BDD6(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_0BDD6(CPU *cpu) { draw_park_item(cpu); }

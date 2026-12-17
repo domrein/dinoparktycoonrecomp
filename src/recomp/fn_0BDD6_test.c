@@ -18,7 +18,7 @@ FID_FAR_STUB(fn_0C392, 0x0C392)
 FID_FAR_STUB(fn_0B099, 0x0B099)
 FID_FAR_STUB(fn_0DC76, 0x0DC76)
 
-#define CLEANED fn_0BDD6
+#define CLEANED draw_park_item
 
 static void fn_0BDD6_lifted(CPU *cpu)
 {
