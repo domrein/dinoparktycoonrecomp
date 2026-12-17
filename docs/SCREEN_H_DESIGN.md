@@ -120,6 +120,7 @@ that constant there (guide section 2).
 | set_virtual_width (fn_09429) | cleaned | height compared with 200 in the window-segment setup |
 | update_flyby_critter | cleaned | spawn y += 0xC8 |
 | copy_wide_to_mode_x (fn_09A10), blit_transparent_to_bitmap_clipped (fn_0B198) | cleaned | height trimmed to 200 - y |
+| fn_06A8D | lifted | height trimmed to 200 - y |
 | full-screen rectangle arguments (0xC8 height or 0xC7 bottom edge): fn_0B73A, fn_0CCD7, fn_0CDDB, fn_0EB32, fn_17E58, fn_17257, fn_18E69, fn_1941C, fn_1B793, fn_1DE25, fn_208E6, fn_20A2A, fn_20A85, fn_22A6D, fn_23373, fn_25216, fn_25C25, fn_26398, fn_26544, fn_26C68, fn_26E05, fn_28C00, fn_28FF0, fn_29FEE, fn_2A79F, fn_236F5, fn_23B05, fn_0F0C5, fn_2220C | mostly lifted | 200 pushed as a height / 199 as a bottom edge |
 | fn_10AE8, fn_10C86 | lifted | ds:[0xA2DE] = 200, pushed as a height |
 | escape_menu | lifted | screen height 200 stored for vertical centering (the survey notes the port changed a nearby value to 0xB4) |
