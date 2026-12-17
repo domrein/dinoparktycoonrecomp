@@ -858,6 +858,7 @@ void fn_1EFD9(CPU *cpu);
 void fn_1F1E2(CPU *cpu);
 void start_view3(CPU *cpu); /* 0x1F360; name inferred from behavior, fn_1F360 is its shim */
 void fn_1F360(CPU *cpu);
+void refresh_selection_panel(CPU *cpu); /* 0x1F47F; name inferred from behavior, fn_1F47F is its shim */
 void fn_1F47F(CPU *cpu);
 void fn_1F5FF(CPU *cpu);
 void fn_1F6A5(CPU *cpu);
