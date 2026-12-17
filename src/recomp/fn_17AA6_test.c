@@ -13,7 +13,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_17AA6
+#define CLEANED handle_scroll_view_event
 
 static void fn_17AA6_lifted(CPU *cpu)
 {

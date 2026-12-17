@@ -24,6 +24,9 @@
  * Widescreen: 0x140 is the screen width (320) passed as the row stride,
  * named SCREEN_W_320.
  *
+ * The name handle_scroll_view_event is inferred from behavior (no symbols or debug info).
+ * fn_17AA6 is a one-line shim.
+ *
  * src/recomp/fn_17AA6_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -243,10 +246,10 @@ static void far_call(CPU *cpu, void (*fn)(CPU *))
     fn(cpu);
 }
 
-void fn_17AA6(CPU *cpu)
+void handle_scroll_view_event(CPU *cpu)
 {
     cpu->cs = SEG_13C5;
-    RECOMP_ENTER("fn_17AA6");
+    RECOMP_ENTER("handle_scroll_view_event");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->si);
@@ -306,3 +309,5 @@ void fn_17AA6(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_17AA6(CPU *cpu) { handle_scroll_view_event(cpu); }
