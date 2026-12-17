@@ -1515,6 +1515,20 @@ cut at 200 rows (0xC8, named SCREEN_H_200), left/width cut at
 ds:[0x7BCC]; saves under it through slot 0xA2C6 (Mode X) or 0xA24C
 (linear), draws with fn_072B0(3), stores the rect at ds:0xB1..0xB5.
 Keeps the settings_paint_under_cursor host hook.
+## 2026-12-17 — fn_17C46 update_scroll_arrows_and_target
+
+| | |
+|---|---|
+| Functions | `fn_17C46` `0x17C46`, named `update_scroll_arrows_and_target` |
+| File | `src/recomp/update_scroll_arrows_and_target.c` |
+| Status | `named` |
+| Test | `fn_17C46_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_17C46.md` |
+
+Scroll control update: step 0/8/16 from ds:0x9AAF/0x9AB9 and the
+argument, direction from mouse x < 160 (0xA0, CENTER_X_160), arrow
+state through fn_071EF, scroll target ds:0x3C58 = DG_SCROLL -/+ step
+within 0..0x140 (SCROLL_MAX_320).
 
 Deviations: none.
 
