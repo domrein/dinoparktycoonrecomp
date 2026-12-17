@@ -425,7 +425,7 @@ static const DispEntry g_disp[947] = {
   {0x0BBB0, fn_0BBB0},
   {0x0BBF0, fn_0BBF0},
   {0x0BCB4, layout_bottom_icon_bar},
-  {0x0BDD6, fn_0BDD6},
+  {0x0BDD6, draw_park_item},
   {0x0BEB6, fn_0BEB6},
   {0x0BEEA, fn_0BEEA},
   {0x0BF31, fn_0BF31},
