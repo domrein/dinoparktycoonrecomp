@@ -22,7 +22,7 @@ FID_FAR_STUB(fn_0B73A, 0x0B73A)   /* only in the unreachable tail of the lifted 
 FID_FAR_STUB(fn_08F75, 0x08F75)   /* only in the unreachable tail of the lifted copy */
 FID_FAR_STUB(fn_0E659, 0x0E659)   /* only in the unreachable tail of the lifted copy */
 
-#define CLEANED fn_2745B
+#define CLEANED scroll_park_view
 
 static void fn_2745B_lifted(CPU *cpu)
 {

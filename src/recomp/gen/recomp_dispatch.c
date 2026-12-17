@@ -818,7 +818,7 @@ static const DispEntry g_disp[947] = {
   {0x271F1, run_picker_screen},
   {0x2742F, fn_2742F},
   {0x2744B, fn_2744B},
-  {0x2745B, fn_2745B},
+  {0x2745B, scroll_park_view},
   {0x274F1, fn_274F1},
   {0x275D2, fn_275D2},
   {0x2763E, fn_2763E},

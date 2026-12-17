@@ -16,6 +16,9 @@
  * That code cannot run from this entry, so the cleaned body ends at the
  * retf.
  *
+ * The name scroll_park_view is inferred from behavior (no symbols or debug info).
+ * fn_2745B is a one-line shim.
+ *
  * src/recomp/fn_2745B_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -175,10 +178,10 @@
 //     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 // }
 
-void fn_2745B(CPU *cpu)
+void scroll_park_view(CPU *cpu)
 {
     cpu->cs = SEG_2619;
-    RECOMP_ENTER("fn_2745B");
+    RECOMP_ENTER("scroll_park_view");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     push16(cpu, cpu->si);
@@ -230,3 +233,5 @@ void fn_2745B(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_2745B(CPU *cpu) { scroll_park_view(cpu); }
