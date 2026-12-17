@@ -1423,3 +1423,28 @@ Deviations: none.
 Centred image: image 3 of the ds:0x57C table (0x19-byte entries, width word +0, height byte +2) drawn at (0xA0 - w/2, 0x64 - h/2) under stride 0x140, dirty rect at DG_SCROLL + x. Tail past retf = fn_0C596..fn_0C5DF (case b).
 
 Deviations: none.
+
+## 2026-12-17 — fn_0ACEC blocked (timing)
+
+| | |
+|---|---|
+| Function | `fn_0ACEC` `0x0ACEC` (widescreen slice 3, rank 7) |
+| Status | `blocked` |
+
+Docs only; no code change. fn_0ACEC uploads a DAC palette range and
+busy-waits on port 0x3DA (vertical retrace) before writing. Retrace polls
+are a stop-and-ask case (playbook section 7), so it stays lifted.
+
+The bytes after its retf are a separate entry point with its own dispatch
+entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
+0, so it holds a scroll/screen width of 320.
+
+### Open questions
+
+- fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
+  keeping the poll loop exactly, or should it stay lifted? Paul to decide.
+  The post-retf entry sets cs:[0x1C] = 0x140 (320) when the destination
+  segment is 0; step 3 of the widescreen guide will need that constant
+  whatever the answer. An unmerged branch `decomp/fn_0ACEC` (pushed
+  2026-12-15, no PR) already has a cleaned body and a 113-case test; it is
+  not merged here because of this guardrail.
