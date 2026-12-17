@@ -1783,6 +1783,22 @@ box via fn_10224 / fn_26C68, draw slots, DG_SCROLL = 0.
 
 Deviations: none.
 
+## 2026-12-15 — fn_189BD step_centered_shape_sequence
+
+| | |
+|---|---|
+| Functions | `fn_189BD` `0x189BD`, named `step_centered_shape_sequence` |
+| File | `src/recomp/step_centered_shape_sequence.c` |
+| Status | `named` |
+| Test | `fn_189BD_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_189BD.md` |
+
+Centered shape sequence step: step ds:[0xBB1A] through the cs:0x0CCE
+table (switch), centring at (0xA0 - w/2, 0x64 - h/2), countdown
+ds:[0xBB42] -> ds:[0x3C5C] = 0xE.
+
+Deviations: none observable.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
