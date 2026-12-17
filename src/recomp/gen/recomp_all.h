@@ -732,6 +732,7 @@ void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior,
 void fn_18C2B(CPU *cpu);
 void fn_18C63(CPU *cpu);
 void fn_18C96(CPU *cpu);
+void start_park_view(CPU *cpu); /* 0x18D26; name inferred from behavior, fn_18D26 is its shim */
 void fn_18D26(CPU *cpu);
 void place_centered_text(CPU *cpu);  /* 0x18E2B; name inferred from behavior, fn_18E2B is its shim */
 void fn_18E2B(CPU *cpu);
