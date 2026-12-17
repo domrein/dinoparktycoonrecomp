@@ -20,6 +20,9 @@
  *       fn_10224(sel + 5, 2, ds:[0xBA10 + i*6], ds:[0xBA12 + i*6], 0)
  *   fn_1FB8B(); fn_0C2EF()
  *
+ * The name refresh_selection_panel is inferred from behavior (no symbols or debug info).
+ * fn_1F47F is a one-line shim.
+ *
  * src/recomp/fn_1F47F_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -253,10 +256,10 @@ static void row_offset(CPU *cpu)
     cpu->bx = cpu->ax;
 }
 
-void fn_1F47F(CPU *cpu)
+void refresh_selection_panel(CPU *cpu)
 {
     cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1F47F");
+    RECOMP_ENTER("refresh_selection_panel");
     push16(cpu, cpu->si);
     push16(cpu, cpu->di);
     stack_check(cpu, SEG_1D0A);
@@ -376,3 +379,5 @@ void fn_1F47F(CPU *cpu)
     cpu->si = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_1F47F(CPU *cpu) { refresh_selection_panel(cpu); }

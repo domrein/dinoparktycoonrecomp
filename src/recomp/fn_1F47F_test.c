@@ -19,7 +19,7 @@ FID_FAR_STUB(fn_10224, 0x10224)
 FID_FAR_STUB(fn_1FB8B, 0x1FB8B)
 FID_FAR_STUB(fn_0C2EF, 0x0C2EF)
 
-#define CLEANED fn_1F47F
+#define CLEANED refresh_selection_panel
 
 static void fn_1F47F_lifted(CPU *cpu)
 {
