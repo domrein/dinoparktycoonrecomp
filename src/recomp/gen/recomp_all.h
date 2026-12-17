@@ -608,6 +608,7 @@ void fn_10606(CPU *cpu);
 void fn_10903(CPU *cpu);
 void fn_1092C(CPU *cpu);
 void fn_10942(CPU *cpu);
+void load_font(CPU *cpu); /* 0x10AE8; name inferred from behavior, fn_10AE8 is its shim */
 void fn_10AE8(CPU *cpu);
 void init_text_system(CPU *cpu); /* 0x10C86; name inferred from behavior, fn_10C86 is its shim */
 void fn_10C86(CPU *cpu);
@@ -704,6 +705,7 @@ void fn_17198(CPU *cpu);
 void fn_17257(CPU *cpu);
 void fn_176EC(CPU *cpu);
 void fn_17751(CPU *cpu);
+void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
 void fn_17777(CPU *cpu);
 void fn_17874(CPU *cpu);
 void fn_17951(CPU *cpu);
