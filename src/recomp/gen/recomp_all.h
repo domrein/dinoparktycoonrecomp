@@ -964,6 +964,7 @@ void run_picker_screen(CPU *cpu); /* 0x271F1; name inferred from behavior, fn_27
 void fn_271F1(CPU *cpu);
 void fn_2742F(CPU *cpu);
 void fn_2744B(CPU *cpu);
+void scroll_park_view(CPU *cpu); /* 0x2745B; name inferred from behavior, fn_2745B is its shim */
 void fn_2745B(CPU *cpu);
 void fn_274F1(CPU *cpu);
 void fn_275D2(CPU *cpu);
