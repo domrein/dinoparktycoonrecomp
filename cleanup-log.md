@@ -1564,6 +1564,21 @@ fn_0C434 marks the span at x + DG_SCROLL.
 
 Deviations: none.
 
+## 2026-12-15 — fn_0E7F5 load_picture
+
+| | |
+|---|---|
+| Functions | `fn_0E7F5` `0x0E7F5`, named `load_picture` |
+| File | `src/recomp/load_picture.c` |
+| Status | `named` |
+| Test | `fn_0E7F5_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_0E7F5.md` |
+
+Picture load: open, read the tag, seek through the index, read raw data
+to the end of the work buffer (tag ds:[0x4112]) or report an unknown tag,
+close; then width, height, optional palette, header and decode into
+ds:[0xA240] + 4, optional copy to a destination. Ends with a flag-only
+cmp of the height against 0xC8 (200) when there is no Mode X driver.
 ## 2026-12-17 — fn_24ECF assign_slot_item
 
 | | |

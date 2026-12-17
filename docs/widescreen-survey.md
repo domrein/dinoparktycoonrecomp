@@ -316,5 +316,6 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_1EA48 | update_object_animations | src/recomp/update_object_animations.c | no screen constant in the body; the survey's 0x140 hits (recomp_011.c:7702..7746) are past the retf, in fn_1EC32 (shift_objects_d_e_by_viewport) | no |
 | fn_18D26 | start_park_view | src/recomp/start_park_view.c | none in this body (DG_SCROLL = 0, the left end). The survey's 0x140 is in place_centered_text (fn_18E2B) | no |
 | fn_1E2C1 | start_period_view | src/recomp/start_period_view.c | set_plane_stride(WORLD_W 0x280) for two screen setups, then set_plane_stride(SCREEN_W 0x140); DG_SCROLL = ds:0x3C58 = SCROLL_MAX 0x140 (640 - 320) on one branch. Scroll clamp site | no |
+| fn_0E7F5 | load_picture | no-driver path ends with cmp di, 0xC8 (picture height vs screen height 200), flags only (load_picture.c, SCREEN_HEIGHT) | harmless unless a caller tests those flags; pictures themselves carry their own width/height |
 | fn_1F360 | start_view3 | src/recomp/start_view3.c | none in this body (DG_SCROLL = 0). The survey's stride 0x280/0x140 hits are in fn_1F47F, the routine after its retf | no |
 | fn_24ECF | assign_slot_item | src/recomp/assign_slot_item.c | survey hit 0xC8 is message number 200 passed to fn_195ED (string table), not the screen height; named MSG_SLOT_FULL | no |
