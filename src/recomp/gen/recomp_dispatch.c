@@ -714,7 +714,7 @@ static const DispEntry g_disp[947] = {
   {0x1DD42, tally_table_changes},
   {0x1DE25, fn_1DE25},
   {0x1DFF3, fn_1DFF3},
-  {0x1E2C1, fn_1E2C1},
+  {0x1E2C1, start_period_view},
   {0x1E440, fn_1E440},
   {0x1E47D, draw_centered_caption},
   {0x1E556, fn_1E556},

@@ -1642,3 +1642,17 @@ Deviations: none.
 Park view entry. No screen constant; DG_SCROLL reset to 0. Callback table ds:0x97DF..0x97F5 set.
 
 Deviations: none.
+
+## 2026-12-15 — fn_1E2C1 start_period_view
+
+| | |
+|---|---|
+| Functions | `fn_1E2C1` `0x1E2C1`, named `start_period_view` |
+| File | `src/recomp/start_period_view.c` |
+| Status | `named` |
+| Test | `fn_1E2C1_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_1E2C1.md` |
+
+Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL_MAX 0x140 (DG_SCROLL/0x3C58 right end).
+
+Deviations: none.
