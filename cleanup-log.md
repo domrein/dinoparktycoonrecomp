@@ -1885,3 +1885,17 @@ Deviations: none.
 | Docs | `docs/examples/fn_28C00.md` |
 State-10 hotspot handler; jump table (8 words at cs:0x125C) became a switch. 0xC8 is a copy length (TABLE_BYTES), not screen height. Open question: 27B0:126C (linear 0x28D6C), the handler fn_28DF1 puts in slot 0x97F3, has no dispatch entry; the lift misdecodes it as fn_28C00's tail.
 Deviations: none observable (jump table at cs:0x125C as a switch; unreachable duplicate jmps and the misdecoded tail of the separate handler 27B0:126C not represented).
+
+## 2026-12-15 — fn_1C6F8 park_tick_and_click
+
+| | |
+|---|---|
+| Functions | `fn_1C6F8` `0x1C6F8`, named `park_tick_and_click` |
+| File | `src/recomp/park_tick_and_click.c` |
+| Status | `named` |
+| Test | `fn_1C6F8_test`, 8000 cases, in `make test` |
+| Docs | `docs/examples/fn_1C6F8.md` |
+
+Park tick/click handler; strip right clip SCREEN_W 0x140 (x3); 0xC7 is a message number (false positive); jump table (4 words at cs:0x14BB) became a switch.
+
+Deviations: none observable (jump table at cs:0x14BB as a switch over the same constant entries; unreachable duplicate jmps not represented).

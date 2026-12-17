@@ -810,6 +810,7 @@ void redraw_dirty_tile_world(CPU *cpu); /* 0x1C1DC; name inferred from behavior,
 void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);
 void park_frame(CPU *cpu); /* linear 0x1C2A6 */
+void park_tick_and_click(CPU *cpu); /* 0x1C6F8; name inferred from behavior, fn_1C6F8 is its shim */
 void fn_1C6F8(CPU *cpu);
 void draw_objects_to_wide_buffer(CPU *cpu); /* 0x1CA93; name inferred from behavior, fn_1CA93 is its shim */
 void fn_1CA93(CPU *cpu);
