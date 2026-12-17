@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 811 |
+| Status `lifted` | 810 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 123 |
+| Status `named` | 124 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 335 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 336 (228 still lifted) |
 | In a recursive cycle | 39 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (59 still lifted) |
+| Balance-relevant (survey) | 65 (58 still lifted) |
 | Max depth | 21 |
 
 ## Columns
@@ -245,6 +245,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |
 | 0x256B5 | return_to_park_screen | named | return_to_park_screen.c:256; return_to_park_screen.c:353 | cleaned body in return_to_park_screen.c; name inferred (restores scroll from ds:0x6870 |
 | 0x25AAD | init_side_walker | named | init_side_walker.c:219; init_side_walker.c:299 | cleaned body in init_side_walker.c; name inferred (random side x 0x6E/+1 or 0x131/-1; y 0xC8; lane 0x60 - height +-1); fn_25AAD is the shim; fidelity fn_25AAD_test 3000 cases; dead tail after retf dropped; deviations: none |
+| 0x25C25 | tick_walkers | named | tick_walkers.c:290; tick_walkers.c:465 | cleaned body in tick_walkers.c; name inferred (countdown ds:[0xBA92]; banner; message box; walker records ds:[0xBB0A] x ds:[0x452C] moved/drawn under clip (0x46;0x73;0x6E;0x12F); clip reset (0;0;0xC7;0x13F)); fn_25C25 is the shim; fidelity fn_25C25_test 3000 cases; deviations: none |
 | 0x26398 | start_picture_screen | named | start_picture_screen.c:240; start_picture_screen.c:380 | cleaned body in start_picture_screen.c; name inferred (picture request block 0xBE46 |
 | 0x26544 | enter_text_screen | named | enter_text_screen.c:225; enter_text_screen.c:371 | cleaned body in enter_text_screen.c; name inferred (window record ds:0xBE46; 0x140x0xC8 blit; picture 9 + text ds:0x69A6; handlers ds:0x97DF; DG_SCROLL = 0); fn_26544 is the shim; fidelity fn_26544_test 2000 cases; dead tail after retf dropped; deviations: none |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |

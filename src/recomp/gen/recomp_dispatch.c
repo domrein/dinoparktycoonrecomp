@@ -795,7 +795,7 @@ static const DispEntry g_disp[947] = {
   {0x2597F, fn_2597F},
   {0x25AAD, init_side_walker},
   {0x25B79, fn_25B79},
-  {0x25C25, fn_25C25},
+  {0x25C25, tick_walkers},
   {0x25E11, fn_25E11},
   {0x25FE2, fn_25FE2},
   {0x26197, fn_26197},
