@@ -54,3 +54,28 @@ No direct calls; it runs through a handler slot and the dispatch table. The test
 ## Plan
 
 Test first, with every callee stubbed. Each stub records SP, its arguments and the state word. AX, DX and flags are scrambled, and the stubs sometimes move the state. show_message_box answers 2 a third of the time. fn_0C5D0 returns zero or nonzero. Every handled id and the range edges are drawn. The strip x is drawn around both screen edges. The marker, flags, table entries, lock words and stack-check outcome are randomised. The real table is placed at cs:0x14BB.
+
+## Results
+
+src/recomp/fn_1C6F8_test.c: 8000 cases pass. Full CPU, full memory and the event log match. Nine mutations each fail the test:
+
+- the clip edge set to 0x13F
+- rounding to a multiple of 2
+- id 104 writing state 7
+- id 100 writing state 9
+- the table test at -3
+- the column moving 1
+- the rec+0x64B clear dropped
+- the second question's first push
+- the lock range ending at 106
+
+## Widescreen
+
+- **The strip's right clip uses SCREEN_W 0x140** three times: x + w >= 0x140, x >= 0x140, and w = 0x140 - x. These are named in park_tick_and_click.c, with values unchanged. In step 3 they become the screen (viewport) width. The x is in screen coordinates (rec+0x89 + 0x17), so a wider viewport would show more of the strip.
+- The left clip at 0 and the round-down to a multiple of 4 (Mode X planes) do not depend on resolution.
+- **False positive:** the survey's "bottom edge 199" (recomp_011.c:2820) is message number 0xC7, passed to fn_195ED (named MSG_TABLE_FULL). The same goes for 0xDE, 0xCF and 0x19.
+- No resolution check.
+
+## Deviations from original
+
+None observable. The jump table became a switch over the same constant entries, and the unreachable jmps are not represented.
