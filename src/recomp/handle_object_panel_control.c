@@ -35,6 +35,7 @@
  * src/recomp/fn_1ECE4_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
@@ -511,14 +512,14 @@ void handle_object_panel_control(CPU *cpu)
         case -1:
             return;                                 /* unknown table entry: dispatched, as in the lift */
         case 0x4D:                                  /* id 1 */
-            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), 0x140);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
+            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), SCROLL_MAX);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
             if (cc_e(cpu))
                 call_1EC32(cpu, 0);
             mem_write16(cpu, cpu->ds, 0x5C2C, 0xFFFF);
             mem_write16(cpu, cpu->ds, 0x3C5C, 0x5);
             break;
         case 0x6E:                                  /* id 2 */
-            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), 0x140);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
+            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), SCROLL_MAX);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
             if (cc_e(cpu)) {
                 call_1EC32(cpu, 0);
                 close_selection(cpu);
@@ -542,7 +543,7 @@ void handle_object_panel_control(CPU *cpu)
             }
             break;
         case 0x11D:                                 /* id 4 */
-            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), 0x140);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
+            flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DEE), SCROLL_MAX);   /* screen: DG_SCROLL at scroll max 0x140 (WORLD_W - SCREEN_W) */
             if (cc_e(cpu)) {
                 call_1EC32(cpu, 0);
                 close_selection(cpu);
@@ -590,7 +591,7 @@ void handle_object_panel_control(CPU *cpu)
             sel_record(cpu);
             mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx + 0x5D53), 0x0);
             far_call(cpu, SEG_1D0A, fn_1E74D);
-            cpu->ax = 0x140;                        /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
+            cpu->ax = SCROLL_MAX;                        /* screen: scroll max 0x140 (WORLD_W - SCREEN_W) */
             mem_write16(cpu, cpu->ds, 0x3C58, cpu->ax);
             mem_write16(cpu, cpu->ds, 0x3DEE, cpu->ax);                  /* screen: DG_SCROLL = 0x140, right edge */
             break;

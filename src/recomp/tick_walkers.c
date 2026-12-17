@@ -31,6 +31,7 @@
  * src/recomp/fn_25C25_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
@@ -454,7 +455,7 @@ void tick_walkers(CPU *cpu)
         cpu->di = inc16(cpu, cpu->di);
         set_bp16(cpu, -0xA, flags_add16(cpu, bp16(cpu, -0xA), 0x10));
     }
-    set_clip(cpu, 0x0, 0x0, 0xC7, 0x13F);           /* screen: full-screen clip, SCREEN_H - 1 (0xC7), SCREEN_W - 1 (0x13F) */
+    set_clip(cpu, 0x0, 0x0, SCREEN_BOTTOM, SCREEN_RIGHT);           /* screen: full-screen clip, SCREEN_H - 1 (0xC7), SCREEN_W - 1 (0x13F) */
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);
     cpu->sp = cpu->bp;

@@ -26,6 +26,7 @@
  * src/recomp/fn_189BD_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_010.c), kept for review:
 //
@@ -318,8 +319,8 @@ static void stack_check(CPU *cpu, uint16_t cs)
     }
 }
 
-#define CENTER_X_160    0xA0      /* 160: screen-centre x (320 / 2) */
-#define CENTER_Y_100    0x64      /* 100: screen-centre y (200 / 2) */
+#define CENTER_X_160    SCREEN_CX      /* 160: screen-centre x (320 / 2) */
+#define CENTER_Y_100    SCREEN_CY      /* 100: screen-centre y (200 / 2) */
 #define STEP_TABLE      0x0CCE    /* cs: jump table, steps 0..3 */
 #define SHAPE_REC_SIZE  0x19      /* DG_FONT record size */
 
