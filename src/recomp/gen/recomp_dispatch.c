@@ -693,7 +693,7 @@ static const DispEntry g_disp[947] = {
   {0x1C27D, fn_1C27D},
   {0x1C2A6, park_frame},
   {0x1C6F8, fn_1C6F8},
-  {0x1CA93, fn_1CA93},
+  {0x1CA93, draw_objects_to_wide_buffer},
   {0x1CB77, fn_1CB77},
   {0x1CD27, fn_1CD27},
   {0x1CE0B, fn_1CE0B},

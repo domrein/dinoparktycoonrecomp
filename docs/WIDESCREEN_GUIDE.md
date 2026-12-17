@@ -211,7 +211,7 @@ example, the ledger stops at a body's last instruction differently).
 | 80 | fn_1127F | lifted | BC | 2 | 148 | 2 | 4 | 420 |
 | 81 | fn_12D5F | lifted | A | 2 | 147 | 3 | 4 | 509 |
 | 82 | fn_08FB5 | lifted | A | 2 | 123 | 4 | 5 | 555 |
-| 83 | fn_1CA93 | lifted | A | 2 | 89 | 5 | 2 | 605 |
+| 83 | fn_1CA93 | named (`draw_objects_to_wide_buffer`) | A | 2 | 89 | 5 | 2 | 605 |
 | 84 | fn_1FFA3 | lifted | B | 2 | 203 | 6 | 1 | 641 |
 | 85 | fn_29FEE | lifted | C | 2 | 702 | 9 | 1 | 709 |
 | 86 | fn_1005A | lifted | C | 2 | 108 | 10 | 5 | 719 |
