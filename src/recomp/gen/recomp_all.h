@@ -835,6 +835,7 @@ void fn_1FB8B(CPU *cpu);
 void fn_1FCA3(CPU *cpu);
 void fn_1FE28(CPU *cpu);
 void fn_1FF1C(CPU *cpu);
+void update_flyby_critter(CPU *cpu); /* 0x1FFA3; name inferred from behavior, fn_1FFA3 is its shim */
 void fn_1FFA3(CPU *cpu);
 void fn_201E8(CPU *cpu);
 void fn_202CA(CPU *cpu);
