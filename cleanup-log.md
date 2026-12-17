@@ -1547,6 +1547,20 @@ four-state machine (random wait, frame loop, still, one-shot run with
 per-frame sounds), drawn with fn_0C392 on page 3. Jump table cs:0x1B8A
 replaced by a switch. The survey's 0x140 hits are in fn_1EC32 past
 the retf.
+## 2026-12-15 — fn_1E47D draw_centered_caption
+
+| | |
+|---|---|
+| Functions | `fn_1E47D` `0x1E47D`, named `draw_centered_caption` |
+| File | `src/recomp/draw_centered_caption.c` |
+| Status | `named` |
+| Test | `fn_1E47D_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1E47D.md` |
+
+Centred caption: colour by fn_0C5D0, clip rectangle set to (0, 0, 0xC7,
+0x27F) and then (0, 0, 0xC7, 0x13F), caption copied to a local buffer,
+centred as x + (width - text width) / 2 and drawn with fn_1101A, then
+fn_0C434 marks the span at x + DG_SCROLL.
 
 Deviations: none.
 

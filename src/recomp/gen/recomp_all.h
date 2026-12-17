@@ -826,6 +826,7 @@ void fn_1DFF3(CPU *cpu);
 void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */
 void fn_1E2C1(CPU *cpu);
 void fn_1E440(CPU *cpu);
+void draw_centered_caption(CPU *cpu); /* 0x1E47D; name inferred from behavior, fn_1E47D is its shim */
 void fn_1E47D(CPU *cpu);
 void fn_1E556(CPU *cpu);
 void fn_1E5D8(CPU *cpu);
