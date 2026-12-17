@@ -893,6 +893,7 @@ void fn_23B05(CPU *cpu);
 void fn_243AE(CPU *cpu);
 void fn_24532(CPU *cpu);
 void fn_24626(CPU *cpu);
+void open_item_screen(CPU *cpu); /* 0x24646; name inferred from behavior, fn_24646 is its shim */
 void fn_24646(CPU *cpu);
 void fn_24781(CPU *cpu);
 void fn_247FA(CPU *cpu);

@@ -23,6 +23,9 @@
  * Widescreen: 0x140 is the scroll position 320 (world 640 - screen 320),
  * named SCROLL_MAX_320.
  *
+ * The name open_item_screen is inferred from behavior (no symbols or debug info).
+ * fn_24646 is a one-line shim.
+ *
  * src/recomp/fn_24646_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
@@ -237,10 +240,10 @@ static void push_ax(CPU *cpu, uint16_t v)
     push16(cpu, cpu->ax);
 }
 
-void fn_24646(CPU *cpu)
+void open_item_screen(CPU *cpu)
 {
     cpu->cs = SEG_234B;
-    RECOMP_ENTER("fn_24646");
+    RECOMP_ENTER("open_item_screen");
     push16(cpu, cpu->bp);
     cpu->bp = cpu->sp;
     cpu->sp = (uint16_t)(cpu->sp - 0x32);
@@ -348,3 +351,5 @@ void fn_24646(CPU *cpu)
     cpu->bp = pop16(cpu);
     far_return(cpu);
 }
+
+void fn_24646(CPU *cpu) { open_item_screen(cpu); }

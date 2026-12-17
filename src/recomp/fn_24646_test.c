@@ -11,7 +11,7 @@
 #include "gen/recomp_all.h"
 #include "test/harness.h"
 
-#define CLEANED fn_24646
+#define CLEANED open_item_screen
 
 static void fn_24646_lifted(CPU *cpu)
 {
