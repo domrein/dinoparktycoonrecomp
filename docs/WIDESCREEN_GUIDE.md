@@ -254,7 +254,7 @@ example, the ledger stops at a body's last instruction differently).
 | 123 | fn_24DF9 | lifted | C | 1 | 80 | 6 | 6 | 638 |
 | 124 | fn_0BDD6 | named (`draw_park_item`) | A | 1 | 92 | 6 | 2 | 640 |
 | 125 | fn_1CE0B | lifted | C | 1 | 323 | 7 | 1 | 675 |
-| 126 | fn_25AAD | lifted | C | 1 | 136 | 8 | 2 | 694 |
+| 126 | fn_25AAD | named (`init_side_walker`) | C | 1 | 136 | 8 | 2 | 694 |
 | 127 | fn_0E7F5 | lifted | B | 1 | 227 | 11 | 10 | 736 |
 | 128 | fn_28FF0 | lifted | C | 1 | 423 | 11 | 2 | 739 |
 | 129 | fn_10AE8 | lifted | C | 1 | 193 | 12 | 1 | 764 |

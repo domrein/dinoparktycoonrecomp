@@ -929,6 +929,7 @@ void fn_256B5(CPU *cpu);
 void fn_25852(CPU *cpu);
 void fn_258BB(CPU *cpu);
 void fn_2597F(CPU *cpu);
+void init_side_walker(CPU *cpu); /* 0x25AAD; name inferred from behavior, fn_25AAD is its shim */
 void fn_25AAD(CPU *cpu);
 void fn_25B79(CPU *cpu);
 void fn_25C25(CPU *cpu);
