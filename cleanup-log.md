@@ -1554,3 +1554,17 @@ Deviations: none.
 Present page. Named SCREEN_W 0x140 / SCREEN_H 0xC8 (full copy) and TILE_COLS 0x14 / TILE_ROWS 0xD (dirty-tile grid; maps are 20 bytes per row, 0x208 bytes each).
 
 Deviations: none.
+
+## 2026-12-15 — fn_06C43 update_cursor
+
+| | |
+|---|---|
+| Functions | `fn_06C43` `0x06C43`, named `update_cursor` |
+| File | `src/recomp/update_cursor.c` |
+| Status | `named` |
+| Test | `fn_06C43_test`, 8000 cases, in `make test` |
+| Docs | `docs/examples/fn_06C43.md` |
+
+Cursor update with hotspot click tracking. Named SCREEN_W 0x140 (stride) and SCREEN_H 0xC8 (both height clips). Double click = same hotspot within 9 ticks (ds:[0x258] dword vs ds:[0xA0]). Two host hooks kept.
+
+Deviations: none.
