@@ -1610,6 +1610,20 @@ Day report setup: set_plane_stride(0x140), per-record flags, counts over
 the park tables, message type 0..6 or none, panel position (centre of a
 per-type rect, or x = 0xC8 for type 6) and voice clip, then day/night from
 the hour (9..20) with a palette copy by day.
+## 2026-12-17 — fn_24646 open_item_screen
+
+| | |
+|---|---|
+| Functions | `fn_24646` `0x24646`, named `open_item_screen` |
+| File | `src/recomp/open_item_screen.c` |
+| Status | `named` |
+| Test | `fn_24646_test`, 4000 cases, in `make test` |
+| Docs | `docs/examples/fn_24646.md` |
+
+Item screen setup: saves DG_SCROLL in ds:0x6870, sets DG_SCROLL and
+ds:0x3C58 to 0x140 (SCROLL_MAX_320), creates ten buttons from
+ds:0x5B04, disables unavailable ones, lays out the bottom bar and
+shows the selected item panel.
 
 Deviations: none.
 
