@@ -1691,6 +1691,19 @@ compare length, not the screen height.
 
 Deviations: none.
 
+## 2026-12-15 — fn_17B50 enter_park_view
+
+| | |
+|---|---|
+| Functions | `fn_17B50` `0x17B50`, named `enter_park_view` |
+| File | `src/recomp/enter_park_view.c` |
+| Status | `named` |
+| Test | `fn_17B50_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_17B50.md` |
+
+Park view entry: fn_0D885 screen, fn_09429(0x140, 0xC9, 0) window, six
+far draw slots at ds:[0x97DF..0x97F5], three resource handles, fn_0B73A,
+fn_17198 for slots 0..9, fn_0E659.
 ## 2026-12-17 — fn_17AA6 handle_scroll_view_event
 
 | | |
