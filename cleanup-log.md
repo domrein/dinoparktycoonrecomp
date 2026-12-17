@@ -1532,6 +1532,23 @@ within 0..0x140 (SCROLL_MAX_320).
 
 Deviations: none.
 
+## 2026-12-15 — fn_1E47D draw_centered_caption
+
+| | |
+|---|---|
+| Functions | `fn_1E47D` `0x1E47D`, named `draw_centered_caption` |
+| File | `src/recomp/draw_centered_caption.c` |
+| Status | `named` |
+| Test | `fn_1E47D_test`, 3000 cases, in `make test` |
+| Docs | `docs/examples/fn_1E47D.md` |
+
+Centred caption: colour by fn_0C5D0, clip rectangle set to (0, 0, 0xC7,
+0x27F) and then (0, 0, 0xC7, 0x13F), caption copied to a local buffer,
+centred as x + (width - text width) / 2 and drawn with fn_1101A, then
+fn_0C434 marks the span at x + DG_SCROLL.
+
+Deviations: none.
+
 ### Open questions
 
 - fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
