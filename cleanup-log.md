@@ -1448,3 +1448,17 @@ entry. That entry sets cs:[0x1C] = 0x140 when the destination segment is
   whatever the answer. An unmerged branch `decomp/fn_0ACEC` (pushed
   2026-12-15, no PR) already has a cleaned body and a 113-case test; it is
   not merged here because of this guardrail.
+
+## 2026-12-15 — fn_1FFA3 update_flyby_critter
+
+| | |
+|---|---|
+| Functions | `fn_1FFA3` `0x1FFA3`, named `update_flyby_critter` |
+| File | `src/recomp/update_flyby_critter.c` |
+| Status | `named` |
+| Test | `fn_1FFA3_test`, 6000 cases, in `make test` |
+| Docs | `docs/examples/fn_1FFA3.md` |
+
+Flyby sprite state machine (0x5EE7 state, 0x5EDD countdown, 0xBA0E/0xBA0C pos, 0xBA02/04 vel, 0xBA06/08 target). Screen constants named: SCREEN_W 0x140, SCREEN_H 0xC8, bounds SCREEN_W+20 / SCREEN_H+20.
+
+Deviations: none.

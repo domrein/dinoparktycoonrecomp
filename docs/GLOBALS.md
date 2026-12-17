@@ -67,7 +67,7 @@ confidence, and who added it. When an entry moves to **traced**, add the
 | 0xBE52 | ? | word | fn_18E2B sets it to 0x32 | place_centered_text.c | uncertain |
 | 0xBE58 | ? | word | fn_18E2B sets it to 0xFFFF | place_centered_text.c | uncertain |
 | 0xBE4E | ? | word | fn_18E2B sets it to 0 | place_centered_text.c | uncertain |
-| 0xBA0E / 0xBA0C | ? | word | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
+| 0xBA0E / 0xBA0C | ? | word. fn_1FFA3 (update_flyby_critter): flyby sprite x/y in screen coordinates; spawned at -(r%20) or 0x140/0xC8 + r%20, despawned outside -20..0x154 / -20..0xDC. Velocity 0xBA02/0xBA04, target velocity 0xBA06/0xBA08, state 0x5EE7 (0 wait, 1 move, 2 perch), countdown 0x5EDD. | += 0x140 / += 0xC8 after a random sign flip (fn_1FCA3, fn_1FFA3) | survey | uncertain |
 | 0xBAD4 / 0xBAD6 | (cash, long) | dword. fn_1D0A0 (save_period_snapshot, inferred) copies the dword at ds:[0x5C3A] into it unless ds:[0x3C5E] == 5 | fn_28063 adds amount x 90 / 100 into it (todo.md, "Name the cash settlement") | todo.md | likely |
 
 ## Graphics code segment 091D (data kept in the code segment, `cs:[...]`)

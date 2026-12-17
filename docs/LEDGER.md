@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 862 |
+| Status `lifted` | 861 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 72 |
+| Status `named` | 73 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 296 (228 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 297 (228 still lifted) |
 | In a recursive cycle | 52 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (62 still lifted) |
@@ -86,7 +86,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 4 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 4 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | lifted | 670 | 11 | no | 86 | 3 | B |
+| 5 | 0x17C46 | lifted | 669 | 11 | no | 86 | 3 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
 | 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 365 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 802 | 20 | no | 811 | 2 | TEDS |
-| 3 | 0x28FF0 | lifted | 671 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 801 | 20 | no | 811 | 2 | TEDS |
+| 3 | 0x28FF0 | lifted | 670 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 6 | TE |
 | 5 | 0x2BB56 | lifted | 366 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 703 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 786 | 19 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 787 | 19 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 788 | 19 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 704 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 702 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 785 | 19 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 786 | 19 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 787 | 19 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 703 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -199,5 +199,6 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1D0A0 | save_period_snapshot | named | save_period_snapshot.c:127; save_period_snapshot.c:157 | cleaned body in save_period_snapshot.c; name inferred (copies 0x5C3A dword |
 | 0x1DD42 | tally_table_changes | named | tally_table_changes.c:158; tally_table_changes.c:236 | cleaned body in tally_table_changes.c; name inferred (10-entry table at ds:0x4384 vs saved copy ds:0xB91C); widescreen hit 0xC8 is a 200-byte copy length (false positive); fn_1DD42 is the shim; fidelity fn_1DD42_test 3000 cases; deviations: none |
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:139; shift_objects_d_e_by_viewport.c:195 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
+| 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:495; update_flyby_critter.c:569 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:68; sync_park_scroll.c:96 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |

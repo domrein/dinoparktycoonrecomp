@@ -38,3 +38,28 @@ Test first, with stubs:
 - catz_div0: recorded; it cannot fire here
 
 State, countdown (often 1, so every transition fires), positions near each bound, velocities and targets are all randomised. Clean body: named globals, a state machine, helpers for rand % n, the countdown, drawing and velocity easing, and named screen constants.
+
+## Results
+
+src/recomp/fn_1FFA3_test.c: 6000 cases pass. Full CPU, full memory and the event log match. Three mutations each fail the test: bottom bound +19, perch countdown r%49, perched frame 5.
+
+## Widescreen
+
+- `SCREEN_W` = 0x140 (screen width 320): the right spawn edge.
+- `SCREEN_H` = 0xC8 (screen height 200): the bottom spawn edge.
+- `SCREEN_W + MARGIN` = 0x154 and `SCREEN_H + MARGIN` = 0xDC: the right and bottom despawn bounds, with MARGIN = 20.
+
+These are screen (viewport) coordinates, not the 640-wide world. A wider viewport needs SCREEN_W to follow it, or the sprite will spawn and despawn inside the visible area. Values unchanged.
+
+## Deviations from original
+
+None.
+
+## Name
+
+`update_flyby_critter`, inferred. What the sprite depicts (a bird or a pterodactyl, in frames 3 and 4 of fn_0C392's set) is unknown. No symbol.
+
+## Open questions
+
+- fn_1FF1C is called before each move (probably erases or restores the old sprite area); fn_08C17 runs on despawn and on perching (a sound?). Neither is traced.
+- The 0x140/0xC8 survey hits in fn_1FCA3 likely belong to a twin of this routine.
