@@ -32,6 +32,7 @@
  * 0x27075 points at sync_park_scroll.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_013.c), kept for review:
 //
@@ -79,7 +80,7 @@ void sync_park_scroll(CPU *cpu)
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBB3E), 0xFFFF);
     if (cc_e(cpu)) {
-        cpu->ax = 0x140;
+        cpu->ax = SCROLL_MAX;
         mem_write16(cpu, cpu->ds, DG_SCROLL, cpu->ax);
         mem_write16(cpu, cpu->ds, 0x3C58, cpu->ax);
     }

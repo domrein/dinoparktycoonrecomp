@@ -40,6 +40,7 @@
  * src/recomp/fn_10606_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -592,7 +593,7 @@ void draw_sprite_clipped(CPU *cpu)
             set_loc(cpu, L_DRV_MODE, cpu->ax);
             break;
         case 2:
-            set_stride(cpu, 0x280);
+            set_stride(cpu, WORLD_STRIDE);
             set_loc(cpu, L_DRV_MODE, 2);
             break;
         default:   /* page 3 and every other page: the lift has this code twice */
@@ -605,14 +606,14 @@ void draw_sprite_clipped(CPU *cpu)
         call_slot(cpu, clipped ? 0xA29A : 0xA25C);
         cpu->sp = flags_add16(cpu, cpu->sp, 0x16);
         if (arg(cpu, A_PAGE) == 2)
-            set_stride(cpu, 0x140);
+            set_stride(cpu, SCREEN_STRIDE);
     } else {
         /* Linear driver with a destination buffer. */
         if (arg(cpu, A_PAGE) == 0) {
             set_loc(cpu, L_BUF_SEG, 0);
             set_loc(cpu, L_BUF_OFF, 0);
         } else if (arg(cpu, A_PAGE) == 2) {
-            set_stride(cpu, 0x280);
+            set_stride(cpu, WORLD_STRIDE);
             cpu->ax = dsw(cpu, 0xA0C1);
             cpu->dx = dsw(cpu, 0xA0BF);
             set_loc(cpu, L_BUF_SEG, cpu->ax);

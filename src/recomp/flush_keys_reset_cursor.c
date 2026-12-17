@@ -28,6 +28,7 @@
  * a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -98,17 +99,17 @@ void flush_keys_reset_cursor(CPU *cpu)
     } while (cpu->ax != 0);
 
     /* Pointer to the screen centre (160, 100). */
-    cpu->ax = 0x64;
+    cpu->ax = SCREEN_CY;
     push16(cpu, cpu->ax);
-    cpu->ax = 0xA0;
+    cpu->ax = SCREEN_CX;
     push16(cpu, cpu->ax);
     far_call(cpu, fn_071BA);
     cpu->sp = flags_add16(cpu, cpu->sp, 4);
 
     /* Pointer limits: the whole 320x200 screen. */
-    cpu->ax = 0xC8;
+    cpu->ax = SCREEN_H;
     push16(cpu, cpu->ax);
-    cpu->ax = 0x140;
+    cpu->ax = SCREEN_W;
     push16(cpu, cpu->ax);
     cpu->ax = 0;
     flags_logic16(cpu, cpu->ax);

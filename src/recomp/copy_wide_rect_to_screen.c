@@ -19,6 +19,7 @@
  * src/recomp/fn_10176_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
@@ -95,7 +96,7 @@ void copy_wide_rect_to_screen(CPU *cpu)
     stack_check(cpu, SEG_0F0B);
 
     /* Rows are 640 bytes while copying from the wide buffer. */
-    cpu->ax = 0x280;
+    cpu->ax = WORLD_STRIDE;
     push16(cpu, cpu->ax);
     far_call(cpu, SEG_0F0B, fn_0B099);         /* set_plane_stride */
     pop_args(cpu, 0x2);
@@ -129,7 +130,7 @@ void copy_wide_rect_to_screen(CPU *cpu)
     }
 
     /* Back to 320-byte rows. */
-    cpu->ax = 0x140;
+    cpu->ax = SCREEN_STRIDE;
     push16(cpu, cpu->ax);
     far_call(cpu, SEG_0F0B, fn_0B099);         /* set_plane_stride */
     pop_args(cpu, 0x2);
