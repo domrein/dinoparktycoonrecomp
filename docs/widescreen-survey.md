@@ -314,3 +314,4 @@ Added as functions are cleaned (decomp loop, 2026-12-15 onward). Each row lists 
 | fn_10C86 | init_text_system | src/recomp/init_text_system.c | ds:[0xA2DE] = 0xC8 is the width of the 200x10 text scratch bitmap (0x7D4 bytes), named TEXT_BMP_W. Not a screen constant (false positive) | no |
 | fn_1EA48 | update_object_animations | src/recomp/update_object_animations.c | no screen constant in the body; the survey's 0x140 hits (recomp_011.c:7702..7746) are past the retf, in fn_1EC32 (shift_objects_d_e_by_viewport) | no |
 | fn_18D26 | start_park_view | src/recomp/start_park_view.c | none in this body (DG_SCROLL = 0, the left end). The survey's 0x140 is in place_centered_text (fn_18E2B) | no |
+| fn_1E2C1 | start_period_view | src/recomp/start_period_view.c | set_plane_stride(WORLD_W 0x280) for two screen setups, then set_plane_stride(SCREEN_W 0x140); DG_SCROLL = ds:0x3C58 = SCROLL_MAX 0x140 (640 - 320) on one branch. Scroll clamp site | no |
