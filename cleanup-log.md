@@ -1628,3 +1628,17 @@ Deviations: none.
 Text init. The survey's 0xC8 is the 200x10 text scratch bitmap width (TEXT_BMP_W), not the screen height.
 
 Deviations: none.
+
+## 2026-12-15 — fn_18D26 start_park_view
+
+| | |
+|---|---|
+| Functions | `fn_18D26` `0x18D26`, named `start_park_view` |
+| File | `src/recomp/start_park_view.c` |
+| Status | `named` |
+| Test | `fn_18D26_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_18D26.md` |
+
+Park view entry. No screen constant; DG_SCROLL reset to 0. Callback table ds:0x97DF..0x97F5 set.
+
+Deviations: none.
