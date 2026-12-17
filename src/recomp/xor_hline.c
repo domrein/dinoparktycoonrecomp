@@ -45,6 +45,7 @@
  * fn_0A41E is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -243,7 +244,7 @@ void xor_hline(CPU *cpu)
     y = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE));
     if (far_seg == 0) {
         cpu->si = lower;
-        cpu->ax = (uint16_t)((uint32_t)y * 0x140);
+        cpu->ax = (uint16_t)((uint32_t)y * SCREEN_W);
         cpu->si = flags_add16(cpu, cpu->si, cpu->ax);
         cpu->ax = mem_read16(cpu, SEG_091D, 0x2E);
         cpu->ds = cpu->ax;

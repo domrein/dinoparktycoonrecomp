@@ -50,6 +50,7 @@
  * fn_0A379 is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_006.c), kept for review:
 //
@@ -226,7 +227,7 @@ void draw_hline(CPU *cpu)
     far_seg = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 8));
     y = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0xE));
     if (far_seg == 0) {
-        product = (uint32_t)y * 0x140;
+        product = (uint32_t)y * SCREEN_W;
         cpu->di = lower;
         cpu->di = flags_add16(cpu, cpu->di, (uint16_t)product);
         cpu->dx = (uint16_t)(product >> 16);

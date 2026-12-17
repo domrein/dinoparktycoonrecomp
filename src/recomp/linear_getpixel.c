@@ -18,6 +18,7 @@
  * 0x0A34C points at linear_getpixel.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 static void retf(CPU *cpu)
 {
@@ -78,7 +79,7 @@ void linear_getpixel(CPU *cpu)
     y = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 8));
     cpu->bx = x;
     cpu->ax = y;
-    cpu->cx = 0x140;
+    cpu->cx = SCREEN_W;
     prod = (uint32_t)cpu->ax * cpu->cx;
     cpu->ax = (uint16_t)prod;
     cpu->dx = (uint16_t)(prod >> 16);

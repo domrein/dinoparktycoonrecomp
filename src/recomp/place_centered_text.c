@@ -34,6 +34,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_010.c), kept for review:
 //
@@ -99,7 +100,7 @@ void place_centered_text(CPU *cpu)
 
     cpu->bx = mem_read16(cpu, cpu->ds, DG_FONT);
     cpu->es = mem_read16(cpu, cpu->ds, (uint16_t)(DG_FONT + 2));
-    cpu->ax = 0x140;
+    cpu->ax = SCREEN_W;
     cpu->ax = flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->es, cpu->bx));
     shr_ax_1(cpu);
     mem_write16(cpu, cpu->ds, 0xBE54, cpu->ax);

@@ -40,6 +40,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -255,7 +256,7 @@ void fill_rect_on_page(CPU *cpu)
             set_local(cpu, WINDOW, 1);
         } else if (page_is(cpu, 2)) {
             set_local(cpu, WINDOW, 2);
-            set_stride(cpu, 0x280);                             /* 640-wide page */
+            set_stride(cpu, WORLD_STRIDE);                             /* 640-wide page */
         } else {
             set_local(cpu, WINDOW, 2);
         }
@@ -281,7 +282,7 @@ void fill_rect_on_page(CPU *cpu)
         }
 
         if (page_is(cpu, 2))
-            set_stride(cpu, 0x140);                             /* back to 320, not the old value */
+            set_stride(cpu, SCREEN_STRIDE);                             /* back to 320, not the old value */
     } else {
         /* Linear: pick the bitmap, then fn_0F7A8. */
         cpu->al = arg8(cpu, 6);

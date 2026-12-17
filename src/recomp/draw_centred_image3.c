@@ -36,6 +36,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -248,15 +249,15 @@ void draw_centred_image3(CPU *cpu)
     cpu->ah = 0;
     set_local(cpu, H_LOCAL, cpu->ax);
 
-    cpu->di = centre_on(cpu, W_LOCAL, 0xA0);              /* x */
-    set_local(cpu, Y_LOCAL, centre_on(cpu, H_LOCAL, 0x64)); /* y */
+    cpu->di = centre_on(cpu, W_LOCAL, SCREEN_CX);              /* x */
+    set_local(cpu, Y_LOCAL, centre_on(cpu, H_LOCAL, SCREEN_CY)); /* y */
 
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, GAME_STATE), 0xFFFF);
     if (!zf(cpu)) {
         push16(cpu, mem_read16(cpu, cpu->ds, DG_FONT_ID));
         far_call(cpu, fn_0DC3F, 2);
 
-        cpu->ax = 0x140;
+        cpu->ax = SCREEN_STRIDE;
         push16(cpu, cpu->ax);
         far_call(cpu, fn_0B099, 2);                         /* set_plane_stride */
 

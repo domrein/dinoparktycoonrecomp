@@ -27,6 +27,7 @@
  * 0 through 0xC7. fn_0FD31 is a one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -119,7 +120,7 @@ static void call_slot(CPU *cpu, uint16_t slot)
  * result pushed again; the image has no extra mov on that call. */
 static void clear_rows(CPU *cpu, uint16_t window)
 {
-    cpu->ax = 0xC7;
+    cpu->ax = SCREEN_BOTTOM;
     push16(cpu, cpu->ax);
     cpu->ax = 0;
     flags_logic16(cpu, 0);
@@ -135,7 +136,7 @@ static void clear_rows(CPU *cpu, uint16_t window)
  * ds:[0xA292]. */
 static void call_buffer(CPU *cpu, uint16_t off, uint16_t seg)
 {
-    cpu->ax = 0xC7;
+    cpu->ax = SCREEN_BOTTOM;
     push16(cpu, cpu->ax);
     cpu->ax = 0;
     flags_logic16(cpu, 0);

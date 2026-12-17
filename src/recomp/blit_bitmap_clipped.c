@@ -46,6 +46,7 @@
  * one-line shim.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 
 static void normalize_si(CPU *cpu)
 {
@@ -124,9 +125,9 @@ void blit_bitmap_clipped(CPU *cpu)
     cpu->bx = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x14));
     cpu->cx = src_y;
     cpu->cx = flags_add16(cpu, cpu->cx, cpu->bx);
-    flags_cmp16(cpu, cpu->cx, 0xC8);
+    flags_cmp16(cpu, cpu->cx, SCREEN_H);
     if (!cc_l(cpu)) {
-        cpu->bx = 0xC8;
+        cpu->bx = SCREEN_H;
         cpu->bx = flags_sub16(cpu, cpu->bx, src_y);
     }
 
@@ -148,7 +149,7 @@ void blit_bitmap_clipped(CPU *cpu)
         cpu->si = pop16(cpu);
         cpu->si = (uint16_t)(cpu->si + mem_read16(cpu, SEG_091D, 0x1C));
         cpu->di = pop16(cpu);
-        cpu->di = (uint16_t)(cpu->di + 0x140);
+        cpu->di = (uint16_t)(cpu->di + SCREEN_W);
         cpu->bx = (uint16_t)(cpu->bx - 1);
         push16(cpu, cpu->bx);
         normalize_si(cpu);

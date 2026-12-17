@@ -24,6 +24,7 @@
  * src/recomp/fn_1C1DC_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#include "screen.h"
 #include "clean_ops.h"
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
@@ -169,7 +170,7 @@ void redraw_dirty_tile_world(CPU *cpu)
         cpu->ax = shl16(cpu, cpu->ax, cpu->cl);       /* x = column * 16 */
         cpu->di = cpu->ax;
         cpu->ax = flags_sub16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x3DEE));
-        flags_cmp16(cpu, cpu->ax, 0x140);
+        flags_cmp16(cpu, cpu->ax, SCREEN_W);
         if (!cc_l(cpu)) {                             /* right of the view */
             cpu->al = 0x0;
             leave_frame(cpu);
@@ -184,9 +185,9 @@ void redraw_dirty_tile_world(CPU *cpu)
         set_bp16(cpu, -0x2, cpu->ax);                 /* height 16 */
         cpu->ax = cpu->si;
         cpu->ax = flags_add16(cpu, cpu->ax, bp16(cpu, -0x2));
-        flags_cmp16(cpu, cpu->ax, 0xC8);
+        flags_cmp16(cpu, cpu->ax, SCREEN_H);
         if (!cc_le(cpu)) {                            /* trim at row 200 */
-            cpu->ax = 0xC8;
+            cpu->ax = SCREEN_H;
             cpu->ax = flags_sub16(cpu, cpu->ax, cpu->si);
             set_bp16(cpu, -0x2, cpu->ax);
         }
