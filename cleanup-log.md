@@ -1674,3 +1674,17 @@ Deviations: none.
 Period view entry. Named WORLD_W 0x280 (stride), SCREEN_W 0x140 (stride), SCROLL_MAX 0x140 (DG_SCROLL/0x3C58 right end).
 
 Deviations: none.
+
+## 2026-12-15 — fn_1F360 start_view3
+
+| | |
+|---|---|
+| Functions | `fn_1F360` `0x1F360`, named `start_view3` |
+| File | `src/recomp/start_view3.c` |
+| Status | `named` |
+| Test | `fn_1F360_test`, 2000 cases, in `make test` |
+| Docs | `docs/examples/fn_1F360.md` |
+
+View-entry sibling 3. No screen constant in body; survey stride hits are in fn_1F47F (past retf).
+
+Deviations: none.
