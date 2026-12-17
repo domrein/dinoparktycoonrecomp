@@ -150,7 +150,7 @@ example, the ledger stops at a body's last instruction differently).
 | 19 | fn_18E69 | lifted | BCD | 7 | 263 | 22 | 0 | 913 |
 | 20 | fn_22A6D | lifted | AC | 7 | 993 | 25 | 0 | 927 |
 | 21 | fn_0FD31 | lifted | C | 6 | 57 | 0 | 2 | 19 |
-| 22 | fn_130A0 | lifted | CD | 6 | 220 | 4 | 1 | 557 |
+| 22 | fn_130A0 | named (`message_box`) | CD | 6 | 220 | 4 | 1 | 557 |
 | 23 | fn_06C43 | lifted | AB | 5 | 283 | 11 | 5 | 738 |
 | 24 | fn_28063 | lifted | B | 5 | 608 | 15 | 0 | 831 |
 | 25 | fn_17257 | lifted | AC | 5 | 446 | 16 | 6 | 841 |
@@ -184,7 +184,7 @@ example, the ledger stops at a body's last instruction differently).
 | 53 | fn_10606 | lifted | A | 3 | 268 | 4 | 2 | 559 |
 | 54 | fn_10224 | lifted | AB | 3 | 359 | 4 | 25 | 560 |
 | 55 | fn_0C4EE | lifted | AD | 3 | 102 | 5 | 5 | 606 |
-| 56 | fn_0EB32 | lifted | C | 3 | 100 | 10 | 0 | 718 |
+| 56 | fn_0EB32 | named (`show_fatal_error`) | C | 3 | 100 | 10 | 0 | 718 |
 | 57 | fn_0EC68 | lifted | AC | 3 | 237 | 11 | 8 | 737 |
 | 58 | fn_2A79F | lifted | C | 3 | 885 | 11 | 2 | 740 |
 | 59 | fn_1E2C1 | lifted | AB | 3 | 121 | 20 | 2 | 861 |
@@ -252,7 +252,7 @@ example, the ledger stops at a body's last instruction differently).
 | 121 | fn_290BC | lifted | C | 1 | 342 | 2 | 6 | 421 |
 | 122 | fn_1DD42 | named (`tally_table_changes`) | C | 1 | 84 | 3 | 1 | 508 |
 | 123 | fn_24DF9 | lifted | C | 1 | 80 | 6 | 6 | 638 |
-| 124 | fn_0BDD6 | lifted | A | 1 | 92 | 6 | 2 | 640 |
+| 124 | fn_0BDD6 | named (`draw_park_item`) | A | 1 | 92 | 6 | 2 | 640 |
 | 125 | fn_1CE0B | lifted | C | 1 | 323 | 7 | 1 | 675 |
 | 126 | fn_25AAD | lifted | C | 1 | 136 | 8 | 2 | 694 |
 | 127 | fn_0E7F5 | lifted | B | 1 | 227 | 11 | 10 | 736 |
