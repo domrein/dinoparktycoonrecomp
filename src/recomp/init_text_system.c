@@ -133,10 +133,10 @@ static void retf_no_cs(CPU *cpu)
         recomp_dispatch(cpu, cs, ip);
 }
 
-void fn_10C86(CPU *cpu)
+void init_text_system(CPU *cpu)
 {
     cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_10C86");
+    RECOMP_ENTER("init_text_system");
 
     flags_cmp16(cpu, g(cpu, STACK_LIMIT), cpu->sp);
     if (!cc_a(cpu))
@@ -185,3 +185,5 @@ void fn_10C86(CPU *cpu)
     call(cpu, fn_10F17, 0x2);               /* push cs + near call */
     retf_no_cs(cpu);
 }
+
+void fn_10C86(CPU *cpu) { init_text_system(cpu); }
