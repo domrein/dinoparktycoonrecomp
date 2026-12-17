@@ -783,7 +783,7 @@ static const DispEntry g_disp[947] = {
   {0x24896, fn_24896},
   {0x248B2, fn_248B2},
   {0x24D83, fn_24D83},
-  {0x24DF9, fn_24DF9},
+  {0x24DF9, draw_page2_message_panel},
   {0x24ECF, fn_24ECF},
   {0x25019, fn_25019},
   {0x2508C, fn_2508C},
