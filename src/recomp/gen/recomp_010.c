@@ -1129,6 +1129,10 @@ void fn_19224(CPU *cpu)
     push16(cpu, SEG_17E5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_19224_00000B:;
+#ifdef DINO_DYNAMIC_VGA
+    /* The title picture (credits.pic index 2) is 320x200 painted art: stay centred 4:3. */
+    { extern void intro_card_wide_end(CPU *cpu); intro_card_wide_end(cpu); }
+#endif
     mem_write16(cpu, cpu->ds, 0x3C69, (uint16_t)(0x3)); /* mov word ds:[0x3C69], 0x3 */
     push16(cpu, cpu->ds);                    /* push ds */
     cpu->ax = (uint16_t)(0x5776);            /* mov ax, 0x5776 */
@@ -2471,7 +2475,15 @@ L_fn_19962_000389:;
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x14), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x14], ax */
     push16(cpu, mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xA3))); /* push word es:[bx+0xA3] */
     push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xC))); /* push word ss:[bp+-0xC] */
+#ifdef DINO_DYNAMIC_VGA
+    /* Widescreen Manley card: centre the ACT actors' 320-based x. */
+    { extern int g_intro_card_wide;
+      uint16_t _x = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA));
+      if (g_intro_card_wide) _x = (uint16_t)(_x + (SCREEN_W - 320) / 2);
+      push16(cpu, _x); }
+#else
     push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA))); /* push word ss:[bp+-0xA] */
+#endif
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x14))); /* push word ss:[bp+-0x14] */
