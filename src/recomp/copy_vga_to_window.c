@@ -203,7 +203,14 @@ void copy_vga_to_window(CPU *cpu)
     shr_ax_1(cpu);
     shr_ax_1(cpu);
     cpu->di = flags_add16(cpu, cpu->di, cpu->ax);
+#ifdef DINO_DYNAMIC_VGA
+    /* In 128 KB Mode X (0xA0000..0xBFFFF), Window 2 sits at 0xAFB40..0xB78DF,
+     * overlapping 0xA000:0xFC80 (row 2 of Window 2). Keep the cursor-save
+     * scratch sliver at the top of 0xB000 (0xBFC80..0xBFFFF), past Window 3. */
+    cpu->ax = 0xB000;
+#else
     cpu->ax = 0xA000;
+#endif
     cpu->ds = cpu->ax;
     cpu->si = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x10));
 
