@@ -2045,7 +2045,7 @@ L_fn_0B354_0000C2:;
     if (cc_e(cpu)) goto L_fn_0B354_0000CC;   /* je 0x00CC */
     goto L_fn_0B354_000176;                  /* jmp 0x0176 */
 L_fn_0B354_0000CC:;
-    cpu->si = (uint16_t)(0x89);              /* mov si, 0x89 */
+    cpu->si = (uint16_t)(0x89 + ((SCREEN_W - 320) >> 1)); /* mov si, 0x89 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3C5A), 0x8); /* cmp word ds:[0x3C5A], 0x8 */
     if (cc_e(cpu)) goto L_fn_0B354_0000DD;   /* je 0x00DD */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3C5A), 0x3); /* cmp word ds:[0x3C5A], 0x3 */
@@ -2302,7 +2302,7 @@ L_fn_0B40A_00000C:;
     if (cc_e(cpu)) goto L_fn_0B40A_000016;   /* je 0x0016 */
     goto L_fn_0B40A_0000C0;                  /* jmp 0x00C0 */
 L_fn_0B40A_000016:;
-    cpu->si = (uint16_t)(0x89);              /* mov si, 0x89 */
+    cpu->si = (uint16_t)(0x89 + ((SCREEN_W - 320) >> 1)); /* mov si, 0x89 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3C5A), 0x8); /* cmp word ds:[0x3C5A], 0x8 */
     if (cc_e(cpu)) goto L_fn_0B40A_000027;   /* je 0x0027 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3C5A), 0x3); /* cmp word ds:[0x3C5A], 0x3 */

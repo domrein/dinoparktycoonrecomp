@@ -1,4 +1,7 @@
 #include "recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+#endif
 #include "screen.h"
 
 void fn_20319(CPU *cpu)
@@ -8911,6 +8914,15 @@ void fn_2508C(CPU *cpu)
     push16(cpu, SEG_234B); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_2508C_000013:;
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(cpu, 1);
+    {
+        uint16_t _bx = mem_read16(cpu, cpu->ds, 0x97F9);
+        uint16_t _es = mem_read16(cpu, cpu->ds, 0x97FB);
+        uint16_t _w  = mem_read16(cpu, _es, (uint16_t)(_bx + 0x258));
+        mem_write16(cpu, cpu->ds, 0xBB22, (uint16_t)((uint16_t)(SCREEN_W - _w) >> 1));
+    }
+#endif
     mem_write16(cpu, cpu->ds, 0x3C69, (uint16_t)(0x1)); /* mov word ds:[0x3C69], 0x1 */
     cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
     push16(cpu, cpu->ax);                    /* push ax */
@@ -8982,6 +8994,9 @@ L_fn_2508C_0000B1:;
     RECOMP_TICK(cpu);
     if (cc_l(cpu)) goto L_fn_2508C_000057;   /* jl 0x0057 */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x6870)); /* mov ax, word ds:[0x6870] */
+#ifdef DINO_DYNAMIC_VGA
+    if ((int16_t)cpu->ax > (int16_t)SCROLL_MAX) cpu->ax = SCROLL_MAX;
+#endif
     mem_write16(cpu, cpu->ds, 0x3C58, (uint16_t)(cpu->ax)); /* mov word ds:[0x3C58], ax */
     mem_write16(cpu, cpu->ds, 0x3DEE, (uint16_t)(cpu->ax)); /* mov word ds:[0x3DEE], ax */
     { uint16_t _r = cpu->si ^ cpu->si; flags_logic16(cpu, _r); cpu->si = (uint16_t)(_r); } /* xor si, si */
@@ -9058,7 +9073,7 @@ L_fn_2508C_0000E6:;
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_2508C_00014D:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x3DEE)); /* mov ax, word ds:[0x3DEE] */
-    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x141)); /* add ax, 0x141 */
+    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, (uint16_t)(SCREEN_W + 1))); /* add ax, 0x141 */
     mem_write16(cpu, cpu->ds, 0xBB14, (uint16_t)(cpu->ax)); /* mov word ds:[0xBB14], ax */
     { int _cf = cf(cpu); cpu->ax = (uint16_t)(flags_sub16(cpu, cpu->ax, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec ax */
     mem_write16(cpu, cpu->ds, 0xBB18, (uint16_t)(cpu->ax)); /* mov word ds:[0xBB18], ax */
@@ -9093,7 +9108,7 @@ void fn_251CE(CPU *cpu)
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_251CE_00000B:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x3DEE)); /* mov ax, word ds:[0x3DEE] */
-    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x141)); /* add ax, 0x141 */
+    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, (uint16_t)(SCREEN_W + 1))); /* add ax, 0x141 */
     mem_write16(cpu, cpu->ds, 0xBB14, (uint16_t)(cpu->ax)); /* mov word ds:[0xBB14], ax */
     { int _cf = cf(cpu); cpu->ax = (uint16_t)(flags_sub16(cpu, cpu->ax, 1)); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec ax */
     mem_write16(cpu, cpu->ds, 0xBB18, (uint16_t)(cpu->ax)); /* mov word ds:[0xBB18], ax */

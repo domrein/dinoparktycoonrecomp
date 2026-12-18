@@ -37,6 +37,9 @@
  * src/recomp/fn_256B5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+#endif
 #include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
@@ -276,7 +279,10 @@ void return_to_park_screen(CPU *cpu)
     drop(cpu, 4);
     set_ds(cpu, 0x685E, 0);
 
-    /* centre: (320 - width) / 2, width = word +0x258 of far ds:[0x97F9] */
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(cpu, 1);
+#endif
+    /* centre: (SCREEN_W - width) / 2, width = word +0x258 of far ds:[0x97F9] */
     cpu->bx = dsw(cpu, 0x97F9);
     cpu->es = dsw(cpu, 0x97FB);
     cpu->ax = (uint16_t)(SCREEN_W_320 - mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x258)));
@@ -342,6 +348,9 @@ void return_to_park_screen(CPU *cpu)
     push16(cpu, cpu->ax);
     far_call(cpu, fn_0E659);
     drop(cpu, 2);
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(cpu, 0);
+#endif
 
     cpu->ax = 0;
     flags_logic16(cpu, cpu->ax);                   /* xor ax, ax */
