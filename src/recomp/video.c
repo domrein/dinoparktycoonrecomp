@@ -317,6 +317,8 @@ static void update_viewport(int win_w, int win_h, int live_resize)
     g_view.h = ph;
 }
 
+int vga_is_wide_screen(void) { return g_screen_wide; }
+
 void vga_set_wide_screen(struct CPU *cpu, int allow_wide)
 {
     int next = allow_wide ? 1 : 0;
@@ -326,7 +328,7 @@ void vga_set_wide_screen(struct CPU *cpu, int allow_wide)
         update_viewport(g_win_w, g_win_h, 1);
         if (cpu) vga_apply_resize_to_guest(cpu);
         fprintf(stderr, "[wide] screen=%s window %dx%d vga %dx%d picture %dx%d at %d,%d\n",
-                g_screen_wide ? "park" : "art320", g_win_w, g_win_h, g_w, g_h,
+                g_screen_wide ? "wide" : "art320", g_win_w, g_win_h, g_w, g_h,
                 g_view.w, g_view.h, g_view.x, g_view.y);
     }
 }

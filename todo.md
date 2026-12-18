@@ -264,8 +264,30 @@ not stretched.
 
 - [ ] Blueprint. `blueprnt.pic`, buying the pens.
 
-- [ ] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
+- [x] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
   pen. The view pans when the cursor reaches the side of the picture.
+  Widescreen: `DINOMART.PIC` is one 640x200 panorama (two 320x200 halves),
+  so Dino City enters wide (`vga_set_wide_screen(cpu, 1)`) and leaves wide
+  mode on exit. The blueprint placement screen (`open_item_screen`,
+  `BLUEPRNT.PIC`) and the Guide to Dinosaurs (`run_picker_screen`) drop
+  back to centered 320x200 and restore wide mode on return. The CURRENT
+  CAPITAL cash text (`fn_1E440`, x 0xB9) and the blinking T. rex head
+  (`fn_0B354`/`fn_0B40A`, x 0x89) shift by `(SCREEN_W - 320) / 2` with the
+  centered banner; the parked delivery truck X uses `SCREEN_W + 1`.
+  Verified at 424x200, 568x200 and 640x200.
+
+Remaining widescreen screens all use single 320x200 art and need art
+adjustments before they can go wide: publisher cards (`MECC.PIC`,
+`CREDITS.PIC`), bank / office / ledger / calendar (`OFFICE.PIC`), mall
+(`MALL.PIC`), real estate (`REALEST.PIC`) and blueprint (`BLUEPRNT.PIC`,
+two separate 320x200 screens), employees (`EMPOFF.PIC`, two separate
+320x200 corkboards), diner (`DINER.PIC`), general store (`STORE.PIC` +
+`BLUEPRNT.PIC`), window shopping (`WINSHOP.PIC`), auction (`AUCTION.PIC` +
+`BLUEPRNT.PIC`), top ten (`TOPTEN.PIC`), foreclosure (`NICETRY.PIC`),
+ending (`BAPA.PIC`), and the Guide to Dinosaurs pages (`ABOUT.PIC`,
+`AGES.PIC`, `EVOL.PIC`, `TYPES.PIC`, `THEORIES.PIC`, `SIZES.PIC`,
+`RECONS.PIC`, `WHATARE.PIC`). Load/save and the Escape menu are dialogs
+over the current screen.
 
 - [ ] Diner. `diner.pic`. Meat, plants, and seeds.
 

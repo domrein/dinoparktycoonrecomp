@@ -37,6 +37,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_013.c), kept for review:
 //
@@ -468,6 +471,10 @@ void run_picker_screen(CPU *cpu)
     if (!cc_a(cpu))
         call(cpu, fn_031FF, 0);
 
+#ifdef DINO_DYNAMIC_VGA
+    int was_wide = vga_is_wide_screen();
+    if (was_wide) vga_set_wide_screen(cpu, 0);
+#endif
     cpu->ax = g(cpu, PREV_STATE);
     s(cpu, SAVED_STATE, cpu->ax);
     call(cpu, fn_0BB0B, 0);
@@ -507,6 +514,9 @@ void run_picker_screen(CPU *cpu)
         s(cpu, STATE, cpu->ax);
     }
 
+#ifdef DINO_DYNAMIC_VGA
+    if (was_wide) vga_set_wide_screen(cpu, 1);
+#endif
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);
     cpu->sp = cpu->bp;

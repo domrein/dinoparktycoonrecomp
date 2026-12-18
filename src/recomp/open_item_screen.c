@@ -30,6 +30,9 @@
  */
 #include "screen.h"
 #include "gen/recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_012.c), kept for review:
 //
@@ -255,6 +258,9 @@ void open_item_screen(CPU *cpu)
 
     cpu->ax = dsw(cpu, DG_SCROLL);
     mem_write16(cpu, cpu->ds, 0x6870, cpu->ax);          /* saved scroll */
+#ifdef DINO_DYNAMIC_VGA
+    vga_set_wide_screen(cpu, 0);
+#endif
     cpu->ax = SCROLL_MAX_320;
     mem_write16(cpu, cpu->ds, DG_SCROLL, cpu->ax);
     mem_write16(cpu, cpu->ds, 0x3C58, cpu->ax);

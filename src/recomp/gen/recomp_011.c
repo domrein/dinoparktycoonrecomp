@@ -5207,7 +5207,7 @@ void fn_1E440(CPU *cpu)
     push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_1E440_000011:;
-    mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0xB9)); /* mov word ss:[bp+-0x4], 0xB9 */
+    mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(0xB9 + ((SCREEN_W - 320) >> 1))); /* mov word ss:[bp+-0x4], 0xB9 */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x2), (uint16_t)(0x3)); /* mov word ss:[bp+-0x2], 0x3 */
     cpu->ax = (uint16_t)(0x4C);              /* mov ax, 0x4C */
     push16(cpu, cpu->ax);                    /* push ax */
