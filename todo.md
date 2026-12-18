@@ -231,8 +231,9 @@ not stretched.
   sides. New Game opens the loan. Old Game shows "There are no saved
   games to choose from." Exit to DOS leaves.
 
-- [ ] Publisher cards, with enhancements off. The MECC card, then the
-  Manley card. Enhancements on still skips them.
+- [x] Publisher cards, with enhancements off. The MECC card, then the
+  Manley card. Enhancements on still skips them. Both cards now run wide
+  (see "Intro screens" below). The title after them stays centered 4:3.
 
 - [ ] Bank. The opening loan, and a later visit to borrow or pay it off.
   The dialog sits on the office picture.
@@ -276,9 +277,47 @@ not stretched.
   centered banner; the parked delivery truck X uses `SCREEN_W + 1`.
   Verified at 424x200, 568x200 and 640x200.
 
+Intro screens (branch `widescreen/intro-screens`):
+
+- Audit. `MECC.PIC` is not loaded by the exe at all. The publisher cards
+  and the title all come from `CREDITS.PIC`: index 1 (solid white) plus
+  `MECC.ACT` for the MECC card (`fn_17E58`), index 0 (solid black) plus
+  `MANLEY.ACT` for the Manley card (`fn_180AF`), index 2 (painted park
+  scene with NEW GAME / OLD GAME / EXIT TO DOS) plus `CREDITS.ACT` for the
+  title (`fn_19224`). Indices 3..7 are later credit pages.
+- MECC card: backdrop is flat white, and the logo x is already
+  `(SCREEN_W - width) / 2`, so it goes wide with no new art.
+- Manley card: backdrop is flat black; the ACT actors keep their 320-based
+  x, so `fn_19962` adds `(SCREEN_W - 320) / 2` while the cards are wide.
+- Title: `CREDITS.PIC` index 2 is painted edge to edge (left edge about
+  rgb(231,211,178), right edge about rgb(215,113,56)), with the three
+  buttons painted into the scene. It needs extended art to go wide, so it
+  stays centered 4:3. Needed art: a 640x200 version of the title scene in
+  the same palette, extending the sky/trees on the left and the path and
+  foliage on the right by 160 px each, with the buttons kept centered.
+  Code-side, the hotspots (New Game x 0x32..0x65, Old Game x 0x88..0xBB,
+  Exit x 0xDB..0x10E, all y 0x8E..0xB7), the button highlights at x 0x32 /
+  0x88 / 0xDB, the logo slide start x 0x140 and the logo clip rect
+  (0x2D, 0, 0x8B, 0x13F) in `fn_18E69` would then shift by
+  `(SCREEN_W - 320) / 2`.
+- Change: new helpers at the top of `src/recomp/gen/recomp_009.c` (only
+  under `DINO_DYNAMIC_VGA`). `intro_card_wide_begin` turns wide mode on at
+  the start of `fn_17E58` and `fn_180AF` and paints columns
+  320..SCREEN_W-1 with the card colour. Before each `fn_1005A` present
+  (4 in MECC, 2 in Manley) `intro_card_fill_right` repaints those columns
+  in window 2 only, because repainting the display windows there erased
+  the right part of the centred Manley logo at 640. `intro_card_wide_end`
+  blacks out pages 0, 1 and 2 before turning wide mode off, at title entry
+  `fn_19224` and on the Manley skip path; without that, the wide frame was
+  re-read in the 320 layout and showed a split, scanlined Manley logo for
+  two frames.
+- Verified with enhancements off at 320, 424, 568 and 640 wide: MECC logo
+  centre x 159.5 / 211.5 / 283.5 / 319.5, Manley 158.5 / 210.5 / 282.5 /
+  318.5, full-width flat backdrops, black transition frames, title back at
+  320 wide. `make test` 138/138.
+
 Remaining widescreen screens all use single 320x200 art and need art
-adjustments before they can go wide: publisher cards (`MECC.PIC`,
-`CREDITS.PIC`), bank / office / ledger / calendar (`OFFICE.PIC`), mall
+adjustments before they can go wide: title (`CREDITS.PIC` index 2), bank / office / ledger / calendar (`OFFICE.PIC`), mall
 (`MALL.PIC`), real estate (`REALEST.PIC`) and blueprint (`BLUEPRNT.PIC`,
 two separate 320x200 screens), employees (`EMPOFF.PIC`, two separate
 320x200 corkboards), diner (`DINER.PIC`), general store (`STORE.PIC` +

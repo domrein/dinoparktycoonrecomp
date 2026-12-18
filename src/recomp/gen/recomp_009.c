@@ -1,5 +1,79 @@
 #include "recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "video.h"
+
+/* Widescreen for the publisher cards (inferred from the intro frames:
+ * fn_17E58 draws MECC.ACT on credits.pic index 1, a solid white 320x200
+ * picture; fn_180AF plays MANLEY.ACT on credits.pic index 0, a solid black
+ * 320x200 picture). Both backdrops are one flat colour, so the cards run
+ * wide and the columns past the 320-wide backdrop (320..SCREEN_W-1) are
+ * filled with that colour.
+ * MECC's logo x already uses SCREEN_W ((SCREEN_W - width) / 2); the Manley
+ * actors keep their ACT x positions, so fn_19962 adds the centring offset
+ * while g_intro_card_wide is set. The title (fn_19224) turns wide mode off. */
+int g_intro_card_wide;
+
+/* Fill a rectangle on pages 0 and 1 (the display windows) and page 2. */
+static void intro_card_fill_rect(CPU *cpu, uint16_t x, uint16_t w, uint8_t colour,
+                                const uint8_t *pages, int npages)
+{
+    uint16_t sv_ax = cpu->ax, sv_bx = cpu->bx, sv_cx = cpu->cx, sv_dx = cpu->dx;
+    uint16_t sv_si = cpu->si, sv_di = cpu->di, sv_bp = cpu->bp, sv_es = cpu->es;
+    uint16_t sv_flags = cpu->flags;
+    for (int i = 0; i < npages; i++) {
+        push16(cpu, colour);                                  /* colour */
+        push16(cpu, SCREEN_H);                                /* height */
+        push16(cpu, w);                                       /* width */
+        push16(cpu, 0);                                       /* y */
+        push16(cpu, x);                                       /* x */
+        cpu->ax = pages[i];
+        push16(cpu, cpu->ax);                                 /* page */
+        push16(cpu, cpu->cs);
+        push16(cpu, 0xFFFF);
+        fn_0FA1E(cpu);
+        cpu->sp = (uint16_t)(cpu->sp + 12);
+    }
+    cpu->ax = sv_ax; cpu->bx = sv_bx; cpu->cx = sv_cx; cpu->dx = sv_dx;
+    cpu->si = sv_si; cpu->di = sv_di; cpu->bp = sv_bp; cpu->es = sv_es;
+    cpu->flags = sv_flags;
+}
+
+static void intro_card_fill_right(CPU *cpu, uint8_t colour)
+{
+    int extra = SCREEN_W - 320;
+    static const uint8_t page2[1] = { 2 };
+    if (!g_intro_card_wide || extra <= 0) return;
+    /* Only window 2 (page 2, the 640-wide backdrop source) is repainted.
+     * The display windows already hold the frame's actors, and the Manley
+     * logo is centred, so it reaches past x 320: filling pages 0/1 here
+     * would erase its right part (seen at 640 wide). */
+    intro_card_fill_rect(cpu, 320, (uint16_t)extra, colour, page2, 1);
+}
+
+static void intro_card_wide_begin(CPU *cpu, uint8_t colour)
+{
+    static const uint8_t pages[3] = { 2, 0, 1 };
+    vga_set_wide_screen(cpu, 1);
+    g_intro_card_wide = 1;
+    /* Widening exposes columns 320..SCREEN_W-1 that still hold the old
+     * 320-wide layout; paint them with the card's backdrop colour now. */
+    if (SCREEN_W > 320)
+        intro_card_fill_rect(cpu, 320, (uint16_t)(SCREEN_W - 320), colour, pages, 3);
+}
+
+/* Leaving the wide cards for the 320-wide title: the display windows still
+ * hold the wide frame, which would be re-read in the 320 layout, so black
+ * them out first (the cards end on a fade to black anyway). */
+void intro_card_wide_end(CPU *cpu)
+{
+    static const uint8_t pages[3] = { 0, 1, 2 };
+    if (g_intro_card_wide && SCREEN_W > 320)
+        intro_card_fill_rect(cpu, 0, (uint16_t)SCREEN_W, 0x00, pages, 3);
+    g_intro_card_wide = 0;
+    vga_set_wide_screen(cpu, 0);
+}
+#endif
 
 void fn_13638(CPU *cpu)
 {
@@ -7877,6 +7951,9 @@ void fn_17E58(CPU *cpu)
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_17E58_000013:;
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_wide_begin(cpu, 0xFF);
+#endif
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0F57D(cpu);                           /* call 0F0B:04CD */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
@@ -7982,6 +8059,9 @@ L_fn_17E58_000094:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0xFF);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
@@ -8067,6 +8147,9 @@ L_fn_17E58_000157:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0xFF);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
 L_fn_17E58_0001B5:;
@@ -8187,6 +8270,9 @@ L_fn_17E58_000262:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0xFF);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
@@ -8224,6 +8310,9 @@ L_fn_17E58_0002E3:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0xFF);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xA8C8), 0x0); /* cmp word ds:[0xA8C8], 0x0 */
@@ -8278,6 +8367,9 @@ void fn_180AF(CPU *cpu)
      * caller bring up the title. */
     { extern int intro_title_armed(void);
       if (intro_title_armed()) {
+#ifdef DINO_DYNAMIC_VGA
+          intro_card_wide_end(cpu);
+#endif
           { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; }
       }
     }
@@ -8286,6 +8378,9 @@ void fn_180AF(CPU *cpu)
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_180AF_00000B:;
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_wide_begin(cpu, 0x00);
+#endif
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, cpu->ax);                    /* push ax */
@@ -8314,6 +8409,9 @@ L_fn_180AF_00000B:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0x00);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
@@ -8353,6 +8451,9 @@ L_fn_180AF_00008C:;
     cpu->al = (uint8_t)(0x3);                /* mov al, 0x3 */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    intro_card_fill_right(cpu, 0x00);
+#endif
     fn_1005A(cpu);                           /* call 0F0B:0FAA */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xA8C8), 0x0); /* cmp word ds:[0xA8C8], 0x0 */
