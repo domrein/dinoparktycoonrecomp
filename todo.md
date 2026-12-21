@@ -192,9 +192,16 @@ A name is earned from a traced read, a traced write, or a caller.
     (`fn_02E38:3939` and `fn_03039:4069`) are unreachable dead bytes past
     `ret 0xC` / `ret`. Dispatch left intact.
 
-  A second pass is the same `jmp word` where some targets are already a
-  switch and the `default` still returns. There are 52 of those. A word
-  the switch does not list abandons the frame the way Fences did.
+- [x] Audit the second pass: `jmp word` sites where targets are already a
+  `switch` and `default:` calls `recomp_dispatch(...); return;`. All 52
+  sites audited against `DINOPARK.EXE` (bounds checks, jump-table words,
+  target offsets, and MZ relocations): 42 active in `src/recomp/gen/recomp_*.c`
+  (38 indexed tables and 4 Borland linear-search tables in `recomp_003.c` /
+  `recomp_004.c`) plus 10 already cleaned into 9 `src/recomp/*.c` files
+  (`fn_0CDDB`, `fn_0F7E9`, `fn_0FB30`, `fn_11049`, `fn_189BD`, `fn_1C6F8`,
+  `fn_1EA48`, `fn_1ECE4` ×2, `fn_28C00`). Result: **0 missing cases** across
+  all 52 sites (52/52 complete, 0 address mismatches, 0 relocations inside
+  tables); no code changes needed.
 
   A fixed-address tail jump (`tail-jmp`, `tail-jcc`) is the sprite class.
   Fix one when its target is a label inside the caller and a frame is
