@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 790 |
+| Status `lifted` | 788 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 144 |
+| Status `named` | 146 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 349 (223 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 351 (223 still lifted) |
 | In a recursive cycle | 39 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (57 still lifted) |
@@ -48,7 +48,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 9 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 10 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 11 | 0x0C596 |  | 0 | 6 | 12 | yes | no |  |
-| 12 | 0x10F4A |  | 0 | 6 | 23 | no | no |  |
+| 12 | 0x10F4A |  | 0 | 6 | 21 | no | no |  |
 | 13 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 14 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
 | 15 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
@@ -88,7 +88,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
 | 5 | 0x17C46 | named |  | 8 | no |  | 2 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
-| 7 | 0x06A12 | named |  | 0 | no |  | 9 | B |
+| 7 | 0x06A12 | named |  | 0 | no |  | 7 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
 | 9 | 0x0A4C0 | named |  | 0 | yes |  | 1 | A |
 | 10 | 0x0C434 | named |  | 0 | yes |  | 5 | B |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 356 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 746 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 657 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 744 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 655 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 357 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 676 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 737 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 738 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 739 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 677 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 674 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 735 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 736 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 737 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 675 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -202,6 +202,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x113FA | type0_control_handler | named | type0_control_handler.c:106; type0_control_handler.c:174 | cleaned body in type0_control_handler.c; name inferred (DG_CTRLS type 0 handler; msg 0x35 -> fill_rect_on_page(0 |
 | 0x11493 | type1_control_handler | named | type1_control_handler.c:211; type1_control_handler.c:364 | cleaned body in type1_control_handler.c; name inferred (DG_CTRLS type 1 handler; msg 0x32 -> draw_bevel_panel_page0 |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
+| 0x11856 | spinner_control_handler | named | spinner_control_handler.c:626; spinner_control_handler.c:934 | cleaned body in spinner_control_handler.c; name inferred (DG_CTRLS type 3 handler; msg 0x32 paints value box via draw_control_frame plus two bevel arrow buttons with glyphs ds:0x42D5/ds:0x42D7 and optional label; 0x35 fills the box and draws the param string right-aligned; mouse 1/2/3 on the upper/lower arrow calls dispatch_dialog_callback(id |
+| 0x11C1D | list_control_handler | named | list_control_handler.c:1410; list_control_handler.c:1686 | cleaned body in list_control_handler.c; name inferred (DG_CTRLS type 5 handler; list state ds:[0xA412..0xA420]; msg 0x32 inits and fits rows to font height; 0x35 sets item array and falls into 0x3C redraw with optional scroll arrows and selected-row highlight; 0x36 sets selection and scrolls top if off screen; mouse 3 on arrows pages and on a row selects it then callback 0x36; returns 0); fn_11C1D is the shim; fidelity fn_11C1D_test 4000 cases; deviations: none |
 | 0x122E6 | frame_control_handler | named | frame_control_handler.c:59; frame_control_handler.c:88 | cleaned body in frame_control_handler.c; name inferred (DG_CTRLS type 4 handler; msg 0x32 -> fn_12E9A(record+4..+0xA) draws a frame; returns 0); fn_122E6 is the shim; fidelity fn_122E6_test 4000 cases; deviations: none |
 | 0x1231F | type6_control_handler | named | type6_control_handler.c:118; type6_control_handler.c:192 | cleaned body in type6_control_handler.c; name inferred (DG_CTRLS type 6 handler; msg 0x32 -> fn_0BBF0 + fn_0BA53(.. |
 | 0x123D6 | draw_text_control | named | draw_text_control.c:297; draw_text_control.c:528 | cleaned body in draw_text_control.c; name inferred (text control painter called by text_control_handler and text_edit; args x |

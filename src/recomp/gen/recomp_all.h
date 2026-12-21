@@ -636,7 +636,9 @@ void fn_11493(CPU *cpu);
 void type1_control_handler(CPU *cpu); /* 0x11493; name inferred from behavior, fn_11493 is its shim */
 void checkbox(CPU *cpu);            /* linear 0x115FC */
 void fn_11856(CPU *cpu);
+void spinner_control_handler(CPU *cpu); /* 0x11856; name inferred from behavior, fn_11856 is its shim */
 void fn_11C1D(CPU *cpu);
+void list_control_handler(CPU *cpu); /* 0x11C1D; name inferred from behavior, fn_11C1D is its shim */
 void fn_122E6(CPU *cpu);
 void frame_control_handler(CPU *cpu); /* 0x122E6; name inferred from behavior, fn_122E6 is its shim */
 void fn_1231F(CPU *cpu);
