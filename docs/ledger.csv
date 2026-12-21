@@ -1,5 +1,5 @@
 address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,host_callers,writes_mem,port_int,widescreen,ws_category,ws_hits,ws_rank,balance,bal_category,bal_rank,file,note
-0x00000,,lifted,534,12,no,no,263,8,2,0,,yes,yes,no,,,,no,,,recomp_000.c:3,
+0x00000,,lifted,526,12,no,no,263,8,2,0,,yes,yes,no,,,,no,,,recomp_000.c:3,
 0x00157,,lifted,188,1,no,no,9,1,0,1,,no,no,no,,,,no,,,recomp_000.c:313,
 0x0016A,empty_far_proc,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,empty_far_proc.c:39; empty_far_proc.c:46,cleaned body in empty_far_proc.c; name inferred (a lone retf); fn_0016A is the shim; fidelity fn_0016A_test 4000 cases; deviations: none
 0x0016B,,lifted,10,0,no,no,7,0,1,1,,no,yes,no,,,,no,,,recomp_000.c:330,
@@ -81,7 +81,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x014C0,,lifted,45,0,yes,no,11,0,0,2,,yes,yes,no,,,,no,,,recomp_001.c:1211,
 0x014D6,,lifted,298,1,no,no,98,1,0,1,,yes,no,no,,,,no,,,recomp_001.c:1228,
 0x015AD,,lifted,339,2,no,no,34,4,4,2,,yes,no,no,,,,no,,,recomp_001.c:1337,
-0x01604,,lifted,408,3,no,no,9,1,0,4,,no,no,no,,,,no,,,recomp_001.c:1391,
+0x01604,,lifted,408,3,no,no,9,1,0,3,,no,no,no,,,,no,,,recomp_001.c:1391,
 0x01613,,lifted,418,3,no,no,40,1,0,4,,no,no,no,,,,no,,,recomp_001.c:1407,
 0x0163F,,cleaned-verified,,0,yes,no,,0,0,9,,no,no,no,,,,no,,,longmath.c:21,host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags (callers reload CX and recompute flags); docs/examples/longmath.md
 0x01656,,lifted,213,1,no,no,17,1,0,1,,no,yes,no,,,,no,,,recomp_001.c:1460,
@@ -89,7 +89,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x01686,,lifted,29,0,yes,no,9,0,0,1,,yes,yes,no,,,,no,,,recomp_001.c:1501,
 0x01699,,lifted,206,1,no,no,15,1,0,2,,no,no,no,,,,no,,,recomp_001.c:1516,
 0x016B3,,lifted,208,1,no,no,16,1,0,0,,no,no,no,,,,no,,,recomp_001.c:1539,
-0x016D2,,lifted,224,1,no,no,22,1,0,1,,yes,yes,no,,,,no,,,recomp_001.c:1563,
+0x016D2,,lifted,224,1,no,no,22,1,0,0,,yes,yes,no,,,,no,,,recomp_001.c:1563,
 0x016F5,,lifted,3,0,yes,no,5,0,0,1,,no,yes,no,,,,no,,,recomp_001.c:1594,
 0x016FF,,lifted,11,0,yes,no,7,0,0,0,,no,yes,no,,,,no,,,recomp_001.c:1605,
 0x0170C,,lifted,30,0,yes,no,9,0,0,0,,no,yes,no,,,,no,,,recomp_001.c:1618,
@@ -109,7 +109,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x01956,,lifted,31,0,yes,no,9,0,0,3,,no,yes,no,,,,no,,,recomp_001.c:2157,
 0x01967,,lifted,156,0,yes,no,63,0,0,6,,yes,no,no,,,,no,,,recomp_001.c:2172,
 0x019E9,,lifted,209,1,no,no,16,1,0,2,,no,no,no,,,,no,,,recomp_001.c:2252,
-0x01A09,,lifted,214,1,no,no,18,1,0,7,,yes,yes,no,,,,no,,,recomp_001.c:2275,
+0x01A09,,lifted,214,1,no,no,18,1,0,6,,yes,yes,no,,,,no,,,recomp_001.c:2275,
 0x01A32,,lifted,343,2,no,no,38,3,0,2,,yes,no,no,,,,no,,,recomp_001.c:2302,
 0x01A8F,,lifted,422,3,no,no,69,2,0,0,,yes,no,no,,,,no,,,recomp_001.c:2354,
 0x01AE8,,cleaned-verified,,0,yes,no,,0,0,8,,no,no,no,,,,no,,,longmath.c:22,host re-check; fidelity longmath_fidelity_test; Deviations: CX and flags; docs/examples/longmath.md
@@ -121,12 +121,12 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x01BA2,,lifted,60,0,yes,no,14,0,0,1,,yes,no,no,,,,no,,,recomp_001.c:2548,
 0x01BC2,,lifted,46,0,yes,no,11,0,0,1,,no,yes,no,,,,no,,,recomp_001.c:2568,
 0x01BD7,,lifted,47,0,yes,no,11,0,0,1,,no,yes,no,,,,no,,,recomp_001.c:2585,
-0x01BEC,,lifted,499,6,no,no,97,3,0,2,,yes,yes,no,,,,no,,,recomp_001.c:2602,
+0x01BEC,,lifted,499,6,no,no,97,3,0,0,,yes,yes,no,,,,no,,,recomp_001.c:2602,
 0x01C0F,,lifted,496,6,no,no,80,2,0,0,,yes,no,no,,,,no,,,recomp_002.c:3,
 0x01CC9,,lifted,440,4,no,no,33,3,0,0,,no,no,no,,,,no,,,recomp_002.c:106,
 0x01D09,,lifted,443,4,no,no,41,3,0,2,,yes,no,no,,,,no,,,recomp_002.c:151,
 0x01D61,,lifted,85,0,yes,no,20,0,0,3,,no,no,no,,,,no,,,recomp_002.c:205,
-0x01D8D,,lifted,333,2,no,no,27,3,0,2,,yes,yes,no,,,,no,,,recomp_002.c:234,
+0x01D8D,,lifted,333,2,no,no,27,3,0,1,,yes,yes,no,,,,no,,,recomp_002.c:234,
 0x01DA5,,lifted,310,2,no,no,4,1,0,2,,no,no,no,,,,no,,,recomp_002.c:272,
 0x01DAC,,lifted,185,1,no,no,5,1,0,2,,no,no,no,,,,no,,,recomp_002.c:283,
 0x01DB5,,lifted,7,0,yes,no,6,0,0,2,,yes,no,no,,,,no,,,recomp_002.c:295,
@@ -137,10 +137,10 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x02280,,lifted,79,0,yes,no,18,0,0,6,,no,no,no,,,,no,,,recomp_002.c:1652,
 0x022A5,,lifted,162,0,yes,no,70,0,0,2,,yes,yes,no,,,,no,,,recomp_002.c:1676,
 0x0231F,,lifted,236,1,no,no,25,2,0,4,,no,no,no,,,,no,,,recomp_002.c:1772,
-0x02353,,lifted,529,10,no,no,39,3,0,0,,no,yes,no,,,,no,,,recomp_002.c:1807,
-0x02378,,lifted,494,6,no,no,19,2,0,5,,no,no,no,,,,no,,,recomp_002.c:1858,
-0x023A1,,lifted,528,10,no,no,3,1,0,1,,no,no,no,,,,no,,,recomp_002.c:1885,
-0x023A7,,lifted,501,6,no,no,144,6,1,1,,yes,no,no,,,,no,,,recomp_002.c:1896,
+0x02353,,lifted,522,10,no,no,39,3,0,0,,no,yes,no,,,,no,,,recomp_002.c:1807,
+0x02378,,lifted,494,6,no,no,19,2,0,1,,no,no,no,,,,no,,,recomp_002.c:1858,
+0x023A1,,lifted,521,10,no,no,3,1,0,1,,no,no,no,,,,no,,,recomp_002.c:1885,
+0x023A7,,lifted,500,6,no,no,144,6,1,1,,yes,no,no,,,,no,,,recomp_002.c:1896,
 0x024F5,,lifted,378,2,no,yes,102,3,0,1,,yes,yes,no,,,,no,,,recomp_002.c:2078,
 0x02522,,lifted,12,0,no,yes,7,1,0,3,,no,no,no,,,,no,,,recomp_002.c:2205,
 0x02530,,lifted,159,0,no,yes,65,1,0,12,,yes,yes,no,,,,no,,,recomp_002.c:2219,
@@ -150,8 +150,8 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x026BA,,lifted,200,1,no,no,14,1,0,3,,no,yes,no,,,,no,,,recomp_002.c:2463,
 0x026D4,,lifted,313,2,no,no,13,1,0,0,,yes,no,no,,,,no,,,recomp_002.c:2485,
 0x026F5,,lifted,346,2,no,no,43,2,0,2,,yes,no,no,,,,no,,,recomp_002.c:2509,
-0x02756,,lifted,524,9,no,no,59,4,0,2,,yes,yes,no,,,,no,,,recomp_002.c:2568,
-0x027A6,,lifted,517,8,no,no,33,2,0,2,,yes,yes,no,,,,no,,,recomp_002.c:2644,
+0x02756,,lifted,517,9,no,no,59,4,0,2,,yes,yes,no,,,,no,,,recomp_002.c:2568,
+0x027A6,,lifted,511,8,no,no,33,2,0,2,,yes,yes,no,,,,no,,,recomp_002.c:2644,
 0x027E6,,lifted,55,0,yes,no,12,0,0,2,,yes,no,no,,,,no,,,recomp_002.c:2691,
 0x02804,,lifted,444,4,no,no,42,3,0,1,,yes,no,no,,,,no,,,recomp_002.c:2711,
 0x0285A,,lifted,445,4,no,no,42,3,0,1,,yes,no,no,,,,no,,,recomp_002.c:2767,
@@ -169,7 +169,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x02B5C,,lifted,242,1,no,no,28,1,0,1,,no,yes,no,,,,no,,,recomp_002.c:3148,
 0x02B85,,lifted,20,0,yes,no,8,0,0,1,,no,yes,no,,,,no,,,recomp_002.c:3188,
 0x02B97,,lifted,450,4,no,no,71,3,0,1,,yes,no,no,,,,no,,,recomp_002.c:3204,
-0x02C34,,lifted,505,7,no,no,15,1,1,2,,no,no,no,,,,no,,,recomp_002.c:3293,
+0x02C34,,lifted,504,7,no,no,15,1,1,2,,no,no,no,,,,no,,,recomp_002.c:3293,
 0x02C4B,jump_via_7B5A,named,,0,no,no,,0,1,2,,no,no,no,,,,no,,,jump_via_7B5A.c:31; jump_via_7B5A.c:41,cleaned body in jump_via_7B5A.c; name inferred (jmp word ds:[0x7B5A]); fn_02C4B is the shim; fidelity fn_02C4B_test 4000 cases; deviations: none
 0x02C4F,,lifted,105,0,yes,no,26,0,0,1,,yes,no,no,,,,no,,,recomp_002.c:3316,
 0x02C87,,lifted,222,1,no,no,21,1,0,1,,yes,no,no,,,,no,,,recomp_002.c:3348,
@@ -182,15 +182,15 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x03039,,lifted,155,0,no,no,62,0,2,1,,yes,no,no,,,,no,,,recomp_002.c:3992,
 0x030CF,,lifted,474,5,no,no,41,2,1,0,,yes,no,no,,,,no,,,recomp_002.c:4072,
 0x0312B,,lifted,454,4,no,no,105,2,4,3,,yes,yes,no,,,,no,,,recomp_002.c:4128,
-0x031FF,,lifted,432,4,no,no,8,1,0,260,,no,yes,no,,,,no,,,recomp_002.c:4249,
+0x031FF,,lifted,432,4,no,no,8,1,0,252,,no,yes,no,,,,no,,,recomp_002.c:4249,
 0x03211,,lifted,489,5,no,no,163,10,1,1,,yes,no,no,,,,no,,,recomp_002.c:4263,
 0x0338F,,lifted,223,1,no,no,21,1,0,3,,no,no,no,,,,no,,,recomp_002.c:4464,
-0x033BB,,lifted,326,2,no,no,22,1,0,5,,yes,no,no,,,,no,,,recomp_003.c:3,
+0x033BB,,lifted,326,2,no,no,22,1,0,2,,yes,no,no,,,,no,,,recomp_003.c:3,
 0x033F2,,lifted,154,0,yes,no,61,0,0,2,,no,no,no,,,,no,,,recomp_003.c:36,
 0x03467,,lifted,190,1,no,no,10,1,0,0,,no,no,no,,,,no,,,recomp_003.c:113,
 0x03478,,lifted,21,0,yes,no,8,0,0,1,,no,yes,no,,,,no,,,recomp_003.c:130,
 0x03488,,lifted,210,1,no,no,16,1,0,2,,no,yes,no,,,,no,,,recomp_003.c:144,
-0x034A5,,lifted,319,2,no,no,18,2,0,7,,yes,no,no,,,,no,,,recomp_003.c:169,
+0x034A5,,lifted,319,2,no,no,18,2,0,2,,yes,no,no,,,,no,,,recomp_003.c:169,
 0x034CD,,lifted,201,1,no,no,14,1,0,2,,yes,yes,no,,,,no,,,recomp_003.c:198,
 0x034EB,,lifted,473,5,no,no,39,1,0,1,,yes,no,no,,,,no,,,recomp_003.c:221,
 0x03541,,lifted,393,2,no,no,193,3,0,2,,yes,no,no,,,,no,,,recomp_003.c:275,
@@ -205,7 +205,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x03EC0,,lifted,279,1,no,no,53,1,0,1,,yes,yes,no,,,,no,,,recomp_003.c:1605,
 0x03F37,,lifted,451,4,no,no,71,5,0,3,,yes,no,no,,,,no,,,recomp_003.c:1674,
 0x03FEF,,lifted,423,3,no,yes,73,2,0,7,,yes,no,no,,,,no,,,recomp_003.c:1765,
-0x040BC,,lifted,520,8,no,no,64,1,0,1,,yes,no,no,,,,no,,,recomp_003.c:1857,
+0x040BC,,lifted,513,8,no,no,64,1,0,1,,yes,no,no,,,,no,,,recomp_003.c:1857,
 0x04158,,lifted,250,1,no,no,31,1,0,0,,no,yes,no,,,,no,,,recomp_003.c:1938,
 0x0418B,,lifted,246,1,no,no,29,1,0,0,,no,yes,no,,,,no,,,recomp_003.c:1978,
 0x041B8,,lifted,251,1,no,no,32,1,0,2,,yes,yes,no,,,,no,,,recomp_003.c:2016,
@@ -215,18 +215,18 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x04291,,lifted,165,0,yes,no,72,0,0,1,,yes,no,no,,,,no,,,recomp_003.c:2150,
 0x0434D,,lifted,497,6,no,no,82,5,0,1,,yes,no,no,,,,no,,,recomp_003.c:2241,
 0x0441E,,lifted,114,0,yes,no,29,0,0,1,,yes,no,no,,,,no,,,recomp_003.c:2347,
-0x04468,,lifted,507,7,no,no,23,2,0,0,,yes,no,no,,,,no,,,recomp_003.c:2387,
-0x0449D,,lifted,522,8,no,no,93,2,0,1,,yes,no,no,,,,no,,,recomp_003.c:2420,
-0x04591,,lifted,525,9,no,no,64,3,0,0,,yes,no,no,,,,no,,,recomp_003.c:2540,
+0x04468,,lifted,506,7,no,no,23,2,0,0,,yes,no,no,,,,no,,,recomp_003.c:2387,
+0x0449D,,lifted,515,8,no,no,93,2,0,1,,yes,no,no,,,,no,,,recomp_003.c:2420,
+0x04591,,lifted,518,9,no,no,64,3,0,0,,yes,no,no,,,,no,,,recomp_003.c:2540,
 0x0461F,,lifted,150,0,yes,no,54,0,0,2,,yes,no,no,,,,no,,,recomp_003.c:2622,
 0x046A1,,lifted,448,4,no,no,51,3,0,2,,yes,no,no,,,,no,,,recomp_003.c:2691,
 0x04721,,lifted,376,2,no,no,92,2,0,0,,yes,no,no,,,,no,,,recomp_003.c:2757,
 0x04801,is_path_separator,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,is_path_separator.c:55; is_path_separator.c:91,cleaned-verified; landed in the game on Paul's decision of 2026-12-14 and stays the worked example (docs/examples/fn_04801.md); name inferred from behavior; fn_04801 is the shim
 0x0481C,,lifted,430,3,no,no,224,9,0,1,,yes,no,no,,,,no,,,recomp_003.c:2871,
-0x04A5F,,lifted,513,7,no,no,61,3,0,0,,yes,no,no,,,,no,,,recomp_003.c:3152,
+0x04A5F,,lifted,508,7,no,no,61,3,0,0,,yes,no,no,,,,no,,,recomp_003.c:3152,
 0x04AEA,,lifted,437,4,no,no,28,1,0,2,,yes,no,no,,,,no,,,recomp_003.c:3231,
 0x04B28,,lifted,475,5,no,no,41,2,0,1,,yes,no,no,,,,no,,,recomp_003.c:3271,
-0x04BA0,,lifted,506,7,no,no,16,1,0,5,,yes,no,no,,,,no,,,recomp_003.c:3326,
+0x04BA0,,lifted,505,7,no,no,16,1,0,5,,yes,no,no,,,,no,,,recomp_003.c:3326,
 0x04BB8,,lifted,498,6,no,no,93,4,0,1,,yes,no,no,,,,no,,,recomp_003.c:3349,
 0x04CB2,,lifted,359,2,no,no,61,5,0,1,,yes,no,no,,,,no,,,recomp_003.c:3473,
 0x04D40,,lifted,294,1,no,no,70,3,0,1,,yes,yes,no,,,,no,,,recomp_003.c:3556,
@@ -243,16 +243,16 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x05071,,lifted,315,2,no,no,14,1,0,2,,no,no,no,,,,no,,,recomp_003.c:4061,
 0x05092,,lifted,204,1,no,no,14,1,0,1,,no,yes,no,,,,no,,,recomp_003.c:4082,
 0x050AD,,lifted,32,0,yes,no,9,0,0,1,,no,yes,no,,,,no,,,recomp_003.c:4105,
-0x050BF,,lifted,391,2,no,no,152,7,0,7,,yes,no,no,,,,no,,,recomp_003.c:4120,
+0x050BF,,lifted,391,2,no,no,152,7,0,2,,yes,no,no,,,,no,,,recomp_003.c:4120,
 0x0522E,,lifted,253,1,no,no,34,1,0,1,,yes,yes,no,,,,no,,,recomp_003.c:4317,
-0x0527D,,lifted,468,5,no,no,14,1,0,8,,no,no,no,,,,no,,,recomp_004.c:3,
+0x0527D,,lifted,468,5,no,no,14,1,0,3,,no,no,no,,,,no,,,recomp_004.c:3,
 0x05298,,lifted,469,5,no,no,14,1,0,2,,yes,no,no,,,,no,,,recomp_004.c:24,
 0x052B4,,lifted,456,4,no,no,149,3,0,4,,yes,no,no,,,,no,,,recomp_004.c:46,
 0x05449,,lifted,467,5,no,no,11,1,0,0,,no,no,no,,,,no,,,recomp_004.c:233,
-0x0545D,,lifted,503,6,no,no,207,7,0,2,,yes,no,no,,,,no,,,recomp_004.c:251,
-0x05660,,lifted,511,7,no,no,42,3,0,0,,no,no,no,,,,no,,,recomp_004.c:513,
+0x0545D,,lifted,502,6,no,no,207,7,0,2,,yes,no,no,,,,no,,,recomp_004.c:251,
+0x05660,,lifted,507,7,no,no,42,3,0,0,,no,no,no,,,,no,,,recomp_004.c:513,
 0x056B8,,lifted,377,2,no,no,96,3,0,3,,yes,no,no,,,,no,,,recomp_004.c:570,
-0x05789,,lifted,405,3,no,no,1,1,0,1,,no,no,no,,,,no,,,recomp_004.c:696,
+0x05789,,lifted,405,3,no,no,1,1,0,0,,no,no,no,,,,no,,,recomp_004.c:696,
 0x0578C,,lifted,471,5,no,no,18,1,0,1,,yes,no,no,,,,no,,,recomp_004.c:703,
 0x057B2,,lifted,486,5,no,no,96,3,0,3,,yes,no,no,,,,no,,,recomp_004.c:730,
 0x058CF,,lifted,257,1,no,no,37,3,0,2,,yes,no,no,,,,no,,,recomp_004.c:848,
@@ -266,9 +266,9 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x05DCD,,lifted,134,0,yes,no,40,0,0,4,,yes,no,no,,,,no,,,recomp_004.c:1769,
 0x05E0C,,lifted,127,0,yes,no,34,0,0,0,,no,no,no,,,,no,,,recomp_004.c:1822,
 0x05E49,,lifted,107,0,yes,no,27,0,0,0,,no,no,no,,,,no,,,recomp_004.c:1868,
-0x05E79,,lifted,102,0,yes,no,25,0,0,16,,yes,no,no,,,,no,,,recomp_004.c:1905,
+0x05E79,,lifted,102,0,yes,no,25,0,0,15,,yes,no,no,,,,no,,,recomp_004.c:1905,
 0x05EA2,,lifted,129,0,yes,no,35,0,0,1,,no,no,no,,,,no,,,recomp_004.c:1939,
-0x05EE3,far_strlen_or_zero,named,,0,yes,no,,0,0,20,,no,no,no,,,,no,,,far_strlen_or_zero.c:90; far_strlen_or_zero.c:142,cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim
+0x05EE3,far_strlen_or_zero,named,,0,yes,no,,0,0,18,,no,no,no,,,,no,,,far_strlen_or_zero.c:90; far_strlen_or_zero.c:142,cleaned-verified (PR #6); name inferred from behavior; fn_05EE3 is the shim
 0x05F02,,lifted,348,2,no,no,45,2,0,0,,yes,no,no,,,,no,,,recomp_004.c:1986,
 0x05F65,,lifted,120,0,yes,no,31,0,0,0,,no,no,no,,,,no,,,recomp_004.c:2044,
 0x05F9D,,lifted,118,0,yes,no,30,0,0,5,,yes,no,no,,,,no,,,recomp_004.c:2086,
@@ -282,7 +282,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x06655,,lifted,174,0,yes,no,87,0,0,5,,yes,no,no,,,,no,,,recomp_004.c:2950,
 0x06734,,lifted,388,2,no,yes,137,3,0,4,,yes,no,no,,,,no,,,recomp_004.c:3057,
 0x06885,,lifted,335,2,no,yes,28,2,0,3,,yes,yes,no,,,,no,,,recomp_004.c:3227,
-0x068C1,,lifted,406,3,no,no,1,1,0,2,,no,no,no,,,,no,,,recomp_004.c:3266,
+0x068C1,,lifted,406,3,no,no,1,1,0,0,,no,no,no,,,,no,,,recomp_004.c:3266,
 0x068C4,,lifted,472,5,no,no,26,1,0,0,,yes,no,no,,,,no,,,recomp_004.c:3273,
 0x06901,,lifted,436,4,no,no,25,1,0,0,,yes,no,no,,,,no,,,recomp_004.c:3311,
 0x06939,save_under_cursor,named,,3,no,no,,2,0,3,,yes,no,yes,B,4,,no,,,save_under_cursor.c:231; save_under_cursor.c:328,cleaned body in save_under_cursor.c; name inferred (counterpart of restore_cursor: clip h to SCREEN_H - y and w to ds:[0x7BCC] - x
@@ -318,16 +318,16 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x07C38,,lifted,121,0,yes,no,31,0,0,2,,no,yes,no,,,,no,,,recomp_005.c:507,
 0x07C6F,,lifted,124,0,yes,no,33,0,0,1,,no,no,no,,,,no,,,recomp_005.c:547,
 0x07CAC,,lifted,103,0,yes,no,25,0,0,0,,yes,yes,no,,,,no,,,recomp_005.c:592,
-0x07CDA,,lifted,523,8,no,no,121,2,0,0,,yes,yes,no,,,,no,,,recomp_005.c:623,
+0x07CDA,,lifted,516,8,no,no,121,2,0,0,,yes,yes,no,,,,no,,,recomp_005.c:623,
 0x07CFC,,lifted,192,1,no,no,12,1,1,0,,yes,no,no,,,,no,,,recomp_005.c:771,
 0x07D18,,lifted,13,0,yes,no,7,0,0,1,,yes,no,no,,,,no,,,recomp_005.c:793,
-0x07D28,,lifted,518,8,no,no,46,2,0,3,,yes,no,no,,,,no,,,recomp_005.c:806,
+0x07D28,,lifted,512,8,no,no,46,2,0,3,,yes,no,no,,,,no,,,recomp_005.c:806,
 0x07DA6,,lifted,144,0,yes,no,48,1,0,2,,yes,no,no,,,,no,,,recomp_005.c:868,
 0x07E2B,,lifted,425,3,no,no,129,2,0,1,,yes,no,no,,,,no,,,recomp_005.c:930,
 0x07F65,,lifted,453,4,no,no,92,2,0,2,,yes,no,no,,,,no,,,recomp_005.c:1085,
-0x08054,,lifted,526,9,no,no,76,3,0,2,,yes,no,no,,,,no,,,recomp_005.c:1195,
-0x08116,,lifted,532,10,no,no,237,15,0,0,,yes,no,no,,,,no,,,recomp_005.c:1289,
-0x083BA,,lifted,531,10,no,no,213,10,0,1,,yes,no,no,,,,no,,,recomp_005.c:1573,
+0x08054,,lifted,519,9,no,no,76,3,0,2,,yes,no,no,,,,no,,,recomp_005.c:1195,
+0x08116,,lifted,524,10,no,no,237,15,0,0,,yes,no,no,,,,no,,,recomp_005.c:1289,
+0x083BA,,lifted,523,10,no,no,213,10,0,1,,yes,no,no,,,,no,,,recomp_005.c:1573,
 0x0862D,,lifted,239,1,no,no,27,3,0,2,,yes,no,no,,,,no,,,recomp_005.c:1829,
 0x08671,,lifted,447,4,no,no,50,6,0,2,,yes,no,no,,,,no,,,recomp_005.c:1866,
 0x0868F,,lifted,232,1,no,no,24,3,0,1,,yes,no,no,,,,no,,,recomp_005.c:1935,
@@ -347,7 +347,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x08CCD,,lifted,226,1,no,no,22,2,0,2,,yes,no,no,,,,no,,,recomp_005.c:2799,
 0x08D01,,lifted,275,1,no,no,52,4,0,2,,yes,no,no,,,,no,,,recomp_005.c:2832,
 0x08D7A,,lifted,110,0,yes,no,28,1,0,5,,no,no,no,,,,no,,,recomp_005.c:2901,
-0x08DB7,,lifted,502,6,no,no,185,15,0,5,,yes,no,no,,,,no,,,recomp_005.c:2941,
+0x08DB7,,lifted,501,6,no,no,185,15,0,5,,yes,no,no,,,,no,,,recomp_005.c:2941,
 0x08F75,,lifted,330,2,no,no,24,3,0,21,,yes,no,no,,,,no,,,recomp_005.c:3159,
 0x08FB5,play_sound_effect,named,,1,no,no,,1,0,4,,no,no,yes,A,2,,no,,,play_sound_effect.c:164; play_sound_effect.c:194,cleaned body in play_sound_effect.c; name inferred (DG_SFX_HW gate
 0x08FF0,,lifted,495,6,no,no,23,6,0,0,,no,no,no,,,,no,,,recomp_005.c:3199,
@@ -445,7 +445,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0C6A6,game_startup,named,,11,no,no,,38,1,1,,yes,no,no,,,,no,,,game_startup.c:793; game_startup.c:1531,cleaned body in game_startup.c; name inferred; fn_0C6A6 is the shim; fidelity fn_0C6A6_test 4000 cases; deviations: none
 0x0CC2C,exit_with_farewell,named,,1,no,no,,1,0,2,,no,no,no,,,,no,,,exit_with_farewell.c:79; exit_with_farewell.c:127,cleaned body in exit_with_farewell.c; name inferred (copy random farewell string 0xE1..0xE4 to local buffer; check_save_path(0); fatal_exit(buffer)); fn_0CC2C is the shim; fidelity fn_0CC2C_test 4000 cases; deviations: none
 0x0CC83,get_path_buffer,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,get_path_buffer.c:68; get_path_buffer.c:104,cleaned body in get_path_buffer.c; name inferred; fn_0CC83 is the shim; fidelity fn_0CC83_test 4000 cases; deviations: none
-0x0CCD7,check_save_path,named,,0,yes,no,,0,0,4,,yes,no,yes,C,2,,no,,,check_save_path.c:388; check_save_path.c:511,cleaned body in check_save_path.c; name inferred (splits save path
+0x0CCD7,check_save_path,named,,0,yes,no,,0,0,3,,yes,no,yes,C,2,,no,,,check_save_path.c:388; check_save_path.c:511,cleaned body in check_save_path.c; name inferred (splits save path
 0x0CDDB,run_game_state_machine,named,,0,yes,no,,0,0,1,,no,no,yes,C,2,,no,,,run_game_state_machine.c:409; run_game_state_machine.c:444,cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0
 0x0CF75,read_be16,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,read_be16.c:47; read_be16.c:70,cleaned body in read_be16.c; name inferred; fn_0CF75 is the shim; fidelity fn_0CF75_test 4000 cases; deviations: none
 0x0CF9D,,lifted,83,0,yes,no,19,1,0,0,,yes,no,no,,,,no,,,recomp_007.c:219,
@@ -463,7 +463,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x0DC3F,push_font,named,,0,yes,no,,0,0,5,,yes,no,no,,,,no,,,push_font.c:83; push_font.c:112,cleaned body in push_font.c; name inferred; fn_0DC3F is the shim; fidelity fn_0DC3F_test 4000 cases; deviations: pop_font (fn_0DC76) appended after the retf kept only in the commented lifted copy
 0x0DC76,pop_font,named,,0,yes,no,,0,0,5,,yes,no,no,,,,no,,,pop_font.c:47; pop_font.c:66,cleaned body in pop_font.c; name inferred; fn_0DC76 is the shim; fidelity fn_0DC76_test 4000 cases; deviations: none
 0x0DC9E,,lifted,271,1,no,no,49,2,0,0,,yes,no,no,,,,no,,,recomp_007.c:579,
-0x0DD23,,lifted,533,11,no,no,429,8,0,0,,yes,no,no,,,,no,,,recomp_007.c:642,
+0x0DD23,,lifted,525,11,no,no,429,8,0,0,,yes,no,no,,,,no,,,recomp_007.c:642,
 0x0E1D5,,lifted,284,1,no,no,55,2,0,0,,yes,no,no,,,,no,,,recomp_007.c:1113,
 0x0E281,load_sprite_from_file,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,load_sprite_from_file.c:132; load_sprite_from_file.c:231,cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none
 0x0E359,load_sprite_control,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,load_sprite_control.c:205; load_sprite_control.c:355,cleaned body in load_sprite_control.c; name inferred (Reads one sprite control record from an open file into a 0x19-byte entry: 8-byte header; header fields copied; handle allocated and locked for the two data lengths; both data chunks read (fatal on short reads); entry +0x13 set to the total length in video mode 2; handle unlocked); fn_0E359 is the shim; fidelity fn_0E359_test 4000 cases; deviations: none
@@ -625,8 +625,8 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x18D26,start_park_view,named,,0,yes,no,,0,0,0,,no,no,yes,D,1,,no,,,start_park_view.c:200; start_park_view.c:266,cleaned body in start_park_view.c; name inferred (ds:[0x3C69]=2
 0x18E2B,place_centered_text,named,,0,yes,no,,1,0,0,,yes,no,yes,D,1,,no,,,place_centered_text.c:86; place_centered_text.c:117,cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none
 0x18E69,title_button_handler,named,,0,yes,no,,0,0,0,,yes,no,yes,BCD,7,,no,,,title_button_handler.c:388; title_button_handler.c:682,cleaned body in title_button_handler.c; name inferred (title New/Old/Exit hotspot handler: highlight
-0x19158,,lifted,516,7,no,no,217,16,0,0,,yes,no,no,,,,no,,,recomp_010.c:103,
-0x19224,,lifted,514,7,no,no,143,13,0,0,,yes,no,no,,,,no,,,recomp_010.c:360,
+0x19158,,lifted,510,7,no,no,217,16,0,0,,yes,no,no,,,,no,,,recomp_010.c:103,
+0x19224,,lifted,509,7,no,no,143,13,0,0,,yes,no,no,,,,no,,,recomp_010.c:360,
 0x193A8,,lifted,36,0,yes,no,9,1,0,0,,yes,no,no,,,,no,,,recomp_010.c:537,
 0x193CE,,lifted,252,1,no,no,32,2,0,0,,yes,no,no,,,,no,,,recomp_010.c:553,
 0x193F2,,lifted,218,1,no,no,18,2,0,0,,no,no,no,,,,no,,,recomp_010.c:599,
@@ -648,7 +648,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x1A4EA,step_object_script,named,,0,yes,no,,0,0,0,,yes,no,no,,,,no,,,step_object_script.c:117; step_object_script.c:177,cleaned body in step_object_script.c; name inferred (Far  entry 1A4E:000A. One word argument ss:[bp+6] execute flag. Decodes the next command of the current object ds:[0x580E] with fn_1B2AC command byte  two operands  returns the length. If the argument != 0  runs it with fn_1A649command  op1  op2  otherwise the result is 0. If the result is 0 the object's script pointer offset +0 advances by the length. AX = result.); fn_1A4EA is the shim; fidelity fn_1A4EA_test 4000 cases; deviations: none
 0x1A566,is_script_action_cmd,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,is_script_action_cmd.c:81; is_script_action_cmd.c:105,cleaned body in is_script_action_cmd.c; name inferred; fn_1A566 is the shim; fidelity fn_1A566_test 4000 cases; deviations: none
 0x1A5DA,is_script_cond_cmd,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,is_script_cond_cmd.c:79; is_script_cond_cmd.c:103,cleaned body in is_script_cond_cmd.c; name inferred; fn_1A5DA is the shim; fidelity fn_1A5DA_test 4000 cases; deviations: none
-0x1A649,,lifted,504,6,no,no,334,33,7,0,,yes,yes,no,,,,no,,,recomp_010.c:788,
+0x1A649,,lifted,503,6,no,no,334,33,7,0,,yes,yes,no,,,,no,,,recomp_010.c:788,
 0x1A965,set_script_flag,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,set_script_flag.c:43; set_script_flag.c:63,cleaned body in set_script_flag.c; name inferred; fn_1A965 is the shim; fidelity fn_1A965_test 4000 cases; deviations: none
 0x1A986,add_act_flag,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,add_act_flag.c:42; add_act_flag.c:65,cleaned body in add_act_flag.c; name inferred; fn_1A986 is the shim; fidelity fn_1A986_test 4000 cases; deviations: none
 0x1A9A7,clear_act_flag,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,clear_act_flag.c:58; clear_act_flag.c:75,cleaned body in clear_act_flag.c; name inferred; fn_1A9A7 is the shim; fidelity fn_1A9A7_test 4000 cases; deviations: none (unreachable tail after retf at L_fn_1A9A7_000028 kept only in the commented lifted copy)
@@ -737,7 +737,7 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x20345,draw_park_status_summary,named,,7,no,yes,,1,0,2,,yes,no,no,,,,yes,D,,draw_park_status_summary.c:372; draw_park_status_summary.c:670,cleaned body in draw_park_status_summary.c; name inferred (totals over 10 pens; six rows: total dinos
 0x205B0,update_coin_counter,named,,7,no,yes,,11,0,1,,yes,yes,no,,,,yes,E,,update_coin_counter.c:401; update_coin_counter.c:730,cleaned body in update_coin_counter.c; name inferred (counter state machine; adds $1 to working and committed cash); fn_205B0 is the shim; fidelity fn_205B0_test 4000 cases; deviations: none
 0x2078E,,lifted,477,5,no,no,51,4,0,0,,yes,no,no,,,,no,,,recomp_012.c:40,
-0x20817,,lifted,521,8,no,no,73,9,0,0,,yes,no,no,,,,no,,,recomp_012.c:107,
+0x20817,,lifted,514,8,no,no,73,9,0,0,,yes,no,no,,,,no,,,recomp_012.c:107,
 0x208E6,enter_picture_view,named,,0,yes,no,,0,0,0,,yes,no,yes,AC,4,,no,,,enter_picture_view.c:210; enter_picture_view.c:314,cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC
 0x20A2A,add_hotspot_list,named,,1,no,no,,1,0,0,,yes,no,yes,C,2,,no,,,add_hotspot_list.c:131; add_hotspot_list.c:176,cleaned body in add_hotspot_list.c; name inferred (loops count 16-byte records at a far ptr
 0x20A85,setup_screen_hotspots,named,,0,yes,no,,0,0,2,,no,no,yes,C,2,,no,,,setup_screen_hotspots.c:104; setup_screen_hotspots.c:135,cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B
@@ -882,49 +882,49 @@ address,name,status,order,depth,leaf,recursive,insns,callees,indirect,callers,ho
 0x2E46F,sell_park_value,named,,0,yes,no,,0,0,0,,yes,no,no,,,,yes,WE,,sell_park_value.c:217; sell_park_value.c:352,cleaned body in sell_park_value.c; name inferred (committed cash += pen land value price[land]*(year+10)/10 for pens with field > -2; += species price*count*(rand%50+50)/100; -= loan; += buildings count*price*(year+5)/10; working cash = committed cash); fn_2E46F is the shim; fidelity fn_2E46F_test 4000 cases; deviations: none
 0x2E598,,lifted,191,1,no,no,11,3,0,0,,yes,no,no,,,,no,,,recomp_014.c:212,
 0x2E5C1,,lifted,446,4,no,no,46,5,0,0,,no,no,no,,,,no,,,recomp_014.c:234,
-0x2E634,,lifted,500,6,no,no,137,13,0,1,,yes,no,no,,,,no,,,recomp_014.c:292,
-0x2E79A,,lifted,530,10,no,no,172,15,0,1,,yes,no,no,,,,no,,,recomp_014.c:459,
-0x2E89F,,lifted,512,7,no,no,59,8,0,1,,no,no,no,,,,no,,,recomp_014.c:687,
-0x2E927,write_network_use_stamp,named,,0,yes,no,,0,0,2,,no,no,no,,,,no,,,write_network_use_stamp.c:157; write_network_use_stamp.c:259,cleaned body in write_network_use_stamp.c; name inferred (Far  entry 2E79:0197. No arguments. Reads the current date fn_01673 and time fn_01686. If fn_033BBds:0xCD10  6 == 0  opens the network-use file ds:0xCD10 fn_050BF  mode 4  if the handle >= 0  reads its 4-byte DOS stamp fn_016D2  sets the stamp date day  month  year - 1980 and time minutes  hours  seconds kept  writes it back fn_01BEC and closes the file fn_034A5.); fn_2E927 is the shim; fidelity fn_2E927_test 4000 cases; deviations: none
-0x2EA04,default_drive_is_remote,named,,0,yes,no,,0,0,2,,no,no,no,,,,no,,,default_drive_is_remote.c:83; default_drive_is_remote.c:136,cleaned body in default_drive_is_remote.c; name inferred (0 if DOS < 3.1; else intdos AX=4409h BL=0; AX = 1 if DX & 0x1000 (remote)); fn_2EA04 is the shim; fidelity fn_2EA04_test 4000 cases; deviations: none
-0x2EA5D,check_network_use_stamp,named,,0,yes,no,,0,0,2,,no,no,no,,,,no,,,check_network_use_stamp.c:150; check_network_use_stamp.c:252,cleaned body in check_network_use_stamp.c; name inferred (Far  entry 2E79:02CD. No arguments. Reads the current date and time and compares them with the 4-byte DOS stamp ds:0xCD60. Returns 1 if the stamp year is 0 or the stamp date is not today  otherwise returns 0 if the current time minus the stamp time in minutes since midnight is below 30 unsigned  else 1. The callers refresh the stamp with write_network_use_stamp when this returns nonzero.); fn_2EA5D is the shim; fidelity fn_2EA5D_test 4000 cases; deviations: none
-0x2EB23,,lifted,519,8,no,no,61,6,0,1,,yes,no,no,,,,no,,,recomp_014.c:777,
-0x2EBB5,,lifted,515,7,no,no,143,7,0,1,,no,no,no,,,,no,,,recomp_014.c:856,
-0x2EC25,,lifted,510,7,no,no,39,4,0,1,,no,no,no,,,,no,,,recomp_014.c:1041,
-0x2EC83,,lifted,508,7,no,no,27,4,0,1,,no,no,no,,,,no,,,recomp_014.c:1095,
-0x2ECCD,,lifted,509,7,no,no,27,4,0,1,,no,no,no,,,,no,,,recomp_014.c:1137,
-0x2ED17,,lifted,527,9,no,no,199,10,0,1,,yes,yes,no,,,,no,,,recomp_014.c:1179,
-0x2EDA3,press_any_key_and_exit,named,,0,yes,no,,0,0,5,,no,no,no,,,,no,,,press_any_key_and_exit.c:97; press_any_key_and_exit.c:125,cleaned body in press_any_key_and_exit.c; name inferred (print -- Press any key --; read key (retry once on 0); fatal_exit with Aloha); fn_2EDA3 is the shim; fidelity fn_2EDA3_test 4000 cases; deviations: none (unreachable routine at 0x2EDD8 after the retf kept only in the commented lifted copy)
-0x2EE1A,,lifted,299,1,no,no,99,2,0,1,,yes,yes,no,,,,no,,,recomp_014.c:1422,
-0x2EEFF,,lifted,91,0,yes,no,21,0,0,0,,yes,yes,no,,,,no,,,recomp_014.c:1537,
+0x2E634,init_swap_file,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,init_swap_file.c:225; init_swap_file.c:394,cleaned body in init_swap_file.c; name inferred; fn_2E634 is the shim; fidelity fn_2E634_test 4000 cases; deviations: none
+0x2E79A,verify_product_license,named,,0,yes,no,,0,0,1,,yes,no,no,,,,no,,,verify_product_license.c:296; verify_product_license.c:430,cleaned body in verify_product_license.c; name inferred; fn_2E79A is the shim; fidelity fn_2E79A_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2E89F,acquire_network_use_stamp,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,acquire_network_use_stamp.c:112; acquire_network_use_stamp.c:139,cleaned body in acquire_network_use_stamp.c; name inferred; fn_2E89F is the shim; fidelity fn_2E89F_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2E927,write_network_use_stamp,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,write_network_use_stamp.c:157; write_network_use_stamp.c:259,cleaned body in write_network_use_stamp.c; name inferred (Far  entry 2E79:0197. No arguments. Reads the current date fn_01673 and time fn_01686. If fn_033BBds:0xCD10  6 == 0  opens the network-use file ds:0xCD10 fn_050BF  mode 4  if the handle >= 0  reads its 4-byte DOS stamp fn_016D2  sets the stamp date day  month  year - 1980 and time minutes  hours  seconds kept  writes it back fn_01BEC and closes the file fn_034A5.); fn_2E927 is the shim; fidelity fn_2E927_test 4000 cases; deviations: none
+0x2EA04,default_drive_is_remote,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,default_drive_is_remote.c:83; default_drive_is_remote.c:136,cleaned body in default_drive_is_remote.c; name inferred (0 if DOS < 3.1; else intdos AX=4409h BL=0; AX = 1 if DX & 0x1000 (remote)); fn_2EA04 is the shim; fidelity fn_2EA04_test 4000 cases; deviations: none
+0x2EA5D,check_network_use_stamp,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,check_network_use_stamp.c:150; check_network_use_stamp.c:252,cleaned body in check_network_use_stamp.c; name inferred (Far  entry 2E79:02CD. No arguments. Reads the current date and time and compares them with the 4-byte DOS stamp ds:0xCD60. Returns 1 if the stamp year is 0 or the stamp date is not today  otherwise returns 0 if the current time minus the stamp time in minutes since midnight is below 30 unsigned  else 1. The callers refresh the stamp with write_network_use_stamp when this returns nonzero.); fn_2EA5D is the shim; fidelity fn_2EA5D_test 4000 cases; deviations: none
+0x2EB23,read_product_pf,named,,0,yes,no,,0,0,0,,yes,no,no,,,,no,,,read_product_pf.c:117; read_product_pf.c:201,cleaned body in read_product_pf.c; name inferred; fn_2EB23 is the shim; fidelity fn_2EB23_test 4000 cases; deviations: none
+0x2EBB5,write_product_pf,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,write_product_pf.c:224; write_product_pf.c:296,cleaned body in write_product_pf.c; name inferred; fn_2EBB5 is the shim; fidelity fn_2EBB5_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2EC25,show_disk_damaged_error,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,show_disk_damaged_error.c:97; show_disk_damaged_error.c:112,cleaned body in show_disk_damaged_error.c; name inferred; fn_2EC25 is the shim; fidelity fn_2EC25_test 4000 cases; deviations: none
+0x2EC83,show_bad_duplication_error,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,show_bad_duplication_error.c:79; show_bad_duplication_error.c:94,cleaned body in show_bad_duplication_error.c; name inferred; fn_2EC83 is the shim; fidelity fn_2EC83_test 4000 cases; deviations: none
+0x2ECCD,show_demo_expired_error,named,,0,yes,no,,0,0,0,,no,no,no,,,,no,,,show_demo_expired_error.c:78; show_demo_expired_error.c:93,cleaned body in show_demo_expired_error.c; name inferred; fn_2ECCD is the shim; fidelity fn_2ECCD_test 4000 cases; deviations: none
+0x2ED17,,lifted,520,9,no,no,199,10,0,0,,yes,yes,no,,,,no,,,recomp_014.c:314,
+0x2EDA3,press_any_key_and_exit,named,,0,yes,no,,0,0,1,,no,no,no,,,,no,,,press_any_key_and_exit.c:97; press_any_key_and_exit.c:125,cleaned body in press_any_key_and_exit.c; name inferred (print -- Press any key --; read key (retry once on 0); fatal_exit with Aloha); fn_2EDA3 is the shim; fidelity fn_2EDA3_test 4000 cases; deviations: none (unreachable routine at 0x2EDD8 after the retf kept only in the commented lifted copy)
+0x2EE1A,,lifted,299,1,no,no,99,2,0,0,,yes,yes,no,,,,no,,,recomp_014.c:557,
+0x2EEFF,,lifted,91,0,yes,no,21,0,0,0,,yes,yes,no,,,,no,,,recomp_014.c:672,
 0x2EF2B,alloc_handle,named,,0,no,no,,0,1,13,,yes,no,no,,,,no,,,alloc_handle.c:151; alloc_handle.c:275,cleaned body in alloc_handle.c; name inferred (resource memory manager: allocate handle and block); fn_2EF2B is the shim; fidelity fn_2EF2B_test 4000 cases; deviations: none
 0x2EFE1,alloc_mem,named,,0,yes,no,,0,0,9,,yes,yes,no,,,,no,,,alloc_mem.c:146; alloc_mem.c:215,cleaned body in alloc_mem.c; name inferred; fn_2EFE1 is the shim; fidelity fn_2EFE1_test 4000 cases; deviations: fn_2F041 appended after the retf kept only in the commented lifted copy
-0x2F041,,lifted,334,2,no,no,27,4,0,0,,yes,no,no,,,,no,,,recomp_014.c:1571,
-0x2F079,,lifted,307,1,no,no,221,4,0,0,,yes,no,no,,,,no,,,recomp_014.c:1617,
-0x2F0C3,,lifted,187,1,no,no,8,1,0,0,,no,no,no,,,,no,,,recomp_014.c:1880,
+0x2F041,,lifted,334,2,no,no,27,4,0,0,,yes,no,no,,,,no,,,recomp_014.c:706,
+0x2F079,,lifted,307,1,no,no,221,4,0,0,,yes,no,no,,,,no,,,recomp_014.c:752,
+0x2F0C3,,lifted,187,1,no,no,8,1,0,0,,no,no,no,,,,no,,,recomp_014.c:1015,
 0x2F0CD,compact_heap,named,,0,yes,no,,0,0,3,,yes,no,no,,,,no,,,compact_heap.c:290; compact_heap.c:485,cleaned body in compact_heap.c; name inferred (Compacts the game heap: walks blocks chained by segment; slides movable blocks down into free blocks; and when the next block is fixed moves the largest suitable movable block forward; freeing and splitting as needed; finally ds:[0x742C] = ds:[0x742A]); fn_2F0CD is the shim; fidelity fn_2F0CD_test 4000 cases; deviations: none
 0x2F28C,free_handle,named,,0,yes,no,,0,0,10,,yes,no,no,,,,no,,,free_handle.c:109; free_handle.c:175,cleaned body in free_handle.c; name inferred (resource memory manager: free handle (errors 4/5/6; moved blocks via fn_2F9A6
 0x2F30B,free_mem,named,,0,yes,no,,0,0,6,,no,no,no,,,,no,,,free_mem.c:209; free_mem.c:253,cleaned body in free_mem.c; name inferred (companion of alloc_mem: free far pointer segment-1 via free_heap_block unless manager not set up / below table / 0:0); fn_2F30B is the shim; fidelity fn_2F30B_test 4000 cases; deviations: none
 0x2F33A,alloc_heap_block,named,,0,yes,no,,0,0,2,,yes,no,no,,,,no,,,alloc_heap_block.c:110; alloc_heap_block.c:186,"cleaned body in alloc_heap_block.c; name inferred (Near  entry 2EE1:052A. AX = size in paragraphs. Walks the game heap blocks chained by segment  size word +2  flags byte +8 with 0x80 = in use from the rover ds:[0x742C]  wrapping from ds:[0x742E] to ds:[0x742A]  until a free block with size >= AX is found or the walk returns to the start failure: returns with the flags of the last compare. A found block larger than AX + 1 is split: the remainder gets a cleared header  its size  prev links  the block is sized AX. Then word +4 = 0  flags = 0x80  rover = block  AX = block segment  ZF from ""and ax  ax"".); fn_2F33A is the shim; fidelity fn_2F33A_test 4000 cases; deviations: none"
-0x2F3C6,,lifted,235,1,no,no,24,1,0,1,,yes,no,no,,,,no,,,recomp_014.c:1903,
+0x2F3C6,,lifted,235,1,no,no,24,1,0,1,,yes,no,no,,,,no,,,recomp_014.c:1038,
 0x2F40B,free_heap_block,named,,0,yes,no,,0,0,4,,yes,no,no,,,,no,,,free_heap_block.c:89; free_heap_block.c:149,cleaned body in free_heap_block.c; name inferred; fn_2F40B is the shim; fidelity fn_2F40B_test 4000 cases; deviations: none
 0x2F48A,clear_block_header,named,,0,yes,no,,0,0,3,,yes,no,no,,,,no,,,clear_block_header.c:41; clear_block_header.c:60,cleaned body in clear_block_header.c; name inferred (clear 16-byte block header at ES:0000 (rep stosw 8 words)); fn_2F48A is the shim; fidelity fn_2F48A_test 4000 cases; deviations: none
 0x2F498,lock_handle,named,,0,no,no,,0,2,18,,yes,no,no,,,,no,,,lock_handle.c:150; lock_handle.c:259,cleaned body in lock_handle.c; name inferred (resource memory manager: lock handle
-0x2F55B,,lifted,70,0,no,no,16,0,1,0,,no,no,no,,,,no,,,recomp_014.c:1944,
-0x2F576,,lifted,104,0,yes,no,25,0,0,0,,no,no,no,,,,no,,,recomp_014.c:1966,
+0x2F55B,,lifted,70,0,no,no,16,0,1,0,,no,no,no,,,,no,,,recomp_014.c:1079,
+0x2F576,,lifted,104,0,yes,no,25,0,0,0,,no,no,no,,,,no,,,recomp_014.c:1101,
 0x2F5A7,unlock_handle,named,,0,no,no,,0,1,9,,yes,no,no,,,,no,,,unlock_handle.c:90; unlock_handle.c:145,cleaned body in unlock_handle.c; name inferred (resource memory manager: unlock handle (clear bit 0x20 on handle and block header; error 4 if not a handle)); fn_2F5A7 is the shim; fidelity fn_2F5A7_test 4000 cases; deviations: none
-0x2F603,,lifted,164,0,yes,no,71,0,0,1,,yes,no,no,,,,no,,,recomp_014.c:2002,
-0x2F6A1,,lifted,305,1,no,no,163,5,0,1,,yes,no,no,,,,no,,,recomp_014.c:2084,
-0x2F831,,lifted,340,2,no,no,34,2,0,1,,yes,no,no,,,,no,,,recomp_014.c:2285,
-0x2F87F,,lifted,300,1,no,no,110,1,0,1,,yes,no,no,,,,no,,,recomp_014.c:2332,
+0x2F603,,lifted,164,0,yes,no,71,0,0,1,,yes,no,no,,,,no,,,recomp_014.c:1137,
+0x2F6A1,,lifted,305,1,no,no,163,5,0,1,,yes,no,no,,,,no,,,recomp_014.c:1219,
+0x2F831,,lifted,340,2,no,no,34,2,0,1,,yes,no,no,,,,no,,,recomp_014.c:1420,
+0x2F87F,,lifted,300,1,no,no,110,1,0,1,,yes,no,no,,,,no,,,recomp_014.c:1467,
 0x2F984,init_block_table,named,,0,yes,no,,0,0,2,,yes,no,no,,,,no,,,init_block_table.c:58; init_block_table.c:87,cleaned body in init_block_table.c; name inferred (near; ds:[si+0xE] = AX; fill ds:[si+0xA]/2 words at AX:0 with 0xFFFF; AX = AX + size>>4); fn_2F984 is the shim; fidelity fn_2F984_test 4000 cases; deviations: none
-0x2F9A6,,lifted,42,0,yes,no,10,0,0,0,,yes,no,no,,,,no,,,recomp_014.c:2471,
+0x2F9A6,,lifted,42,0,yes,no,10,0,0,0,,yes,no,no,,,,no,,,recomp_014.c:1606,
 0x2F9C0,find_free_table_slot,named,,0,yes,no,,0,0,4,,yes,no,no,,,,no,,,find_free_table_slot.c:59; find_free_table_slot.c:90,cleaned body in find_free_table_slot.c; name inferred (find first 0xFFFF slot in descriptor BX table; DX = offset; dec free count); fn_2F9C0 is the shim; fidelity fn_2F9C0_test 4000 cases; deviations: none
 0x2F9E2,copy_huge_words,named,,0,yes,no,,0,0,2,,yes,no,no,,,,no,,,copy_huge_words.c:68; copy_huge_words.c:117,cleaned body in copy_huge_words.c; name inferred (near copy of DX:CX words DS:SI -> ES:DI in 0x7FF8-word chunks across segments); fn_2F9E2 is the shim; fidelity fn_2F9E2_test 4000 cases; deviations: none
-0x2FA1A,,lifted,115,0,yes,no,29,0,0,0,,yes,yes,no,,,,no,,,recomp_014.c:2494,
-0x2FA52,,lifted,1,0,yes,no,4,0,0,0,,no,yes,no,,,,no,,,recomp_014.c:2533,
-0x2FA5B,,lifted,269,1,no,no,48,2,0,0,,yes,no,no,,,,no,,,recomp_014.c:2543,
-0x2FAC1,,lifted,264,1,no,no,46,1,0,0,,yes,no,no,,,,no,,,recomp_014.c:2606,
+0x2FA1A,,lifted,115,0,yes,no,29,0,0,0,,yes,yes,no,,,,no,,,recomp_014.c:1629,
+0x2FA52,,lifted,1,0,yes,no,4,0,0,0,,no,yes,no,,,,no,,,recomp_014.c:1668,
+0x2FA5B,,lifted,269,1,no,no,48,2,0,0,,yes,no,no,,,,no,,,recomp_014.c:1678,
+0x2FAC1,,lifted,264,1,no,no,46,1,0,0,,yes,no,no,,,,no,,,recomp_014.c:1741,
 0x2FB1A,map_ems_block,named,,0,yes,no,,0,0,2,,no,yes,no,,,,no,,,map_ems_block.c:56; map_ems_block.c:86,cleaned body in map_ems_block.c; name inferred (near; INT 67h AX=4400 BX=DX>>6 DX=ds:0x7467; ES = ds:0x7469; DI = (DX & 0x3F) << 8); fn_2FB1A is the shim; fidelity fn_2FB1A_test 4000 cases; deviations: none
 0x2FB3E,,lifted,122,0,yes,no,32,0,0,0,,yes,yes,no,,,,no,,,recomp_015.c:3,
 0x2FB80,,lifted,24,0,yes,no,8,0,0,0,,yes,no,no,,,,no,,,recomp_015.c:43,
