@@ -748,7 +748,9 @@ void fn_18186(CPU *cpu);
 void fn_181AB(CPU *cpu);
 void fn_18228(CPU *cpu);
 void fn_1834F(CPU *cpu);
+void top_ten_insert(CPU *cpu); /* 0x1834F; name inferred from behavior, fn_1834F is its shim */
 void fn_184C6(CPU *cpu);
+void draw_top_ten(CPU *cpu); /* 0x184C6; name inferred from behavior, fn_184C6 is its shim */
 void fn_1863E(CPU *cpu);
 void fn_18662(CPU *cpu);
 void update_title_intro_frame(CPU *cpu); /* 0x1872E; name inferred from behavior, fn_1872E is its shim */
@@ -871,6 +873,7 @@ void draw_centered_caption(CPU *cpu); /* 0x1E47D; name inferred from behavior, f
 void fn_1E47D(CPU *cpu);
 void fn_1E556(CPU *cpu);
 void fn_1E5D8(CPU *cpu);
+void draw_staff_tab(CPU *cpu); /* 0x1E5D8; name inferred from behavior, fn_1E5D8 is its shim */
 void fn_1E6DB(CPU *cpu);
 void fn_1E74D(CPU *cpu);
 void fn_1E948(CPU *cpu);
@@ -882,6 +885,7 @@ void handle_object_panel_control(CPU *cpu); /* 0x1ECE4; name inferred from behav
 void fn_1ECE4(CPU *cpu);
 void fn_1EFD9(CPU *cpu);
 void fn_1F1E2(CPU *cpu);
+void draw_staff_payroll(CPU *cpu); /* 0x1F1E2; name inferred from behavior, fn_1F1E2 is its shim */
 void start_view3(CPU *cpu); /* 0x1F360; name inferred from behavior, fn_1F360 is its shim */
 void fn_1F360(CPU *cpu);
 void refresh_selection_panel(CPU *cpu); /* 0x1F47F; name inferred from behavior, fn_1F47F is its shim */
@@ -973,6 +977,7 @@ void setup_bank_screen(CPU *cpu); /* 0x25B79; name inferred from behavior, fn_25
 void tick_walkers(CPU *cpu); /* 0x25C25; name inferred from behavior, fn_25C25 is its shim */
 void fn_25C25(CPU *cpu);
 void fn_25E11(CPU *cpu);
+void bank_loan_buttons(CPU *cpu); /* 0x25E11; name inferred from behavior, fn_25E11 is its shim */
 void fn_25FE2(CPU *cpu);
 void fn_26197(CPU *cpu);
 void fn_261C0(CPU *cpu);
@@ -1045,6 +1050,7 @@ void fn_2A79F(CPU *cpu);
 void fn_2B038(CPU *cpu);
 void fn_2B10F(CPU *cpu);
 void fn_2B864(CPU *cpu);
+void payroll(CPU *cpu); /* 0x2B864; name inferred from behavior, fn_2B864 is its shim */
 void fn_2BA4A(CPU *cpu);
 void fn_2BAE7(CPU *cpu);
 void concession_staff_share(CPU *cpu); /* 0x2BAE7; name inferred from behavior, fn_2BAE7 is its shim */
