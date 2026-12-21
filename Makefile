@@ -29,6 +29,7 @@ SRC := src/boot.c \
        src/recomp/ems.c \
        src/recomp/digi.c \
        src/recomp/settings.c \
+       src/recomp/multi_dino.c \
        src/recomp/economy.c \
        src/recomp/longmath.c \
        src/recomp/vline.c \

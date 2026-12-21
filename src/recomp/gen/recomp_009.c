@@ -1,4 +1,5 @@
 #include "recomp_all.h"
+#include "multi_dino.h"
 #include "screen.h"
 #ifdef DINO_DYNAMIC_VGA
 #include "video.h"
@@ -1153,6 +1154,7 @@ L_fn_13E5D_00006C:;
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_13E5D_0000CF:;
     mem_write16(cpu, cpu->ds, 0x4526, (uint16_t)(0x0)); /* mov word ds:[0x4526], 0x0 */
+    multi_dino_reset();
     cpu->ax = (uint16_t)(0x28);              /* mov ax, 0x28 */
     push16(cpu, cpu->ax);                    /* push ax */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
@@ -1888,13 +1890,14 @@ L_fn_1446A_0000DE:;
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->es, cpu->bx)); /* mov ax, word es:[bx] */
     { uint16_t _r = cpu->ax | mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x2)); flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, word es:[bx+0x2] */
     if (cc_ne(cpu)) goto L_fn_1446A_0000ED;  /* jne 0x00ED */
-    goto L_fn_1446A_00056F;                  /* jmp 0x056F */
+    goto L_fn_1446A_skip_after;              /* jmp 0x056F */
 L_fn_1446A_0000ED:;
     { uint16_t _o = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA)); uint16_t _s = mem_read16(cpu, cpu->ss, (uint16_t)((uint16_t)(cpu->bp - 0xA) + 2)); cpu->bx = _o; cpu->es = _s; } /* les bx, word ss:[bp+-0xA] */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x2))); /* mov ax, word es:[bx+0x2] */
     cpu->dx = (uint16_t)(mem_read16(cpu, cpu->es, cpu->bx)); /* mov dx, word es:[bx] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4), (uint16_t)(cpu->ax)); /* mov word ss:[bp+-0x4], ax */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x6), (uint16_t)(cpu->dx)); /* mov word ss:[bp+-0x6], dx */
+    multi_dino_pen_before(cpu, cpu->ax, cpu->dx);
     { uint16_t _o = mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x6)); uint16_t _s = mem_read16(cpu, cpu->ss, (uint16_t)((uint16_t)(cpu->bp - 0x6) + 2)); cpu->bx = _o; cpu->es = _s; } /* les bx, word ss:[bp+-0x6] */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x2C))); /* mov ax, word es:[bx+0x2C] */
     cpu->cl = (uint8_t)(0x4);                /* mov cl, 0x4 */
@@ -2314,6 +2317,8 @@ L_fn_1446A_000560:;
     fn_17198(cpu);                           /* call 0x2D2E */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
 L_fn_1446A_00056F:;
+    multi_dino_pen_after(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x4)), mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x6)));
+L_fn_1446A_skip_after:;
     { int _cf = cf(cpu); mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x2), (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x2)), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* inc word ss:[bp+-0x2] */
     mem_write16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA), (uint16_t)(flags_add16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA)), 0x4))); /* add word ss:[bp+-0xA], 0x4 */
 L_fn_1446A_000576:;
