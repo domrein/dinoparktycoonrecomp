@@ -496,6 +496,7 @@ void fn_0B5A0(CPU *cpu);
 void fn_0B666(CPU *cpu);
 void fn_0B6CD(CPU *cpu);
 void fn_0B73A(CPU *cpu);
+void run_view_event_loop(CPU *cpu); /* 0x0B73A; name inferred from behavior, fn_0B73A is its shim */
 void fn_0B977(CPU *cpu);
 void fn_0B9EE(CPU *cpu);
 void fn_0BA53(CPU *cpu);
@@ -537,6 +538,7 @@ void fn_0C6A6(CPU *cpu);
 void fn_0CC2C(CPU *cpu);
 void fn_0CC83(CPU *cpu);
 void fn_0CCD7(CPU *cpu);
+void check_save_path(CPU *cpu); /* 0x0CCD7; name inferred from behavior, fn_0CCD7 is its shim */
 void run_game_state_machine(CPU *cpu); /* 0x0CDDB; name inferred from behavior, fn_0CDDB is its shim */
 void fn_0CDDB(CPU *cpu);
 void fn_0CF75(CPU *cpu);
@@ -747,6 +749,7 @@ void redraw_dirty_tile(CPU *cpu); /* 0x17D62; name inferred from behavior, fn_17
 void fn_17D62(CPU *cpu);
 void fn_17E0D(CPU *cpu);
 void fn_17E58(CPU *cpu);
+void play_mecc_card(CPU *cpu); /* 0x17E58; name inferred from behavior, fn_17E58 is its shim */
 void fn_180AF(CPU *cpu);
 void fn_18186(CPU *cpu);
 void fn_181AB(CPU *cpu);
@@ -778,6 +781,7 @@ void fn_18D26(CPU *cpu);
 void place_centered_text(CPU *cpu);  /* 0x18E2B; name inferred from behavior, fn_18E2B is its shim */
 void fn_18E2B(CPU *cpu);
 void fn_18E69(CPU *cpu);
+void title_button_handler(CPU *cpu); /* 0x18E69; name inferred from behavior, fn_18E69 is its shim */
 void fn_19158(CPU *cpu);
 void fn_19224(CPU *cpu);
 void fn_193A8(CPU *cpu);
@@ -1064,8 +1068,10 @@ void fn_2954F(CPU *cpu);
 void fn_2994D(CPU *cpu);
 void fn_29A05(CPU *cpu);
 void fn_29FEE(CPU *cpu);
+void write_save_game(CPU *cpu); /* 0x29FEE; name inferred from behavior, fn_29FEE is its shim */
 void fn_2A6EC(CPU *cpu);
 void fn_2A79F(CPU *cpu);
+void read_save_game(CPU *cpu); /* 0x2A79F; name inferred from behavior, fn_2A79F is its shim */
 void fn_2B038(CPU *cpu);
 void fn_2B10F(CPU *cpu);
 void fn_2B864(CPU *cpu);

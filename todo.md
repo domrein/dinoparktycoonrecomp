@@ -277,6 +277,15 @@ A name is earned from a traced read, a traced write, or a caller.
   leave), `draw_text_lines_panel` (`0x26C68`, list of strings drawn twice
   in a panel) and `enter_theories_screen` (`0x26E05`, theories.pic/act
   setup). Widescreen rows still lifted: 25 of 142 (13 not balance).
+- [x] Decompile the second batch of lifted widescreen functions (not tagged
+  balance), each with a 4000-case full-state fidelity test:
+  `run_view_event_loop` (`0x0B73A`, the event loop of the view screens),
+  `check_save_path` (`0x0CCD7`, save path drive/directory check),
+  `play_mecc_card` (`0x17E58`, MECC publisher card; intro-card widescreen
+  hooks kept), `title_button_handler` (`0x18E69`, title New/Old/Exit
+  buttons and logo slide), `write_save_game` (`0x29FEE`) and
+  `read_save_game` (`0x2A79F`). Widescreen rows still lifted: 18 of 142
+  (7 not balance).
 
 - [x] Decompile the seventh batch of lifted balance/economy functions, each
   with a 4000-case full-state fidelity test: `blink_store_selection`
