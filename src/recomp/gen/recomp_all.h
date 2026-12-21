@@ -573,16 +573,22 @@ void check_save_path(CPU *cpu); /* 0x0CCD7; name inferred from behavior, fn_0CCD
 void run_game_state_machine(CPU *cpu); /* 0x0CDDB; name inferred from behavior, fn_0CDDB is its shim */
 void fn_0CDDB(CPU *cpu);
 void fn_0CF75(CPU *cpu);
+void read_be16(CPU *cpu); /* 0x0CF75; name inferred from behavior, fn_0CF75 is its shim */
 void fn_0CF9D(CPU *cpu);
 void escape_menu_callback(CPU *cpu); /* linear 0x0CFCC */
 void escape_menu(CPU *cpu);          /* linear 0x0D1FE */
 void fn_0D689(CPU *cpu);
+void is_win30_real_or_std_mode(CPU *cpu); /* 0x0D689; name inferred from behavior, fn_0D689 is its shim */
 void fn_0D6C3(CPU *cpu);
+void is_windows_enhanced_mode(CPU *cpu); /* 0x0D6C3; name inferred from behavior, fn_0D6C3 is its shim */
 void fn_0D6FD(CPU *cpu);
+void is_dos_task_switcher(CPU *cpu); /* 0x0D6FD; name inferred from behavior, fn_0D6FD is its shim */
 void fn_0D75A(CPU *cpu);
 void get_windows_mode(CPU *cpu); /* 0x0D75A; name inferred from behavior, fn_0D75A is its shim */
 void fn_0D794(CPU *cpu);
+void get_win30_mode(CPU *cpu); /* 0x0D794; name inferred from behavior, fn_0D794 is its shim */
 void fn_0D825(CPU *cpu);
+void is_running_under_windows(CPU *cpu); /* 0x0D825; name inferred from behavior, fn_0D825 is its shim */
 void fn_0D847(CPU *cpu);
 void fn_0D885(CPU *cpu);
 void load_view_level(CPU *cpu); /* 0x0D885; name inferred from behavior, fn_0D885 is its shim */
@@ -596,6 +602,7 @@ void fn_0DC9E(CPU *cpu);
 void fn_0DD23(CPU *cpu);
 void fn_0E1D5(CPU *cpu);
 void fn_0E281(CPU *cpu);
+void load_sprite_from_file(CPU *cpu); /* 0x0E281; name inferred from behavior, fn_0E281 is its shim */
 void fn_0E359(CPU *cpu);
 void load_sprite_control(CPU *cpu); /* 0x0E359; name inferred from behavior, fn_0E359 is its shim */
 void fn_0E4CB(CPU *cpu);
@@ -605,6 +612,7 @@ void fn_0E7C8(CPU *cpu);
 void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 is its shim */
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
+void unpack_rle_bytes(CPU *cpu); /* 0x0EA3E; name inferred from behavior, fn_0EA3E is its shim */
 void fn_0EB09(CPU *cpu);
 void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);

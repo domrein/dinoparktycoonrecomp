@@ -354,3 +354,11 @@ address,status,name,note
 0x0C5D0,named,get_state_changed,cleaned body in get_state_changed.c; name inferred; fn_0C5D0 is the shim; fidelity fn_0C5D0_test 4000 cases; deviations: none
 0x0C6A6,named,game_startup,cleaned body in game_startup.c; name inferred; fn_0C6A6 is the shim; fidelity fn_0C6A6_test 4000 cases; deviations: none
 0x0CC83,named,get_path_buffer,cleaned body in get_path_buffer.c; name inferred; fn_0CC83 is the shim; fidelity fn_0CC83_test 4000 cases; deviations: none
+0x0CF75,named,read_be16,cleaned body in read_be16.c; name inferred; fn_0CF75 is the shim; fidelity fn_0CF75_test 4000 cases; deviations: none
+0x0D689,named,is_win30_real_or_std_mode,cleaned body in is_win30_real_or_std_mode.c; name inferred; fn_0D689 is the shim; fidelity fn_0D689_test 4000 cases; deviations: none
+0x0D6C3,named,is_windows_enhanced_mode,cleaned body in is_windows_enhanced_mode.c; name inferred; fn_0D6C3 is the shim; fidelity fn_0D6C3_test 4000 cases; deviations: none
+0x0D6FD,named,is_dos_task_switcher,cleaned body in is_dos_task_switcher.c; name inferred; fn_0D6FD is the shim; fidelity fn_0D6FD_test 4000 cases; deviations: none
+0x0D794,named,get_win30_mode,cleaned body in get_win30_mode.c; name inferred; fn_0D794 is the shim; fidelity fn_0D794_test 4000 cases; deviations: none
+0x0D825,named,is_running_under_windows,cleaned body in is_running_under_windows.c; name inferred; fn_0D825 is the shim; fidelity fn_0D825_test 4000 cases; deviations: none
+0x0E281,named,load_sprite_from_file,cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none
+0x0EA3E,named,unpack_rle_bytes,cleaned body in unpack_rle_bytes.c; name inferred; fn_0EA3E is the shim; fidelity fn_0EA3E_test 4000 cases; deviations: none
