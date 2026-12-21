@@ -30,6 +30,9 @@
  * src/recomp/fn_0E7F5_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 #include "screen.h"
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
@@ -558,6 +561,23 @@ void load_picture(CPU *cpu)
     push16(cpu, 0xFFFF);
     fn_0EA3E(cpu);
     cpu->sp = flags_add16(cpu, cpu->sp, 0xE);
+
+#ifdef DINO_DYNAMIC_VGA
+    if (arg16(cpu, 0xA) == 0 && arg16(cpu, 0xC) == 0
+        && local16(cpu, 0xA) == 320 && cpu->di == 200) {
+        char pic_name[64];
+        uint16_t ns = arg16(cpu, 0x8), no = arg16(cpu, 0x6);
+        size_t ni = 0;
+        while (ni + 1 < sizeof(pic_name)) {
+            uint8_t ch = mem_read8(cpu, ns, (uint16_t)(no + ni));
+            pic_name[ni] = (char)ch;
+            if (!ch) break;
+            ni++;
+        }
+        pic_name[sizeof(pic_name) - 1] = 0;
+        wide_wings_on_picture(pic_name, arg16(cpu, 0x12));
+    }
+#endif
 
     /* Optional copy to the destination. */
     cpu->ax = or16(cpu, arg16(cpu, 0xA), arg16(cpu, 0xC));

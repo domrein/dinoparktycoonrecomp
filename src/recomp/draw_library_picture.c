@@ -38,6 +38,9 @@
  * src/recomp/fn_0EC68_test.c runs a verbatim lifted copy beside this body.
  */
 #include "gen/recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 #include "screen.h"
 #include "clean_ops.h"
 
@@ -554,6 +557,21 @@ void draw_library_picture(CPU *cpu)
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_0D88, fn_0B099);          /* set_plane_stride(320) */
         pop_args(cpu, 0x2);
+#ifdef DINO_DYNAMIC_VGA
+        if (bp16(cpu, -0xE) == 320 && cpu->di == 200) {
+            char pic_name[64];
+            uint16_t ns = bp16(cpu, 0x8), no = bp16(cpu, 0x6);
+            size_t ni = 0;
+            while (ni + 1 < sizeof(pic_name)) {
+                uint8_t ch = mem_read8(cpu, ns, (uint16_t)(no + ni));
+                pic_name[ni] = (char)ch;
+                if (!ch) break;
+                ni++;
+            }
+            pic_name[sizeof(pic_name) - 1] = 0;
+            wide_wings_on_picture(pic_name, bp16(cpu, 0xA));
+        }
+#endif
     }
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);
