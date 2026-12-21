@@ -915,6 +915,7 @@ void fn_20C80(CPU *cpu);
 void fn_20E28(CPU *cpu);
 void fn_20E95(CPU *cpu);
 void fn_2197A(CPU *cpu);
+void draw_admission_prices(CPU *cpu); /* 0x2197A; name inferred from behavior, fn_2197A is its shim */
 void fn_21A8F(CPU *cpu);
 void fn_21CAC(CPU *cpu);
 void fn_21D62(CPU *cpu);
@@ -1022,6 +1023,7 @@ void fn_27D79(CPU *cpu);
 void fn_27E31(CPU *cpu);
 void fn_27E7E(CPU *cpu);
 void fn_27ECA(CPU *cpu);
+void auction_bid_step(CPU *cpu); /* 0x27ECA; name inferred from behavior, fn_27ECA is its shim */
 void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
 void fn_2873B(CPU *cpu);
@@ -1048,8 +1050,10 @@ void fn_2BAE7(CPU *cpu);
 void concession_staff_share(CPU *cpu); /* 0x2BAE7; name inferred from behavior, fn_2BAE7 is its shim */
 void fn_2BB56(CPU *cpu);
 void fn_2C1BE(CPU *cpu);
+void concession_stock_decay(CPU *cpu); /* 0x2C1BE; name inferred from behavior, fn_2C1BE is its shim */
 void fn_2C335(CPU *cpu);
 void fn_2C621(CPU *cpu);
+void dino_births(CPU *cpu); /* 0x2C621; name inferred from behavior, fn_2C621 is its shim */
 void fn_2C75E(CPU *cpu);
 void fn_2C7E2(CPU *cpu);
 void fn_2C849(CPU *cpu);
@@ -1058,6 +1062,7 @@ void fn_2CA76(CPU *cpu);
 void fn_2CD14(CPU *cpu);
 void fn_2CD45(CPU *cpu);
 void fn_2D269(CPU *cpu);
+void remove_escaped_pen_dinos(CPU *cpu); /* 0x2D269; name inferred from behavior, fn_2D269 is its shim */
 void fn_2D2FC(CPU *cpu);
 void fn_2D34A(CPU *cpu);
 void fn_2D380(CPU *cpu);
@@ -1067,6 +1072,7 @@ void fn_2D79A(CPU *cpu);
 void fn_2D808(CPU *cpu);
 void fn_2D817(CPU *cpu);
 void fn_2DB46(CPU *cpu);
+void carnivore_eats_neighbour(CPU *cpu); /* 0x2DB46; name inferred from behavior, fn_2DB46 is its shim */
 void fn_2DC93(CPU *cpu);
 void fn_2E3ED(CPU *cpu);
 void monthly_loan_payment(CPU *cpu); /* 0x2E3ED; name inferred from behavior, fn_2E3ED is its shim */
