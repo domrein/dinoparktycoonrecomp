@@ -817,6 +817,7 @@ void fn_17751(CPU *cpu);
 void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
 void fn_17777(CPU *cpu);
 void fn_17874(CPU *cpu);
+void load_pen_dino_sprites(CPU *cpu); /* 0x17874; name inferred from behavior, fn_17874 is its shim */
 void fn_17951(CPU *cpu);
 void fn_17A17(CPU *cpu);
 void handle_scroll_view_event(CPU *cpu); /* 0x17AA6; name inferred from behavior, fn_17AA6 is its shim */
@@ -835,6 +836,7 @@ void fn_180AF(CPU *cpu);
 void play_manley_card(CPU *cpu); /* 0x180AF; name inferred from behavior, fn_180AF is its shim */
 void fn_18186(CPU *cpu);
 void fn_181AB(CPU *cpu);
+void save_top_ten(CPU *cpu); /* 0x181AB; name inferred from behavior, fn_181AB is its shim */
 void fn_18228(CPU *cpu);
 void fn_1834F(CPU *cpu);
 void top_ten_insert(CPU *cpu); /* 0x1834F; name inferred from behavior, fn_1834F is its shim */
@@ -842,6 +844,7 @@ void fn_184C6(CPU *cpu);
 void draw_top_ten(CPU *cpu); /* 0x184C6; name inferred from behavior, fn_184C6 is its shim */
 void fn_1863E(CPU *cpu);
 void fn_18662(CPU *cpu);
+void cycle_rainbow_palette(CPU *cpu); /* 0x18662; name inferred from behavior, fn_18662 is its shim */
 void update_title_intro_frame(CPU *cpu); /* 0x1872E; name inferred from behavior, fn_1872E is its shim */
 void fn_1872E(CPU *cpu);
 void start_park_screen(CPU *cpu); /* 0x18824; name inferred from behavior, fn_18824 is its shim */
@@ -881,7 +884,9 @@ void close_file(CPU *cpu); /* 0x1972E; name inferred from behavior, fn_1972E is 
 void fn_19767(CPU *cpu);
 void read_file(CPU *cpu); /* 0x19767; name inferred from behavior, fn_19767 is its shim */
 void fn_197AD(CPU *cpu);
+void write_file(CPU *cpu); /* 0x197AD; name inferred from behavior, fn_197AD is its shim */
 void fn_197E0(CPU *cpu);
+void get_file_length(CPU *cpu); /* 0x197E0; name inferred from behavior, fn_197E0 is its shim */
 void fn_19801(CPU *cpu);
 void seek_file(CPU *cpu); /* 0x19801; name inferred from behavior, fn_19801 is its shim */
 void fn_19840(CPU *cpu);
@@ -898,9 +903,12 @@ void set_item_records_byte(CPU *cpu); /* 0x1A4A6; name inferred from behavior, f
 void fn_1A4EA(CPU *cpu);
 void step_object_script(CPU *cpu); /* 0x1A4EA; name inferred from behavior, fn_1A4EA is its shim */
 void fn_1A566(CPU *cpu);
+void is_script_action_cmd(CPU *cpu); /* 0x1A566; name inferred from behavior, fn_1A566 is its shim */
 void fn_1A5DA(CPU *cpu);
+void is_script_cond_cmd(CPU *cpu); /* 0x1A5DA; name inferred from behavior, fn_1A5DA is its shim */
 void fn_1A649(CPU *cpu);
 void fn_1A965(CPU *cpu);
+void set_script_flag(CPU *cpu); /* 0x1A965; name inferred from behavior, fn_1A965 is its shim */
 void fn_1A986(CPU *cpu);
 void fn_1A9A7(CPU *cpu);
 void fn_1A9E4(CPU *cpu);

@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 592 |
+| Status `lifted` | 584 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 342 |
+| Status `named` | 350 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 472 (190 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 477 (187 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -314,6 +314,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x17257 | draw_pens_screen | named | draw_pens_screen.c:567; draw_pens_screen.c:1042 | cleaned body in draw_pens_screen.c; name inferred (draws the pens screen from pens.pic/pens.act: pen slots |
 | 0x176EC | mark_table_records_for_id | named | mark_table_records_for_id.c:109; mark_table_records_for_id.c:162 | cleaned body in mark_table_records_for_id.c; name inferred; fn_176EC is the shim; fidelity fn_176EC_test 4000 cases; deviations: none |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
+| 0x17874 | load_pen_dino_sprites | named | load_pen_dino_sprites.c:237; load_pen_dino_sprites.c:352 | cleaned body in load_pen_dino_sprites.c; name inferred; fn_17874 is the shim; fidelity fn_17874_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:250; handle_scroll_view_event.c:314 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
 | 0x17B50 | enter_park_view | named | enter_park_view.c:173; enter_park_view.c:245 | cleaned body in enter_park_view.c; name inferred (park screen |
 | 0x17C46 | update_scroll_arrows_and_target | named | update_scroll_arrows_and_target.c:205; update_scroll_arrows_and_target.c:305 | cleaned body in update_scroll_arrows_and_target.c; name inferred (step 0/8/16 |
@@ -321,8 +322,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x17E0D | article_for_noun | named | article_for_noun.c:72; article_for_noun.c:110 | cleaned body in article_for_noun.c; name inferred (DX:AX = "an" if toupper(first char) is a vowel A E I O U; else "a"); fn_17E0D is the shim; fidelity fn_17E0D_test 4000 cases; deviations: none |
 | 0x17E58 | play_mecc_card | named | play_mecc_card.c:496; play_mecc_card.c:776 | cleaned body in play_mecc_card.c; name inferred (MECC publisher card: credits.pic 1 |
 | 0x180AF | play_manley_card | named | play_manley_card.c:177; play_manley_card.c:290 | cleaned body in play_manley_card.c; name inferred; fn_180AF is the shim; fidelity fn_180AF_test 4000 cases; deviations: none |
+| 0x181AB | save_top_ten | named | save_top_ten.c:91; save_top_ten.c:152 | cleaned body in save_top_ten.c; name inferred; fn_181AB is the shim; fidelity fn_181AB_test 4000 cases; deviations: none |
 | 0x1834F | top_ten_insert | named | top_ten_insert.c:264; top_ten_insert.c:426 | cleaned body in top_ten_insert.c; name inferred (load top ten fn_18228; rank where score < committed cash; none -> ds:0x3C5C = 0x11; string 0x97 + name prompt message box into ds:0xCCE3; shift lower entries; save fn_181AB; rank 0 -> ds:0x3C5C = 0x10 and ds:0xA8A2 = name; else 0x0E); fn_1834F is the shim; fidelity fn_1834F_test 4000 cases; deviations: none |
 | 0x184C6 | draw_top_ten | named | draw_top_ten.c:260; draw_top_ten.c:425 | cleaned body in draw_top_ten.c; name inferred (panel; row step from font height; load top ten; 10 rows name and format_money(score) right-aligned at 0x112; first row matching ds:0xCCE3 and cash highlighted colour 0xEB; rank in ds:0xBB42; returns 0); fn_184C6 is the shim; fidelity fn_184C6_test 4000 cases; deviations: none |
+| 0x18662 | cycle_rainbow_palette | named | cycle_rainbow_palette.c:134; cycle_rainbow_palette.c:231 | cleaned body in cycle_rainbow_palette.c; name inferred; fn_18662 is the shim; fidelity fn_18662_test 4000 cases; deviations: none |
 | 0x1872E | update_title_intro_frame | named | update_title_intro_frame.c:326; update_title_intro_frame.c:407 | cleaned body in update_title_intro_frame.c; name inferred (frame counter ds:0xBB1A: sounds at 1 and 25 |
 | 0x18824 | start_park_screen | named | start_park_screen.c:201; start_park_screen.c:278 | cleaned body in start_park_screen.c; name inferred (mode 3 |
 | 0x18952 | place_title_logo | named | place_title_logo.c:80; place_title_logo.c:110 | cleaned body in place_title_logo.c; name inferred from the writes to the title-logo x and y words; fn_18952 is the shim; fidelity fn_18952_test 179 cases; deviations: none |
@@ -338,6 +341,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x196CF | open_file | named | open_file.c:82; open_file.c:129 | cleaned body in open_file.c; name inferred (fopen fn_04468; on 0:0 formats %s: file not Found and fatal_exit); fn_196CF is the shim; fidelity fn_196CF_test 4000 cases; deviations: none |
 | 0x1972E | close_file | named | close_file.c:58; close_file.c:88 | cleaned body in close_file.c; name inferred (fclose fn_03F37; on error reports Error closing file); fn_1972E is the shim; fidelity fn_1972E_test 4000 cases; deviations: none |
 | 0x19767 | read_file | named | read_file.c:73; read_file.c:112 | cleaned body in read_file.c; name inferred (fread wrapper: size != 1 -> count = size*count |
+| 0x197AD | write_file | named | write_file.c:53; write_file.c:78 | cleaned body in write_file.c; name inferred; fn_197AD is the shim; fidelity fn_197AD_test 4000 cases; deviations: none |
+| 0x197E0 | get_file_length | named | get_file_length.c:41; get_file_length.c:61 | cleaned body in get_file_length.c; name inferred; fn_197E0 is the shim; fidelity fn_197E0_test 4000 cases; deviations: none |
 | 0x19801 | seek_file | named | seek_file.c:66; seek_file.c:102 | cleaned body in seek_file.c; name inferred (fseek; nonzero -> fatal_exit("Invalid Seek"); returns sign-extended result); fn_19801 is the shim; fidelity fn_19801_test 4000 cases; deviations: none |
 | 0x19878 | reset_object_record | named | reset_object_record.c:101; reset_object_record.c:168 | cleaned body in reset_object_record.c; name inferred (reset 0xEA-byte object record ds:0xA8F8[index]: clear state fields; memset +0xAD 0x20 bytes; +0xA7 = timer tick); fn_19878 is the shim; fidelity fn_19878_test 4000 cases; deviations: none |
 | 0x19962 | animate_level_actors | named | animate_level_actors.c:697; animate_level_actors.c:882 | cleaned body in animate_level_actors.c; name inferred (Builds a priority-ordered list of the current level's active objects; advances each object's animation frame by its command byte (+0xAB: 5; 6; 7; 0xF2); fn_19962 is the shim; fidelity fn_19962_test 4000 cases; deviations: none |
@@ -345,6 +350,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1A39A | step_level_object_scripts | named | step_level_object_scripts.c:190; step_level_object_scripts.c:286 | cleaned body in step_level_object_scripts.c; name inferred (Far  entry 1984:0B5A. No arguments. Runs the scripts of the current view level's objects cur = ds:[0x3F62]  si = ds:0xA1AA[cur] .. ds:0xA1AA[cur] + ds:0xA16E[cur] - 1. For each object whose 0xEA-byte record ds:0xA8F8[si] has byte +0xE9 == 0: a stack word array[si] = 0  if byte +0x93 != 0  array[si] = 1  else ds:[0x580E] = si and  unless the object's script starts with byte 3  array[si] = step_object_script fn_1A4EA1 repeatedly until nonzero  then byte +0x93 = 1. A second pass sets result = 1 if any such object has array[si] == 1. ds:[0x580E] is restored  AX = result.); fn_1A39A is the shim; fidelity fn_1A39A_test 4000 cases; deviations: none |
 | 0x1A4A6 | set_item_records_byte | named | set_item_records_byte.c:74; set_item_records_byte.c:120 | cleaned body in set_item_records_byte.c; name inferred (for item records ds:0xA8F8[0..ds:[0x580C]-1]: if +0x9B == id or id == -1: byte +0xE9 = value); fn_1A4A6 is the shim; fidelity fn_1A4A6_test 4000 cases; deviations: none |
 | 0x1A4EA | step_object_script | named | step_object_script.c:117; step_object_script.c:177 | cleaned body in step_object_script.c; name inferred (Far  entry 1A4E:000A. One word argument ss:[bp+6] execute flag. Decodes the next command of the current object ds:[0x580E] with fn_1B2AC command byte  two operands  returns the length. If the argument != 0  runs it with fn_1A649command  op1  op2  otherwise the result is 0. If the result is 0 the object's script pointer offset +0 advances by the length. AX = result.); fn_1A4EA is the shim; fidelity fn_1A4EA_test 4000 cases; deviations: none |
+| 0x1A566 | is_script_action_cmd | named | is_script_action_cmd.c:81; is_script_action_cmd.c:105 | cleaned body in is_script_action_cmd.c; name inferred; fn_1A566 is the shim; fidelity fn_1A566_test 4000 cases; deviations: none |
+| 0x1A5DA | is_script_cond_cmd | named | is_script_cond_cmd.c:79; is_script_cond_cmd.c:103 | cleaned body in is_script_cond_cmd.c; name inferred; fn_1A5DA is the shim; fidelity fn_1A5DA_test 4000 cases; deviations: none |
+| 0x1A965 | set_script_flag | named | set_script_flag.c:43; set_script_flag.c:63 | cleaned body in set_script_flag.c; name inferred; fn_1A965 is the shim; fidelity fn_1A965_test 4000 cases; deviations: none |
 | 0x1B51C | detect_tandy_bios | named | detect_tandy_bios.c:84; detect_tandy_bios.c:148 | cleaned body in detect_tandy_bios.c; name inferred (scan ROM F000:C000 for T + case-insensitive "andy" (ds:0x5844); AL = 0xFF if found |
 | 0x1B793 | run_mall_scene | named | run_mall_scene.c:426; run_mall_scene.c:742 | cleaned body in run_mall_scene.c; name inferred (mall scene setup; working cash = committed cash); fn_1B793 is the shim; fidelity fn_1B793_test 4000 cases; deviations: none |
 | 0x1BA8F | start_day_report | named | start_day_report.c:568; start_day_report.c:741 | cleaned body in start_day_report.c; name inferred (picks a day report message |
