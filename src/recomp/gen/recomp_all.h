@@ -444,6 +444,7 @@ void fn_09A10(CPU *cpu);
 void draw_rle_sprite_mode_x(CPU *cpu); /* 0x09ACB; name inferred from behavior, fn_09ACB is its shim */
 void fn_09ACB(CPU *cpu);
 void fn_09C8E(CPU *cpu);
+void draw_brush_mode_x(CPU *cpu); /* 0x09C8E; name inferred from behavior, fn_09C8E is its shim */
 void fn_09DC7(CPU *cpu);
 void mode_x_getpixel(CPU *cpu);  /* 0x0A172; name inferred from behavior, fn_0A172 is its shim */
 void fn_0A172(CPU *cpu);
@@ -708,6 +709,7 @@ void fn_1426B(CPU *cpu);
 void fn_142D0(CPU *cpu);
 void fn_14326(CPU *cpu);
 void fn_1446A(CPU *cpu);
+void update_pen_dinos(CPU *cpu); /* 0x1446A; name inferred from behavior, fn_1446A is its shim */
 void fn_14AB3(CPU *cpu);
 void fn_14CAB(CPU *cpu);
 void fn_14CFC(CPU *cpu);
@@ -732,6 +734,7 @@ void fn_17118(CPU *cpu);
 void fn_17167(CPU *cpu);
 void fn_17198(CPU *cpu);
 void fn_17257(CPU *cpu);
+void draw_pens_screen(CPU *cpu); /* 0x17257; name inferred from behavior, fn_17257 is its shim */
 void fn_176EC(CPU *cpu);
 void fn_17751(CPU *cpu);
 void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
@@ -911,6 +914,7 @@ void fn_1F773(CPU *cpu);
 void food_shop_handler(CPU *cpu); /* 0x1F773; name inferred from behavior, fn_1F773 is its shim */
 void fn_1FB8B(CPU *cpu);
 void fn_1FCA3(CPU *cpu);
+void setup_critter_screen(CPU *cpu); /* 0x1FCA3; name inferred from behavior, fn_1FCA3 is its shim */
 void fn_1FE28(CPU *cpu);
 void fn_1FF1C(CPU *cpu);
 void update_flyby_critter(CPU *cpu); /* 0x1FFA3; name inferred from behavior, fn_1FFA3 is its shim */
@@ -1075,6 +1079,7 @@ void fn_294F3(CPU *cpu);
 void fn_2954F(CPU *cpu);
 void fn_2994D(CPU *cpu);
 void fn_29A05(CPU *cpu);
+void run_save_load_dialog(CPU *cpu); /* 0x29A05; name inferred from behavior, fn_29A05 is its shim */
 void fn_29FEE(CPU *cpu);
 void write_save_game(CPU *cpu); /* 0x29FEE; name inferred from behavior, fn_29FEE is its shim */
 void fn_2A6EC(CPU *cpu);
