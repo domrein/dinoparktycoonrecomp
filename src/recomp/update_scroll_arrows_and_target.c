@@ -171,7 +171,7 @@ static void stack_check(CPU *cpu, uint16_t cs)
 }
 
 /* Screen constants (step 3 routes these through screen.h). */
-#define CENTER_X_160   0xA0    /* screen centre x 160: left/right half picks the direction */
+#define CENTER_X_160   SCREEN_CX /* screen centre x (160 at 320px): left/right half picks the direction */
 #define SCROLL_MAX_320 SCROLL_MAX   /* maximum horizontal scroll 320 (world 640 - screen 320) */
 
 #define SCROLL_STEP   0x97DD   /* word: scroll step this frame (inferred) */
