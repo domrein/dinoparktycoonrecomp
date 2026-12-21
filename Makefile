@@ -294,7 +294,7 @@ SRC := src/boot.c \
        src/recomp/set_palette_range.c \
        src/recomp/select_view_level.c \
        src/recomp/article_for_noun.c \
-       src/recomp/exit_with_farewell.c
+       src/recomp/exit_with_farewell.c \
        src/recomp/show_picture_page.c \
        src/recomp/format_money.c \
        src/recomp/clear_draw_list.c \
