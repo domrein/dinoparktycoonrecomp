@@ -410,6 +410,7 @@ void fn_08FB5(CPU *cpu);
 void fn_08FF0(CPU *cpu);
 void fn_09035(CPU *cpu);
 void fn_09054(CPU *cpu);
+void sound_effect_playing(CPU *cpu); /* 0x09054; name inferred from behavior, fn_09054 is its shim */
 void set_mode_x(CPU *cpu);  /* 0x09078; name inferred from behavior, fn_09078 is its shim */
 void fn_09078(CPU *cpu);
 void fn_090C9(CPU *cpu);
@@ -547,6 +548,7 @@ void fn_0C631(CPU *cpu);
 void fn_0C662(CPU *cpu);
 void fn_0C6A6(CPU *cpu);
 void fn_0CC2C(CPU *cpu);
+void exit_with_farewell(CPU *cpu); /* 0x0CC2C; name inferred from behavior, fn_0CC2C is its shim */
 void fn_0CC83(CPU *cpu);
 void fn_0CCD7(CPU *cpu);
 void check_save_path(CPU *cpu); /* 0x0CCD7; name inferred from behavior, fn_0CCD7 is its shim */
@@ -565,6 +567,7 @@ void fn_0D825(CPU *cpu);
 void fn_0D847(CPU *cpu);
 void fn_0D885(CPU *cpu);
 void fn_0DBF1(CPU *cpu);
+void select_view_level(CPU *cpu); /* 0x0DBF1; name inferred from behavior, fn_0DBF1 is its shim */
 void fn_0DC3F(CPU *cpu);
 void push_font(CPU *cpu); /* 0x0DC3F; name inferred from behavior, fn_0DC3F is its shim */
 void fn_0DC76(CPU *cpu);
@@ -624,6 +627,7 @@ void fn_1005A(CPU *cpu);
 void copy_wide_rect_to_screen(CPU *cpu); /* 0x10176; name inferred from behavior, fn_10176 is its shim */
 void fn_10176(CPU *cpu);
 void fn_101F0(CPU *cpu);
+void set_palette_range(CPU *cpu); /* 0x101F0; name inferred from behavior, fn_101F0 is its shim */
 void draw_shape_clipped(CPU *cpu); /* 0x10224; name inferred from behavior, fn_10224 is its shim */
 void fn_10224(CPU *cpu);
 void draw_sprite_clipped(CPU *cpu); /* 0x10606; name inferred from behavior, fn_10606 is its shim */
@@ -772,6 +776,7 @@ void fn_17C46(CPU *cpu);
 void redraw_dirty_tile(CPU *cpu); /* 0x17D62; name inferred from behavior, fn_17D62 is its shim */
 void fn_17D62(CPU *cpu);
 void fn_17E0D(CPU *cpu);
+void article_for_noun(CPU *cpu); /* 0x17E0D; name inferred from behavior, fn_17E0D is its shim */
 void fn_17E58(CPU *cpu);
 void play_mecc_card(CPU *cpu); /* 0x17E58; name inferred from behavior, fn_17E58 is its shim */
 void fn_180AF(CPU *cpu);
@@ -1175,6 +1180,7 @@ void fn_2EC83(CPU *cpu);
 void fn_2ECCD(CPU *cpu);
 void fn_2ED17(CPU *cpu);
 void fn_2EDA3(CPU *cpu);
+void press_any_key_and_exit(CPU *cpu); /* 0x2EDA3; name inferred from behavior, fn_2EDA3 is its shim */
 void fn_2EE1A(CPU *cpu);
 void fn_2EEFF(CPU *cpu);
 void fn_2EF2B(CPU *cpu);
@@ -1193,6 +1199,7 @@ void fn_2F3C6(CPU *cpu);
 void fn_2F40B(CPU *cpu);
 void free_heap_block(CPU *cpu); /* 0x2F40B; name inferred from behavior, fn_2F40B is its shim */
 void fn_2F48A(CPU *cpu);
+void clear_block_header(CPU *cpu); /* 0x2F48A; name inferred from behavior, fn_2F48A is its shim */
 void fn_2F498(CPU *cpu);
 void lock_handle(CPU *cpu); /* 0x2F498; name inferred from behavior, fn_2F498 is its shim */
 void fn_2F55B(CPU *cpu);
@@ -1206,6 +1213,7 @@ void fn_2F87F(CPU *cpu);
 void fn_2F984(CPU *cpu);
 void fn_2F9A6(CPU *cpu);
 void fn_2F9C0(CPU *cpu);
+void find_free_table_slot(CPU *cpu); /* 0x2F9C0; name inferred from behavior, fn_2F9C0 is its shim */
 void fn_2F9E2(CPU *cpu);
 void fn_2FA1A(CPU *cpu);
 void fn_2FA52(CPU *cpu);

@@ -360,6 +360,13 @@ A name is earned from a traced read, a traced write, or a caller.
   `set_dino_pen_field8` (`0x170D0`), `alloc_mem` (`0x2EFE1`), `pop_font`
   (`0x0DC76`), `push_font` (`0x0DC3F`), `mark_state_changed` (`0x0C596`),
   `draw_all_land_slots` (`0x1D591`) and `free_heap_block` (`0x2F40B`).
+- [x] Decompile top-caller core game helpers batch 5 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `clear_block_header`
+  (`0x2F48A`), `sound_effect_playing` (`0x09054`),
+  `press_any_key_and_exit` (`0x2EDA3`), `find_free_table_slot`
+  (`0x2F9C0`), `set_palette_range` (`0x101F0`), `select_view_level`
+  (`0x0DBF1`), `article_for_noun` (`0x17E0D`) and `exit_with_farewell`
+  (`0x0CC2C`).
 
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became

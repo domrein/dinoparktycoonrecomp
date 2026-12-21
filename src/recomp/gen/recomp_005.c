@@ -3259,29 +3259,7 @@ L_fn_09035_000015:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_09054(CPU *cpu)
-{
-    cpu->cs = SEG_0862;
-    RECOMP_ENTER("fn_09054");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_09054_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_0862); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_09054_00000B:;
-    cpu->al = (uint8_t)(mem_read8(cpu, cpu->ds, 0x3DEB)); /* mov al, byte ds:[0x3DEB] */
-    cpu->ah = (uint8_t)(0x0);                /* mov ah, 0x0 */
-    { uint16_t _r = cpu->ax | cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* or ax, ax */
-    if (cc_e(cpu)) goto L_fn_09054_00001B;   /* je 0x001B */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x46E), 0x0); /* cmp word ds:[0x46E], 0x0 */
-    if (cc_ne(cpu)) goto L_fn_09054_00001E;  /* jne 0x001E */
-L_fn_09054_00001B:;
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-L_fn_09054_00001E:;
-    push16(cpu, SEG_0862); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_002B5(cpu);                           /* call 0000:02B5 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* sound_effect_playing, linear 0x09054, is cleaned in sound_effect_playing.c. */
 
 void fn_090C9(CPU *cpu)
 {
