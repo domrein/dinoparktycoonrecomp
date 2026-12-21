@@ -405,6 +405,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x1426B`), `update_park_actor` (`0x14CFC`), `spawn_park_actor`
   (`0x1518F`), `mark_table_records_for_id` (`0x176EC`), `play_manley_card`
   (`0x180AF`) and `step_act_objects` (`0x19D34`).
+- [x] Decompile top-caller core game helpers batch 13 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `play_demo_record`
+  (`0x0B5A0`), `play_view_music` (`0x0B666`), `find_hotspot_at`
+  (`0x0BB29`), `find_park_item_index` (`0x0BBB0`), `scroll_bottom_icon_bar`
+  (`0x0C029`), `get_state_changed` (`0x0C5D0`), `game_startup`
+  (`0x0C6A6`) and `get_path_buffer` (`0x0CC83`).
 
 - [x] Decompile core game helpers batch 12 (the final 6 two-caller lifted game
   functions plus the first 2 one-caller ones), each with a 4000-case full-state

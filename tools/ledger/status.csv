@@ -346,3 +346,11 @@ address,status,name,note
 0x176EC,named,mark_table_records_for_id,cleaned body in mark_table_records_for_id.c; name inferred; fn_176EC is the shim; fidelity fn_176EC_test 4000 cases; deviations: none
 0x180AF,named,play_manley_card,cleaned body in play_manley_card.c; name inferred; fn_180AF is the shim; fidelity fn_180AF_test 4000 cases; deviations: none
 0x19D34,named,step_act_objects,cleaned body in step_act_objects.c; name inferred; fn_19D34 is the shim; fidelity fn_19D34_test 4000 cases; deviations: none
+0x0B5A0,named,play_demo_record,cleaned body in play_demo_record.c; name inferred; fn_0B5A0 is the shim; fidelity fn_0B5A0_test 4000 cases; deviations: none
+0x0B666,named,play_view_music,cleaned body in play_view_music.c; name inferred; fn_0B666 is the shim; fidelity fn_0B666_test 4000 cases; deviations: none
+0x0BB29,named,find_hotspot_at,cleaned body in find_hotspot_at.c; name inferred; fn_0BB29 is the shim; fidelity fn_0BB29_test 4000 cases; deviations: none
+0x0BBB0,named,find_park_item_index,cleaned body in find_park_item_index.c; name inferred; fn_0BBB0 is the shim; fidelity fn_0BBB0_test 4000 cases; deviations: none
+0x0C029,named,scroll_bottom_icon_bar,cleaned body in scroll_bottom_icon_bar.c; name inferred; fn_0C029 is the shim; fidelity fn_0C029_test 4000 cases; deviations: none
+0x0C5D0,named,get_state_changed,cleaned body in get_state_changed.c; name inferred; fn_0C5D0 is the shim; fidelity fn_0C5D0_test 4000 cases; deviations: none
+0x0C6A6,named,game_startup,cleaned body in game_startup.c; name inferred; fn_0C6A6 is the shim; fidelity fn_0C6A6_test 4000 cases; deviations: none
+0x0CC83,named,get_path_buffer,cleaned body in get_path_buffer.c; name inferred; fn_0CC83 is the shim; fidelity fn_0CC83_test 4000 cases; deviations: none
