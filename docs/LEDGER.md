@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 804 |
+| Status `lifted` | 798 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 130 |
+| Status `named` | 136 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 338 (225 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 341 (223 still lifted) |
 | In a recursive cycle | 39 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (57 still lifted) |
@@ -57,26 +57,26 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 18 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
 | 19 | 0x0BB0B |  | 0 | 7 | 30 | yes | no |  |
 | 20 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
-| 21 | 0x135AA |  | 0 | 7 | 1 | no | no |  |
-| 22 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 23 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 24 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 25 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 26 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 27 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 28 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 29 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 30 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 31 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
-| 32 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 33 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 34 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 35 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 36 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 37 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
-| 38 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 39 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 40 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 21 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 22 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 23 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 24 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 25 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 26 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 27 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
+| 28 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 29 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 30 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
+| 31 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 32 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 33 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 34 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 35 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 36 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 37 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 38 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 39 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 40 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
 
 ## Widescreen top 10
 
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 362 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 760 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 670 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 356 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 754 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 664 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
-| 5 | 0x2BB56 | lifted | 363 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 689 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 751 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 752 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 753 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 690 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 357 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 683 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 745 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 746 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 747 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 684 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -204,10 +204,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1277C | find_dialog_control | named | find_dialog_control.c:62; find_dialog_control.c:99 | cleaned body in find_dialog_control.c; name inferred (calls fn_1273E and returns far pointer to 22-byte control record at base+0x0E+idx*0x16 or NULL); fn_1277C is the shim; fidelity fn_1277C_test 4000 cases; deviations: none |
 | 0x127BB | dispatch_dialog_callback | named | dispatch_dialog_callback.c:59; dispatch_dialog_callback.c:94 | cleaned body in dispatch_dialog_callback.c; name inferred (forwards 4 words to active dialog callback at [ds:[0xA2D6]+0x1C6] and sign-extends AX into DX:AX); fn_127BB is the shim; fidelity fn_127BB_test 4000 cases; deviations: none |
 | 0x127EA | dialog_enter_noop | named | dialog_enter_noop.c:32; dialog_enter_noop.c:43 | cleaned body in dialog_enter_noop.c; name inferred (screen enter hook installed by run_dialog at ds:[0x97EF]; returns 0); fn_127EA is the shim; fidelity fn_127EA_test 4000 cases; deviations: none |
+| 0x127F8 | set_dialog_pending_control | named | set_dialog_pending_control.c:42; set_dialog_pending_control.c:59 | cleaned body in set_dialog_pending_control.c; name inferred (stores control id into ds:[0x42C8] pending control word; fn_1280E later forwards a pending type-7 control message 3); fn_127F8 is the shim; fidelity fn_127F8_test 4000 cases; deviations: none |
 | 0x129CD | run_dialog | named | dialog.c:622 | host re-check; fidelity run_dialog_test; Deviations: high byte of the title argument; ES; auxiliary carry; fn_13638 is stubbed; dispatch entry is already run_dialog; docs/examples/run_dialog.md |
+| 0x12D38 | draw_bevel_panel_page0 | named | draw_bevel_panel_page0.c:51; draw_bevel_panel_page0.c:75 | cleaned body in draw_bevel_panel_page0.c; name inferred (calls fn_12D5F draw_bevel_panel with (0 |
 | 0x12D5F | draw_bevel_panel | named | draw_bevel_panel.c:283; draw_bevel_panel.c:384 | cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none |
+| 0x1303B | message_box_callback | named | message_box_callback.c:94; message_box_callback.c:147 | cleaned body in message_box_callback.c; name inferred (dialog callback 10AE:255B stored by message_box fn_130A0; msg 0x32 -> fn_127F8(0xC8); msg 3 id 2 -> set_dialog_result(2); msg 3 id 0xC8 -> dispatch_dialog_callback(2 |
 | 0x130A0 | message_box | named | message_box.c:342; message_box.c:504 | cleaned body in message_box.c; name inferred (wrapped text + button + picture item centred on (0xA0; 0x64); run_dialog); fn_130A0 is the shim; fidelity fn_130A0_test 3000 cases; deviations: none |
+| 0x132F8 | show_message_box_callback | named | show_message_box_callback.c:67; show_message_box_callback.c:100 | cleaned body in show_message_box_callback.c; name inferred (dialog callback 10AE:2818 stored by show_message_box fn_13336; msg 3 id 2 or 4 -> set_dialog_result(id); returns 0); fn_132F8 is the shim; fidelity fn_132F8_test 4000 cases; deviations: none |
 | 0x13336 | show_message_box | named | show_message_box.c:436; show_message_box.c:596 | cleaned body in show_message_box.c; name inferred (wrap + centre on 0xA0/0x64 + buttons + run_dialog; result in ds:[0x42A6]); fn_13336 is the shim; fidelity fn_13336_test 3000 cases; deviations: none |
+| 0x135AA | dialog_leave_noop | named | dialog_leave_noop.c:38; dialog_leave_noop.c:52 | cleaned body in dialog_leave_noop.c; name inferred (no-op with 1 ignored argument installed by run_dialog in ds:[0x97E3]; returns registers unchanged); fn_135AA is the shim; fidelity fn_135AA_test 4000 cases; deviations: none |
+| 0x135BA | send_control_message | named | send_control_message.c:83; send_control_message.c:142 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:462 | name only; body still lifted |

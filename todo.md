@@ -176,6 +176,14 @@ A name is earned from a traced read, a traced write, or a caller.
   `find_dialog_control` (`0x1277C`), `dispatch_dialog_callback` (`0x127BB`),
   `dialog_enter_noop` (`0x127EA`), and `set_dialog_result` (`0x13622`).
 
+- [x] Continue the dialog toolkit cleanup with the next six helpers, each with a
+  4000-case full-state fidelity test: `set_dialog_pending_control` (`0x127F8`),
+  `draw_bevel_panel_page0` (`0x12D38`), `message_box_callback` (`0x1303B`),
+  `show_message_box_callback` (`0x132F8`), `dialog_leave_noop` (`0x135AA`), and
+  `send_control_message` (`0x135BA`). Still lifted nearby: `fn_1280E` (dialog
+  event handler), `fn_125DA` (`text_edit`), and the control painters `fn_11493`,
+  `fn_11856`, `fn_11C1D`.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
