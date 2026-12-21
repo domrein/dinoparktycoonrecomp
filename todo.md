@@ -278,6 +278,15 @@ A name is earned from a traced read, a traced write, or a caller.
   in a panel) and `enter_theories_screen` (`0x26E05`, theories.pic/act
   setup). Widescreen rows still lifted: 25 of 142 (13 not balance).
 
+- [x] Decompile the seventh batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `blink_store_selection`
+  (`0x243AE`, general store selection blink), `setup_auction_hotspots`
+  (`0x28A6E`, auction buttons and bid check), `run_auction_scene`
+  (`0x28DF1`, auction scene and settlement), `run_mall_scene` (`0x1B793`,
+  mall scene setup, working cash reset), `animate_mall_object` (`0x1CE0B`,
+  mall object animation) and `update_coin_counter` (`0x205B0`, counter
+  state machine that adds $1). Balance rows still lifted: 15 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
