@@ -325,6 +325,15 @@ A name is earned from a traced read, a traced write, or a caller.
   `run_save_load_dialog` (`0x29A05`, save/load game list dialog).
   Widescreen rows still lifted: 3 of 142 (0 not balance; all 3 are
   balance-tagged: `0x2220C`, `0x22A6D`, `0x23B05`).
+- [x] Decompile the final batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `concession_sales` (`0x2BB56`,
+  daily concession sales), `office_screen_handler` (`0x2220C`, office screen
+  page handler, jump table as switch), `daily_simulation_step` (`0x2DC93`,
+  daily simulation step, bankruptcy ending jump table as switch),
+  `office_report_handler` (`0x22A6D`, office controls and report buttons, two
+  jump tables as switches) and `store_screen_handler` (`0x23B05`, store
+  screen click handler, jump tables as switches). Balance rows still lifted:
+  0 of 65.
 
 - [x] Decompile top-caller core game helpers batch 1 (none tagged balance),
   each with a 4000-case full-state fidelity test: `reset_object_tables`
