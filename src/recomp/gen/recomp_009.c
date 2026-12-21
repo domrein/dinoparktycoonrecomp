@@ -1341,26 +1341,7 @@ L_fn_14177_000081:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_141ED(CPU *cpu)
-{
-    cpu->cs = SEG_13C5;
-    RECOMP_ENTER("fn_141ED");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_141ED_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_141ED_00000B:;
-    cpu->ax = (uint16_t)(0x960);             /* mov ax, 0x960 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xFF);              /* mov ax, 0xFF */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, mem_read16(cpu, cpu->ds, 0xA492)); /* push word ds:[0xA492] */
-    push16(cpu, mem_read16(cpu, cpu->ds, 0xA490)); /* push word ds:[0xA490] */
-    push16(cpu, SEG_13C5); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_05000(cpu);                           /* call 0000:5000 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* clear_draw_list, linear 0x141ED, is cleaned in clear_draw_list.c. */
 
 void fn_14211(CPU *cpu)
 {
