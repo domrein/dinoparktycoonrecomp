@@ -312,15 +312,17 @@ not stretched.
   (see "Intro screens" below). The title after them stays centered 4:3.
 
 - [x] Bank. The opening loan, and a later visit to borrow or pay it off.
-  The dialog sits on the office picture. Verified centered 4:3 with clean black
-  sidebars and working mouse/dialog clicks at 16:9 (424x200 window).
+  Extended widescreen side-wing art (`OFFICE.PIC` index 10) via `wide_wings.c`
+  (`src/recomp/wings/wing_bank.h`): newly created 160×200 palette-indexed
+  dithered gray wall, the counter continuing on the left, and the speckled
+  floor composite around the pixel-exact 320×200 bank across 320..640×200.
 
 - [x] Office. Extended widescreen side-wing art (`OFFICE.PIC` index 0) via
   `wide_wings.c` (`src/recomp/wings/wing_office.h`): newly created 160×200
   palette-indexed mahogany wood-grain desk wings composite seamlessly around
   the pixel-exact 320×200 desk blotter across 320..640×200. Sub-screens
-  (`office.pic` index 10 Bank, index 1 Ledger, etc.) automatically drop back
-  to centered 320×200. Escape menu, hotspots, and live resize verified.
+  (`office.pic` index 1 Ledger, etc.) drop back to centered 320×200; index 10
+  (Bank) now has its own wings (see Bank). Escape menu, hotspots, and live resize verified.
 
 - [x] General ledger. The open book. Verified centered 4:3 with black sidebars at 16:9.
 
@@ -354,7 +356,11 @@ not stretched.
   the pixel-exact 320×200 strip mall across 320..640×200. Shop clicks, Escape
   menu, and transitions verified at 424×200, 640×200, and 320×200.
 
-- [x] Real estate. `realest.pic`, choosing the land. Verified centered 4:3 and parcel selection/BUY at 16:9.
+- [x] Real estate. `realest.pic`, choosing the land. Extended widescreen
+  side-wing art (`REALEST.PIC` index 0, `src/recomp/wings/wing_realest.h`):
+  newly created 160×200 corkboard wings around the pixel-exact 320×200
+  picture, on both the land-type and plot-selection views. Verified parcel
+  selection, BUY, and plot purchase at 16:9.
 
 - [x] Blueprint. `blueprnt.pic`, buying the pens. Verified centered 4:3 and plot purchase at 16:9.
 
@@ -421,13 +427,22 @@ ending (`BAPA.PIC`), and the Guide to Dinosaurs pages (`ABOUT.PIC`,
 `RECONS.PIC`, `WHATARE.PIC`). Load/save and the Escape menu are dialogs
 over the current screen.
 
-- [x] Diner. `diner.pic`. Meat, plants, and seeds. Verified centered 4:3 at 16:9.
+- [x] Diner. `diner.pic`. Meat, plants, and seeds. Extended widescreen
+  side-wing art (`DINER.PIC` index 0, `src/recomp/wings/wing_diner.h`):
+  newly created 160×200 teal/white diamond-tile floor continuing the
+  screen's lattice around the pixel-exact 320×200 picture.
 
-- [x] General store. `store.pic`. Fences, concessions, and advertising. Verified centered 4:3 at 16:9.
+- [x] General store. `store.pic`. Fences, concessions, and advertising.
+  Extended widescreen side-wing art (`STORE.PIC` index 0,
+  `src/recomp/wings/wing_store.h`): newly created 160×200 wood-grain
+  table-top wings around the pixel-exact 320×200 picture.
 
 - [x] Window shopping. `winshop.pic`. Verified centered 4:3 at 16:9 (including transition from wide Dino City).
 
-- [x] Employees. `empoff.pic`. Hire and fire. Both corkboard views verified centered 4:3 at 16:9.
+- [x] Employees. `empoff.pic`. Hire and fire. Extended widescreen side-wing
+  art for both corkboard views (`EMPOFF.PIC` index 0 and index 1,
+  `src/recomp/wings/wing_empoff0.h`, `wing_empoff1.h`): newly created 160×200
+  corkboard wings around the pixel-exact 320×200 picture.
 
 - [x] Auction. `auction.pic`. Bidding, then placing the dinosaur. Verified
   centered 4:3 at 16:9 (entry from both wide Park and Mall, live bidding,
