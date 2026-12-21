@@ -18,6 +18,18 @@
 #include "wings/wing_realest.h"
 #include "wings/wing_empoff0.h"
 #include "wings/wing_empoff1.h"
+#include "wings/wing_ledger1.h"
+#include "wings/wing_ledger2.h"
+#include "wings/wing_ledger3.h"
+#include "wings/wing_ledger4.h"
+#include "wings/wing_ledger5.h"
+#include "wings/wing_ledger6.h"
+#include "wings/wing_ledger7.h"
+#include "wings/wing_ledger8.h"
+#include "wings/wing_blueprnt.h"
+#include "wings/wing_topten.h"
+#include "wings/wing_nicetry.h"
+#include "wings/wing_bapa.h"
 
 typedef struct {
     const char    *pic_name;
@@ -73,6 +85,66 @@ static const WideWingEntry k_wings[] = {
         "EMPOFF.PIC", 1,
         k_wing_empoff1_left_rle,  sizeof(k_wing_empoff1_left_rle),
         k_wing_empoff1_right_rle, sizeof(k_wing_empoff1_right_rle),
+    },
+    {
+        "OFFICE.PIC", 1,
+        k_wing_ledger1_left_rle,  sizeof(k_wing_ledger1_left_rle),
+        k_wing_ledger1_right_rle, sizeof(k_wing_ledger1_right_rle),
+    },
+    {
+        "OFFICE.PIC", 2,
+        k_wing_ledger2_left_rle,  sizeof(k_wing_ledger2_left_rle),
+        k_wing_ledger2_right_rle, sizeof(k_wing_ledger2_right_rle),
+    },
+    {
+        "OFFICE.PIC", 3,
+        k_wing_ledger3_left_rle,  sizeof(k_wing_ledger3_left_rle),
+        k_wing_ledger3_right_rle, sizeof(k_wing_ledger3_right_rle),
+    },
+    {
+        "OFFICE.PIC", 4,
+        k_wing_ledger4_left_rle,  sizeof(k_wing_ledger4_left_rle),
+        k_wing_ledger4_right_rle, sizeof(k_wing_ledger4_right_rle),
+    },
+    {
+        "OFFICE.PIC", 5,
+        k_wing_ledger5_left_rle,  sizeof(k_wing_ledger5_left_rle),
+        k_wing_ledger5_right_rle, sizeof(k_wing_ledger5_right_rle),
+    },
+    {
+        "OFFICE.PIC", 6,
+        k_wing_ledger6_left_rle,  sizeof(k_wing_ledger6_left_rle),
+        k_wing_ledger6_right_rle, sizeof(k_wing_ledger6_right_rle),
+    },
+    {
+        "OFFICE.PIC", 7,
+        k_wing_ledger7_left_rle,  sizeof(k_wing_ledger7_left_rle),
+        k_wing_ledger7_right_rle, sizeof(k_wing_ledger7_right_rle),
+    },
+    {
+        "OFFICE.PIC", 8,
+        k_wing_ledger8_left_rle,  sizeof(k_wing_ledger8_left_rle),
+        k_wing_ledger8_right_rle, sizeof(k_wing_ledger8_right_rle),
+    },
+    {
+        "BLUEPRNT.PIC", 0,
+        k_wing_blueprnt_left_rle,  sizeof(k_wing_blueprnt_left_rle),
+        k_wing_blueprnt_right_rle, sizeof(k_wing_blueprnt_right_rle),
+    },
+    {
+        "TOPTEN.PIC", 0,
+        k_wing_topten_left_rle,  sizeof(k_wing_topten_left_rle),
+        k_wing_topten_right_rle, sizeof(k_wing_topten_right_rle),
+    },
+    {
+        "NICETRY.PIC", 0,
+        k_wing_nicetry_left_rle,  sizeof(k_wing_nicetry_left_rle),
+        k_wing_nicetry_right_rle, sizeof(k_wing_nicetry_right_rle),
+    },
+    {
+        "BAPA.PIC", 0,
+        k_wing_bapa_left_rle,  sizeof(k_wing_bapa_left_rle),
+        k_wing_bapa_right_rle, sizeof(k_wing_bapa_right_rle),
     },
 };
 
