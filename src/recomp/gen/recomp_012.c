@@ -8234,6 +8234,18 @@ void fn_24896(CPU *cpu)
     push16(cpu, SEG_234B); push16(cpu, 0xFFFF); /* far call return addr */
     fn_031FF(cpu);                           /* call 0000:31FF */
 L_fn_24896_00000B:;
+#ifdef DINO_DYNAMIC_VGA
+    /* Recompute Dino City centered banner X so live window resizes keep it
+     * aligned with the shifted CURRENT CAPITAL text and blinking T. rex head. */
+    {
+        uint16_t _bx = mem_read16(cpu, cpu->ds, 0x97F9);
+        uint16_t _es = mem_read16(cpu, cpu->ds, 0x97FB);
+        if (_es || _bx) {
+            uint16_t _w = mem_read16(cpu, _es, (uint16_t)(_bx + 0x258));
+            mem_write16(cpu, cpu->ds, 0xBB22, (uint16_t)((uint16_t)(SCREEN_W - _w) >> 1));
+        }
+    }
+#endif
     { uint16_t _o = mem_read16(cpu, cpu->ds, 0x91D1); uint16_t _s = mem_read16(cpu, cpu->ds, (uint16_t)(0x91D1 + 2)); cpu->bx = _o; cpu->es = _s; } /* les bx, word ds:[0x91D1] */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0xBB22)); /* mov ax, word ds:[0xBB22] */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x3DEE))); /* add ax, word ds:[0x3DEE] */
