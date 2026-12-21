@@ -616,6 +616,7 @@ void fn_0F5C8(CPU *cpu);
 void fade_out_palette(CPU *cpu); /* 0x0F5C8; name inferred from behavior, fn_0F5C8 is its shim */
 void fn_0F659(CPU *cpu);
 void fn_0F6A4(CPU *cpu);
+void fade_in_palette(CPU *cpu); /* 0x0F6A4; name inferred from behavior, fn_0F6A4 is its shim */
 void fn_0F732(CPU *cpu);
 void fn_0F7A8(CPU *cpu);
 void fill_bitmap_rect(CPU *cpu); /* 0x0F7A8; name inferred from behavior, fn_0F7A8 is its shim */
@@ -665,6 +666,7 @@ void font_height(CPU *cpu); /* 0x10F4A; name inferred from behavior, fn_10F4A is
 void fn_10F5E(CPU *cpu);
 void m_char_pixel_width(CPU *cpu); /* 0x10F5E; name inferred from behavior, fn_10F5E is its shim */
 void fn_10F77(CPU *cpu);
+void chars_pixel_width(CPU *cpu); /* 0x10F77; name inferred from behavior, fn_10F77 is its shim */
 void fn_10FD9(CPU *cpu);
 void string_pixel_width(CPU *cpu); /* 0x10FD9; name inferred from behavior, fn_10FD9 is its shim */
 void fn_10FFA(CPU *cpu);
@@ -747,6 +749,7 @@ void fn_141ED(CPU *cpu);
 void clear_draw_list(CPU *cpu); /* 0x141ED; name inferred from behavior, fn_141ED is its shim */
 void fn_14211(CPU *cpu);
 void fn_1426B(CPU *cpu);
+void add_draw_list_entry(CPU *cpu); /* 0x1426B; name inferred from behavior, fn_1426B is its shim */
 void fn_142D0(CPU *cpu);
 void remove_park_actor(CPU *cpu); /* 0x142D0; name inferred from behavior, fn_142D0 is its shim */
 void fn_14326(CPU *cpu);
@@ -756,7 +759,9 @@ void fn_14AB3(CPU *cpu);
 void fn_14CAB(CPU *cpu);
 void commit_actor_location(CPU *cpu); /* 0x14CAB; name inferred from behavior, fn_14CAB is its shim */
 void fn_14CFC(CPU *cpu);
+void update_park_actor(CPU *cpu); /* 0x14CFC; name inferred from behavior, fn_14CFC is its shim */
 void fn_1518F(CPU *cpu);
+void spawn_park_actor(CPU *cpu); /* 0x1518F; name inferred from behavior, fn_1518F is its shim */
 void fn_15437(CPU *cpu);
 void fn_1555C(CPU *cpu);
 void fn_15615(CPU *cpu);
@@ -781,6 +786,7 @@ void fn_17198(CPU *cpu);
 void fn_17257(CPU *cpu);
 void draw_pens_screen(CPU *cpu); /* 0x17257; name inferred from behavior, fn_17257 is its shim */
 void fn_176EC(CPU *cpu);
+void mark_table_records_for_id(CPU *cpu); /* 0x176EC; name inferred from behavior, fn_176EC is its shim */
 void fn_17751(CPU *cpu);
 void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
 void fn_17777(CPU *cpu);
@@ -800,6 +806,7 @@ void article_for_noun(CPU *cpu); /* 0x17E0D; name inferred from behavior, fn_17E
 void fn_17E58(CPU *cpu);
 void play_mecc_card(CPU *cpu); /* 0x17E58; name inferred from behavior, fn_17E58 is its shim */
 void fn_180AF(CPU *cpu);
+void play_manley_card(CPU *cpu); /* 0x180AF; name inferred from behavior, fn_180AF is its shim */
 void fn_18186(CPU *cpu);
 void fn_181AB(CPU *cpu);
 void fn_18228(CPU *cpu);
@@ -857,6 +864,7 @@ void reset_object_record(CPU *cpu); /* 0x19878; name inferred from behavior, fn_
 void fn_19962(CPU *cpu);
 void animate_level_actors(CPU *cpu); /* 0x19962; name inferred from behavior, fn_19962 is its shim */
 void fn_19D34(CPU *cpu);
+void step_act_objects(CPU *cpu); /* 0x19D34; name inferred from behavior, fn_19D34 is its shim */
 void fn_1A39A(CPU *cpu);
 void fn_1A4A6(CPU *cpu);
 void set_item_records_byte(CPU *cpu); /* 0x1A4A6; name inferred from behavior, fn_1A4A6 is its shim */
