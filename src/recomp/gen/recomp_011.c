@@ -1671,34 +1671,7 @@ L_fn_1CD27_0000DF:;
 
 /* animate_mall_object (fn_1CE0B), linear 0x1CE0B, is in animate_mall_object.c. */
 
-void fn_1D11F(CPU *cpu)
-{
-    cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1D11F");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_1D11F_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_1D11F_00000B:;
-    cpu->ax = (uint16_t)(0xFA);              /* mov ax, 0xFA */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x9);               /* mov ax, 0x9 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x35);              /* mov ax, 0x35 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xBB);              /* mov ax, 0xBB */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0xFA);              /* mov ax, 0xFA */
-    push16(cpu, cpu->ax);                    /* push ax */
-    cpu->ax = (uint16_t)(0x3);               /* mov ax, 0x3 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    /* nop */                                /* nop */
-    push16(cpu, SEG_1D0A);                   /* push cs */
-    push16(cpu, 0xFFFF);                     /* near call return addr */
-    fn_1E47D(cpu);                           /* call 0x135E */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xC)); /* add sp, 0xC */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* draw_right_cash_caption, linear 0x1D11F, is cleaned in draw_right_cash_caption.c. */
 
 void fn_1D14B(CPU *cpu)
 {

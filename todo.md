@@ -368,6 +368,13 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x0DBF1`), `article_for_noun` (`0x17E0D`) and `exit_with_farewell`
   (`0x0CC2C`).
 
+- [x] Decompile top-caller core game helpers batch 6 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `show_picture_page`
+  (`0x275D2`), `format_money` (`0x21D62`), `clear_draw_list` (`0x141ED`),
+  `draw_right_cash_caption` (`0x1D11F`), `get_windows_mode` (`0x0D75A`),
+  `seek_file` (`0x19801`), `fill_bitmap_rect` (`0x0F7A8`) and
+  `copy_huge_words` (`0x2F9E2`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

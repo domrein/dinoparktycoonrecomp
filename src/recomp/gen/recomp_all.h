@@ -562,6 +562,7 @@ void fn_0D689(CPU *cpu);
 void fn_0D6C3(CPU *cpu);
 void fn_0D6FD(CPU *cpu);
 void fn_0D75A(CPU *cpu);
+void get_windows_mode(CPU *cpu); /* 0x0D75A; name inferred from behavior, fn_0D75A is its shim */
 void fn_0D794(CPU *cpu);
 void fn_0D825(CPU *cpu);
 void fn_0D847(CPU *cpu);
@@ -606,6 +607,7 @@ void fn_0F659(CPU *cpu);
 void fn_0F6A4(CPU *cpu);
 void fn_0F732(CPU *cpu);
 void fn_0F7A8(CPU *cpu);
+void fill_bitmap_rect(CPU *cpu); /* 0x0F7A8; name inferred from behavior, fn_0F7A8 is its shim */
 void fill_rect_cols(CPU *cpu); /* 0x0F7E9; name inferred from behavior, fn_0F7E9 is its shim */
 void fn_0F7E9(CPU *cpu);
 void fill_rect_rows(CPU *cpu); /* 0x0F905; name inferred from behavior, fn_0F905 is its shim */
@@ -727,6 +729,7 @@ void create_dino_instance(CPU *cpu); /* 0x13F47; name inferred from behavior, fn
 void fn_140D1(CPU *cpu);
 void fn_14177(CPU *cpu);
 void fn_141ED(CPU *cpu);
+void clear_draw_list(CPU *cpu); /* 0x141ED; name inferred from behavior, fn_141ED is its shim */
 void fn_14211(CPU *cpu);
 void fn_1426B(CPU *cpu);
 void fn_142D0(CPU *cpu);
@@ -830,6 +833,7 @@ void read_file(CPU *cpu); /* 0x19767; name inferred from behavior, fn_19767 is i
 void fn_197AD(CPU *cpu);
 void fn_197E0(CPU *cpu);
 void fn_19801(CPU *cpu);
+void seek_file(CPU *cpu); /* 0x19801; name inferred from behavior, fn_19801 is its shim */
 void fn_19840(CPU *cpu);
 void fn_19878(CPU *cpu);
 void fn_19962(CPU *cpu);
@@ -891,6 +895,7 @@ void animate_mall_object(CPU *cpu); /* 0x1CE0B; name inferred from behavior, fn_
 void save_period_snapshot(CPU *cpu); /* 0x1D0A0; name inferred from behavior, fn_1D0A0 is its shim */
 void fn_1D0A0(CPU *cpu);
 void fn_1D11F(CPU *cpu);
+void draw_right_cash_caption(CPU *cpu); /* 0x1D11F; name inferred from behavior, fn_1D11F is its shim */
 void fn_1D14B(CPU *cpu);
 void fn_1D1A4(CPU *cpu);
 void fn_1D253(CPU *cpu);
@@ -975,6 +980,7 @@ void draw_admission_prices(CPU *cpu); /* 0x2197A; name inferred from behavior, f
 void fn_21A8F(CPU *cpu);
 void fn_21CAC(CPU *cpu);
 void fn_21D62(CPU *cpu);
+void format_money(CPU *cpu); /* 0x21D62; name inferred from behavior, fn_21D62 is its shim */
 void fn_21E45(CPU *cpu);
 void fn_21EB6(CPU *cpu);
 void fn_21F3B(CPU *cpu);
@@ -1066,6 +1072,7 @@ void scroll_park_view(CPU *cpu); /* 0x2745B; name inferred from behavior, fn_274
 void fn_2745B(CPU *cpu);
 void fn_274F1(CPU *cpu);
 void fn_275D2(CPU *cpu);
+void show_picture_page(CPU *cpu); /* 0x275D2; name inferred from behavior, fn_275D2 is its shim */
 void fn_2763E(CPU *cpu);
 void fn_2768D(CPU *cpu);
 void fn_2769D(CPU *cpu);
@@ -1215,6 +1222,7 @@ void fn_2F9A6(CPU *cpu);
 void fn_2F9C0(CPU *cpu);
 void find_free_table_slot(CPU *cpu); /* 0x2F9C0; name inferred from behavior, fn_2F9C0 is its shim */
 void fn_2F9E2(CPU *cpu);
+void copy_huge_words(CPU *cpu); /* 0x2F9E2; name inferred from behavior, fn_2F9E2 is its shim */
 void fn_2FA1A(CPU *cpu);
 void fn_2FA52(CPU *cpu);
 void fn_2FA5B(CPU *cpu);
