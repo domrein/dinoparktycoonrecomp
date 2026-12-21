@@ -342,6 +342,13 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x195ED`), `fade_out_palette` (`0x0F5C8`) and `set_icon_state`
   (`0x0BF31`).
 
+- [x] Decompile top-caller core game helpers batch 2 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `draw_string` (`0x1101A`),
+  `read_file` (`0x19767`), `select_font` (`0x10F17`), `open_file` (`0x196CF`),
+  `find_object_by_id` (`0x0BACC`), `fatal_exit` (`0x0F4FE`),
+  `draw_shape_and_mark_dirty` (`0x0C392`) and `mark_all_dirty_tiles`
+  (`0x0C2EF`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
