@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 608 |
+| Status `lifted` | 600 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 326 |
+| Status `named` | 334 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 458 (192 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 465 (191 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -213,16 +213,24 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0CC83 | get_path_buffer | named | get_path_buffer.c:68; get_path_buffer.c:104 | cleaned body in get_path_buffer.c; name inferred; fn_0CC83 is the shim; fidelity fn_0CC83_test 4000 cases; deviations: none |
 | 0x0CCD7 | check_save_path | named | check_save_path.c:388; check_save_path.c:511 | cleaned body in check_save_path.c; name inferred (splits save path |
 | 0x0CDDB | run_game_state_machine | named | run_game_state_machine.c:409; run_game_state_machine.c:444 | cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0 |
-| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:270 | name only; body still lifted |
+| 0x0CF75 | read_be16 | named | read_be16.c:47; read_be16.c:70 | cleaned body in read_be16.c; name inferred; fn_0CF75 is the shim; fidelity fn_0CF75_test 4000 cases; deviations: none |
+| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:248 | name only; body still lifted |
 | 0x0D1FE | escape_menu | named | escape_menu.c:475 | cleaned body in escape_menu.c; Escape dialog: Music/Sound FX/Animation/Music Vol/Load/Save (while running)/Quit |
+| 0x0D689 | is_win30_real_or_std_mode | named | is_win30_real_or_std_mode.c:55; is_win30_real_or_std_mode.c:86 | cleaned body in is_win30_real_or_std_mode.c; name inferred; fn_0D689 is the shim; fidelity fn_0D689_test 4000 cases; deviations: none |
+| 0x0D6C3 | is_windows_enhanced_mode | named | is_windows_enhanced_mode.c:54; is_windows_enhanced_mode.c:85 | cleaned body in is_windows_enhanced_mode.c; name inferred; fn_0D6C3 is the shim; fidelity fn_0D6C3_test 4000 cases; deviations: none |
+| 0x0D6FD | is_dos_task_switcher | named | is_dos_task_switcher.c:77; is_dos_task_switcher.c:125 | cleaned body in is_dos_task_switcher.c; name inferred; fn_0D6FD is the shim; fidelity fn_0D6FD_test 4000 cases; deviations: none |
 | 0x0D75A | get_windows_mode | named | get_windows_mode.c:63; get_windows_mode.c:96 | cleaned body in get_windows_mode.c; name inferred (INT 2Fh AX=160Ah via int86; AL==0 -> AX=CX else 0); fn_0D75A is the shim; fidelity fn_0D75A_test 4000 cases; deviations: none |
+| 0x0D794 | get_win30_mode | named | get_win30_mode.c:142; get_win30_mode.c:203 | cleaned body in get_win30_mode.c; name inferred; fn_0D794 is the shim; fidelity fn_0D794_test 4000 cases; deviations: none |
+| 0x0D825 | is_running_under_windows | named | is_running_under_windows.c:41; is_running_under_windows.c:67 | cleaned body in is_running_under_windows.c; name inferred; fn_0D825 is the shim; fidelity fn_0D825_test 4000 cases; deviations: none |
 | 0x0D885 | load_view_level | named | load_view_level.c:549; load_view_level.c:757 | cleaned body in load_view_level.c; name inferred (Loads a view level from the named file and makes it current: checks the level count (< 0xE; else fatal "Act overload"); opens the file; reads the tag and level words; updates the entry ranges; dispatches on the tag to fn_0DD23 or fn_0E4CB (else fatal); closes the file; resets the level's object records; increments the count; selects the new level and returns count - 1); fn_0D885 is the shim; fidelity fn_0D885_test 4000 cases; deviations: none |
 | 0x0DBF1 | select_view_level | named | select_view_level.c:74; select_view_level.c:113 | cleaned body in select_view_level.c; name inferred (make view level current: ds:0x3F62; DG_FONT from ds:0xA204; object table ds:0x91D1 from ds:0xA1AA); fn_0DBF1 is the shim; fidelity fn_0DBF1_test 4000 cases; deviations: none |
 | 0x0DC3F | push_font | named | push_font.c:83; push_font.c:112 | cleaned body in push_font.c; name inferred; fn_0DC3F is the shim; fidelity fn_0DC3F_test 4000 cases; deviations: pop_font (fn_0DC76) appended after the retf kept only in the commented lifted copy |
 | 0x0DC76 | pop_font | named | pop_font.c:47; pop_font.c:66 | cleaned body in pop_font.c; name inferred; fn_0DC76 is the shim; fidelity fn_0DC76_test 4000 cases; deviations: none |
+| 0x0E281 | load_sprite_from_file | named | load_sprite_from_file.c:132; load_sprite_from_file.c:231 | cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none |
 | 0x0E359 | load_sprite_control | named | load_sprite_control.c:205; load_sprite_control.c:355 | cleaned body in load_sprite_control.c; name inferred (Reads one sprite control record from an open file into a 0x19-byte entry: 8-byte header; header fields copied; handle allocated and locked for the two data lengths; both data chunks read (fatal on short reads); entry +0x13 set to the total length in video mode 2; handle unlocked); fn_0E359 is the shim; fidelity fn_0E359_test 4000 cases; deviations: none |
 | 0x0E659 | release_view_levels | named | release_view_levels.c:222; release_view_levels.c:387 | cleaned body in release_view_levels.c; name inferred (release view levels down to the argument: free entry/level handles |
 | 0x0E7F5 | load_picture | named | load_picture.c:412; load_picture.c:616 | cleaned body in load_picture.c; name inferred (indexed picture: tag |
+| 0x0EA3E | unpack_rle_bytes | named | unpack_rle_bytes.c:136; unpack_rle_bytes.c:237 | cleaned body in unpack_rle_bytes.c; name inferred; fn_0EA3E is the shim; fidelity fn_0EA3E_test 4000 cases; deviations: none |
 | 0x0EB32 | show_fatal_error | named | show_fatal_error.c:178; show_fatal_error.c:270 | cleaned body in show_fatal_error.c; name inferred (message n<=12 from ds:0x3F6B; key wait fn_07BA2; fn_0FC7D(..; 0; 0xC7) resets; fn_028C2(1)); fn_0EB32 is the shim; fidelity fn_0EB32_test 3000 cases; deviations: none |
 | 0x0EC68 | draw_library_picture | named | draw_library_picture.c:351; draw_library_picture.c:583 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
 | 0x0EEDB | rotate_palette_ranges | named | rotate_palette_ranges.c:195; rotate_palette_ranges.c:345 | cleaned body in rotate_palette_ranges.c; name inferred (far; args direction |
