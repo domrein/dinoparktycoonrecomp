@@ -141,6 +141,13 @@ A name is earned from a traced read, a traced write, or a caller.
   `push bp` / `push si` frame stayed live. The fix is the switch on
   `bx` (0, then 2/4/6/8, then 10/12/14/16). Always on.
 
+- [x] Keep `fn_2769D`'s jump inside the function. In `recomp_013.c`,
+  `jmp word cs:[bx+0x33C]` targets four bodies still in that function
+  (+0x0096, +0x007B, +0x006E, +0x0024). The table is in segment 2742,
+  right after the retf. The lift read segment 2619 and returned, so the
+  `push bp` / `push si` frame stayed live. The fix is the switch on
+  `bx` (0, 2, 4, 6). Always on.
+
 - [x] Let the save-name editor read the keyboard. DOS AH=0x0B and AH=0x07
   were stubs, so the wait spun on a stale AL or never saw a key. A BIOS
   buffer takes a new press, and those services read it.
@@ -167,19 +174,23 @@ A name is earned from a traced read, a traced write, or a caller.
   because these link into the game. A screen built on this toolkit waits
   until these helpers have names.
 
-- [ ] Check the other indirect jumps that dispatch and then return. That is
+- [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
-  when the target is a label inside the caller. Sites still in that shape:
+  when the target is a label inside the caller. All five remaining sites on
+  three tables are audited:
 
-  - `recomp_013.c`: `cs:[bx+0x33C]`
-  - `recomp_002.c`: `ds:[0x7B5A]` twice (one site is past a `retf`; the
-    other is the body of `fn_02C4B`), `ds:[0x7918]` twice
-
-  Those are five sites on three tables. They dispatch and return with no
-  switch. One table per commit. If the targets are bodies inside the same
-  function, jump to them. If the target is a real other function, leave
-  the dispatch. Always on.
+  - `recomp_013.c` `cs:[bx+0x33C]` (`fn_2769D`): fixed above (`switch` on
+    `bx` 0, 2, 4, 6 into intra-function labels).
+  - `recomp_002.c` / `jump_via_7B5A.c` `ds:[0x7B5A]` (two sites): genuine
+    Borland C near function-pointer vector (initialized to `0x269A` in
+    DGROUP). `fn_02C4B` (`jump_via_7B5A`) has no stack frame and is already
+    cleaned/tested; the `fn_02C34` site (`recomp_002.c:3312`) is unreachable
+    dead bytes past `retf`. Dispatch left intact.
+  - `recomp_002.c` `ds:[0x7918]` (two sites): Borland `_setargv` return
+    slot (`fn_02FA6`, already replaced in `dino_impl.c`). Both sites
+    (`fn_02E38:3939` and `fn_03039:4069`) are unreachable dead bytes past
+    `ret 0xC` / `ret`. Dispatch left intact.
 
   A second pass is the same `jmp word` where some targets are already a
   switch and the `default` still returns. There are 52 of those. A word

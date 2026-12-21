@@ -1814,7 +1814,18 @@ L_fn_2769D_000012:;
     goto L_fn_2769D_0000BA;                  /* jmp 0x00BA */
 L_fn_2769D_00001D:;
     { uint16_t _v = cpu->bx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shl bx, 0x1 */
-    recomp_dispatch(cpu, SEG_2619, mem_read16(cpu, SEG_2619, (uint16_t)(cpu->bx + 0x33C))); return; /* jmp word cs:[bx+0x33C] */
+    /* jmp word cs:[bx+0x33C]. The table is in segment 2742 at offset 0x33C,
+       right after this function's retf, and every target is a body still in
+       fn_2769D. The lift read segment 2619 and returned, so the push bp /
+       push si frame stayed live and these four cases never ran. */
+    switch (cpu->bx) {
+    case 0:  goto L_fn_2769D_000096;
+    case 2:  goto L_fn_2769D_00007B;
+    case 4:  goto L_fn_2769D_00006E;
+    case 6:  goto L_fn_2769D_000024;
+    default: goto L_fn_2769D_0000BA;
+    }
+L_fn_2769D_000024:;
     cpu->ax = (uint16_t)(cpu->si);           /* mov ax, si */
     flags_cmp16(cpu, cpu->ax, 0x2);          /* cmp ax, 0x2 */
     if (cc_e(cpu)) goto L_fn_2769D_000037;   /* je 0x0037 */
@@ -1856,6 +1867,7 @@ L_fn_2769D_00006E:;
     mem_write8(cpu, cpu->ds, 0x6BBE, (uint8_t)(0x0)); /* mov byte ds:[0x6BBE], 0x0 */
     mem_write16(cpu, cpu->ds, 0xBE5A, (uint16_t)(0x0)); /* mov word ds:[0xBE5A], 0x0 */
     goto L_fn_2769D_0000BA;                  /* jmp 0x00BA */
+L_fn_2769D_00007B:;
     cpu->ax = (uint16_t)(cpu->si);           /* mov ax, si */
     flags_cmp16(cpu, cpu->ax, 0x6);          /* cmp ax, 0x6 */
     if (cc_e(cpu)) goto L_fn_2769D_000089;   /* je 0x0089 */
@@ -1867,6 +1879,7 @@ L_fn_2769D_000089:;
     mem_write8(cpu, cpu->ds, 0x6BBE, (uint8_t)(0xA)); /* mov byte ds:[0x6BBE], 0xA */
     goto L_fn_2769D_0000BA;                  /* jmp 0x00BA */
     goto L_fn_2769D_0000BA;                  /* jmp 0x00BA */
+L_fn_2769D_000096:;
     flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x6BBE), 0x0); /* cmp byte ds:[0x6BBE], 0x0 */
     if (cc_e(cpu)) goto L_fn_2769D_0000BA;   /* je 0x00BA */
     { int _cf = cf(cpu); mem_write8(cpu, cpu->ds, 0x6BBE, (uint8_t)(flags_sub8(cpu, mem_read8(cpu, cpu->ds, 0x6BBE), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec byte ds:[0x6BBE] */
