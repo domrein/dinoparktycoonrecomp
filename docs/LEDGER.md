@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 624 |
+| Status `lifted` | 616 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 310 |
+| Status `named` | 318 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 453 (197 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 457 (196 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -222,6 +222,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0F0C5 | init_graphics_driver | named | init_graphics_driver.c:377; init_graphics_driver.c:683 | cleaned body in init_graphics_driver.c; name inferred (startup graphics init: allocates buffers and installs Mode X (mode 4) or linear (mode 3) driver table); fn_0F0C5 is the shim; fidelity fn_0F0C5_test 4000 cases; deviations: none |
 | 0x0F4FE | fatal_exit | named | fatal_exit.c:105; fatal_exit.c:163 | cleaned body in fatal_exit.c; name inferred (shutdown sound/graphics |
 | 0x0F5C8 | fade_out_palette | named | fade_out_palette.c:151; fade_out_palette.c:225 | cleaned body in fade_out_palette.c; name inferred (fade palette to black in 17 steps unless already faded); fn_0F5C8 is the shim; fidelity fn_0F5C8_test 4000 cases; deviations: unreachable fn_0F659 copy after retf kept only in commented lifted copy |
+| 0x0F6A4 | fade_in_palette | named | fade_in_palette.c:112; fade_in_palette.c:187 | cleaned body in fade_in_palette.c; name inferred; fn_0F6A4 is the shim; fidelity fn_0F6A4_test 4000 cases; deviations: none |
 | 0x0F7A8 | fill_bitmap_rect | named | fill_bitmap_rect.c:73; fill_bitmap_rect.c:112 | cleaned body in fill_bitmap_rect.c; name inferred (draw_hline per row y .. y+height-1 from x to x+width-1 in a linear bitmap); fn_0F7A8 is the shim; fidelity fn_0F7A8_test 4000 cases; deviations: none |
 | 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:253; fill_rect_cols.c:362 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:227; fill_rect_rows.c:331 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
@@ -241,6 +242,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x10F17 | select_font | named | select_font.c:85; select_font.c:114 | cleaned body in select_font.c; name inferred (saves ds:[0x429C] |
 | 0x10F4A | font_height | named | font_height.c:39; font_height.c:51 | cleaned body in font_height.c; name inferred; fn_10F4A is the shim; fidelity fn_10F4A_test 4000 cases; deviations: none |
 | 0x10F5E | m_char_pixel_width | named | m_char_pixel_width.c:47; m_char_pixel_width.c:64 | cleaned body in m_char_pixel_width.c; name inferred (AX = string_pixel_width(ds:0x42D3 "M") |
+| 0x10F77 | chars_pixel_width | named | chars_pixel_width.c:89; chars_pixel_width.c:143 | cleaned body in chars_pixel_width.c; name inferred; fn_10F77 is the shim; fidelity fn_10F77_test 4000 cases; deviations: none |
 | 0x10FD9 | string_pixel_width | named | string_pixel_width.c:48; string_pixel_width.c:67 | cleaned body in string_pixel_width.c; name inferred (pixel width of a whole string via fn_10F77(string |
 | 0x10FFA | char_pixel_width | named | char_pixel_width.c:47; char_pixel_width.c:68 | cleaned body in char_pixel_width.c; name inferred (AX = byte far ds:0xA2DA[0x12 + sign-extended char arg] (current font width table)); fn_10FFA is the shim; fidelity fn_10FFA_test 4000 cases; deviations: none |
 | 0x1101A | draw_string | named | draw_string.c:59; draw_string.c:84 | cleaned body in draw_string.c; name inferred (draw_text(string |
@@ -277,12 +279,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x139AC | text_edit | lifted | recomp_009.c:439 | name only; body still lifted |
 | 0x13F47 | create_dino_instance | named | create_dino_instance.c:209; create_dino_instance.c:374 | cleaned body in create_dino_instance.c; name inferred (species -1 -> random |
 | 0x141ED | clear_draw_list | named | clear_draw_list.c:46; clear_draw_list.c:64 | cleaned body in clear_draw_list.c; name inferred (memset(far ds:[0xA490] |
+| 0x1426B | add_draw_list_entry | named | add_draw_list_entry.c:90; add_draw_list_entry.c:138 | cleaned body in add_draw_list_entry.c; name inferred; fn_1426B is the shim; fidelity fn_1426B_test 4000 cases; deviations: none |
 | 0x142D0 | remove_park_actor | named | remove_park_actor.c:78; remove_park_actor.c:120 | cleaned body in remove_park_actor.c; name inferred (0x30-byte actor record far ds:[0xA5EE][index]: +0x12 = -1; linked 11-byte slot +6 = -1; dec ds:[0x452C] |
 | 0x1446A | update_pen_dinos | named | update_pen_dinos.c:688; update_pen_dinos.c:1278 | cleaned body in update_pen_dinos.c; name inferred (per-frame update and draw of pen dinosaurs: animation |
 | 0x14CAB | commit_actor_location | named | commit_actor_location.c:70; commit_actor_location.c:108 | cleaned body in commit_actor_location.c; name inferred (0x30-byte actor record: +0x1A = (+0x26 == -1) ? 0 : 1; dec ds:0xA498[+4]; inc ds:0xA498[+6]; if +0xC == 2 then +0x1C = 0); fn_14CAB is the shim; fidelity fn_14CAB_test 4000 cases; deviations: none |
+| 0x14CFC | update_park_actor | named | update_park_actor.c:801; update_park_actor.c:1104 | cleaned body in update_park_actor.c; name inferred; fn_14CFC is the shim; fidelity fn_14CFC_test 4000 cases; deviations: none |
+| 0x1518F | spawn_park_actor | named | spawn_park_actor.c:357; spawn_park_actor.c:595 | cleaned body in spawn_park_actor.c; name inferred; fn_1518F is the shim; fidelity fn_1518F_test 4000 cases; deviations: none |
 | 0x15723 | set_actor_sprite_size | named | set_actor_sprite_size.c:64; set_actor_sprite_size.c:95 | cleaned body in set_actor_sprite_size.c; name inferred (copy sprite width/height from ds:0xA4E0[actor+0x2C] to actor +0x16/+0x18); fn_15723 is the shim; fidelity fn_15723_test 4000 cases; deviations: none |
 | 0x170D0 | set_dino_pen_field8 | named | set_dino_pen_field8.c:70; set_dino_pen_field8.c:102 | cleaned body in set_dino_pen_field8.c; name inferred; fn_170D0 is the shim; fidelity fn_170D0_test 4000 cases; deviations: none |
 | 0x17257 | draw_pens_screen | named | draw_pens_screen.c:567; draw_pens_screen.c:1042 | cleaned body in draw_pens_screen.c; name inferred (draws the pens screen from pens.pic/pens.act: pen slots |
+| 0x176EC | mark_table_records_for_id | named | mark_table_records_for_id.c:109; mark_table_records_for_id.c:162 | cleaned body in mark_table_records_for_id.c; name inferred; fn_176EC is the shim; fidelity fn_176EC_test 4000 cases; deviations: none |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:250; handle_scroll_view_event.c:314 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
 | 0x17B50 | enter_park_view | named | enter_park_view.c:173; enter_park_view.c:245 | cleaned body in enter_park_view.c; name inferred (park screen |
@@ -290,6 +296,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x17D62 | redraw_dirty_tile | named | redraw_dirty_tile.c:147; redraw_dirty_tile.c:228 | cleaned body in redraw_dirty_tile.c; name inferred (clears a dirty-map flag and redraws that tile via copy_wide_rect_to_screen); fn_17D62 is the shim; fidelity fn_17D62_test 4000 cases; deviations: none; widescreen: 0x140 viewport clip vs DG_SCROLL |
 | 0x17E0D | article_for_noun | named | article_for_noun.c:72; article_for_noun.c:110 | cleaned body in article_for_noun.c; name inferred (DX:AX = "an" if toupper(first char) is a vowel A E I O U; else "a"); fn_17E0D is the shim; fidelity fn_17E0D_test 4000 cases; deviations: none |
 | 0x17E58 | play_mecc_card | named | play_mecc_card.c:496; play_mecc_card.c:776 | cleaned body in play_mecc_card.c; name inferred (MECC publisher card: credits.pic 1 |
+| 0x180AF | play_manley_card | named | play_manley_card.c:177; play_manley_card.c:290 | cleaned body in play_manley_card.c; name inferred; fn_180AF is the shim; fidelity fn_180AF_test 4000 cases; deviations: none |
 | 0x1834F | top_ten_insert | named | top_ten_insert.c:264; top_ten_insert.c:426 | cleaned body in top_ten_insert.c; name inferred (load top ten fn_18228; rank where score < committed cash; none -> ds:0x3C5C = 0x11; string 0x97 + name prompt message box into ds:0xCCE3; shift lower entries; save fn_181AB; rank 0 -> ds:0x3C5C = 0x10 and ds:0xA8A2 = name; else 0x0E); fn_1834F is the shim; fidelity fn_1834F_test 4000 cases; deviations: none |
 | 0x184C6 | draw_top_ten | named | draw_top_ten.c:260; draw_top_ten.c:425 | cleaned body in draw_top_ten.c; name inferred (panel; row step from font height; load top ten; 10 rows name and format_money(score) right-aligned at 0x112; first row matching ds:0xCCE3 and cash highlighted colour 0xEB; rank in ds:0xBB42; returns 0); fn_184C6 is the shim; fidelity fn_184C6_test 4000 cases; deviations: none |
 | 0x1872E | update_title_intro_frame | named | update_title_intro_frame.c:326; update_title_intro_frame.c:407 | cleaned body in update_title_intro_frame.c; name inferred (frame counter ds:0xBB1A: sounds at 1 and 25 |
@@ -310,6 +317,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x19801 | seek_file | named | seek_file.c:66; seek_file.c:102 | cleaned body in seek_file.c; name inferred (fseek; nonzero -> fatal_exit("Invalid Seek"); returns sign-extended result); fn_19801 is the shim; fidelity fn_19801_test 4000 cases; deviations: none |
 | 0x19878 | reset_object_record | named | reset_object_record.c:101; reset_object_record.c:168 | cleaned body in reset_object_record.c; name inferred (reset 0xEA-byte object record ds:0xA8F8[index]: clear state fields; memset +0xAD 0x20 bytes; +0xA7 = timer tick); fn_19878 is the shim; fidelity fn_19878_test 4000 cases; deviations: none |
 | 0x19962 | animate_level_actors | named | animate_level_actors.c:697; animate_level_actors.c:882 | cleaned body in animate_level_actors.c; name inferred (Builds a priority-ordered list of the current level's active objects; advances each object's animation frame by its command byte (+0xAB: 5; 6; 7; 0xF2); fn_19962 is the shim; fidelity fn_19962_test 4000 cases; deviations: none |
+| 0x19D34 | step_act_objects | named | step_act_objects.c:1069; step_act_objects.c:1266 | cleaned body in step_act_objects.c; name inferred; fn_19D34 is the shim; fidelity fn_19D34_test 4000 cases; deviations: none |
 | 0x1A39A | step_level_object_scripts | named | step_level_object_scripts.c:190; step_level_object_scripts.c:286 | cleaned body in step_level_object_scripts.c; name inferred (Far  entry 1984:0B5A. No arguments. Runs the scripts of the current view level's objects cur = ds:[0x3F62]  si = ds:0xA1AA[cur] .. ds:0xA1AA[cur] + ds:0xA16E[cur] - 1. For each object whose 0xEA-byte record ds:0xA8F8[si] has byte +0xE9 == 0: a stack word array[si] = 0  if byte +0x93 != 0  array[si] = 1  else ds:[0x580E] = si and  unless the object's script starts with byte 3  array[si] = step_object_script fn_1A4EA1 repeatedly until nonzero  then byte +0x93 = 1. A second pass sets result = 1 if any such object has array[si] == 1. ds:[0x580E] is restored  AX = result.); fn_1A39A is the shim; fidelity fn_1A39A_test 4000 cases; deviations: none |
 | 0x1A4A6 | set_item_records_byte | named | set_item_records_byte.c:74; set_item_records_byte.c:120 | cleaned body in set_item_records_byte.c; name inferred (for item records ds:0xA8F8[0..ds:[0x580C]-1]: if +0x9B == id or id == -1: byte +0xE9 = value); fn_1A4A6 is the shim; fidelity fn_1A4A6_test 4000 cases; deviations: none |
 | 0x1A4EA | step_object_script | named | step_object_script.c:117; step_object_script.c:177 | cleaned body in step_object_script.c; name inferred (Far  entry 1A4E:000A. One word argument ss:[bp+6] execute flag. Decodes the next command of the current object ds:[0x580E] with fn_1B2AC command byte  two operands  returns the length. If the argument != 0  runs it with fn_1A649command  op1  op2  otherwise the result is 0. If the result is 0 the object's script pointer offset +0 advances by the length. AX = result.); fn_1A4EA is the shim; fidelity fn_1A4EA_test 4000 cases; deviations: none |
