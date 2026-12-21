@@ -370,3 +370,11 @@ address,status,name,note
 0x15ABA,named,step_dino_ai_4bd0,cleaned body in step_dino_ai_4bd0.c; name inferred; fn_15ABA is the shim; fidelity fn_15ABA_test 4000 cases; deviations: none
 0x16527,named,step_dino_ai_5008,cleaned body in step_dino_ai_5008.c; name inferred; fn_16527 is the shim; fidelity fn_16527_test 4000 cases; deviations: none
 0x17198,named,release_pen_sprite,cleaned body in release_pen_sprite.c; name inferred; fn_17198 is the shim; fidelity fn_17198_test 4000 cases; deviations: none
+0x17874,named,load_pen_dino_sprites,cleaned body in load_pen_dino_sprites.c; name inferred; fn_17874 is the shim; fidelity fn_17874_test 4000 cases; deviations: unreachable code after retf dropped
+0x181AB,named,save_top_ten,cleaned body in save_top_ten.c; name inferred; fn_181AB is the shim; fidelity fn_181AB_test 4000 cases; deviations: none
+0x18662,named,cycle_rainbow_palette,cleaned body in cycle_rainbow_palette.c; name inferred; fn_18662 is the shim; fidelity fn_18662_test 4000 cases; deviations: none
+0x197AD,named,write_file,cleaned body in write_file.c; name inferred; fn_197AD is the shim; fidelity fn_197AD_test 4000 cases; deviations: none
+0x197E0,named,get_file_length,cleaned body in get_file_length.c; name inferred; fn_197E0 is the shim; fidelity fn_197E0_test 4000 cases; deviations: none
+0x1A566,named,is_script_action_cmd,cleaned body in is_script_action_cmd.c; name inferred; fn_1A566 is the shim; fidelity fn_1A566_test 4000 cases; deviations: none
+0x1A5DA,named,is_script_cond_cmd,cleaned body in is_script_cond_cmd.c; name inferred; fn_1A5DA is the shim; fidelity fn_1A5DA_test 4000 cases; deviations: none
+0x1A965,named,set_script_flag,cleaned body in set_script_flag.c; name inferred; fn_1A965 is the shim; fidelity fn_1A965_test 4000 cases; deviations: none

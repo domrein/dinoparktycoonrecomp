@@ -433,6 +433,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x0D6C3`), `is_dos_task_switcher` (`0x0D6FD`), `get_win30_mode`
   (`0x0D794`), `is_running_under_windows` (`0x0D825`), `load_sprite_from_file`
   (`0x0E281`) and `unpack_rle_bytes` (`0x0EA3E`).
+- [x] Decompile core game helpers batch 16 (8 functions in `recomp_009.c`
+  and `recomp_010.c`), each with a 4000-case full-state fidelity test:
+  `load_pen_dino_sprites` (`0x17874`), `save_top_ten` (`0x181AB`),
+  `cycle_rainbow_palette` (`0x18662`), `write_file` (`0x197AD`),
+  `get_file_length` (`0x197E0`), `is_script_action_cmd` (`0x1A566`),
+  `is_script_cond_cmd` (`0x1A5DA`) and `set_script_flag` (`0x1A965`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
