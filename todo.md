@@ -406,6 +406,13 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x1518F`), `mark_table_records_for_id` (`0x176EC`), `play_manley_card`
   (`0x180AF`) and `step_act_objects` (`0x19D34`).
 
+- [x] Decompile core game helpers batch 12 (the final 6 two-caller lifted game
+  functions plus the first 2 one-caller ones), each with a 4000-case full-state
+  fidelity test: `step_level_object_scripts` (`0x1A39A`), `step_object_script`
+  (`0x1A4EA`), `remove_pen_dino` (`0x2C75E`), `write_network_use_stamp`
+  (`0x2E927`), `check_network_use_stamp` (`0x2EA5D`), `alloc_heap_block`
+  (`0x2F33A`), `set_video_mode_for_driver` (`0x090E4`) and
+  `draw_month_widget` (`0x0B37E`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
