@@ -258,6 +258,16 @@ A name is earned from a traced read, a traced write, or a caller.
   `setup_dinomart_screen` (`0x2508C`, Dinomart picture, hotspots, scroll
   and items). Balance rows still lifted: 27 of 65.
 
+- [x] Decompile the sixth batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `load_vars_dat` (`0x28FF0`,
+  loads the VARS.DAT balance table), `feed_dinos` (`0x2C335`, daily food
+  use and hunger), `daily_random_events` (`0x2CA76`, daily event bits:
+  tour guides, vandals, dino death, parking), `disaster_events`
+  (`0x2CD45`, license and repaving fees, random disaster events),
+  `check_dino_escapes` (`0x2D380`, escapes by fence type) and
+  `end_quarter` (`0x2D817`, quarter report, manager quit, ads, auction,
+  year end). Balance rows still lifted: 21 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

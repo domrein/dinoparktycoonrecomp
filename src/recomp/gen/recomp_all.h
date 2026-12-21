@@ -1043,6 +1043,7 @@ void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior,
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void fn_28FF0(CPU *cpu);
+void load_vars_dat(CPU *cpu); /* 0x28FF0; name inferred from behavior, fn_28FF0 is its shim */
 void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
 void fn_290BC(CPU *cpu);
 void fn_29462(CPU *cpu);
@@ -1064,6 +1065,7 @@ void fn_2BB56(CPU *cpu);
 void fn_2C1BE(CPU *cpu);
 void concession_stock_decay(CPU *cpu); /* 0x2C1BE; name inferred from behavior, fn_2C1BE is its shim */
 void fn_2C335(CPU *cpu);
+void feed_dinos(CPU *cpu); /* 0x2C335; name inferred from behavior, fn_2C335 is its shim */
 void fn_2C621(CPU *cpu);
 void dino_births(CPU *cpu); /* 0x2C621; name inferred from behavior, fn_2C621 is its shim */
 void fn_2C75E(CPU *cpu);
@@ -1071,18 +1073,22 @@ void fn_2C7E2(CPU *cpu);
 void fn_2C849(CPU *cpu);
 void fn_2CA18(CPU *cpu);
 void fn_2CA76(CPU *cpu);
+void daily_random_events(CPU *cpu); /* 0x2CA76; name inferred from behavior, fn_2CA76 is its shim */
 void fn_2CD14(CPU *cpu);
 void fn_2CD45(CPU *cpu);
+void disaster_events(CPU *cpu); /* 0x2CD45; name inferred from behavior, fn_2CD45 is its shim */
 void fn_2D269(CPU *cpu);
 void remove_escaped_pen_dinos(CPU *cpu); /* 0x2D269; name inferred from behavior, fn_2D269 is its shim */
 void fn_2D2FC(CPU *cpu);
 void fn_2D34A(CPU *cpu);
 void fn_2D380(CPU *cpu);
+void check_dino_escapes(CPU *cpu); /* 0x2D380; name inferred from behavior, fn_2D380 is its shim */
 void fn_2D760(CPU *cpu);
 void fn_2D772(CPU *cpu);
 void fn_2D79A(CPU *cpu);
 void fn_2D808(CPU *cpu);
 void fn_2D817(CPU *cpu);
+void end_quarter(CPU *cpu); /* 0x2D817; name inferred from behavior, fn_2D817 is its shim */
 void fn_2DB46(CPU *cpu);
 void carnivore_eats_neighbour(CPU *cpu); /* 0x2DB46; name inferred from behavior, fn_2DB46 is its shim */
 void fn_2DC93(CPU *cpu);
