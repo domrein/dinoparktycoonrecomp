@@ -2116,7 +2116,7 @@ void vga_apply_resize_to_guest(CPU *cpu)
     /* Sync DGROUP cursor bounds, scroll clamp, and invalidate window scroll cache. */
     uint16_t dg = 0x3020;
     uint16_t cur_xmax = mem_read16(cpu, dg, 0x7BCC);
-    if (cur_xmax == (uint16_t)old_w)
+    if (cur_xmax >= (uint16_t)old_w)
         mem_write16(cpu, dg, 0x7BCC, (uint16_t)new_w);
     int scroll_max = VGA_MAX_W - new_w;
     int16_t sc = (int16_t)mem_read16(cpu, dg, 0x3DEE);
