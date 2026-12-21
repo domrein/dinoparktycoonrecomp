@@ -639,9 +639,13 @@ void fn_122E6(CPU *cpu);
 void fn_1231F(CPU *cpu);
 void fn_123D6(CPU *cpu);
 void fn_125DA(CPU *cpu);
+void find_dialog_control_index(CPU *cpu); /* 0x1273E; name inferred from behavior, fn_1273E is its shim */
 void fn_1273E(CPU *cpu);
+void find_dialog_control(CPU *cpu); /* 0x1277C; name inferred from behavior, fn_1277C is its shim */
 void fn_1277C(CPU *cpu);
+void dispatch_dialog_callback(CPU *cpu); /* 0x127BB; name inferred from behavior, fn_127BB is its shim */
 void fn_127BB(CPU *cpu);
+void dialog_enter_noop(CPU *cpu); /* 0x127EA; name inferred from behavior, fn_127EA is its shim */
 void fn_127EA(CPU *cpu);
 void fn_127F8(CPU *cpu);
 void fn_1280E(CPU *cpu);
@@ -659,6 +663,7 @@ void show_message_box(CPU *cpu); /* 0x13336; name inferred from behavior, fn_133
 void fn_13336(CPU *cpu);
 void fn_135AA(CPU *cpu);
 void fn_135BA(CPU *cpu);
+void set_dialog_result(CPU *cpu); /* 0x13622; name inferred from behavior, fn_13622 is its shim */
 void fn_13622(CPU *cpu);
 void fn_13638(CPU *cpu);
 void set_control(CPU *cpu);         /* linear 0x13712 */

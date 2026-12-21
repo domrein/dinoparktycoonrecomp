@@ -167,12 +167,14 @@ A name is earned from a traced read, a traced write, or a caller.
   Host code uses the names. Lifted code keeps the number until that
   function is rewritten.
 
-- [ ] Rewrite the dialog toolkit under the Escape menu, one function per
-  commit, after those names exist. `fn_129CD` runs a dialog, `fn_13712` sets
-  a control's value, `fn_115FC` is the checkbox. The address symbol stays as
-  a one-line tail until every caller uses the new name. `make -j8 bin/dinopark`
-  because these link into the game. A screen built on this toolkit waits
-  until these helpers have names.
+- [x] Rewrite the dialog toolkit under the Escape menu, one function per
+  commit, after those names exist. `run_dialog` (`0x129CD`), `set_control`
+  (`0x13712`), and `checkbox` (`0x115FC`) are in `src/recomp/dialog.c` with
+  fidelity tests (`run_dialog_test`, `set_control_test`, `checkbox_test`),
+  and the five toolkit helpers underneath them are now cleaned with 4000-case
+  full-state fidelity tests: `find_dialog_control_index` (`0x1273E`),
+  `find_dialog_control` (`0x1277C`), `dispatch_dialog_callback` (`0x127BB`),
+  `dialog_enter_noop` (`0x127EA`), and `set_dialog_result` (`0x13622`).
 
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
