@@ -200,6 +200,13 @@ A name is earned from a traced read, a traced write, or a caller.
   (type 3), `fn_11C1D` (type 5), `run_dialog` (`0x129CD`), and `text_edit`
   (`0x139AC`).
 
+- [x] Decompile the final two lifted DG_CTRLS dialog control handlers, each
+  with a 4000-case full-state fidelity test: `spinner_control_handler`
+  (`0x11856`, type 3) and `list_control_handler` (`0x11C1D`, type 5). With
+  these, the entire `DG_CTRLS` control handler table (types 0..7) is
+  decompiled. Still lifted nearby: `run_dialog` (`0x129CD`) and `text_edit`
+  (`0x139AC`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
