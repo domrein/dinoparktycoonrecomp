@@ -30,126 +30,63 @@
 #include "wings/wing_topten.h"
 #include "wings/wing_nicetry.h"
 #include "wings/wing_bapa.h"
+#include "wings/wing_winshop.h"
+#include "wings/wing_auction.h"
+#include "wings/wing_guide.h"
 
 typedef struct {
     const char    *pic_name;
-    uint16_t       index;
+    uint16_t       index_min;
+    uint16_t       index_max;
     const uint8_t *left_rle;
     size_t         left_len;
     const uint8_t *right_rle;
     size_t         right_len;
 } WideWingEntry;
 
+#define WING_SINGLE(pic, idx, l, r) \
+    { (pic), (idx), (idx), (l), sizeof(l), (r), sizeof(r) }
+#define WING_RANGE(pic, lo, hi, l, r) \
+    { (pic), (lo), (hi), (l), sizeof(l), (r), sizeof(r) }
+
 static const WideWingEntry k_wings[] = {
-    {
-        "CREDITS.PIC", 2,
-        k_wing_title_left_rle,  sizeof(k_wing_title_left_rle),
-        k_wing_title_right_rle, sizeof(k_wing_title_right_rle),
-    },
-    {
-        "MALL.PIC", 0,
-        k_wing_mall_left_rle,  sizeof(k_wing_mall_left_rle),
-        k_wing_mall_right_rle, sizeof(k_wing_mall_right_rle),
-    },
-    {
-        "OFFICE.PIC", 0,
-        k_wing_office_left_rle,  sizeof(k_wing_office_left_rle),
-        k_wing_office_right_rle, sizeof(k_wing_office_right_rle),
-    },
-    {
-        "OFFICE.PIC", 10,
-        k_wing_bank_left_rle,  sizeof(k_wing_bank_left_rle),
-        k_wing_bank_right_rle, sizeof(k_wing_bank_right_rle),
-    },
-    {
-        "STORE.PIC", 0,
-        k_wing_store_left_rle,  sizeof(k_wing_store_left_rle),
-        k_wing_store_right_rle, sizeof(k_wing_store_right_rle),
-    },
-    {
-        "DINER.PIC", 0,
-        k_wing_diner_left_rle,  sizeof(k_wing_diner_left_rle),
-        k_wing_diner_right_rle, sizeof(k_wing_diner_right_rle),
-    },
-    {
-        "REALEST.PIC", 0,
-        k_wing_realest_left_rle,  sizeof(k_wing_realest_left_rle),
-        k_wing_realest_right_rle, sizeof(k_wing_realest_right_rle),
-    },
-    {
-        "EMPOFF.PIC", 0,
-        k_wing_empoff0_left_rle,  sizeof(k_wing_empoff0_left_rle),
-        k_wing_empoff0_right_rle, sizeof(k_wing_empoff0_right_rle),
-    },
-    {
-        "EMPOFF.PIC", 1,
-        k_wing_empoff1_left_rle,  sizeof(k_wing_empoff1_left_rle),
-        k_wing_empoff1_right_rle, sizeof(k_wing_empoff1_right_rle),
-    },
-    {
-        "OFFICE.PIC", 1,
-        k_wing_ledger1_left_rle,  sizeof(k_wing_ledger1_left_rle),
-        k_wing_ledger1_right_rle, sizeof(k_wing_ledger1_right_rle),
-    },
-    {
-        "OFFICE.PIC", 2,
-        k_wing_ledger2_left_rle,  sizeof(k_wing_ledger2_left_rle),
-        k_wing_ledger2_right_rle, sizeof(k_wing_ledger2_right_rle),
-    },
-    {
-        "OFFICE.PIC", 3,
-        k_wing_ledger3_left_rle,  sizeof(k_wing_ledger3_left_rle),
-        k_wing_ledger3_right_rle, sizeof(k_wing_ledger3_right_rle),
-    },
-    {
-        "OFFICE.PIC", 4,
-        k_wing_ledger4_left_rle,  sizeof(k_wing_ledger4_left_rle),
-        k_wing_ledger4_right_rle, sizeof(k_wing_ledger4_right_rle),
-    },
-    {
-        "OFFICE.PIC", 5,
-        k_wing_ledger5_left_rle,  sizeof(k_wing_ledger5_left_rle),
-        k_wing_ledger5_right_rle, sizeof(k_wing_ledger5_right_rle),
-    },
-    {
-        "OFFICE.PIC", 6,
-        k_wing_ledger6_left_rle,  sizeof(k_wing_ledger6_left_rle),
-        k_wing_ledger6_right_rle, sizeof(k_wing_ledger6_right_rle),
-    },
-    {
-        "OFFICE.PIC", 7,
-        k_wing_ledger7_left_rle,  sizeof(k_wing_ledger7_left_rle),
-        k_wing_ledger7_right_rle, sizeof(k_wing_ledger7_right_rle),
-    },
-    {
-        "OFFICE.PIC", 8,
-        k_wing_ledger8_left_rle,  sizeof(k_wing_ledger8_left_rle),
-        k_wing_ledger8_right_rle, sizeof(k_wing_ledger8_right_rle),
-    },
-    {
-        "BLUEPRNT.PIC", 0,
-        k_wing_blueprnt_left_rle,  sizeof(k_wing_blueprnt_left_rle),
-        k_wing_blueprnt_right_rle, sizeof(k_wing_blueprnt_right_rle),
-    },
-    {
-        "TOPTEN.PIC", 0,
-        k_wing_topten_left_rle,  sizeof(k_wing_topten_left_rle),
-        k_wing_topten_right_rle, sizeof(k_wing_topten_right_rle),
-    },
-    {
-        "NICETRY.PIC", 0,
-        k_wing_nicetry_left_rle,  sizeof(k_wing_nicetry_left_rle),
-        k_wing_nicetry_right_rle, sizeof(k_wing_nicetry_right_rle),
-    },
-    {
-        "BAPA.PIC", 0,
-        k_wing_bapa_left_rle,  sizeof(k_wing_bapa_left_rle),
-        k_wing_bapa_right_rle, sizeof(k_wing_bapa_right_rle),
-    },
+    WING_SINGLE("CREDITS.PIC",  2, k_wing_title_left_rle,    k_wing_title_right_rle),
+    WING_SINGLE("MALL.PIC",     0, k_wing_mall_left_rle,     k_wing_mall_right_rle),
+    WING_SINGLE("OFFICE.PIC",   0, k_wing_office_left_rle,   k_wing_office_right_rle),
+    WING_SINGLE("OFFICE.PIC",   1, k_wing_ledger1_left_rle,  k_wing_ledger1_right_rle),
+    WING_SINGLE("OFFICE.PIC",   2, k_wing_ledger2_left_rle,  k_wing_ledger2_right_rle),
+    WING_SINGLE("OFFICE.PIC",   3, k_wing_ledger3_left_rle,  k_wing_ledger3_right_rle),
+    WING_SINGLE("OFFICE.PIC",   4, k_wing_ledger4_left_rle,  k_wing_ledger4_right_rle),
+    WING_SINGLE("OFFICE.PIC",   5, k_wing_ledger5_left_rle,  k_wing_ledger5_right_rle),
+    WING_SINGLE("OFFICE.PIC",   6, k_wing_ledger6_left_rle,  k_wing_ledger6_right_rle),
+    WING_SINGLE("OFFICE.PIC",   7, k_wing_ledger7_left_rle,  k_wing_ledger7_right_rle),
+    WING_SINGLE("OFFICE.PIC",   8, k_wing_ledger8_left_rle,  k_wing_ledger8_right_rle),
+    WING_SINGLE("OFFICE.PIC",   9, k_wing_guide_menu_rle,    k_wing_guide_menu_rle),
+    WING_SINGLE("OFFICE.PIC",  10, k_wing_bank_left_rle,     k_wing_bank_right_rle),
+    WING_SINGLE("STORE.PIC",    0, k_wing_store_left_rle,    k_wing_store_right_rle),
+    WING_SINGLE("DINER.PIC",    0, k_wing_diner_left_rle,    k_wing_diner_right_rle),
+    WING_SINGLE("REALEST.PIC",  0, k_wing_realest_left_rle,  k_wing_realest_right_rle),
+    WING_SINGLE("EMPOFF.PIC",   0, k_wing_empoff0_left_rle,  k_wing_empoff0_right_rle),
+    WING_SINGLE("EMPOFF.PIC",   1, k_wing_empoff1_left_rle,  k_wing_empoff1_right_rle),
+    WING_SINGLE("BLUEPRNT.PIC", 0, k_wing_blueprnt_left_rle, k_wing_blueprnt_right_rle),
+    WING_SINGLE("TOPTEN.PIC",   0, k_wing_topten_left_rle,   k_wing_topten_right_rle),
+    WING_SINGLE("NICETRY.PIC",  0, k_wing_nicetry_left_rle,  k_wing_nicetry_right_rle),
+    WING_SINGLE("BAPA.PIC",     0, k_wing_bapa_left_rle,     k_wing_bapa_right_rle),
+    WING_SINGLE("WINSHOP.PIC",  0, k_wing_winshop_left_rle,  k_wing_winshop_right_rle),
+    WING_SINGLE("AUCTION.PIC",  0, k_wing_auction_left_rle,  k_wing_auction_right_rle),
+    WING_SINGLE("THEORIES.PIC", 0, k_wing_guide_theories_rle, k_wing_guide_theories_rle),
+    WING_SINGLE("RECONS.PIC",   0, k_wing_guide_recons_rle,  k_wing_guide_recons_rle),
+    WING_SINGLE("ABOUT.PIC",    0, k_wing_guide_about0_rle,  k_wing_guide_about0_rle),
+    WING_RANGE ("ABOUT.PIC", 1, 20, k_wing_guide_dark_rle,   k_wing_guide_dark_rle),
+    WING_RANGE ("TYPES.PIC", 0,  6, k_wing_guide_dark_rle,   k_wing_guide_dark_rle),
+    WING_RANGE ("EVOL.PIC",  0,  1, k_wing_guide_dark_rle,   k_wing_guide_dark_rle),
 };
 
 static const WideWingEntry *g_active_entry;
 static const WideWingEntry *g_decoded_entry;
+static const WideWingEntry *g_slot_entry[2];
+static int g_load_slot = -1;
+static int g_cur_slot = 0;
 static uint8_t g_left_wing[WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_right_wing[WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_page_left[2][WIDE_WING_W * WIDE_WING_H];
@@ -207,18 +144,9 @@ void wide_wings_reset_page(int page)
     memcpy(g_page_right[page], g_right_wing, sizeof(g_right_wing));
 }
 
-void wide_wings_on_picture(const char *path, uint16_t index)
+static void activate_entry(const WideWingEntry *found,
+                           const char *path, uint16_t index)
 {
-    const WideWingEntry *found = NULL;
-    if (path && *path) {
-        const char *bn = base_name(path);
-        for (size_t i = 0; i < sizeof(k_wings) / sizeof(k_wings[0]); i++) {
-            if (k_wings[i].index == index && eq_ci(bn, k_wings[i].pic_name)) {
-                found = &k_wings[i];
-                break;
-            }
-        }
-    }
     if (found && found != g_decoded_entry) {
         decode_packbits(g_left_wing,  sizeof(g_left_wing),
                         found->left_rle,  found->left_len);
@@ -231,9 +159,11 @@ void wide_wings_on_picture(const char *path, uint16_t index)
         if (found) {
             wide_wings_reset_page(0);
             wide_wings_reset_page(1);
-            fprintf(stderr, "[wings] active: %s[%u]\n", found->pic_name, (unsigned)found->index);
+            fprintf(stderr, "[wings] active: %s[%u]\n",
+                    found->pic_name, (unsigned)(path ? index : found->index_min));
         } else {
-            fprintf(stderr, "[wings] cleared (%s[%u])\n", path ? base_name(path) : "", (unsigned)index);
+            fprintf(stderr, "[wings] cleared (%s[%u])\n",
+                    path ? base_name(path) : "", (unsigned)index);
         }
         vga_refresh_viewport();
     } else if (found) {
@@ -243,8 +173,51 @@ void wide_wings_on_picture(const char *path, uint16_t index)
     }
 }
 
+void wide_wings_set_load_slot(int slot)
+{
+    g_load_slot = (slot == 0 || slot == 1) ? slot : -1;
+}
+
+void wide_wings_on_picture(const char *path, uint16_t index)
+{
+    const WideWingEntry *found = NULL;
+    if (path && *path) {
+        const char *bn = base_name(path);
+        for (size_t i = 0; i < sizeof(k_wings) / sizeof(k_wings[0]); i++) {
+            if (index >= k_wings[i].index_min && index <= k_wings[i].index_max && eq_ci(bn, k_wings[i].pic_name)) {
+                found = &k_wings[i];
+                break;
+            }
+        }
+    }
+    if (g_load_slot == 0 || g_load_slot == 1) {
+        g_slot_entry[g_load_slot] = found;
+        if (g_load_slot == g_cur_slot)
+            activate_entry(found, path, index);
+    } else {
+        g_slot_entry[0] = found;
+        g_slot_entry[1] = found;
+        g_cur_slot = 0;
+        activate_entry(found, path, index);
+    }
+}
+
+void wide_wings_sync_scroll(int scroll_x)
+{
+    if (vga_is_wide_screen()) return;
+    int slot = (scroll_x >= VGA_MIN_W) ? 1 : 0;
+    g_cur_slot = slot;
+    const WideWingEntry *target = g_slot_entry[slot];
+    if (target != g_active_entry)
+        activate_entry(target, NULL, 0);
+}
+
 void wide_wings_clear(void)
 {
+    g_slot_entry[0] = NULL;
+    g_slot_entry[1] = NULL;
+    g_cur_slot = 0;
+    g_load_slot = -1;
     if (g_active_entry != NULL) {
         g_active_entry = NULL;
         vga_refresh_viewport();

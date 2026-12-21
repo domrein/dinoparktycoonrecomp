@@ -805,6 +805,8 @@ void vga_flush(CPU *cpu)
     memcpy(shown, src, (size_t)VGA_W * VGA_H);
     settings_paint(shown);
 #ifdef DINO_DYNAMIC_VGA
+    if (cpu && cpu->mem)
+        wide_wings_sync_scroll((int16_t)mem_read16(cpu, 0x3020, 0x3DEE));
     if (wide_wings_active()) {
         int pw = vga_present_width();
         if (pw > VGA_MIN_W && pw <= VGA_MAX_W) {

@@ -1,5 +1,8 @@
 #include "recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 
 void fn_0C2C3(CPU *cpu)
@@ -4766,7 +4769,13 @@ L_fn_0F033_000025:;
     push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* push word ss:[bp+0x6] */
     push16(cpu, SEG_0D88);                   /* push cs */
     push16(cpu, 0xFFFF);                     /* near call return addr */
+#ifdef DINO_DYNAMIC_VGA
+    wide_wings_set_load_slot((int)cpu->si);
+#endif
     fn_0E7F5(cpu);                           /* call 0xF7C2 */
+#ifdef DINO_DYNAMIC_VGA
+    wide_wings_set_load_slot(-1);
+#endif
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xE)); /* add sp, 0xE */
     cpu->ax = (uint16_t)(WORLD_STRIDE);             /* mov ax, 0x280 */
     push16(cpu, cpu->ax);                    /* push ax */
