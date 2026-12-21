@@ -303,22 +303,7 @@ L_fn_10903_000012:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_1092C(CPU *cpu)
-{
-    cpu->cs = SEG_0F0B;
-    RECOMP_ENTER("fn_1092C");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_1092C_00000E;   /* ja 0x000E */
-    push16(cpu, SEG_0F0B); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_1092C_00000E:;
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* mov ax, word ss:[bp+0x6] */
-    mem_write16(cpu, cpu->ds, 0x4293, (uint16_t)(cpu->ax)); /* mov word ds:[0x4293], ax */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* set_rect_fill_rows, linear 0x1092C, is cleaned in set_rect_fill_rows.c. */
 
 /* draw_line, linear 0x10942, is cleaned in draw_line.c. */
 

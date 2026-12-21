@@ -617,6 +617,7 @@ void fn_0EB09(CPU *cpu);
 void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
+void load_source_palette(CPU *cpu); /* 0x0EC2D; name inferred from behavior, fn_0EC2D is its shim */
 void draw_library_picture(CPU *cpu); /* 0x0EC68; name inferred from behavior, fn_0EC68 is its shim */
 void fn_0EC68(CPU *cpu);
 void fn_0EEDB(CPU *cpu);
@@ -666,6 +667,7 @@ void draw_sprite_clipped(CPU *cpu); /* 0x10606; name inferred from behavior, fn_
 void fn_10606(CPU *cpu);
 void fn_10903(CPU *cpu);
 void fn_1092C(CPU *cpu);
+void set_rect_fill_rows(CPU *cpu); /* 0x1092C; name inferred from behavior, fn_1092C is its shim */
 void fn_10942(CPU *cpu);
 void draw_line(CPU *cpu); /* 0x10942; name inferred from behavior, fn_10942 is its shim */
 void load_font(CPU *cpu); /* 0x10AE8; name inferred from behavior, fn_10AE8 is its shim */
@@ -753,12 +755,14 @@ void fn_13898(CPU *cpu);
 void fn_138F1(CPU *cpu);
 void read_key_extended(CPU *cpu); /* 0x138F1; name inferred from behavior, fn_138F1 is its shim */
 void fn_13916(CPU *cpu);
+void wait_key_blink_cursor(CPU *cpu); /* 0x13916; name inferred from behavior, fn_13916 is its shim */
 void text_edit(CPU *cpu); /* linear 0x139AC */
 void fn_13C59(CPU *cpu);
 void fn_13CA7(CPU *cpu);
 void fn_13E1C(CPU *cpu);
 void fn_13E5D(CPU *cpu);
 void fn_13F21(CPU *cpu);
+void clear_dino_slots(CPU *cpu); /* 0x13F21; name inferred from behavior, fn_13F21 is its shim */
 void fn_13F47(CPU *cpu);
 void create_dino_instance(CPU *cpu); /* 0x13F47; name inferred from behavior, fn_13F47 is its shim */
 void fn_140D1(CPU *cpu);
@@ -781,17 +785,20 @@ void update_park_actor(CPU *cpu); /* 0x14CFC; name inferred from behavior, fn_14
 void fn_1518F(CPU *cpu);
 void spawn_park_actor(CPU *cpu); /* 0x1518F; name inferred from behavior, fn_1518F is its shim */
 void fn_15437(CPU *cpu);
+void step_park_actor(CPU *cpu); /* 0x15437; name inferred from behavior, fn_15437 is its shim */
 void fn_1555C(CPU *cpu);
 void fn_15615(CPU *cpu);
 void fn_15723(CPU *cpu);
 void set_actor_sprite_size(CPU *cpu); /* 0x15723; name inferred from behavior, fn_15723 is its shim */
 void fn_15764(CPU *cpu);
 void fn_15ABA(CPU *cpu);
+void step_dino_ai_4bd0(CPU *cpu); /* 0x15ABA; name inferred from behavior, fn_15ABA is its shim */
 void fn_15BE6(CPU *cpu);
 void fn_15CBF(CPU *cpu);
 void fn_15F9E(CPU *cpu);
 void fn_161C8(CPU *cpu);
 void fn_16527(CPU *cpu);
+void step_dino_ai_5008(CPU *cpu); /* 0x16527; name inferred from behavior, fn_16527 is its shim */
 void fn_16692(CPU *cpu);
 void fn_169B3(CPU *cpu);
 void fn_16B49(CPU *cpu);
@@ -801,6 +808,7 @@ void set_dino_pen_field8(CPU *cpu); /* 0x170D0; name inferred from behavior, fn_
 void fn_17118(CPU *cpu);
 void fn_17167(CPU *cpu);
 void fn_17198(CPU *cpu);
+void release_pen_sprite(CPU *cpu); /* 0x17198; name inferred from behavior, fn_17198 is its shim */
 void fn_17257(CPU *cpu);
 void draw_pens_screen(CPU *cpu); /* 0x17257; name inferred from behavior, fn_17257 is its shim */
 void fn_176EC(CPU *cpu);
