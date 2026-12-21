@@ -352,30 +352,7 @@ L_fn_13898_00000B:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_138F1(CPU *cpu)
-{
-    cpu->cs = SEG_10AE;
-    RECOMP_ENTER("fn_138F1");
-    push16(cpu, cpu->si);                    /* push si */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_138F1_00000C;   /* ja 0x000C */
-    push16(cpu, SEG_10AE); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_138F1_00000C:;
-    push16(cpu, SEG_10AE); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_027A6(cpu);                           /* call 0000:27A6 */
-    cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
-    { uint16_t _r = cpu->si | cpu->si; flags_logic16(cpu, _r); cpu->si = (uint16_t)(_r); } /* or si, si */
-    if (cc_ne(cpu)) goto L_fn_138F1_000021;  /* jne 0x0021 */
-    push16(cpu, SEG_10AE); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_027A6(cpu);                           /* call 0000:27A6 */
-    cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0xFF)); /* add ax, 0xFF */
-    cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
-L_fn_138F1_000021:;
-    cpu->ax = (uint16_t)(cpu->si);           /* mov ax, si */
-    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* read_key_extended, linear 0x138F1, is cleaned in read_key_extended.c. */
 
 void fn_13916(CPU *cpu)
 {

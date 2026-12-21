@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 656 |
+| Status `lifted` | 648 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 278 |
+| Status `named` | 286 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 431 (207 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 436 (204 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -143,6 +143,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x07488 | init_mouse | named | init_mouse.c:286; init_mouse.c:349 | cleaned body in init_mouse.c; name inferred (int 33h reset |
 | 0x0765B | set_cursor_rect | named | set_cursor_rect.c:56; set_cursor_rect.c:84 | cleaned body in set_cursor_rect.c; name inferred from the cursor-rectangle stores; fn_0765B is the shim; fidelity fn_0765B_test 5888 cases; deviations: none |
 | 0x08FB5 | play_sound_effect | named | play_sound_effect.c:164; play_sound_effect.c:194 | cleaned body in play_sound_effect.c; name inferred (DG_SFX_HW gate |
+| 0x09035 | wait_sound_effect_done | named | wait_sound_effect_done.c:49; wait_sound_effect_done.c:72 | cleaned body in wait_sound_effect_done.c; name inferred (if DG_SFX (ds:0x3DEB) != 0 |
 | 0x09054 | sound_effect_playing | named | sound_effect_playing.c:52; sound_effect_playing.c:76 | cleaned body in sound_effect_playing.c; name inferred (AX = sound effect still playing (0 if DG_SFX or ds:0x46E is 0; else ail_call_0689)); fn_09054 is the shim; fidelity fn_09054_test 4000 cases; deviations: none |
 | 0x09078 | set_mode_x | named | set_mode_x.c:122; set_mode_x.c:200 | cleaned body in set_mode_x.c; name inferred from mode 13h plus the unchain port sequence and the A000 clear; fn_09078 is the shim; fidelity fn_09078_test 1020 cases; deviations: none |
 | 0x0920E | copy_window_to_vga | named | copy_window_to_vga.c:179; copy_window_to_vga.c:265 | cleaned body in copy_window_to_vga.c; name inferred from copying a window rectangle into segment 0xA000; fn_0920E is the shim; fidelity fn_0920E_test 1737 cases; deviations: none |
@@ -195,10 +196,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0C4EE | draw_centred_image3 | named | draw_centred_image3.c:226; draw_centred_image3.c:290 | cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224 |
 | 0x0C596 | mark_state_changed | named | mark_state_changed.c:40; mark_state_changed.c:51 | cleaned body in mark_state_changed.c; name inferred; fn_0C596 is the shim; fidelity fn_0C596_test 4000 cases; deviations: none |
 | 0x0C5AC | unmark_state_changed | named | unmark_state_changed.c:46; unmark_state_changed.c:65 | cleaned body in unmark_state_changed.c; name inferred (inverse of mark_state_changed: dec ds:[0x3D17] unless 0; if 0 then ds:[0x3C60] = 0); fn_0C5AC is the shim; fidelity fn_0C5AC_test 4000 cases; deviations: none |
+| 0x0C5DF | check_timer_expired | named | check_timer_expired.c:55; check_timer_expired.c:79 | cleaned body in check_timer_expired.c; name inferred (DX:AX = fn_0C631() deadline; if signed deadline < ticks ds:0x25A:0x258 set ds:0x3D19 = 1; AX = ds:0x3D19); fn_0C5DF is the shim; fidelity fn_0C5DF_test 4000 cases; deviations: none |
 | 0x0CC2C | exit_with_farewell | named | exit_with_farewell.c:79; exit_with_farewell.c:127 | cleaned body in exit_with_farewell.c; name inferred (copy random farewell string 0xE1..0xE4 to local buffer; check_save_path(0); fatal_exit(buffer)); fn_0CC2C is the shim; fidelity fn_0CC2C_test 4000 cases; deviations: none |
 | 0x0CCD7 | check_save_path | named | check_save_path.c:388; check_save_path.c:511 | cleaned body in check_save_path.c; name inferred (splits save path |
 | 0x0CDDB | run_game_state_machine | named | run_game_state_machine.c:409; run_game_state_machine.c:444 | cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0 |
-| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:1065 | name only; body still lifted |
+| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:1042 | name only; body still lifted |
 | 0x0D1FE | escape_menu | named | escape_menu.c:475 | cleaned body in escape_menu.c; Escape dialog: Music/Sound FX/Animation/Music Vol/Load/Save (while running)/Quit |
 | 0x0D75A | get_windows_mode | named | get_windows_mode.c:63; get_windows_mode.c:96 | cleaned body in get_windows_mode.c; name inferred (INT 2Fh AX=160Ah via int86; AL==0 -> AX=CX else 0); fn_0D75A is the shim; fidelity fn_0D75A_test 4000 cases; deviations: none |
 | 0x0DBF1 | select_view_level | named | select_view_level.c:74; select_view_level.c:113 | cleaned body in select_view_level.c; name inferred (make view level current: ds:0x3F62; DG_FONT from ds:0xA204; object table ds:0x91D1 from ds:0xA1AA); fn_0DBF1 is the shim; fidelity fn_0DBF1_test 4000 cases; deviations: none |
@@ -208,6 +210,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0E7F5 | load_picture | named | load_picture.c:412; load_picture.c:616 | cleaned body in load_picture.c; name inferred (indexed picture: tag |
 | 0x0EB32 | show_fatal_error | named | show_fatal_error.c:178; show_fatal_error.c:270 | cleaned body in show_fatal_error.c; name inferred (message n<=12 from ds:0x3F6B; key wait fn_07BA2; fn_0FC7D(..; 0; 0xC7) resets; fn_028C2(1)); fn_0EB32 is the shim; fidelity fn_0EB32_test 3000 cases; deviations: none |
 | 0x0EC68 | draw_library_picture | named | draw_library_picture.c:351; draw_library_picture.c:583 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
+| 0x0EEDB | rotate_palette_ranges | named | rotate_palette_ranges.c:195; rotate_palette_ranges.c:345 | cleaned body in rotate_palette_ranges.c; name inferred (far; args direction |
 | 0x0F033 | load_picture_slot | named | load_picture_slot.c:456; load_picture_slot.c:528 | cleaned body in load_picture_slot.c; name inferred (loads picture into slot 0/1 of window 2 at stride 640; DINO_DYNAMIC_VGA wide_wings_set_load_slot hooks kept); fn_0F033 is the shim; fidelity fn_0F033_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x0F0C5 | init_graphics_driver | named | init_graphics_driver.c:377; init_graphics_driver.c:683 | cleaned body in init_graphics_driver.c; name inferred (startup graphics init: allocates buffers and installs Mode X (mode 4) or linear (mode 3) driver table); fn_0F0C5 is the shim; fidelity fn_0F0C5_test 4000 cases; deviations: none |
 | 0x0F4FE | fatal_exit | named | fatal_exit.c:105; fatal_exit.c:163 | cleaned body in fatal_exit.c; name inferred (shutdown sound/graphics |
@@ -229,7 +232,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x10E25 | blit_buffer_clamped_to_screen | named | blit_buffer_clamped_to_screen.c:193; blit_buffer_clamped_to_screen.c:255 | cleaned body in blit_buffer_clamped_to_screen.c; name inferred (buffer ds:[0xA2E8] w/h ds:[0xA2E0]/[0xA2E2] clamped to 320x200 |
 | 0x10F17 | select_font | named | select_font.c:85; select_font.c:114 | cleaned body in select_font.c; name inferred (saves ds:[0x429C] |
 | 0x10F4A | font_height | named | font_height.c:39; font_height.c:51 | cleaned body in font_height.c; name inferred; fn_10F4A is the shim; fidelity fn_10F4A_test 4000 cases; deviations: none |
+| 0x10F5E | m_char_pixel_width | named | m_char_pixel_width.c:47; m_char_pixel_width.c:64 | cleaned body in m_char_pixel_width.c; name inferred (AX = string_pixel_width(ds:0x42D3 "M") |
 | 0x10FD9 | string_pixel_width | named | string_pixel_width.c:48; string_pixel_width.c:67 | cleaned body in string_pixel_width.c; name inferred (pixel width of a whole string via fn_10F77(string |
+| 0x10FFA | char_pixel_width | named | char_pixel_width.c:47; char_pixel_width.c:68 | cleaned body in char_pixel_width.c; name inferred (AX = byte far ds:0xA2DA[0x12 + sign-extended char arg] (current font width table)); fn_10FFA is the shim; fidelity fn_10FFA_test 4000 cases; deviations: none |
 | 0x1101A | draw_string | named | draw_string.c:59; draw_string.c:84 | cleaned body in draw_string.c; name inferred (draw_text(string |
 | 0x11049 | draw_text | named | draw_text.c:386; draw_text.c:575 | cleaned body in draw_text.c; name inferred (glyph loop with font[0x12+c]+1 advance; returns end x); fn_11049 is the shim; fidelity fn_11049_test 3000 cases; deviations: none; 0x280 clip and 0x280/0x140 strides kept |
 | 0x1127F | wrap_text_lines | named | wrap_text_lines.c:316; wrap_text_lines.c:479 | cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps) |
@@ -260,7 +265,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x135BA | send_control_message | named | send_control_message.c:81; send_control_message.c:140 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
-| 0x139AC | text_edit | lifted | recomp_009.c:462 | name only; body still lifted |
+| 0x138F1 | read_key_extended | named | read_key_extended.c:51; read_key_extended.c:73 | cleaned body in read_key_extended.c; name inferred (SI = fn_027A6(); if 0 |
+| 0x139AC | text_edit | lifted | recomp_009.c:439 | name only; body still lifted |
 | 0x13F47 | create_dino_instance | named | create_dino_instance.c:209; create_dino_instance.c:374 | cleaned body in create_dino_instance.c; name inferred (species -1 -> random |
 | 0x141ED | clear_draw_list | named | clear_draw_list.c:46; clear_draw_list.c:64 | cleaned body in clear_draw_list.c; name inferred (memset(far ds:[0xA490] |
 | 0x1446A | update_pen_dinos | named | update_pen_dinos.c:688; update_pen_dinos.c:1278 | cleaned body in update_pen_dinos.c; name inferred (per-frame update and draw of pen dinosaurs: animation |
@@ -403,5 +409,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2F48A | clear_block_header | named | clear_block_header.c:41; clear_block_header.c:60 | cleaned body in clear_block_header.c; name inferred (clear 16-byte block header at ES:0000 (rep stosw 8 words)); fn_2F48A is the shim; fidelity fn_2F48A_test 4000 cases; deviations: none |
 | 0x2F498 | lock_handle | named | lock_handle.c:150; lock_handle.c:259 | cleaned body in lock_handle.c; name inferred (resource memory manager: lock handle |
 | 0x2F5A7 | unlock_handle | named | unlock_handle.c:90; unlock_handle.c:145 | cleaned body in unlock_handle.c; name inferred (resource memory manager: unlock handle (clear bit 0x20 on handle and block header; error 4 if not a handle)); fn_2F5A7 is the shim; fidelity fn_2F5A7_test 4000 cases; deviations: none |
+| 0x2F984 | init_block_table | named | init_block_table.c:58; init_block_table.c:87 | cleaned body in init_block_table.c; name inferred (near; ds:[si+0xE] = AX; fill ds:[si+0xA]/2 words at AX:0 with 0xFFFF; AX = AX + size>>4); fn_2F984 is the shim; fidelity fn_2F984_test 4000 cases; deviations: none |
 | 0x2F9C0 | find_free_table_slot | named | find_free_table_slot.c:59; find_free_table_slot.c:90 | cleaned body in find_free_table_slot.c; name inferred (find first 0xFFFF slot in descriptor BX table; DX = offset; dec free count); fn_2F9C0 is the shim; fidelity fn_2F9C0_test 4000 cases; deviations: none |
 | 0x2F9E2 | copy_huge_words | named | copy_huge_words.c:68; copy_huge_words.c:117 | cleaned body in copy_huge_words.c; name inferred (near copy of DX:CX words DS:SI -> ES:DI in 0x7FF8-word chunks across segments); fn_2F9E2 is the shim; fidelity fn_2F9E2_test 4000 cases; deviations: none |
+| 0x2FB1A | map_ems_block | named | map_ems_block.c:56; map_ems_block.c:86 | cleaned body in map_ems_block.c; name inferred (near; INT 67h AX=4400 BX=DX>>6 DX=ds:0x7467; ES = ds:0x7469; DI = (DX & 0x3F) << 8); fn_2FB1A is the shim; fidelity fn_2FB1A_test 4000 cases; deviations: none |
