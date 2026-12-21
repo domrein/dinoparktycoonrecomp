@@ -888,6 +888,7 @@ void refresh_selection_panel(CPU *cpu); /* 0x1F47F; name inferred from behavior,
 void fn_1F47F(CPU *cpu);
 void fn_1F5FF(CPU *cpu);
 void fn_1F6A5(CPU *cpu);
+void food_purchase_affordability(CPU *cpu); /* 0x1F6A5; name inferred from behavior, fn_1F6A5 is its shim */
 void fn_1F773(CPU *cpu);
 void fn_1FB8B(CPU *cpu);
 void fn_1FCA3(CPU *cpu);
@@ -932,6 +933,7 @@ void fn_234B8(CPU *cpu);
 void fn_23514(CPU *cpu);
 void fn_235BF(CPU *cpu);
 void fn_2366D(CPU *cpu);
+void refresh_store_ad_flags(CPU *cpu); /* 0x2366D; name inferred from behavior, fn_2366D is its shim */
 void refresh_store_tab(CPU *cpu); /* 0x236F5; name inferred from behavior, fn_236F5 is its shim */
 void fn_236F5(CPU *cpu);
 void fn_23936(CPU *cpu);
@@ -962,9 +964,11 @@ void fn_25852(CPU *cpu);
 void bank_credit_offer(CPU *cpu); /* 0x25852; name inferred from behavior, fn_25852 is its shim */
 void fn_258BB(CPU *cpu);
 void fn_2597F(CPU *cpu);
+void draw_bank_figures(CPU *cpu); /* 0x2597F; name inferred from behavior, fn_2597F is its shim */
 void init_side_walker(CPU *cpu); /* 0x25AAD; name inferred from behavior, fn_25AAD is its shim */
 void fn_25AAD(CPU *cpu);
 void fn_25B79(CPU *cpu);
+void setup_bank_screen(CPU *cpu); /* 0x25B79; name inferred from behavior, fn_25B79 is its shim */
 void tick_walkers(CPU *cpu); /* 0x25C25; name inferred from behavior, fn_25C25 is its shim */
 void fn_25C25(CPU *cpu);
 void fn_25E11(CPU *cpu);
@@ -1011,6 +1015,7 @@ void fn_27B0F(CPU *cpu);
 void fn_27B39(CPU *cpu);
 void fn_27B4F(CPU *cpu);
 void fn_27B6F(CPU *cpu);
+void auction_removed_proceeds(CPU *cpu); /* 0x27B6F; name inferred from behavior, fn_27B6F is its shim */
 void fn_27C6A(CPU *cpu);
 void fn_27C84(CPU *cpu);
 void fn_27D79(CPU *cpu);
@@ -1066,6 +1071,7 @@ void fn_2DC93(CPU *cpu);
 void fn_2E3ED(CPU *cpu);
 void monthly_loan_payment(CPU *cpu); /* 0x2E3ED; name inferred from behavior, fn_2E3ED is its shim */
 void fn_2E46F(CPU *cpu);
+void sell_park_value(CPU *cpu); /* 0x2E46F; name inferred from behavior, fn_2E46F is its shim */
 void fn_2E598(CPU *cpu);
 void fn_2E5C1(CPU *cpu);
 void fn_2E634(CPU *cpu);

@@ -218,6 +218,15 @@ A name is earned from a traced read, a traced write, or a caller.
   working cash) and `concession_staff_share` (`0x2BAE7`). Balance rows
   still lifted: 51 of 65.
 
+- [x] Decompile the second batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `food_purchase_affordability`
+  (`0x1F6A5`), `refresh_store_ad_flags` (`0x2366D`, ad flags `ds:0x6895`),
+  `draw_bank_figures` (`0x2597F`, bank screen amounts and repay cap),
+  `setup_bank_screen` (`0x25B79`, borrow/pay hotspots),
+  `sell_park_value` (`0x2E46F`, land, dino and building values minus the
+  loan) and `auction_removed_proceeds` (`0x27B6F`, removed species flags
+  `ds:0xBF10`, 10 % fee). Balance rows still lifted: 45 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
