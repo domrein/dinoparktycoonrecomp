@@ -428,3 +428,11 @@ address,status,name,note
 0x294F3,named,save_name_is_unique,cleaned body in save_name_is_unique.c; name inferred; fn_294F3 is the shim; fidelity fn_294F3_test 4000 cases; deviations: none
 0x2A6EC,named,save_game_to_slot,cleaned body in save_game_to_slot.c; name inferred; fn_2A6EC is the shim; fidelity fn_2A6EC_test 4000 cases; deviations: none
 0x2B038,named,load_game_from_slot,cleaned body in load_game_from_slot.c; name inferred; fn_2B038 is the shim; fidelity fn_2B038_test 4000 cases; deviations: none
+0x2E634,named,init_swap_file,cleaned body in init_swap_file.c; name inferred; fn_2E634 is the shim; fidelity fn_2E634_test 4000 cases; deviations: none
+0x2E79A,named,verify_product_license,cleaned body in verify_product_license.c; name inferred; fn_2E79A is the shim; fidelity fn_2E79A_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2E89F,named,acquire_network_use_stamp,cleaned body in acquire_network_use_stamp.c; name inferred; fn_2E89F is the shim; fidelity fn_2E89F_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2EB23,named,read_product_pf,cleaned body in read_product_pf.c; name inferred; fn_2EB23 is the shim; fidelity fn_2EB23_test 4000 cases; deviations: none
+0x2EBB5,named,write_product_pf,cleaned body in write_product_pf.c; name inferred; fn_2EBB5 is the shim; fidelity fn_2EBB5_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none
+0x2EC25,named,show_disk_damaged_error,cleaned body in show_disk_damaged_error.c; name inferred; fn_2EC25 is the shim; fidelity fn_2EC25_test 4000 cases; deviations: none
+0x2EC83,named,show_bad_duplication_error,cleaned body in show_bad_duplication_error.c; name inferred; fn_2EC83 is the shim; fidelity fn_2EC83_test 4000 cases; deviations: none
+0x2ECCD,named,show_demo_expired_error,cleaned body in show_demo_expired_error.c; name inferred; fn_2ECCD is the shim; fidelity fn_2ECCD_test 4000 cases; deviations: none

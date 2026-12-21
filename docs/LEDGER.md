@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 534 |
+| Status `lifted` | 526 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 400 |
+| Status `named` | 408 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 499 (165 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 507 (165 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -507,9 +507,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2DC93 | daily_simulation_step | named | daily_simulation_step.c:1102; daily_simulation_step.c:2139 | cleaned body in daily_simulation_step.c; name inferred (daily simulation step: staff leave |
 | 0x2E3ED | monthly_loan_payment | named | monthly_loan_payment.c:118; monthly_loan_payment.c:170 | cleaned body in monthly_loan_payment.c; name inferred (ceil(loan ds:0xBFBB / vars[0]) * vars[80] via fn_0173E |
 | 0x2E46F | sell_park_value | named | sell_park_value.c:217; sell_park_value.c:352 | cleaned body in sell_park_value.c; name inferred (committed cash += pen land value price[land]*(year+10)/10 for pens with field > -2; += species price*count*(rand%50+50)/100; -= loan; += buildings count*price*(year+5)/10; working cash = committed cash); fn_2E46F is the shim; fidelity fn_2E46F_test 4000 cases; deviations: none |
+| 0x2E634 | init_swap_file | named | init_swap_file.c:225; init_swap_file.c:394 | cleaned body in init_swap_file.c; name inferred; fn_2E634 is the shim; fidelity fn_2E634_test 4000 cases; deviations: none |
+| 0x2E79A | verify_product_license | named | verify_product_license.c:296; verify_product_license.c:430 | cleaned body in verify_product_license.c; name inferred; fn_2E79A is the shim; fidelity fn_2E79A_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none |
+| 0x2E89F | acquire_network_use_stamp | named | acquire_network_use_stamp.c:112; acquire_network_use_stamp.c:139 | cleaned body in acquire_network_use_stamp.c; name inferred; fn_2E89F is the shim; fidelity fn_2E89F_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none |
 | 0x2E927 | write_network_use_stamp | named | write_network_use_stamp.c:157; write_network_use_stamp.c:259 | cleaned body in write_network_use_stamp.c; name inferred (Far  entry 2E79:0197. No arguments. Reads the current date fn_01673 and time fn_01686. If fn_033BBds:0xCD10  6 == 0  opens the network-use file ds:0xCD10 fn_050BF  mode 4  if the handle >= 0  reads its 4-byte DOS stamp fn_016D2  sets the stamp date day  month  year - 1980 and time minutes  hours  seconds kept  writes it back fn_01BEC and closes the file fn_034A5.); fn_2E927 is the shim; fidelity fn_2E927_test 4000 cases; deviations: none |
 | 0x2EA04 | default_drive_is_remote | named | default_drive_is_remote.c:83; default_drive_is_remote.c:136 | cleaned body in default_drive_is_remote.c; name inferred (0 if DOS < 3.1; else intdos AX=4409h BL=0; AX = 1 if DX & 0x1000 (remote)); fn_2EA04 is the shim; fidelity fn_2EA04_test 4000 cases; deviations: none |
 | 0x2EA5D | check_network_use_stamp | named | check_network_use_stamp.c:150; check_network_use_stamp.c:252 | cleaned body in check_network_use_stamp.c; name inferred (Far  entry 2E79:02CD. No arguments. Reads the current date and time and compares them with the 4-byte DOS stamp ds:0xCD60. Returns 1 if the stamp year is 0 or the stamp date is not today  otherwise returns 0 if the current time minus the stamp time in minutes since midnight is below 30 unsigned  else 1. The callers refresh the stamp with write_network_use_stamp when this returns nonzero.); fn_2EA5D is the shim; fidelity fn_2EA5D_test 4000 cases; deviations: none |
+| 0x2EB23 | read_product_pf | named | read_product_pf.c:117; read_product_pf.c:201 | cleaned body in read_product_pf.c; name inferred; fn_2EB23 is the shim; fidelity fn_2EB23_test 4000 cases; deviations: none |
+| 0x2EBB5 | write_product_pf | named | write_product_pf.c:224; write_product_pf.c:296 | cleaned body in write_product_pf.c; name inferred; fn_2EBB5 is the shim; fidelity fn_2EBB5_test 4000 cases; unreachable tail after retf kept only in commented lifted copy; deviations: none |
+| 0x2EC25 | show_disk_damaged_error | named | show_disk_damaged_error.c:97; show_disk_damaged_error.c:112 | cleaned body in show_disk_damaged_error.c; name inferred; fn_2EC25 is the shim; fidelity fn_2EC25_test 4000 cases; deviations: none |
+| 0x2EC83 | show_bad_duplication_error | named | show_bad_duplication_error.c:79; show_bad_duplication_error.c:94 | cleaned body in show_bad_duplication_error.c; name inferred; fn_2EC83 is the shim; fidelity fn_2EC83_test 4000 cases; deviations: none |
+| 0x2ECCD | show_demo_expired_error | named | show_demo_expired_error.c:78; show_demo_expired_error.c:93 | cleaned body in show_demo_expired_error.c; name inferred; fn_2ECCD is the shim; fidelity fn_2ECCD_test 4000 cases; deviations: none |
 | 0x2EDA3 | press_any_key_and_exit | named | press_any_key_and_exit.c:97; press_any_key_and_exit.c:125 | cleaned body in press_any_key_and_exit.c; name inferred (print -- Press any key --; read key (retry once on 0); fatal_exit with Aloha); fn_2EDA3 is the shim; fidelity fn_2EDA3_test 4000 cases; deviations: none (unreachable routine at 0x2EDD8 after the retf kept only in the commented lifted copy) |
 | 0x2EF2B | alloc_handle | named | alloc_handle.c:151; alloc_handle.c:275 | cleaned body in alloc_handle.c; name inferred (resource memory manager: allocate handle and block); fn_2EF2B is the shim; fidelity fn_2EF2B_test 4000 cases; deviations: none |
 | 0x2EFE1 | alloc_mem | named | alloc_mem.c:146; alloc_mem.c:215 | cleaned body in alloc_mem.c; name inferred; fn_2EFE1 is the shim; fidelity fn_2EFE1_test 4000 cases; deviations: fn_2F041 appended after the retf kept only in the commented lifted copy |

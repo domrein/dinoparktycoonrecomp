@@ -1295,8 +1295,11 @@ void sell_park_value(CPU *cpu); /* 0x2E46F; name inferred from behavior, fn_2E46
 void fn_2E598(CPU *cpu);
 void fn_2E5C1(CPU *cpu);
 void fn_2E634(CPU *cpu);
+void init_swap_file(CPU *cpu); /* 0x2E634; name inferred from behavior, fn_2E634 is its shim */
 void fn_2E79A(CPU *cpu);
+void verify_product_license(CPU *cpu); /* 0x2E79A; name inferred from behavior, fn_2E79A is its shim */
 void fn_2E89F(CPU *cpu);
+void acquire_network_use_stamp(CPU *cpu); /* 0x2E89F; name inferred from behavior, fn_2E89F is its shim */
 void fn_2E927(CPU *cpu);
 void write_network_use_stamp(CPU *cpu); /* 0x2E927; name inferred from behavior, fn_2E927 is its shim */
 void fn_2EA04(CPU *cpu);
@@ -1304,10 +1307,15 @@ void default_drive_is_remote(CPU *cpu); /* 0x2EA04; name inferred from behavior,
 void fn_2EA5D(CPU *cpu);
 void check_network_use_stamp(CPU *cpu); /* 0x2EA5D; name inferred from behavior, fn_2EA5D is its shim */
 void fn_2EB23(CPU *cpu);
+void read_product_pf(CPU *cpu); /* 0x2EB23; name inferred from behavior, fn_2EB23 is its shim */
 void fn_2EBB5(CPU *cpu);
+void write_product_pf(CPU *cpu); /* 0x2EBB5; name inferred from behavior, fn_2EBB5 is its shim */
 void fn_2EC25(CPU *cpu);
+void show_disk_damaged_error(CPU *cpu); /* 0x2EC25; name inferred from behavior, fn_2EC25 is its shim */
 void fn_2EC83(CPU *cpu);
+void show_bad_duplication_error(CPU *cpu); /* 0x2EC83; name inferred from behavior, fn_2EC83 is its shim */
 void fn_2ECCD(CPU *cpu);
+void show_demo_expired_error(CPU *cpu); /* 0x2ECCD; name inferred from behavior, fn_2ECCD is its shim */
 void fn_2ED17(CPU *cpu);
 void fn_2EDA3(CPU *cpu);
 void press_any_key_and_exit(CPU *cpu); /* 0x2EDA3; name inferred from behavior, fn_2EDA3 is its shim */
