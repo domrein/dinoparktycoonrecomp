@@ -11,6 +11,12 @@
 #include "wings/wing_title.h"
 #include "wings/wing_mall.h"
 #include "wings/wing_office.h"
+#include "wings/wing_bank.h"
+#include "wings/wing_store.h"
+#include "wings/wing_diner.h"
+#include "wings/wing_realest.h"
+#include "wings/wing_empoff0.h"
+#include "wings/wing_empoff1.h"
 
 typedef struct {
     const char    *pic_name;
@@ -36,6 +42,36 @@ static const WideWingEntry k_wings[] = {
         "OFFICE.PIC", 0,
         k_wing_office_left_rle,  sizeof(k_wing_office_left_rle),
         k_wing_office_right_rle, sizeof(k_wing_office_right_rle),
+    },
+    {
+        "OFFICE.PIC", 10,
+        k_wing_bank_left_rle,  sizeof(k_wing_bank_left_rle),
+        k_wing_bank_right_rle, sizeof(k_wing_bank_right_rle),
+    },
+    {
+        "STORE.PIC", 0,
+        k_wing_store_left_rle,  sizeof(k_wing_store_left_rle),
+        k_wing_store_right_rle, sizeof(k_wing_store_right_rle),
+    },
+    {
+        "DINER.PIC", 0,
+        k_wing_diner_left_rle,  sizeof(k_wing_diner_left_rle),
+        k_wing_diner_right_rle, sizeof(k_wing_diner_right_rle),
+    },
+    {
+        "REALEST.PIC", 0,
+        k_wing_realest_left_rle,  sizeof(k_wing_realest_left_rle),
+        k_wing_realest_right_rle, sizeof(k_wing_realest_right_rle),
+    },
+    {
+        "EMPOFF.PIC", 0,
+        k_wing_empoff0_left_rle,  sizeof(k_wing_empoff0_left_rle),
+        k_wing_empoff0_right_rle, sizeof(k_wing_empoff0_right_rle),
+    },
+    {
+        "EMPOFF.PIC", 1,
+        k_wing_empoff1_left_rle,  sizeof(k_wing_empoff1_left_rle),
+        k_wing_empoff1_right_rle, sizeof(k_wing_empoff1_right_rle),
     },
 };
 
