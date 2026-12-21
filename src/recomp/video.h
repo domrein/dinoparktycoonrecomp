@@ -30,6 +30,8 @@ void vga_apply_resize_to_guest(struct CPU *cpu);
  * or lock to centered 320x200 for fixed-layout 320x200 art screens. */
 void vga_set_wide_screen(struct CPU *cpu, int allow_wide);
 int  vga_is_wide_screen(void);
+int  vga_present_width(void);
+void vga_refresh_viewport(void);
 
 /* Copy a w*h byte framebuffer to the window through pal6. */
 void vga_window_present(const uint8_t *pixels, const uint8_t *pal6);

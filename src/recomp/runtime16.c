@@ -8,6 +8,7 @@
 #include "runtime16.h"
 #include "vga_size.h"
 #include "video.h"
+#include "wide_wings.h"
 #include "music.h"
 #include "ems.h"
 #include "digi.h"
@@ -776,7 +777,7 @@ const uint8_t *vga_compose_frame(CPU *cpu) { return vga_frame(cpu); }
  * is watching still leaves behind the sequence of screens it went through.
  * The single best frame says what the game can draw; a strip says where it
  * got to. */
-static void film_note(const uint8_t *frame)
+static void film_note(const uint8_t *frame, int w)
 {
     static int period = -1;
     static unsigned long last;
@@ -791,7 +792,7 @@ static void film_note(const uint8_t *frame)
     last = now;
     char path[64];
     snprintf(path, sizeof path, "work/film_%03d.bmp", n++);
-    vga_write_bmp(path, frame, VGA_W, VGA_H, (const uint8_t *)g_palette);
+    vga_write_bmp(path, frame, w, VGA_H, (const uint8_t *)g_palette);
 }
 
 
@@ -803,7 +804,19 @@ void vga_flush(CPU *cpu)
     static uint8_t shown[VGA_MAX_W * VGA_H];
     memcpy(shown, src, (size_t)VGA_W * VGA_H);
     settings_paint(shown);
-    film_note(shown);
+#ifdef DINO_DYNAMIC_VGA
+    if (wide_wings_active()) {
+        int pw = vga_present_width();
+        if (pw > VGA_MIN_W && pw <= VGA_MAX_W) {
+            static uint8_t wide_frame[VGA_MAX_W * VGA_H];
+            wide_wings_compose(wide_frame, pw, shown);
+            film_note(wide_frame, pw);
+            vga_window_present(wide_frame, (const uint8_t *)g_palette);
+            return;
+        }
+    }
+#endif
+    film_note(shown, VGA_W);
     vga_window_present(shown, (const uint8_t *)g_palette);
 }
 

@@ -2,6 +2,7 @@
 #include "video.h"
 #include "vga_size.h"
 #include "settings.h"
+#include "wide_wings.h"
 #include <stdio.h>
 #include <string.h>
 #ifndef _WIN32
@@ -224,6 +225,9 @@ int vga_window_pump(void)
     return g_wnd != NULL;
 }
 
+int  vga_present_width(void) { return g_w > 0 ? g_w : VGA_W; }
+void vga_refresh_viewport(void) {}
+
 void vga_window_wait(void)
 {
     while (vga_window_pump()) Sleep(16);
@@ -273,7 +277,8 @@ static uint8_t g_rgb[VGA_MAX_W * VGA_H * 3];
  * page alignment are exact. */
 static int target_vga_w(int win_w, int win_h)
 {
-    if (!settings_wide() || !g_screen_wide || win_w <= 0 || win_h <= 0) return VGA_MIN_W;
+    if (!settings_wide() || (!g_screen_wide && !wide_wings_active()) || win_w <= 0 || win_h <= 0)
+        return VGA_MIN_W;
     int w = (240 * win_w + win_h / 2) / win_h;
     w = (w + 4) & ~7;
     if (w < VGA_MIN_W) w = VGA_MIN_W;
@@ -300,8 +305,9 @@ static void update_viewport(int win_w, int win_h, int live_resize)
         g_tex = SDL_CreateTexture(g_ren, SDL_PIXELFORMAT_RGB24,
                                   SDL_TEXTUREACCESS_STREAMING, new_w, g_h);
         g_w = new_w;
-        vga_notify_resize(g_w, live_resize);
     }
+    int guest_w = g_screen_wide ? g_w : VGA_MIN_W;
+    vga_notify_resize(guest_w, live_resize);
     SDL_RenderSetLogicalSize(g_ren, win_w, win_h);
     int aspect_w = g_w * kScaleX;
     int aspect_h = g_h * kScaleY;
@@ -319,9 +325,19 @@ static void update_viewport(int win_w, int win_h, int live_resize)
 
 int vga_is_wide_screen(void) { return g_screen_wide; }
 
+int vga_present_width(void) { return g_w > 0 ? g_w : VGA_W; }
+
+void vga_refresh_viewport(void)
+{
+    if (g_win && g_ren && g_win_w > 0 && g_win_h > 0) {
+        update_viewport(g_win_w, g_win_h, 0);
+    }
+}
+
 void vga_set_wide_screen(struct CPU *cpu, int allow_wide)
 {
     int next = allow_wide ? 1 : 0;
+    if (next) wide_wings_clear();
     if (next == g_screen_wide) return;
     g_screen_wide = next;
     if (g_win && g_ren && g_win_w > 0 && g_win_h > 0) {
@@ -408,9 +424,16 @@ static void note_mouse(int wx, int wy, int btn)
     SDL_RenderWindowToLogical(g_ren, wx, wy, &lx, &ly);
     int rx = (int)lx - g_view.x;
     int ry = (int)ly - g_view.y;
-    g_mx = rx * g_w / g_view.w;
+    int px = rx * g_w / g_view.w;
     g_my = ry * g_h / g_view.h;
-    if (g_mx < 0) g_mx = 0; else if (g_w && g_mx >= g_w) g_mx = g_w - 1;
+    if (!g_screen_wide && g_w > VGA_MIN_W) {
+        int x_off = (g_w - VGA_MIN_W) / 2;
+        g_mx = px - x_off;
+        if (g_mx < 0) g_mx = 0; else if (g_mx >= VGA_MIN_W) g_mx = VGA_MIN_W - 1;
+    } else {
+        g_mx = px;
+        if (g_mx < 0) g_mx = 0; else if (g_w && g_mx >= g_w) g_mx = g_w - 1;
+    }
     if (g_my < 0) g_my = 0; else if (g_h && g_my >= g_h) g_my = g_h - 1;
     if (btn >= 0) g_mbtn = btn;
 }

@@ -256,9 +256,12 @@ mouse hits the same buttons, and a message dialog stays on that picture.
 The park is the scene that draws past column 320. The 320×200 frame is
 not stretched.
 
-- [x] Title. The picture stays centered at 4:3 with black bars on the
-  sides. New Game opens the loan. Old Game shows "There are no saved
-  games to choose from." Exit to DOS leaves.
+- [x] Title. Extended widescreen side-wing art (`CREDITS.PIC` index 2) via
+  `wide_wings.c` (`src/recomp/wings/wing_title.h`): newly created 160×200
+  palette-indexed left/right isometric park wings composite seamlessly around
+  the pixel-exact 320×200 center across 320..640×200 (16:9 = 424×200,
+  ultrawide = 640×200, 4:3 / widescreen off = pure 320×200). New Game, Old
+  Game, Exit to DOS, animated `.ACT` overlays, fades, and live resize verified.
 
 - [x] Publisher cards, with enhancements off. The MECC card, then the
   Manley card. Enhancements on still skips them. Both cards now run wide
@@ -268,9 +271,12 @@ not stretched.
   The dialog sits on the office picture. Verified centered 4:3 with clean black
   sidebars and working mouse/dialog clicks at 16:9 (424x200 window).
 
-- [x] Office. The desk in `office.pic`: the ledger, the calendar, the
-  guide, tickets, and the ways out to the mall and the park. Verified centered
-  4:3 with clean black sidebars and accurate desk hotspots at 16:9.
+- [x] Office. Extended widescreen side-wing art (`OFFICE.PIC` index 0) via
+  `wide_wings.c` (`src/recomp/wings/wing_office.h`): newly created 160×200
+  palette-indexed mahogany wood-grain desk wings composite seamlessly around
+  the pixel-exact 320×200 desk blotter across 320..640×200. Sub-screens
+  (`office.pic` index 10 Bank, index 1 Ledger, etc.) automatically drop back
+  to centered 320×200. Escape menu, hotspots, and live resize verified.
 
 - [x] General ledger. The open book. Verified centered 4:3 with black sidebars at 16:9.
 
@@ -297,7 +303,12 @@ not stretched.
   colour (`g_intro_card_colour`) so live widening fills cleanly. Verified live
   across 424<->568<->640 in Park, Dino City, and MECC card.
 
-- [x] Mall. `mall.pic`, the way into the shops. Verified centered 4:3 at 16:9 and 640x200 (including transition from wide Park).
+- [x] Mall. Extended widescreen side-wing art (`MALL.PIC` index 0) via
+  `wide_wings.c` (`src/recomp/wings/wing_mall.h`): newly created 160×200
+  palette-indexed night sky, mountains, forest, dual roads with matching yellow
+  dashed lines, sidewalks, and foreground hedges composite seamlessly around
+  the pixel-exact 320×200 strip mall across 320..640×200. Shop clicks, Escape
+  menu, and transitions verified at 424×200, 640×200, and 320×200.
 
 - [x] Real estate. `realest.pic`, choosing the land. Verified centered 4:3 and parcel selection/BUY at 16:9.
 

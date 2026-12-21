@@ -25,6 +25,7 @@ SRC := src/boot.c \
        src/recomp/runtime16.c \
        src/recomp/dino_impl.c \
        src/recomp/video.c \
+       src/recomp/wide_wings.c \
        src/recomp/music.c \
        src/recomp/ems.c \
        src/recomp/digi.c \
