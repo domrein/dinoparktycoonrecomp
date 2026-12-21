@@ -1165,6 +1165,7 @@ void fn_266F3(CPU *cpu);
 void fn_26707(CPU *cpu);
 void step_palette_toward(CPU *cpu); /* 0x26707; name inferred from behavior, fn_26707 is its shim */
 void fn_267E8(CPU *cpu);
+void fade_palette_fully(CPU *cpu); /* 0x267E8; name inferred from behavior, fn_267E8 is its shim */
 void fn_26876(CPU *cpu);
 void fn_26C68(CPU *cpu);
 void draw_text_lines_panel(CPU *cpu); /* 0x26C68; name inferred from behavior, fn_26C68 is its shim */
@@ -1196,13 +1197,16 @@ void fn_279A7(CPU *cpu);
 void fn_27A52(CPU *cpu);
 void fn_27B0F(CPU *cpu);
 void fn_27B39(CPU *cpu);
+void set_text_wrap_width(CPU *cpu); /* 0x27B39; name inferred from behavior, fn_27B39 is its shim */
 void fn_27B4F(CPU *cpu);
 void fn_27B6F(CPU *cpu);
 void auction_removed_proceeds(CPU *cpu); /* 0x27B6F; name inferred from behavior, fn_27B6F is its shim */
 void fn_27C6A(CPU *cpu);
 void fn_27C84(CPU *cpu);
+void wrap_text_into_lines(CPU *cpu); /* 0x27C84; name inferred from behavior, fn_27C84 is its shim */
 void fn_27D79(CPU *cpu);
 void fn_27E31(CPU *cpu);
+void pick_random_bidder_string(CPU *cpu); /* 0x27E31; name inferred from behavior, fn_27E31 is its shim */
 void fn_27E7E(CPU *cpu);
 void fn_27ECA(CPU *cpu);
 void auction_bid_step(CPU *cpu); /* 0x27ECA; name inferred from behavior, fn_27ECA is its shim */
@@ -1227,7 +1231,9 @@ void load_vars_dat(CPU *cpu); /* 0x28FF0; name inferred from behavior, fn_28FF0 
 void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
 void fn_290BC(CPU *cpu);
 void fn_29462(CPU *cpu);
+void is_valid_save_file(CPU *cpu); /* 0x29462; name inferred from behavior, fn_29462 is its shim */
 void fn_294F3(CPU *cpu);
+void save_name_is_unique(CPU *cpu); /* 0x294F3; name inferred from behavior, fn_294F3 is its shim */
 void fn_2954F(CPU *cpu);
 void fn_2994D(CPU *cpu);
 void fn_29A05(CPU *cpu);
@@ -1235,9 +1241,11 @@ void run_save_load_dialog(CPU *cpu); /* 0x29A05; name inferred from behavior, fn
 void fn_29FEE(CPU *cpu);
 void write_save_game(CPU *cpu); /* 0x29FEE; name inferred from behavior, fn_29FEE is its shim */
 void fn_2A6EC(CPU *cpu);
+void save_game_to_slot(CPU *cpu); /* 0x2A6EC; name inferred from behavior, fn_2A6EC is its shim */
 void fn_2A79F(CPU *cpu);
 void read_save_game(CPU *cpu); /* 0x2A79F; name inferred from behavior, fn_2A79F is its shim */
 void fn_2B038(CPU *cpu);
+void load_game_from_slot(CPU *cpu); /* 0x2B038; name inferred from behavior, fn_2B038 is its shim */
 void fn_2B10F(CPU *cpu);
 void update_attendance_and_admission(CPU *cpu); /* 0x2B10F; name inferred from behavior, fn_2B10F is its shim */
 void fn_2B864(CPU *cpu);
