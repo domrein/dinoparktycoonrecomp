@@ -503,6 +503,7 @@ void fn_0B9EE(CPU *cpu);
 void fn_0BA53(CPU *cpu);
 void fn_0BACC(CPU *cpu);
 void fn_0BB0B(CPU *cpu);
+void reset_object_tables(CPU *cpu); /* 0x0BB0B; name inferred from behavior, fn_0BB0B is its shim */
 void fn_0BB29(CPU *cpu);
 void fn_0BBB0(CPU *cpu);
 void fn_0BBF0(CPU *cpu);
@@ -513,6 +514,7 @@ void fn_0BDD6(CPU *cpu);
 void fn_0BEB6(CPU *cpu);
 void fn_0BEEA(CPU *cpu);
 void fn_0BF31(CPU *cpu);
+void set_icon_state(CPU *cpu); /* 0x0BF31; name inferred from behavior, fn_0BF31 is its shim */
 void fn_0C029(CPU *cpu);
 void fn_0C0D9(CPU *cpu);
 void fn_0C15D(CPU *cpu);
@@ -584,6 +586,7 @@ void fn_0F4E8(CPU *cpu);
 void fn_0F4FE(CPU *cpu);
 void fn_0F57D(CPU *cpu);
 void fn_0F5C8(CPU *cpu);
+void fade_out_palette(CPU *cpu); /* 0x0F5C8; name inferred from behavior, fn_0F5C8 is its shim */
 void fn_0F659(CPU *cpu);
 void fn_0F6A4(CPU *cpu);
 void fn_0F732(CPU *cpu);
@@ -630,6 +633,7 @@ void fn_10F4A(CPU *cpu);
 void fn_10F5E(CPU *cpu);
 void fn_10F77(CPU *cpu);
 void fn_10FD9(CPU *cpu);
+void string_pixel_width(CPU *cpu); /* 0x10FD9; name inferred from behavior, fn_10FD9 is its shim */
 void fn_10FFA(CPU *cpu);
 void fn_1101A(CPU *cpu);
 void draw_text(CPU *cpu); /* 0x11049; name inferred from behavior, fn_11049 is its shim */
@@ -794,8 +798,10 @@ void fn_1941C(CPU *cpu);
 void step_credits_slide(CPU *cpu); /* 0x1941C; name inferred from behavior, fn_1941C is its shim */
 void fn_19509(CPU *cpu);
 void fn_195ED(CPU *cpu);
+void get_string(CPU *cpu); /* 0x195ED; name inferred from behavior, fn_195ED is its shim */
 void fn_196CF(CPU *cpu);
 void fn_1972E(CPU *cpu);
+void close_file(CPU *cpu); /* 0x1972E; name inferred from behavior, fn_1972E is its shim */
 void fn_19767(CPU *cpu);
 void fn_197AD(CPU *cpu);
 void fn_197E0(CPU *cpu);
@@ -1147,6 +1153,7 @@ void fn_2EDA3(CPU *cpu);
 void fn_2EE1A(CPU *cpu);
 void fn_2EEFF(CPU *cpu);
 void fn_2EF2B(CPU *cpu);
+void alloc_handle(CPU *cpu); /* 0x2EF2B; name inferred from behavior, fn_2EF2B is its shim */
 void fn_2EFE1(CPU *cpu);
 void fn_2F041(CPU *cpu);
 void fn_2F079(CPU *cpu);
@@ -1159,6 +1166,7 @@ void fn_2F3C6(CPU *cpu);
 void fn_2F40B(CPU *cpu);
 void fn_2F48A(CPU *cpu);
 void fn_2F498(CPU *cpu);
+void lock_handle(CPU *cpu); /* 0x2F498; name inferred from behavior, fn_2F498 is its shim */
 void fn_2F55B(CPU *cpu);
 void fn_2F576(CPU *cpu);
 void fn_2F5A7(CPU *cpu);
