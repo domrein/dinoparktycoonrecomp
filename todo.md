@@ -367,6 +367,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x2F9C0`), `set_palette_range` (`0x101F0`), `select_view_level`
   (`0x0DBF1`), `article_for_noun` (`0x17E0D`) and `exit_with_farewell`
   (`0x0CC2C`).
+- [x] Decompile top-caller core game helpers batch 7 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `free_mem` (`0x2F30B`),
+  `draw_types_page` (`0x27925`), `reset_object_record` (`0x19878`),
+  `step_palette_toward` (`0x26707`), `invalidate_window_scrolls`
+  (`0x0C1E1`), `ctrl_key_down` (`0x0B4CC`), `reset_click_state`
+  (`0x1C27D`) and `unmark_state_changed` (`0x0C5AC`).
 
 - [x] Decompile top-caller core game helpers batch 6 (none tagged balance),
   each with a 4000-case full-state fidelity test: `show_picture_page`
