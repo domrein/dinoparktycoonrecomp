@@ -393,6 +393,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x2FC6C`), `remove_park_actor` (`0x142D0`), `set_item_records_byte`
   (`0x1A4A6`), `redraw_picture_block` (`0x262B0`), `detect_tandy_bios`
   (`0x1B51C`) and `default_drive_is_remote` (`0x2EA04`).
+- [x] Decompile top-caller core game helpers batch 10 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `load_view_level`
+  (`0x0D885`), `set_month_widget` (`0x0B354`), `draw_line` (`0x10942`),
+  `animate_level_actors` (`0x19962`), `compact_heap` (`0x2F0CD`),
+  `draw_mode_x_run` (`0x09DC7`), `handle_ctrl_hotkeys` (`0x0B4E7`) and
+  `load_sprite_control` (`0x0E359`).
 
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
