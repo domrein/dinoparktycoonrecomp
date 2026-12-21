@@ -908,6 +908,7 @@ void fn_1F5FF(CPU *cpu);
 void fn_1F6A5(CPU *cpu);
 void food_purchase_affordability(CPU *cpu); /* 0x1F6A5; name inferred from behavior, fn_1F6A5 is its shim */
 void fn_1F773(CPU *cpu);
+void food_shop_handler(CPU *cpu); /* 0x1F773; name inferred from behavior, fn_1F773 is its shim */
 void fn_1FB8B(CPU *cpu);
 void fn_1FCA3(CPU *cpu);
 void fn_1FE28(CPU *cpu);
@@ -1051,7 +1052,9 @@ void fn_27ECA(CPU *cpu);
 void auction_bid_step(CPU *cpu); /* 0x27ECA; name inferred from behavior, fn_27ECA is its shim */
 void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
+void animate_auction_scene(CPU *cpu); /* 0x28063; name inferred from behavior, fn_28063 is its shim */
 void fn_2873B(CPU *cpu);
+void setup_auction_scene(CPU *cpu); /* 0x2873B; name inferred from behavior, fn_2873B is its shim */
 void fn_28A6E(CPU *cpu);
 void setup_auction_hotspots(CPU *cpu); /* 0x28A6E; name inferred from behavior, fn_28A6E is its shim */
 void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior, fn_28C00 is its shim */
@@ -1079,6 +1082,7 @@ void fn_2A79F(CPU *cpu);
 void read_save_game(CPU *cpu); /* 0x2A79F; name inferred from behavior, fn_2A79F is its shim */
 void fn_2B038(CPU *cpu);
 void fn_2B10F(CPU *cpu);
+void update_attendance_and_admission(CPU *cpu); /* 0x2B10F; name inferred from behavior, fn_2B10F is its shim */
 void fn_2B864(CPU *cpu);
 void payroll(CPU *cpu); /* 0x2B864; name inferred from behavior, fn_2B864 is its shim */
 void fn_2BA4A(CPU *cpu);
@@ -1094,6 +1098,7 @@ void dino_births(CPU *cpu); /* 0x2C621; name inferred from behavior, fn_2C621 is
 void fn_2C75E(CPU *cpu);
 void fn_2C7E2(CPU *cpu);
 void fn_2C849(CPU *cpu);
+void year_end_tax_and_ledger_shift(CPU *cpu); /* 0x2C849; name inferred from behavior, fn_2C849 is its shim */
 void fn_2CA18(CPU *cpu);
 void fn_2CA76(CPU *cpu);
 void daily_random_events(CPU *cpu); /* 0x2CA76; name inferred from behavior, fn_2CA76 is its shim */
