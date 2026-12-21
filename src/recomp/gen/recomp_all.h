@@ -830,6 +830,7 @@ void fn_1B55B(CPU *cpu);
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
 void fn_1B793(CPU *cpu);
+void run_mall_scene(CPU *cpu); /* 0x1B793; name inferred from behavior, fn_1B793 is its shim */
 void start_day_report(CPU *cpu); /* 0x1BA8F; name inferred from behavior, fn_1BA8F is its shim */
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
@@ -845,6 +846,7 @@ void fn_1CA93(CPU *cpu);
 void fn_1CB77(CPU *cpu);
 void fn_1CD27(CPU *cpu);
 void fn_1CE0B(CPU *cpu);
+void animate_mall_object(CPU *cpu); /* 0x1CE0B; name inferred from behavior, fn_1CE0B is its shim */
 void save_period_snapshot(CPU *cpu); /* 0x1D0A0; name inferred from behavior, fn_1D0A0 is its shim */
 void fn_1D0A0(CPU *cpu);
 void fn_1D11F(CPU *cpu);
@@ -910,6 +912,7 @@ void fn_20319(CPU *cpu);
 void fn_20345(CPU *cpu);
 void draw_park_status_summary(CPU *cpu); /* 0x20345; name inferred from behavior, fn_20345 is its shim */
 void fn_205B0(CPU *cpu);
+void update_coin_counter(CPU *cpu); /* 0x205B0; name inferred from behavior, fn_205B0 is its shim */
 void fn_2078E(CPU *cpu);
 void fn_20817(CPU *cpu);
 void enter_picture_view(CPU *cpu); /* 0x208E6; name inferred from behavior, fn_208E6 is its shim */
@@ -950,6 +953,7 @@ void fn_23936(CPU *cpu);
 void fn_23AAE(CPU *cpu);
 void fn_23B05(CPU *cpu);
 void fn_243AE(CPU *cpu);
+void blink_store_selection(CPU *cpu); /* 0x243AE; name inferred from behavior, fn_243AE is its shim */
 void fn_24532(CPU *cpu);
 void fn_24626(CPU *cpu);
 void open_item_screen(CPU *cpu); /* 0x24646; name inferred from behavior, fn_24646 is its shim */
@@ -1039,9 +1043,11 @@ void fn_28025(CPU *cpu);
 void fn_28063(CPU *cpu);
 void fn_2873B(CPU *cpu);
 void fn_28A6E(CPU *cpu);
+void setup_auction_hotspots(CPU *cpu); /* 0x28A6E; name inferred from behavior, fn_28A6E is its shim */
 void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior, fn_28C00 is its shim */
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
+void run_auction_scene(CPU *cpu); /* 0x28DF1; name inferred from behavior, fn_28DF1 is its shim */
 void fn_28FF0(CPU *cpu);
 void load_vars_dat(CPU *cpu); /* 0x28FF0; name inferred from behavior, fn_28FF0 is its shim */
 void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
