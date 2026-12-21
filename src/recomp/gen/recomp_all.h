@@ -742,11 +742,13 @@ void clear_draw_list(CPU *cpu); /* 0x141ED; name inferred from behavior, fn_141E
 void fn_14211(CPU *cpu);
 void fn_1426B(CPU *cpu);
 void fn_142D0(CPU *cpu);
+void remove_park_actor(CPU *cpu); /* 0x142D0; name inferred from behavior, fn_142D0 is its shim */
 void fn_14326(CPU *cpu);
 void fn_1446A(CPU *cpu);
 void update_pen_dinos(CPU *cpu); /* 0x1446A; name inferred from behavior, fn_1446A is its shim */
 void fn_14AB3(CPU *cpu);
 void fn_14CAB(CPU *cpu);
+void commit_actor_location(CPU *cpu); /* 0x14CAB; name inferred from behavior, fn_14CAB is its shim */
 void fn_14CFC(CPU *cpu);
 void fn_1518F(CPU *cpu);
 void fn_15437(CPU *cpu);
@@ -850,6 +852,7 @@ void fn_19962(CPU *cpu);
 void fn_19D34(CPU *cpu);
 void fn_1A39A(CPU *cpu);
 void fn_1A4A6(CPU *cpu);
+void set_item_records_byte(CPU *cpu); /* 0x1A4A6; name inferred from behavior, fn_1A4A6 is its shim */
 void fn_1A4EA(CPU *cpu);
 void fn_1A566(CPU *cpu);
 void fn_1A5DA(CPU *cpu);
@@ -881,6 +884,7 @@ void fn_1AEE6(CPU *cpu);
 void fn_1B1C4(CPU *cpu);
 void fn_1B2AC(CPU *cpu);
 void fn_1B51C(CPU *cpu);
+void detect_tandy_bios(CPU *cpu); /* 0x1B51C; name inferred from behavior, fn_1B51C is its shim */
 void fn_1B55B(CPU *cpu);
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
@@ -1058,6 +1062,7 @@ void fn_261C0(CPU *cpu);
 void fn_26290(CPU *cpu);
 void fn_262A0(CPU *cpu);
 void fn_262B0(CPU *cpu);
+void redraw_picture_block(CPU *cpu); /* 0x262B0; name inferred from behavior, fn_262B0 is its shim */
 void fn_26319(CPU *cpu);
 void start_picture_screen(CPU *cpu); /* 0x26398; name inferred from behavior, fn_26398 is its shim */
 void fn_26398(CPU *cpu);
@@ -1192,6 +1197,7 @@ void fn_2E79A(CPU *cpu);
 void fn_2E89F(CPU *cpu);
 void fn_2E927(CPU *cpu);
 void fn_2EA04(CPU *cpu);
+void default_drive_is_remote(CPU *cpu); /* 0x2EA04; name inferred from behavior, fn_2EA04 is its shim */
 void fn_2EA5D(CPU *cpu);
 void fn_2EB23(CPU *cpu);
 void fn_2EBB5(CPU *cpu);
@@ -1250,6 +1256,7 @@ void fn_2FB90(CPU *cpu);
 void fn_2FB9B(CPU *cpu);
 void fn_2FC0D(CPU *cpu);
 void fn_2FC6C(CPU *cpu);
+void seek_swap_block(CPU *cpu); /* 0x2FC6C; name inferred from behavior, fn_2FC6C is its shim */
 void fn_2FC9C(CPU *cpu);
 void fn_2FCAB(CPU *cpu);
 void fn_2FCF9(CPU *cpu);
@@ -1262,6 +1269,7 @@ void fn_2FF76(CPU *cpu);
 void fn_2FFE7(CPU *cpu);
 void fn_3007A(CPU *cpu);
 void fn_30100(CPU *cpu);
+void store_extmem_block_addr(CPU *cpu); /* 0x30100; name inferred from behavior, fn_30100 is its shim */
 void fn_30132(CPU *cpu);
 void fn_301F5(CPU *cpu);
 
