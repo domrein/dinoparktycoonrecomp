@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 566 |
+| Status `lifted` | 558 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 368 |
+| Status `named` | 376 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 480 (172 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 483 (167 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -371,9 +371,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1ADCB | set_act_field_ce | named | set_act_field_ce.c:44; set_act_field_ce.c:66 | cleaned body in set_act_field_ce.c; name inferred; fn_1ADCB is the shim; fidelity fn_1ADCB_test 4000 cases; deviations: none |
 | 0x1ADEF | set_act_velocity_x | named | set_act_velocity_x.c:52; set_act_velocity_x.c:77 | cleaned body in set_act_velocity_x.c; name inferred; fn_1ADEF is the shim; fidelity fn_1ADEF_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_on_set_vx hook preserved) |
 | 0x1AE13 | set_act_velocity_y | named | set_act_velocity_y.c:44; set_act_velocity_y.c:66 | cleaned body in set_act_velocity_y.c; name inferred; fn_1AE13 is the shim; fidelity fn_1AE13_test 4000 cases; deviations: none |
+| 0x1AE37 | set_act_target_x | named | set_act_target_x.c:53; set_act_target_x.c:77 | cleaned body in set_act_target_x.c; name inferred; fn_1AE37 is the shim; fidelity fn_1AE37_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_target_x hook preserved) |
+| 0x1AE5B | set_act_target_y | named | set_act_target_y.c:44; set_act_target_y.c:65 | cleaned body in set_act_target_y.c; name inferred; fn_1AE5B is the shim; fidelity fn_1AE5B_test 4000 cases; deviations: none |
+| 0x1AE7F | set_act_wait_condition | named | set_act_wait_condition.c:71; set_act_wait_condition.c:109 | cleaned body in set_act_wait_condition.c; name inferred; fn_1AE7F is the shim; fidelity fn_1AE7F_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_target_x hook preserved) |
+| 0x1AEC5 | set_act_object_id | named | set_act_object_id.c:43; set_act_object_id.c:63 | cleaned body in set_act_object_id.c; name inferred; fn_1AEC5 is the shim; fidelity fn_1AEC5_test 4000 cases; deviations: none |
+| 0x1AEE6 | eval_act_script_condition | named | eval_act_script_condition.c:383; eval_act_script_condition.c:642 | cleaned body in eval_act_script_condition.c; name inferred; fn_1AEE6 is the shim; fidelity fn_1AEE6_test 4000 cases; deviations: none |
 | 0x1B51C | detect_tandy_bios | named | detect_tandy_bios.c:84; detect_tandy_bios.c:148 | cleaned body in detect_tandy_bios.c; name inferred (scan ROM F000:C000 for T + case-insensitive "andy" (ds:0x5844); AL = 0xFF if found |
+| 0x1B55B | detect_video_adapter | named | detect_video_adapter.c:92; detect_video_adapter.c:150 | cleaned body in detect_video_adapter.c; name inferred; fn_1B55B is the shim; fidelity fn_1B55B_test 4000 cases; deviations: none |
+| 0x1B677 | show_next_ticker_message | named | show_next_ticker_message.c:183; show_next_ticker_message.c:294 | cleaned body in show_next_ticker_message.c; name inferred; fn_1B677 is the shim; fidelity fn_1B677_test 4000 cases; deviations: none |
 | 0x1B793 | run_mall_scene | named | run_mall_scene.c:426; run_mall_scene.c:742 | cleaned body in run_mall_scene.c; name inferred (mall scene setup; working cash = committed cash); fn_1B793 is the shim; fidelity fn_1B793_test 4000 cases; deviations: none |
 | 0x1BA8F | start_day_report | named | start_day_report.c:568; start_day_report.c:741 | cleaned body in start_day_report.c; name inferred (picks a day report message |
+| 0x1C161 | tick_script_flag_timer | named | tick_script_flag_timer.c:91; tick_script_flag_timer.c:148 | cleaned body in tick_script_flag_timer.c; name inferred; fn_1C161 is the shim; fidelity fn_1C161_test 4000 cases; deviations: none |
 | 0x1C1DC | redraw_dirty_tile_world | named | redraw_dirty_tile_world.c:136; redraw_dirty_tile_world.c:211 | cleaned body in redraw_dirty_tile_world.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none |
 | 0x1C27D | reset_click_state | named | reset_click_state.c:46; reset_click_state.c:64 | cleaned body in reset_click_state.c; name inferred (clear ds:[0x5913..0x5919] (pressed object pointer; button held); fn_07A6D); fn_1C27D is the shim; fidelity fn_1C27D_test 4000 cases; deviations: none |
 | 0x1C2A6 | park_frame | named | park_frame.c:509 | cleaned body in park_frame.c; per-frame park input: centre on object |
