@@ -29,6 +29,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -569,6 +572,54 @@ static void other_window(CPU *cpu)
     cpu->ax = inc16(cpu, cpu->ax);
 }
 
+#ifdef DINO_DYNAMIC_VGA
+static void draw_shape_wings_locked(CPU *cpu, int wing_page)
+{
+    if (wing_page != 0 && wing_page != 1) return;
+    les_shape(cpu);
+    wide_wings_draw_rle_sprite(cpu, wing_page,
+        shape16(cpu, 0x0),
+        shape16(cpu, 0xB), shape16(cpu, 0x9),
+        shape16(cpu, 0xF), shape16(cpu, 0xD),
+        (int16_t)cpu->di, (int16_t)arg16(cpu, 0xC), arg16(cpu, 0xE) != 0,
+        (int16_t)dsw(cpu, DG_CLIP_TOP), (int16_t)dsw(cpu, DG_CLIP_BOTTOM));
+}
+
+static void maybe_draw_shape_wings_only(CPU *cpu)
+{
+    if (!wide_wings_active() || arg16(cpu, 0x8) == 2 || dsw(cpu, DG_MODEX_DRIVER) == 0)
+        return;
+    int16_t x0 = (int16_t)local16(cpu, L_X0);
+    int16_t x1 = (int16_t)local16(cpu, L_X1);
+    if (x1 < -WIDE_WING_W || x0 >= VGA_MIN_W + WIDE_WING_W) return;
+    int sel = mem_read8(cpu, cpu->ds, DG_WINDOW_SEL) != 0 ? 1 : 0;
+    int wing_page = (arg16(cpu, 0x8) == 0) ? sel : (sel ^ 1);
+    les_shape(cpu);
+    uint16_t width = shape16(cpu, 0x0);
+    uint16_t pix_delta = shape16(cpu, 0x11);
+    uint16_t h_hi = shape16(cpu, 0x17);
+    uint16_t h_lo = shape16(cpu, 0x15);
+    push16(cpu, h_hi);
+    push16(cpu, h_lo);
+    push16(cpu, SEG_0F0B);
+    push16(cpu, 0xFFFF);
+    fn_2F498(cpu);
+    cpu->sp = flags_add16(cpu, cpu->sp, 4);
+    uint16_t cmd_seg = cpu->dx;
+    uint16_t cmd_off = cpu->ax;
+    wide_wings_draw_rle_sprite(cpu, wing_page, width,
+        cmd_seg, cmd_off, cmd_seg, (uint16_t)(cmd_off + pix_delta),
+        (int16_t)cpu->di, (int16_t)arg16(cpu, 0xC), arg16(cpu, 0xE) != 0,
+        (int16_t)dsw(cpu, DG_CLIP_TOP), (int16_t)dsw(cpu, DG_CLIP_BOTTOM));
+    push16(cpu, h_hi);
+    push16(cpu, h_lo);
+    push16(cpu, SEG_0F0B);
+    push16(cpu, 0xFFFF);
+    fn_2F5A7(cpu);
+    cpu->sp = flags_add16(cpu, cpu->sp, 4);
+}
+#endif
+
 static void finish(CPU *cpu)
 {
     cpu->di = pop16(cpu);
@@ -646,10 +697,20 @@ void draw_shape_clipped(CPU *cpu)
         cpu->ax = flags_add16(cpu, cpu->di, shape16(cpu, 0x5));
         set_local16(cpu, L_X1, cpu->ax);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_LEFT));
-        if (!cc_ge(cpu)) { finish(cpu); return; }
+        if (!cc_ge(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+            maybe_draw_shape_wings_only(cpu);
+#endif
+            finish(cpu); return;
+        }
         cpu->ax = local16(cpu, L_X0);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_RIGHT));
-        if (!cc_le(cpu)) { finish(cpu); return; }
+        if (!cc_le(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+            maybe_draw_shape_wings_only(cpu);
+#endif
+            finish(cpu); return;
+        }
         cpu->ax = local16(cpu, L_X0);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_LEFT));
         if (!cc_ge(cpu)) {
@@ -682,10 +743,20 @@ void draw_shape_clipped(CPU *cpu)
         cpu->ax = flags_sub16(cpu, cpu->ax, shape16(cpu, 0x3));
         set_local16(cpu, L_X1, cpu->ax);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_LEFT));
-        if (!cc_ge(cpu)) { finish(cpu); return; }
+        if (!cc_ge(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+            maybe_draw_shape_wings_only(cpu);
+#endif
+            finish(cpu); return;
+        }
         cpu->ax = local16(cpu, L_X0);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_RIGHT));
-        if (!cc_le(cpu)) { finish(cpu); return; }
+        if (!cc_le(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+            maybe_draw_shape_wings_only(cpu);
+#endif
+            finish(cpu); return;
+        }
         cpu->ax = local16(cpu, L_X1);
         flags_cmp16(cpu, cpu->ax, dsw(cpu, DG_CLIP_RIGHT));
         if (!cc_le(cpu)) {
@@ -771,6 +842,11 @@ void draw_shape_clipped(CPU *cpu)
             call_draw_slot(cpu, 0xA29A, 0x16);
         else
             call_draw_slot(cpu, 0xA25C, 0x16);
+#ifdef DINO_DYNAMIC_VGA
+        if (wide_wings_active() && arg16(cpu, 0x8) != 2
+            && ((int16_t)local16(cpu, L_X0) < 0 || (int16_t)local16(cpu, L_X1) >= VGA_MIN_W))
+            draw_shape_wings_locked(cpu, (int)local16(cpu, L_WINDOW));
+#endif
         flags_cmp16(cpu, arg16(cpu, 0x8), 2);
         if (arg16(cpu, 0x8) == 2) {
             call_set_plane_stride(cpu, SCREEN_STRIDE);

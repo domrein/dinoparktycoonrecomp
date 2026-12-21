@@ -1,5 +1,6 @@
 /* wide_wings.c - see wide_wings.h. */
 #include "wide_wings.h"
+#include "cpu.h"
 #include "vga_size.h"
 #include "video.h"
 #include "settings.h"
@@ -79,6 +80,8 @@ static const WideWingEntry *g_active_entry;
 static const WideWingEntry *g_decoded_entry;
 static uint8_t g_left_wing[WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_right_wing[WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_page_left[2][WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_page_right[2][WIDE_WING_W * WIDE_WING_H];
 
 static void decode_packbits(uint8_t *dst, size_t dst_len,
                             const uint8_t *src, size_t src_len)
@@ -125,6 +128,13 @@ static int eq_ci(const char *a, const char *b)
     return *a == 0 && *b == 0;
 }
 
+void wide_wings_reset_page(int page)
+{
+    if ((unsigned)page > 1u || !g_active_entry) return;
+    memcpy(g_page_left[page],  g_left_wing,  sizeof(g_left_wing));
+    memcpy(g_page_right[page], g_right_wing, sizeof(g_right_wing));
+}
+
 void wide_wings_on_picture(const char *path, uint16_t index)
 {
     const WideWingEntry *found = NULL;
@@ -147,11 +157,17 @@ void wide_wings_on_picture(const char *path, uint16_t index)
     if (found != g_active_entry) {
         g_active_entry = found;
         if (found) {
+            wide_wings_reset_page(0);
+            wide_wings_reset_page(1);
             fprintf(stderr, "[wings] active: %s[%u]\n", found->pic_name, (unsigned)found->index);
         } else {
             fprintf(stderr, "[wings] cleared (%s[%u])\n", path ? base_name(path) : "", (unsigned)index);
         }
         vga_refresh_viewport();
+    } else if (found) {
+        /* Same winged picture reloaded: start with fresh wing backdrops. */
+        wide_wings_reset_page(0);
+        wide_wings_reset_page(1);
     }
 }
 
@@ -168,7 +184,75 @@ int wide_wings_active(void)
     return g_active_entry != NULL && settings_wide() && !vga_is_wide_screen();
 }
 
-void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320)
+int wide_wings_margin(void)
+{
+    if (!wide_wings_active()) return 0;
+    int pw = vga_present_width();
+    if (pw <= VGA_MIN_W) return 0;
+    if (pw > VGA_MAX_W) pw = VGA_MAX_W;
+    int m = (pw - VGA_MIN_W) / 2;
+    if (m > WIDE_WING_W) m = WIDE_WING_W;
+    return m;
+}
+
+void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
+                                uint16_t width,
+                                uint16_t cmd_seg, uint16_t cmd_off,
+                                uint16_t pix_seg, uint16_t pix_off,
+                                int16_t x, int16_t y, int mirror,
+                                int16_t clip_top, int16_t clip_bottom)
+{
+    if (!cpu || !cpu->mem || (unsigned)page > 1u || !g_active_entry) return;
+
+    int min_row = clip_top > 0 ? (int)clip_top : 0;
+    int max_row = clip_bottom < (VGA_H - 1) ? (int)clip_bottom : (VGA_H - 1);
+    if (min_row > max_row) return;
+
+    uint8_t *left_buf  = g_page_left[page];
+    uint8_t *right_buf = g_page_right[page];
+    int row = (int)y;
+    int col = 0;
+    int x_base = mirror ? ((int)x + (int)width - 1) : (int)x;
+
+    uint32_t cmd_lin = ((uint32_t)cmd_seg << 4) + (uint32_t)cmd_off;
+    uint32_t pix_lin = ((uint32_t)pix_seg << 4) + (uint32_t)pix_off;
+
+    for (unsigned guard = 0; guard < 0x10000u; guard++) {
+        uint8_t cmd = cpu->mem[(cmd_lin++) & 0xFFFFFu];
+        if (cmd == 0) break;
+        if (cmd & 0x80u) {
+            row++;
+            col = 0;
+            if (row > max_row) break;
+        }
+        int cnt = (int)(cmd & 0x3Fu);
+        if (!(cmd & 0x40u)) {
+            col += cnt;
+            continue;
+        }
+        if (row < min_row) {
+            pix_lin += (uint32_t)cnt;
+            col += cnt;
+            continue;
+        }
+        uint8_t *lrow = left_buf  + (size_t)row * WIDE_WING_W;
+        uint8_t *rrow = right_buf + (size_t)row * WIDE_WING_W;
+        for (int i = 0; i < cnt; i++, col++) {
+            uint8_t px = cpu->mem[(pix_lin++) & 0xFFFFFu];
+            int sx = mirror ? (x_base - col) : (x_base + col);
+            if (sx < 0) {
+                int lx = WIDE_WING_W + sx;
+                if (lx >= 0 && lx < WIDE_WING_W) lrow[lx] = px;
+            } else if (sx >= VGA_MIN_W) {
+                int rx = sx - VGA_MIN_W;
+                if (rx >= 0 && rx < WIDE_WING_W) rrow[rx] = px;
+            }
+        }
+    }
+}
+
+void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320,
+                        int active_page)
 {
     if (!dst || !src320) return;
     if (dst_w <= VGA_MIN_W || !g_active_entry) {
@@ -176,6 +260,10 @@ void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320)
         return;
     }
     if (dst_w > VGA_MAX_W) dst_w = VGA_MAX_W;
+    int p = (active_page & 1);
+    const uint8_t *left_src  = g_page_left[p];
+    const uint8_t *right_src = g_page_right[p];
+
     int x_off = (dst_w - VGA_MIN_W) / 2;
     int right_w = dst_w - x_off - VGA_MIN_W;
     if (x_off > WIDE_WING_W) x_off = WIDE_WING_W;
@@ -186,7 +274,7 @@ void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320)
         uint8_t *row = dst + (size_t)y * (size_t)dst_w;
         if (x_off > 0) {
             memcpy(row,
-                   g_left_wing + (size_t)y * WIDE_WING_W + (size_t)left_src_x,
+                   left_src + (size_t)y * WIDE_WING_W + (size_t)left_src_x,
                    (size_t)x_off);
         }
         memcpy(row + x_off,
@@ -194,8 +282,59 @@ void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320)
                (size_t)VGA_MIN_W);
         if (right_w > 0) {
             memcpy(row + x_off + VGA_MIN_W,
-                   g_right_wing + (size_t)y * WIDE_WING_W,
+                   right_src + (size_t)y * WIDE_WING_W,
                    (size_t)right_w);
         }
     }
+}
+
+/* Off-screen left threshold: stationary edge-mounted sprites (e.g. Title dinos
+ * at x = -18..-9) sit partially on-screen, whereas parked off-screen actors
+ * (e.g. Mall vehicles at x = -70) sit completely off the left 4:3 edge. */
+#define WIDE_ACT_OFFSCREEN_LEFT (-40)
+
+int16_t wide_wings_act_set_x(int16_t x)
+{
+    int m = wide_wings_margin();
+    if (m <= 0) return x;
+    if (x >= VGA_MIN_W) return (int16_t)(x + m);
+    if (x <= WIDE_ACT_OFFSCREEN_LEFT) return (int16_t)(x - m);
+    return x;
+}
+
+int16_t wide_wings_act_on_set_vx(int8_t old_vx, int8_t new_vx, int16_t cur_x)
+{
+    int m = wide_wings_margin();
+    if (m <= 0 || old_vx != 0 || new_vx == 0) return cur_x;
+    if (new_vx > 0 && cur_x <= 0 && cur_x > WIDE_ACT_OFFSCREEN_LEFT)
+        return (int16_t)(cur_x - m);
+    if (new_vx < 0 && cur_x >= VGA_MIN_W - 1 && cur_x < VGA_MIN_W)
+        return (int16_t)(cur_x + m);
+    return cur_x;
+}
+
+int16_t wide_wings_act_target_x(uint8_t wait_op, int16_t tx)
+{
+    int m = wide_wings_margin();
+    if (m <= 0) return tx;
+    switch (wait_op) {
+    case 0x4A: /* x < tx */
+    case 0xB4: /* x < tx || y < ty */
+    case 0xB5: /* x < tx && y < ty */
+        if (tx <= 0) return (int16_t)(tx - m);
+        break;
+    case 0x4B: /* x > tx */
+    case 0xB6: /* x > tx || y > ty */
+    case 0xB7: /* x > tx && y > ty */
+        if (tx >= VGA_MIN_W - 1) return (int16_t)(tx + m);
+        break;
+    case 0xB1: /* x == tx || y == ty */
+    case 0xB2: /* x == tx && y == ty */
+        if (tx <= 0) return (int16_t)(tx - m);
+        if (tx >= VGA_MIN_W - 1) return (int16_t)(tx + m);
+        break;
+    default:
+        break;
+    }
+    return tx;
 }

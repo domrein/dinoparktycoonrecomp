@@ -368,6 +368,21 @@ not stretched.
   colour (`g_intro_card_colour`) so live widening fills cleanly. Verified live
   across 424<->568<->640 in Park, Dino City, and MECC card.
 
+- [x] Unclip animated sprites and extend horizontal `.ACT` travel across
+  widescreen side wings. `wide_wings.c` now keeps per-Mode-X-page (0 and 1)
+  160×200 wing buffers reset on every `refresh_back_window` (`fn_0C1F6`),
+  composited for the active CRTC display page in `vga_flush` (`runtime16.c`).
+  `draw_shape_clipped` (`fn_10224`) and `draw_sprite_clipped` (`fn_10606`)
+  plot out-of-320px RLE sprite pixels onto the left/right wing buffers
+  (`[-160..479]`), including sprites entirely over a wing. `.ACT` setters
+  `fn_1AB88` (`SET_X`), `fn_1ADEE` (`SET_VX`), `fn_1AE37` (`SET_TARGET_X`),
+  and `fn_1AE7F` (`SET_WAIT_OP`) extend off-screen horizontal spawn and wait
+  thresholds by the active wing margin while leaving stationary edge-mounted
+  actors untouched. Verified headlessly at 424×200 (16:9), 640×200 (ultrawide),
+  and 320×200 (`DINO_WIDE=0`) on Title (teal sauropod & edge dinos unclipped),
+  Mall (hot-dog cart & roller-skating dino traveling across both wings), and
+  Office/Escape menu.
+
 - [x] Mall. Extended widescreen side-wing art (`MALL.PIC` index 0) via
   `wide_wings.c` (`src/recomp/wings/wing_mall.h`): newly created 160×200
   palette-indexed night sky, mountains, forest, dual roads with matching yellow

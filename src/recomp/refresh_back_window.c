@@ -27,6 +27,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_007.c), kept for review:
 //
@@ -215,6 +218,10 @@ void refresh_back_window(CPU *cpu)
     cpu->ax = (uint16_t)flags_sbb(cpu, cpu->ax, cpu->ax, 16);
     cpu->ax = inc16(cpu, cpu->ax);
     set_local16(cpu, 0xA, cpu->ax);
+#ifdef DINO_DYNAMIC_VGA
+    if (wide_wings_active())
+        wide_wings_reset_page((int)local16(cpu, 0xA));
+#endif
 
     call_set_plane_stride(cpu, WORLD_STRIDE);
 

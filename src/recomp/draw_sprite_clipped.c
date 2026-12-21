@@ -41,6 +41,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_008.c), kept for review:
 //
@@ -467,6 +470,44 @@ static void push_draw_args(CPU *cpu, int linear)
     push16(cpu, arg(cpu, 0x6));
 }
 
+#ifdef DINO_DYNAMIC_VGA
+static void draw_sprite_wings_locked(CPU *cpu, int wing_page)
+{
+    if (wing_page != 0 && wing_page != 1) return;
+    load_sprite(cpu);
+    wide_wings_draw_rle_sprite(cpu, wing_page,
+        mem_read16(cpu, cpu->es, cpu->bx),
+        mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xB)),
+        mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x9)),
+        mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xF)),
+        mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xD)),
+        (int16_t)cpu->si, (int16_t)arg(cpu, A_Y), arg(cpu, A_FLIP) != 0,
+        (int16_t)dsw(cpu, CLIP_TOP), (int16_t)dsw(cpu, CLIP_BOTTOM));
+}
+
+static void maybe_draw_sprite_wings_only(CPU *cpu)
+{
+    if (!wide_wings_active() || arg(cpu, A_PAGE) == 2 || dsw(cpu, 0xA27E) == 0)
+        return;
+    int16_t x0 = (int16_t)loc(cpu, L_LEFT);
+    int16_t x1 = (int16_t)loc(cpu, L_RIGHT);
+    if (x1 < -WIDE_WING_W || x0 >= VGA_MIN_W + WIDE_WING_W) return;
+    int sel = mem_read8(cpu, cpu->ds, 0x4292) != 0 ? 1 : 0;
+    int wing_page = (arg(cpu, A_PAGE) == 0) ? sel : (sel ^ 1);
+    load_sprite(cpu);
+    uint16_t width = mem_read16(cpu, cpu->es, cpu->bx);
+    uint16_t pix_delta = mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0x11));
+    call_with_handle(cpu, fn_2F498);
+    uint16_t cmd_seg = cpu->dx;
+    uint16_t cmd_off = cpu->ax;
+    wide_wings_draw_rle_sprite(cpu, wing_page, width,
+        cmd_seg, cmd_off, cmd_seg, (uint16_t)(cmd_off + pix_delta),
+        (int16_t)cpu->si, (int16_t)arg(cpu, A_Y), arg(cpu, A_FLIP) != 0,
+        (int16_t)dsw(cpu, CLIP_TOP), (int16_t)dsw(cpu, CLIP_BOTTOM));
+    call_with_handle(cpu, fn_2F5A7);
+}
+#endif
+
 void draw_sprite_clipped(CPU *cpu)
 {
     int clipped;
@@ -524,10 +565,20 @@ void draw_sprite_clipped(CPU *cpu)
         set_loc(cpu, L_RIGHT, cpu->ax);
         if (arg(cpu, A_PAGE) != 2) {
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_LEFT));
-            if (!cc_ge(cpu)) goto done;
+            if (!cc_ge(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+                maybe_draw_sprite_wings_only(cpu);
+#endif
+                goto done;
+            }
             cpu->ax = loc(cpu, L_LEFT);
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_RIGHT));
-            if (!cc_le(cpu)) goto done;
+            if (!cc_le(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+                maybe_draw_sprite_wings_only(cpu);
+#endif
+                goto done;
+            }
             cpu->ax = loc(cpu, L_LEFT);
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_LEFT));
             if (!cc_ge(cpu)) {
@@ -552,10 +603,20 @@ void draw_sprite_clipped(CPU *cpu)
         set_loc(cpu, L_RIGHT, cpu->ax);
         if (arg(cpu, A_PAGE) != 2) {
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_LEFT));
-            if (!cc_ge(cpu)) goto done;
+            if (!cc_ge(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+                maybe_draw_sprite_wings_only(cpu);
+#endif
+                goto done;
+            }
             cpu->ax = loc(cpu, L_LEFT);
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_RIGHT));
-            if (!cc_le(cpu)) goto done;
+            if (!cc_le(cpu)) {
+#ifdef DINO_DYNAMIC_VGA
+                maybe_draw_sprite_wings_only(cpu);
+#endif
+                goto done;
+            }
             cpu->ax = loc(cpu, L_RIGHT);
             flags_cmp16(cpu, cpu->ax, dsw(cpu, CLIP_RIGHT));
             if (!cc_le(cpu)) {
@@ -605,6 +666,11 @@ void draw_sprite_clipped(CPU *cpu)
         push_draw_args(cpu, 0);
         call_slot(cpu, clipped ? 0xA29A : 0xA25C);
         cpu->sp = flags_add16(cpu, cpu->sp, 0x16);
+#ifdef DINO_DYNAMIC_VGA
+        if (wide_wings_active() && arg(cpu, A_PAGE) != 2
+            && ((int16_t)loc(cpu, L_LEFT) < 0 || (int16_t)loc(cpu, L_RIGHT) >= VGA_MIN_W))
+            draw_sprite_wings_locked(cpu, (int)loc(cpu, L_DRV_MODE));
+#endif
         if (arg(cpu, A_PAGE) == 2)
             set_stride(cpu, SCREEN_STRIDE);
     } else {

@@ -1,4 +1,7 @@
 #include "recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "../wide_wings.h"
+#endif
 #include "screen.h"
 
 void fn_1834F(CPU *cpu)
@@ -4379,6 +4382,9 @@ L_fn_1AB88_00000E:;
     { int32_t _r = (int32_t)(int16_t)cpu->ax * (int16_t)cpu->dx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)((uint32_t)_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | ((uint32_t)_r != (uint32_t)(int32_t)(int16_t)_r ? FLAG_CF|FLAG_OF : 0); } /* imul dx */
     cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* mov dx, word ss:[bp+0x6] */
     cpu->bx = (uint16_t)(cpu->ax);           /* mov bx, ax */
+#ifdef DINO_DYNAMIC_VGA
+    cpu->dx = (uint16_t)wide_wings_act_set_x((int16_t)cpu->dx);
+#endif
     mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x567F), (uint16_t)(cpu->dx)); /* mov word ds:[bx+-0x567F], dx */
     cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
@@ -4689,6 +4695,9 @@ L_fn_1ADEF_00000E:;
     { int32_t _r = (int32_t)(int16_t)cpu->ax * (int16_t)cpu->dx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)((uint32_t)_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | ((uint32_t)_r != (uint32_t)(int32_t)(int16_t)_r ? FLAG_CF|FLAG_OF : 0); } /* imul dx */
     cpu->dl = (uint8_t)(mem_read8(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* mov dl, byte ss:[bp+0x6] */
     cpu->bx = (uint16_t)(cpu->ax);           /* mov bx, ax */
+#ifdef DINO_DYNAMIC_VGA
+    mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x567F), (uint16_t)wide_wings_act_on_set_vx((int8_t)mem_read8(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5677)), (int8_t)cpu->dl, (int16_t)mem_read16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x567F))));
+#endif
     mem_write8(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5677), (uint8_t)(cpu->dl)); /* mov byte ds:[bx+-0x5677], dl */
     cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
@@ -4733,6 +4742,9 @@ L_fn_1AE37_00000E:;
     { int32_t _r = (int32_t)(int16_t)cpu->ax * (int16_t)cpu->dx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)((uint32_t)_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | ((uint32_t)_r != (uint32_t)(int32_t)(int16_t)_r ? FLAG_CF|FLAG_OF : 0); } /* imul dx */
     cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* mov dx, word ss:[bp+0x6] */
     cpu->bx = (uint16_t)(cpu->ax);           /* mov bx, ax */
+#ifdef DINO_DYNAMIC_VGA
+    cpu->dx = (uint16_t)wide_wings_act_target_x(mem_read8(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5674)), (int16_t)cpu->dx);
+#endif
     mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5673), (uint16_t)(cpu->dx)); /* mov word ds:[bx+-0x5673], dx */
     cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
@@ -4783,6 +4795,9 @@ L_fn_1AE7F_00000E:;
     { int32_t _r = (int32_t)(int16_t)cpu->ax * (int16_t)cpu->dx; cpu->ax = (uint16_t)_r; cpu->dx = (uint16_t)((uint32_t)_r >> 16); cpu->flags = (cpu->flags & ~(FLAG_CF|FLAG_OF)) | ((uint32_t)_r != (uint32_t)(int32_t)(int16_t)_r ? FLAG_CF|FLAG_OF : 0); } /* imul dx */
     cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x8))); /* mov dx, word ss:[bp+0x8] */
     cpu->bx = (uint16_t)(cpu->ax);           /* mov bx, ax */
+#ifdef DINO_DYNAMIC_VGA
+    cpu->dx = (uint16_t)wide_wings_act_target_x(mem_read8(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5674)), (int16_t)cpu->dx);
+#endif
     mem_write16(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x5673), (uint16_t)(cpu->dx)); /* mov word ds:[bx+-0x5673], dx */
     cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x580E)); /* mov ax, word ds:[0x580E] */
     cpu->dx = (uint16_t)(0xEA);              /* mov dx, 0xEA */
