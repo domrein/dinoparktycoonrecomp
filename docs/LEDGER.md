@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 764 |
+| Status `lifted` | 758 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 170 |
+| Status `named` | 176 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 369 (222 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 371 (222 still lifted) |
 | In a recursive cycle | 36 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (33 still lifted) |
+| Balance-relevant (survey) | 65 (27 still lifted) |
 | Max depth | 22 |
 
 ## Columns
@@ -47,14 +47,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 8 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 9 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 10 | 0x0C596 |  | 0 | 6 | 11 | yes | no |  |
-| 11 | 0x10F4A |  | 0 | 6 | 17 | no | no |  |
+| 11 | 0x10F4A |  | 0 | 6 | 14 | no | no |  |
 | 12 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 13 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
 | 14 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
 | 15 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 16 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 17 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 18 | 0x0BB0B |  | 0 | 7 | 29 | yes | no |  |
+| 18 | 0x0BB0B |  | 0 | 7 | 27 | yes | no |  |
 | 19 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
 | 20 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
 | 21 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
@@ -65,7 +65,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 26 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
 | 27 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
 | 28 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 29 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
+| 29 | 0x24896 |  | 0 | 8 | 1 | yes | no |  |
 | 30 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
 | 31 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
 | 32 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 353 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 720 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 643 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 714 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 641 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 354 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | named |  | 0 | yes |  | 1 | SE |
-| 7 | 0x2D817 | lifted | 715 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 716 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 717 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 662 | 12 | no | 302 | 1 | D |
+| 7 | 0x2D817 | lifted | 709 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 710 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 711 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 661 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -227,6 +227,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:462 | name only; body still lifted |
+| 0x13F47 | create_dino_instance | named | create_dino_instance.c:209; create_dino_instance.c:374 | cleaned body in create_dino_instance.c; name inferred (species -1 -> random |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:250; handle_scroll_view_event.c:314 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
 | 0x17B50 | enter_park_view | named | enter_park_view.c:173; enter_park_view.c:245 | cleaned body in enter_park_view.c; name inferred (park screen |
@@ -256,14 +257,18 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1E2C1 | start_period_view | named | start_period_view.c:301; start_period_view.c:368 | cleaned body in start_period_view.c; name inferred (save_period_snapshot |
 | 0x1E47D | draw_centered_caption | named | draw_centered_caption.c:197; draw_centered_caption.c:267 | cleaned body in draw_centered_caption.c; name inferred (strcpy |
 | 0x1E5D8 | draw_staff_tab | named | draw_staff_tab.c:170; draw_staff_tab.c:295 | cleaned body in draw_staff_tab.c; name inferred (staff type arg; y = 0x4D - font height + type*0xE; selected ds:0x5C2C -> fill 0xF5 else draw_bevel_panel; staff name ds:0x5D4B cut at space if longer than 10; centred text; fn_0C33E); fn_1E5D8 is the shim; fidelity fn_1E5D8_test 4000 cases; deviations: none |
+| 0x1E74D | draw_staff_hire_summary | named | draw_staff_hire_summary.c:306; draw_staff_hire_summary.c:543 | cleaned body in draw_staff_hire_summary.c; name inferred (font 0 saved counts ds:0xB9F6 right-aligned at 0x165; font 1 count*wage costs at 0x1F0 and total; control 2 enabled if saved staff differs from ds:0x6F88); fn_1E74D is the shim; fidelity fn_1E74D_test 4000 cases; deviations: none |
+| 0x1E948 | show_control_help | named | show_control_help.c:194; show_control_help.c:354 | cleaned body in show_control_help.c; name inferred (control id -> help string 0x30..0x3E via jump tables cs:0x196C/cs:0x195E |
 | 0x1EA48 | update_object_animations | named | update_object_animations.c:414; update_object_animations.c:561 | cleaned body in update_object_animations.c; name inferred (4-state animation machine over 0x36-byte records at ds:0x5D1F |
 | 0x1EC32 | shift_objects_d_e_by_viewport | named | shift_objects_d_e_by_viewport.c:140; shift_objects_d_e_by_viewport.c:196 | cleaned body in shift_objects_d_e_by_viewport.c; name inferred (objects 0xD/0xE moved by +/-0x140 against DG_SCROLL); fn_1EC32 is the shim; fidelity fn_1EC32_test 4000 cases; deviations: none; widescreen: 0x140 viewport width x4 sites |
 | 0x1ECE4 | handle_object_panel_control | named | handle_object_panel_control.c:497; handle_object_panel_control.c:664 | cleaned body in handle_object_panel_control.c; name inferred (event 3: jump tables cs:0x1F1D / cs:0x1F13 read from memory; ids 1/2/4/13/14/0x69..0x6E; DG_SCROLL toggled 0 <-> 0x140; event 1 id 0x70 help text); fn_1ECE4 is the shim; fidelity fn_1ECE4_test 4000 cases; table data after retf not code; deviations: none |
+| 0x1EFD9 | setup_staff_screen | named | setup_staff_screen.c:298; setup_staff_screen.c:534 | cleaned body in setup_staff_screen.c; name inferred (ds:0x3C69 = 3; hotspots from ds:0x5A74; controls 100/0x65; six staff row hotspots ids 0x69+ and draw_staff_tab; icon bar; staff records reset |
 | 0x1F1E2 | draw_staff_payroll | named | draw_staff_payroll.c:288; draw_staff_payroll.c:386 | cleaned body in draw_staff_payroll.c; name inferred (x;y args; for staff types 0..ds:0x5E63-1 draw saved count ds:0xB9F6 right-aligned at x+0x16 and format_money(count*wage) at x+0xA9; total line; rows 0xC apart); fn_1F1E2 is the shim; fidelity fn_1F1E2_test 4000 cases; deviations: none |
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1F47F | refresh_selection_panel | named | refresh_selection_panel.c:260; refresh_selection_panel.c:384 | cleaned body in refresh_selection_panel.c; name inferred (sel ds:[0x5EE1] drives buttons 0x67..0x76 via fn_0BA53; stride 0x280 text fn_0EC68 then reset 0x140; row pictures ds:0xBA10); fn_1F47F is the shim; fidelity fn_1F47F_test 3000 cases; deviations: none |
 | 0x1F6A5 | food_purchase_affordability | named | food_purchase_affordability.c:178; food_purchase_affordability.c:262 | cleaned body in food_purchase_affordability.c; name inferred (item ds:0x5EDF != -1: saved ds:0xB9E4[k] > stock ds:0x6F94[k] -> fn_0C392(0 |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:494; update_flyby_critter.c:568 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
+| 0x20345 | draw_park_status_summary | named | draw_park_status_summary.c:372; draw_park_status_summary.c:670 | cleaned body in draw_park_status_summary.c; name inferred (totals over 10 pens; six rows: total dinos |
 | 0x208E6 | enter_picture_view | named | enter_picture_view.c:210; enter_picture_view.c:314 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A2A | add_hotspot_list | named | add_hotspot_list.c:131; add_hotspot_list.c:176 | cleaned body in add_hotspot_list.c; name inferred (loops count 16-byte records at a far ptr |
 | 0x20A85 | setup_screen_hotspots | named | setup_screen_hotspots.c:104; setup_screen_hotspots.c:135 | cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B |
@@ -274,6 +279,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x24646 | open_item_screen | named | open_item_screen.c:247; open_item_screen.c:362 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |
+| 0x2508C | setup_dinomart_screen | named | setup_dinomart_screen.c:250; setup_dinomart_screen.c:445 | cleaned body in setup_dinomart_screen.c; name inferred (load dinomart.pic; ds:0x3C69 = 1; 20 column hotspots; scroll from ds:0x6870; draw items ds:0xBB24 == 0; refund if ds:0x6872; icon bar; returns 0; unreachable tail after retf kept verbatim; widescreen hooks kept); fn_2508C is the shim; fidelity fn_2508C_test 4000 cases; deviations: none |
 | 0x251CE | refund_vegasaurus_selection | named | refund_vegasaurus_selection.c:81; refund_vegasaurus_selection.c:119 | cleaned body in refund_vegasaurus_selection.c; name inferred (ds:0xBB14/0xBB18 = scroll + SCREEN_W (+1); fn_08C17; if ds:0x68A5 == 0x13 Vegasaurus: fn_24781 |
 | 0x256B5 | return_to_park_screen | named | return_to_park_screen.c:259; return_to_park_screen.c:362 | cleaned body in return_to_park_screen.c; name inferred (restores scroll from ds:0x6870 |
 | 0x25852 | bank_credit_offer | named | bank_credit_offer.c:94; bank_credit_offer.c:153 | cleaned body in bank_credit_offer.c; name inferred (offer = vars[0] |
