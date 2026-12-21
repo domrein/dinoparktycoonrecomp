@@ -245,9 +245,14 @@ void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
                                 uint16_t cmd_seg, uint16_t cmd_off,
                                 uint16_t pix_seg, uint16_t pix_off,
                                 int16_t x, int16_t y, int mirror,
+                                int16_t clip_left, int16_t clip_right,
                                 int16_t clip_top, int16_t clip_bottom)
 {
     if (!cpu || !cpu->mem || (unsigned)page > 1u || !g_active_entry) return;
+
+    int allow_left  = (clip_left <= 0);
+    int allow_right = (clip_right >= VGA_MIN_W - 1);
+    if (!allow_left && !allow_right) return;
 
     int min_row = clip_top > 0 ? (int)clip_top : 0;
     int max_row = clip_bottom < (VGA_H - 1) ? (int)clip_bottom : (VGA_H - 1);
@@ -286,11 +291,15 @@ void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
             uint8_t px = cpu->mem[(pix_lin++) & 0xFFFFFu];
             int sx = mirror ? (x_base - col) : (x_base + col);
             if (sx < 0) {
-                int lx = WIDE_WING_W + sx;
-                if (lx >= 0 && lx < WIDE_WING_W) lrow[lx] = px;
+                if (allow_left) {
+                    int lx = WIDE_WING_W + sx;
+                    if (lx >= 0 && lx < WIDE_WING_W) lrow[lx] = px;
+                }
             } else if (sx >= VGA_MIN_W) {
-                int rx = sx - VGA_MIN_W;
-                if (rx >= 0 && rx < WIDE_WING_W) rrow[rx] = px;
+                if (allow_right) {
+                    int rx = sx - VGA_MIN_W;
+                    if (rx >= 0 && rx < WIDE_WING_W) rrow[rx] = px;
+                }
             }
         }
     }

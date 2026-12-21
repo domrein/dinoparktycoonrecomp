@@ -482,6 +482,7 @@ static void draw_sprite_wings_locked(CPU *cpu, int wing_page)
         mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xF)),
         mem_read16(cpu, cpu->es, (uint16_t)(cpu->bx + 0xD)),
         (int16_t)cpu->si, (int16_t)arg(cpu, A_Y), arg(cpu, A_FLIP) != 0,
+        (int16_t)dsw(cpu, CLIP_LEFT), (int16_t)dsw(cpu, CLIP_RIGHT),
         (int16_t)dsw(cpu, CLIP_TOP), (int16_t)dsw(cpu, CLIP_BOTTOM));
 }
 
@@ -503,6 +504,7 @@ static void maybe_draw_sprite_wings_only(CPU *cpu)
     wide_wings_draw_rle_sprite(cpu, wing_page, width,
         cmd_seg, cmd_off, cmd_seg, (uint16_t)(cmd_off + pix_delta),
         (int16_t)cpu->si, (int16_t)arg(cpu, A_Y), arg(cpu, A_FLIP) != 0,
+        (int16_t)dsw(cpu, CLIP_LEFT), (int16_t)dsw(cpu, CLIP_RIGHT),
         (int16_t)dsw(cpu, CLIP_TOP), (int16_t)dsw(cpu, CLIP_BOTTOM));
     call_with_handle(cpu, fn_2F5A7);
 }
