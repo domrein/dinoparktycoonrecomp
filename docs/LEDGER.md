@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 584 |
+| Status `lifted` | 576 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 350 |
+| Status `named` | 358 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 477 (187 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 480 (182 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -353,6 +353,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1A566 | is_script_action_cmd | named | is_script_action_cmd.c:81; is_script_action_cmd.c:105 | cleaned body in is_script_action_cmd.c; name inferred; fn_1A566 is the shim; fidelity fn_1A566_test 4000 cases; deviations: none |
 | 0x1A5DA | is_script_cond_cmd | named | is_script_cond_cmd.c:79; is_script_cond_cmd.c:103 | cleaned body in is_script_cond_cmd.c; name inferred; fn_1A5DA is the shim; fidelity fn_1A5DA_test 4000 cases; deviations: none |
 | 0x1A965 | set_script_flag | named | set_script_flag.c:43; set_script_flag.c:63 | cleaned body in set_script_flag.c; name inferred; fn_1A965 is the shim; fidelity fn_1A965_test 4000 cases; deviations: none |
+| 0x1A986 | add_act_flag | named | add_act_flag.c:42; add_act_flag.c:65 | cleaned body in add_act_flag.c; name inferred; fn_1A986 is the shim; fidelity fn_1A986_test 4000 cases; deviations: none |
+| 0x1A9A7 | clear_act_flag | named | clear_act_flag.c:58; clear_act_flag.c:75 | cleaned body in clear_act_flag.c; name inferred; fn_1A9A7 is the shim; fidelity fn_1A9A7_test 4000 cases; deviations: none (unreachable tail after retf at L_fn_1A9A7_000028 kept only in the commented lifted copy) |
+| 0x1A9E4 | set_act_wait_timer | named | set_act_wait_timer.c:54; set_act_wait_timer.c:88 | cleaned body in set_act_wait_timer.c; name inferred; fn_1A9E4 is the shim; fidelity fn_1A9E4_test 4000 cases; deviations: none |
+| 0x1AA17 | set_act_custom_anim | named | set_act_custom_anim.c:112; set_act_custom_anim.c:184 | cleaned body in set_act_custom_anim.c; name inferred; fn_1AA17 is the shim; fidelity fn_1AA17_test 4000 cases; deviations: none |
+| 0x1AAAE | set_act_anim_mode | named | set_act_anim_mode.c:129; set_act_anim_mode.c:226 | cleaned body in set_act_anim_mode.c; name inferred; fn_1AAAE is the shim; fidelity fn_1AAAE_test 4000 cases; deviations: none |
+| 0x1AB88 | set_act_object_x | named | set_act_object_x.c:50; set_act_object_x.c:74 | cleaned body in set_act_object_x.c; name inferred; fn_1AB88 is the shim; fidelity fn_1AB88_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_set_x hook preserved) |
+| 0x1ABAC | set_act_object_y | named | set_act_object_y.c:43; set_act_object_y.c:64 | cleaned body in set_act_object_y.c; name inferred; fn_1ABAC is the shim; fidelity fn_1ABAC_test 4000 cases; deviations: none |
+| 0x1ABD0 | set_act_object_priority | named | set_act_object_priority.c:43; set_act_object_priority.c:64 | cleaned body in set_act_object_priority.c; name inferred; fn_1ABD0 is the shim; fidelity fn_1ABD0_test 4000 cases; deviations: none |
 | 0x1B51C | detect_tandy_bios | named | detect_tandy_bios.c:84; detect_tandy_bios.c:148 | cleaned body in detect_tandy_bios.c; name inferred (scan ROM F000:C000 for T + case-insensitive "andy" (ds:0x5844); AL = 0xFF if found |
 | 0x1B793 | run_mall_scene | named | run_mall_scene.c:426; run_mall_scene.c:742 | cleaned body in run_mall_scene.c; name inferred (mall scene setup; working cash = committed cash); fn_1B793 is the shim; fidelity fn_1B793_test 4000 cases; deviations: none |
 | 0x1BA8F | start_day_report | named | start_day_report.c:568; start_day_report.c:741 | cleaned body in start_day_report.c; name inferred (picks a day report message |

@@ -439,6 +439,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `cycle_rainbow_palette` (`0x18662`), `write_file` (`0x197AD`),
   `get_file_length` (`0x197E0`), `is_script_action_cmd` (`0x1A566`),
   `is_script_cond_cmd` (`0x1A5DA`) and `set_script_flag` (`0x1A965`).
+- [x] Decompile core game helpers batch 17 (8 ACT script command handlers in `recomp_010.c`), each with a
+  4000-case full-state fidelity test: `add_act_flag` (`0x1A986`),
+  `clear_act_flag` (`0x1A9A7`), `set_act_wait_timer` (`0x1A9E4`),
+  `set_act_custom_anim` (`0x1AA17`), `set_act_anim_mode` (`0x1AAAE`),
+  `set_act_object_x` (`0x1AB88`), `set_act_object_y` (`0x1ABAC`) and
+  `set_act_object_priority` (`0x1ABD0`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

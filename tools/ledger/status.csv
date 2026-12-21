@@ -378,3 +378,11 @@ address,status,name,note
 0x1A566,named,is_script_action_cmd,cleaned body in is_script_action_cmd.c; name inferred; fn_1A566 is the shim; fidelity fn_1A566_test 4000 cases; deviations: none
 0x1A5DA,named,is_script_cond_cmd,cleaned body in is_script_cond_cmd.c; name inferred; fn_1A5DA is the shim; fidelity fn_1A5DA_test 4000 cases; deviations: none
 0x1A965,named,set_script_flag,cleaned body in set_script_flag.c; name inferred; fn_1A965 is the shim; fidelity fn_1A965_test 4000 cases; deviations: none
+0x1A986,named,add_act_flag,cleaned body in add_act_flag.c; name inferred; fn_1A986 is the shim; fidelity fn_1A986_test 4000 cases; deviations: none
+0x1A9A7,named,clear_act_flag,cleaned body in clear_act_flag.c; name inferred; fn_1A9A7 is the shim; fidelity fn_1A9A7_test 4000 cases; deviations: none (unreachable tail after retf at L_fn_1A9A7_000028 kept only in the commented lifted copy)
+0x1A9E4,named,set_act_wait_timer,cleaned body in set_act_wait_timer.c; name inferred; fn_1A9E4 is the shim; fidelity fn_1A9E4_test 4000 cases; deviations: none
+0x1AA17,named,set_act_custom_anim,cleaned body in set_act_custom_anim.c; name inferred; fn_1AA17 is the shim; fidelity fn_1AA17_test 4000 cases; deviations: none
+0x1AAAE,named,set_act_anim_mode,cleaned body in set_act_anim_mode.c; name inferred; fn_1AAAE is the shim; fidelity fn_1AAAE_test 4000 cases; deviations: none
+0x1AB88,named,set_act_object_x,cleaned body in set_act_object_x.c; name inferred; fn_1AB88 is the shim; fidelity fn_1AB88_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_set_x hook preserved)
+0x1ABAC,named,set_act_object_y,cleaned body in set_act_object_y.c; name inferred; fn_1ABAC is the shim; fidelity fn_1ABAC_test 4000 cases; deviations: none
+0x1ABD0,named,set_act_object_priority,cleaned body in set_act_object_priority.c; name inferred; fn_1ABD0 is the shim; fidelity fn_1ABD0_test 4000 cases; deviations: none
