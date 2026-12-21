@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 798 |
+| Status `lifted` | 794 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 136 |
+| Status `named` | 140 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 341 (223 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 345 (223 still lifted) |
 | In a recursive cycle | 39 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (57 still lifted) |
@@ -48,7 +48,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 9 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
 | 10 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 11 | 0x0C596 |  | 0 | 6 | 12 | yes | no |  |
-| 12 | 0x10F4A |  | 0 | 6 | 25 | no | no |  |
+| 12 | 0x10F4A |  | 0 | 6 | 24 | no | no |  |
 | 13 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
 | 14 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
 | 15 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
@@ -88,7 +88,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
 | 5 | 0x17C46 | named |  | 8 | no |  | 2 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
-| 7 | 0x06A12 | named |  | 0 | no |  | 12 | B |
+| 7 | 0x06A12 | named |  | 0 | no |  | 10 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
 | 9 | 0x0A4C0 | named |  | 0 | yes |  | 1 | A |
 | 10 | 0x0C434 | named |  | 0 | yes |  | 5 | B |
@@ -98,15 +98,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | lifted | 356 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 754 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 664 | 11 | no | 423 | 2 | T |
+| 2 | 0x2DC93 | lifted | 750 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 661 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
 | 5 | 0x2BB56 | lifted | 357 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 683 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 745 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 746 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 747 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 684 | 12 | no | 302 | 1 | D |
+| 6 | 0x2B864 | lifted | 680 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 741 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 742 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 743 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 681 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -181,9 +181,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0CDDB | run_game_state_machine | named | run_game_state_machine.c:409; run_game_state_machine.c:444 | cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0 |
 | 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:1684 | name only; body still lifted |
 | 0x0D1FE | escape_menu | lifted | recomp_007.c:1958 | name only; body still lifted |
-| 0x0E7F5 | load_picture | named | load_picture.c:409; load_picture.c:596 | cleaned body in load_picture.c; name inferred (indexed picture: tag |
+| 0x0E7F5 | load_picture | named | load_picture.c:412; load_picture.c:616 | cleaned body in load_picture.c; name inferred (indexed picture: tag |
 | 0x0EB32 | show_fatal_error | named | show_fatal_error.c:178; show_fatal_error.c:270 | cleaned body in show_fatal_error.c; name inferred (message n<=12 from ds:0x3F6B; key wait fn_07BA2; fn_0FC7D(..; 0; 0xC7) resets; fn_028C2(1)); fn_0EB32 is the shim; fidelity fn_0EB32_test 3000 cases; deviations: none |
-| 0x0EC68 | draw_library_picture | named | draw_library_picture.c:348; draw_library_picture.c:565 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
+| 0x0EC68 | draw_library_picture | named | draw_library_picture.c:351; draw_library_picture.c:583 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
 | 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:253; fill_rect_cols.c:362 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:227; fill_rect_rows.c:331 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FA1E | fill_rect_on_page | named | fill_rect_on_page.c:223; fill_rect_on_page.c:328 | cleaned body in fill_rect_on_page.c; name inferred (page-selected filled rectangle; Mode X slot 0xA258 hlines with stride 0x280/0x140 for page 2 |
@@ -199,7 +199,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x10E25 | blit_buffer_clamped_to_screen | named | blit_buffer_clamped_to_screen.c:193; blit_buffer_clamped_to_screen.c:255 | cleaned body in blit_buffer_clamped_to_screen.c; name inferred (buffer ds:[0xA2E8] w/h ds:[0xA2E0]/[0xA2E2] clamped to 320x200 |
 | 0x11049 | draw_text | named | draw_text.c:386; draw_text.c:575 | cleaned body in draw_text.c; name inferred (glyph loop with font[0x12+c]+1 advance; returns end x); fn_11049 is the shim; fidelity fn_11049_test 3000 cases; deviations: none; 0x280 clip and 0x280/0x140 strides kept |
 | 0x1127F | wrap_text_lines | named | wrap_text_lines.c:316; wrap_text_lines.c:479 | cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps) |
+| 0x11493 | type1_control_handler | named | type1_control_handler.c:211; type1_control_handler.c:364 | cleaned body in type1_control_handler.c; name inferred (DG_CTRLS type 1 handler; msg 0x32 -> draw_bevel_panel_page0 |
 | 0x115FC | checkbox | named | dialog.c:347 | host re-check; fidelity checkbox_test; Deviations: high byte of two byte arguments; ES; auxiliary carry; dispatch entry is already checkbox; docs/examples/checkbox.md |
+| 0x122E6 | frame_control_handler | named | frame_control_handler.c:59; frame_control_handler.c:88 | cleaned body in frame_control_handler.c; name inferred (DG_CTRLS type 4 handler; msg 0x32 -> fn_12E9A(record+4..+0xA) draws a frame; returns 0); fn_122E6 is the shim; fidelity fn_122E6_test 4000 cases; deviations: none |
+| 0x1231F | type6_control_handler | named | type6_control_handler.c:118; type6_control_handler.c:192 | cleaned body in type6_control_handler.c; name inferred (DG_CTRLS type 6 handler; msg 0x32 -> fn_0BBF0 + fn_0BA53(.. |
+| 0x125DA | text_control_handler | named | text_control_handler.c:194; text_control_handler.c:332 | cleaned body in text_control_handler.c; name inferred (DG_CTRLS type 7 text control handler; msg 0x32 paints via fn_0B977 then fn_123D6; 0x3C -> fn_123D6; 0x35 -> fn_05E79 then send_control_message(id |
 | 0x1273E | find_dialog_control_index | named | find_dialog_control_index.c:62; find_dialog_control_index.c:107 | cleaned body in find_dialog_control_index.c; name inferred (scans active dialog ds:[0xA2D6] control array for ID at +0x10; returns index or -1); fn_1273E is the shim; fidelity fn_1273E_test 4000 cases; deviations: none |
 | 0x1277C | find_dialog_control | named | find_dialog_control.c:62; find_dialog_control.c:99 | cleaned body in find_dialog_control.c; name inferred (calls fn_1273E and returns far pointer to 22-byte control record at base+0x0E+idx*0x16 or NULL); fn_1277C is the shim; fidelity fn_1277C_test 4000 cases; deviations: none |
 | 0x127BB | dispatch_dialog_callback | named | dispatch_dialog_callback.c:59; dispatch_dialog_callback.c:94 | cleaned body in dispatch_dialog_callback.c; name inferred (forwards 4 words to active dialog callback at [ds:[0xA2D6]+0x1C6] and sign-extends AX into DX:AX); fn_127BB is the shim; fidelity fn_127BB_test 4000 cases; deviations: none |
@@ -213,7 +217,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x132F8 | show_message_box_callback | named | show_message_box_callback.c:67; show_message_box_callback.c:100 | cleaned body in show_message_box_callback.c; name inferred (dialog callback 10AE:2818 stored by show_message_box fn_13336; msg 3 id 2 or 4 -> set_dialog_result(id); returns 0); fn_132F8 is the shim; fidelity fn_132F8_test 4000 cases; deviations: none |
 | 0x13336 | show_message_box | named | show_message_box.c:436; show_message_box.c:596 | cleaned body in show_message_box.c; name inferred (wrap + centre on 0xA0/0x64 + buttons + run_dialog; result in ds:[0x42A6]); fn_13336 is the shim; fidelity fn_13336_test 3000 cases; deviations: none |
 | 0x135AA | dialog_leave_noop | named | dialog_leave_noop.c:38; dialog_leave_noop.c:52 | cleaned body in dialog_leave_noop.c; name inferred (no-op with 1 ignored argument installed by run_dialog in ds:[0x97E3]; returns registers unchanged); fn_135AA is the shim; fidelity fn_135AA_test 4000 cases; deviations: none |
-| 0x135BA | send_control_message | named | send_control_message.c:83; send_control_message.c:142 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
+| 0x135BA | send_control_message | named | send_control_message.c:81; send_control_message.c:140 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x139AC | text_edit | lifted | recomp_009.c:462 | name only; body still lifted |
