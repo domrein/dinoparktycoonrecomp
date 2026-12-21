@@ -235,8 +235,19 @@ A name is earned from a traced read, a traced write, or a caller.
 - [x] Correct the widescreen sentence in `settings.h`. The window fills
   the usable display and keeps the 4:3 picture centered.
 
-- [ ] Show every dinosaur in a pen. A pen that holds more than one still
+- [x] Show every dinosaur in a pen. A pen that holds more than one still
   draws a single dinosaur. Draw one for each dinosaur in that pen.
+  (Original DOS capped the park actor table at 10 slots — one per pen via
+  `setup_park_screen` / `fn_17777` — so showing every dinosaur is a port
+  enhancement gated on `settings_enhanced()`. Added `src/recomp/multi_dino.{h,c}`
+  hooked from `fn_13F21` and `fn_1446A` in `recomp_009.c`: spawns up to 15 extra
+  host-side 64-byte actor copies per pen from `ds:0x4394` (`dino_count`), distributes
+  them evenly along the pen's isometric floor curve (`ds:0x42E2`) with staggered
+  animation timers, runs each species' real 16-bit behavior callback, depth-sorts
+  back-to-front around the primary actor, and unions their bounds into the pen's
+  existing hotspot without consuming extra guest RAM or hotspot slots. Verified
+  headlessly with 3 Coelophysis in one pen at 16:9 (424×200), 4:3 (320×200), and
+  `DINO_ENHANCE=0` reverting to 1.)
 
 Widescreen, one scene at a time. The window already fills the display,
 and the picture in it is still the 320×200 frame, so the sides are black.
