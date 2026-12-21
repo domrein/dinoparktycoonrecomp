@@ -436,3 +436,12 @@ address,status,name,note
 0x2EC25,named,show_disk_damaged_error,cleaned body in show_disk_damaged_error.c; name inferred; fn_2EC25 is the shim; fidelity fn_2EC25_test 4000 cases; deviations: none
 0x2EC83,named,show_bad_duplication_error,cleaned body in show_bad_duplication_error.c; name inferred; fn_2EC83 is the shim; fidelity fn_2EC83_test 4000 cases; deviations: none
 0x2ECCD,named,show_demo_expired_error,cleaned body in show_demo_expired_error.c; name inferred; fn_2ECCD is the shim; fidelity fn_2ECCD_test 4000 cases; deviations: none
+0x24D83,named,tick_clear_message_panel,cleaned body in tick_clear_message_panel.c; name inferred; fn_24D83 is the shim; fidelity fn_24D83_test 4000 cases; deviations: none
+0x2BA4A,named,allocate_concession_staff,cleaned body in allocate_concession_staff.c; name inferred; fn_2BA4A is the shim; fidelity fn_2BA4A_test 4000 cases; deviations: none
+0x2CA18,named,quarter_end_blocked_in_view,cleaned body in quarter_end_blocked_in_view.c; name inferred; fn_2CA18 is the shim; fidelity fn_2CA18_test 4000 cases; unreachable jump-table bytes after retf kept verbatim in comment; deviations: none
+0x2CD14,named,redraw_current_park_view,cleaned body in redraw_current_park_view.c; name inferred; fn_2CD14 is the shim; fidelity fn_2CD14_test 4000 cases; deviations: none
+0x090C9,named,init_video_mode,cleaned body in init_video_mode.c; name inferred; fn_090C9 is the shim; fidelity fn_090C9_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none
+0x0912E,named,decompress_rle_or_copy,cleaned body in decompress_rle_or_copy.c; name inferred; fn_0912E is the shim; fidelity fn_0912E_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none
+0x0937C,named,copy_window_rect_to_buf,cleaned body in copy_window_rect_to_buf.c; name inferred; fn_0937C is the shim; fidelity fn_0937C_test 4000 cases; deviations: none
+0x093D2,named,copy_buf_to_window_rect,cleaned body in copy_buf_to_window_rect.c; name inferred; fn_093D2 is the shim; fidelity fn_093D2_test 4000 cases; deviations: none
+0x09501,named,set_mode_x_display_start,cleaned body in set_mode_x_display_start.c; name inferred; fn_09501 is the shim; fidelity fn_09501_test 4000 cases; deviations: none

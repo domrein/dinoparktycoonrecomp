@@ -415,9 +415,11 @@ void sound_effect_playing(CPU *cpu); /* 0x09054; name inferred from behavior, fn
 void set_mode_x(CPU *cpu);  /* 0x09078; name inferred from behavior, fn_09078 is its shim */
 void fn_09078(CPU *cpu);
 void fn_090C9(CPU *cpu);
+void init_video_mode(CPU *cpu); /* 0x090C9; name inferred from behavior, fn_090C9 is its shim */
 void fn_090E4(CPU *cpu);
 void set_video_mode_for_driver(CPU *cpu); /* 0x090E4; name inferred from behavior, fn_090E4 is its shim */
 void fn_0912E(CPU *cpu);
+void decompress_rle_or_copy(CPU *cpu); /* 0x0912E; name inferred from behavior, fn_0912E is its shim */
 void copy_window_to_vga(CPU *cpu); /* 0x0920E; name inferred from behavior, fn_0920E is its shim */
 void fn_0920E(CPU *cpu);
 void copy_vga_to_window(CPU *cpu); /* 0x09283; name inferred from behavior, fn_09283 is its shim */
@@ -427,10 +429,13 @@ void fn_092F8(CPU *cpu);
 void copy_rows_to_vga(CPU *cpu);  /* 0x0933A; name inferred from behavior, fn_0933A is its shim */
 void fn_0933A(CPU *cpu);
 void fn_0937C(CPU *cpu);
+void copy_window_rect_to_buf(CPU *cpu); /* 0x0937C; name inferred from behavior, fn_0937C is its shim */
 void fn_093D2(CPU *cpu);
+void copy_buf_to_window_rect(CPU *cpu); /* 0x093D2; name inferred from behavior, fn_093D2 is its shim */
 void fn_09429(CPU *cpu);
 void set_virtual_width(CPU *cpu);  /* 0x09429; name inferred from behavior, fn_09429 is its shim */
 void fn_09501(CPU *cpu);
+void set_mode_x_display_start(CPU *cpu); /* 0x09501; name inferred from behavior, fn_09501 is its shim */
 void fn_09570(CPU *cpu);
 void draw_mode_x_hline(CPU *cpu); /* 0x09570; name inferred from behavior, fn_09570 is its shim */
 void fn_09626(CPU *cpu);
@@ -1124,6 +1129,7 @@ void fn_247FA(CPU *cpu);
 void fn_24896(CPU *cpu);
 void fn_248B2(CPU *cpu);
 void fn_24D83(CPU *cpu);
+void tick_clear_message_panel(CPU *cpu); /* 0x24D83; name inferred from behavior, fn_24D83 is its shim */
 void draw_page2_message_panel(CPU *cpu); /* 0x24DF9; name inferred from behavior, fn_24DF9 is its shim */
 void fn_24DF9(CPU *cpu);
 void assign_slot_item(CPU *cpu); /* 0x24ECF; name inferred from behavior, fn_24ECF is its shim */
@@ -1251,6 +1257,7 @@ void update_attendance_and_admission(CPU *cpu); /* 0x2B10F; name inferred from b
 void fn_2B864(CPU *cpu);
 void payroll(CPU *cpu); /* 0x2B864; name inferred from behavior, fn_2B864 is its shim */
 void fn_2BA4A(CPU *cpu);
+void allocate_concession_staff(CPU *cpu); /* 0x2BA4A; name inferred from behavior, fn_2BA4A is its shim */
 void fn_2BAE7(CPU *cpu);
 void concession_staff_share(CPU *cpu); /* 0x2BAE7; name inferred from behavior, fn_2BAE7 is its shim */
 void fn_2BB56(CPU *cpu);
@@ -1267,9 +1274,11 @@ void fn_2C7E2(CPU *cpu);
 void fn_2C849(CPU *cpu);
 void year_end_tax_and_ledger_shift(CPU *cpu); /* 0x2C849; name inferred from behavior, fn_2C849 is its shim */
 void fn_2CA18(CPU *cpu);
+void quarter_end_blocked_in_view(CPU *cpu); /* 0x2CA18; name inferred from behavior, fn_2CA18 is its shim */
 void fn_2CA76(CPU *cpu);
 void daily_random_events(CPU *cpu); /* 0x2CA76; name inferred from behavior, fn_2CA76 is its shim */
 void fn_2CD14(CPU *cpu);
+void redraw_current_park_view(CPU *cpu); /* 0x2CD14; name inferred from behavior, fn_2CD14 is its shim */
 void fn_2CD45(CPU *cpu);
 void disaster_events(CPU *cpu); /* 0x2CD45; name inferred from behavior, fn_2CD45 is its shim */
 void fn_2D269(CPU *cpu);
