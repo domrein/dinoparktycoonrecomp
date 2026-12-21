@@ -267,6 +267,16 @@ A name is earned from a traced read, a traced write, or a caller.
   `check_dino_escapes` (`0x2D380`, escapes by fence type) and
   `end_quarter` (`0x2D817`, quarter report, manager quit, ads, auction,
   year end). Balance rows still lifted: 21 of 65.
+- [x] Decompile the first batch of lifted widescreen functions (not tagged
+  balance), a graphics / screen-setup cluster, each with a 4000-case
+  full-state fidelity test: `draw_mode_x_hline` (`0x09570`, Mode X
+  horizontal line with partial edge planes), `load_picture_slot`
+  (`0x0F033`, picture into slot 0/1 of window 2; widescreen hooks kept),
+  `init_graphics_driver` (`0x0F0C5`, startup buffers and Mode X / linear
+  driver table), `step_credits_slide` (`0x1941C`, next credits slide or
+  leave), `draw_text_lines_panel` (`0x26C68`, list of strings drawn twice
+  in a panel) and `enter_theories_screen` (`0x26E05`, theories.pic/act
+  setup). Widescreen rows still lifted: 25 of 142 (13 not balance).
 
 - [x] Decompile the seventh batch of lifted balance/economy functions, each
   with a 4000-case full-state fidelity test: `blink_store_selection`

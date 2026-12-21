@@ -429,6 +429,7 @@ void fn_09429(CPU *cpu);
 void set_virtual_width(CPU *cpu);  /* 0x09429; name inferred from behavior, fn_09429 is its shim */
 void fn_09501(CPU *cpu);
 void fn_09570(CPU *cpu);
+void draw_mode_x_hline(CPU *cpu); /* 0x09570; name inferred from behavior, fn_09570 is its shim */
 void fn_09626(CPU *cpu);
 void clear_mode_x_rows(CPU *cpu);  /* 0x096C6; name inferred from behavior, fn_096C6 is its shim */
 void fn_096C6(CPU *cpu);
@@ -573,7 +574,9 @@ void fn_0EC68(CPU *cpu);
 void fn_0EEDB(CPU *cpu);
 void fn_0F01D(CPU *cpu);
 void fn_0F033(CPU *cpu);
+void load_picture_slot(CPU *cpu); /* 0x0F033; name inferred from behavior, fn_0F033 is its shim */
 void fn_0F0C5(CPU *cpu);
+void init_graphics_driver(CPU *cpu); /* 0x0F0C5; name inferred from behavior, fn_0F0C5 is its shim */
 void fn_0F4E8(CPU *cpu);
 void fn_0F4FE(CPU *cpu);
 void fn_0F57D(CPU *cpu);
@@ -781,6 +784,7 @@ void fn_193A8(CPU *cpu);
 void fn_193CE(CPU *cpu);
 void fn_193F2(CPU *cpu);
 void fn_1941C(CPU *cpu);
+void step_credits_slide(CPU *cpu); /* 0x1941C; name inferred from behavior, fn_1941C is its shim */
 void fn_19509(CPU *cpu);
 void fn_195ED(CPU *cpu);
 void fn_196CF(CPU *cpu);
@@ -1004,7 +1008,9 @@ void fn_26707(CPU *cpu);
 void fn_267E8(CPU *cpu);
 void fn_26876(CPU *cpu);
 void fn_26C68(CPU *cpu);
+void draw_text_lines_panel(CPU *cpu); /* 0x26C68; name inferred from behavior, fn_26C68 is its shim */
 void fn_26E05(CPU *cpu);
+void enter_theories_screen(CPU *cpu); /* 0x26E05; name inferred from behavior, fn_26E05 is its shim */
 void sync_park_scroll(CPU *cpu);  /* 0x27075; name inferred from behavior, fn_27075 is its shim */
 void fn_27075(CPU *cpu);
 void fn_2709F(CPU *cpu);
