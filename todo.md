@@ -227,6 +227,16 @@ A name is earned from a traced read, a traced write, or a caller.
   loan) and `auction_removed_proceeds` (`0x27B6F`, removed species flags
   `ds:0xBF10`, 10 % fee). Balance rows still lifted: 45 of 65.
 
+- [x] Decompile the third batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `remove_escaped_pen_dinos`
+  (`0x2D269`, empties an escaped pen and clears its saved copy),
+  `concession_stock_decay` (`0x2C1BE`, per-kind stock and concession
+  counts, 999 cap), `draw_admission_prices` (`0x2197A`, quarterly prices
+  `ds:0xBFCB`), `dino_births` (`0x2C621`, vars[72] birth chance),
+  `carnivore_eats_neighbour` (`0x2DB46`, neighbour list `ds:0x6FDE`) and
+  `auction_bid_step` (`0x27ECA`, +5 % bid rounded to $50, at least +$50).
+  Balance rows still lifted: 39 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
