@@ -2221,14 +2221,15 @@ L_fn_0D1FE_000326:;
     { uint16_t _v = cpu->ax; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->ax = (uint16_t)(_r); } } /* shl ax, 0x1 */
     cpu->ax = (uint16_t)(flags_add16(cpu, cpu->ax, 0x2)); /* add ax, 0x2 */
     cpu->di = (uint16_t)(flags_add16(cpu, cpu->di, cpu->ax)); /* add di, ax */
-    { extern void settings_menu_begin(CPU *cpu); settings_menu_begin(cpu); }
     goto L_fn_0D1FE_000468;                  /* jmp 0x0468 */
 L_fn_0D1FE_00036F:;
+    { extern void settings_menu_begin(CPU *cpu); settings_menu_begin(cpu); }
     push16(cpu, cpu->ss);                    /* push ss */
     cpu->ax = (uint16_t)((uint16_t)(cpu->bp - 0x1DC)); /* lea ax, word ss:[bp+-0x1DC] */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, SEG_0C6A); push16(cpu, 0xFFFF); /* far call return addr */
     run_dialog(cpu);                           /* call 10AE:1EED */
+    { extern void settings_menu_end(void); settings_menu_end(); }
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x4)); /* add sp, 0x4 */
     cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
     flags_cmp16(cpu, cpu->ax, 0x64);         /* cmp ax, 0x64 */

@@ -13,6 +13,7 @@
  * actors keep their ACT x positions, so fn_19962 adds the centring offset
  * while g_intro_card_wide is set. The title (fn_19224) turns wide mode off. */
 int g_intro_card_wide;
+uint8_t g_intro_card_colour;
 
 /* Fill a rectangle on pages 0 and 1 (the display windows) and page 2. */
 static void intro_card_fill_rect(CPU *cpu, uint16_t x, uint16_t w, uint8_t colour,
@@ -56,6 +57,7 @@ static void intro_card_wide_begin(CPU *cpu, uint8_t colour)
     static const uint8_t pages[3] = { 2, 0, 1 };
     vga_set_wide_screen(cpu, 1);
     g_intro_card_wide = 1;
+    g_intro_card_colour = colour;
     /* Widening exposes columns 320..SCREEN_W-1 that still hold the old
      * 320-wide layout; paint them with the card's backdrop colour now. */
     if (SCREEN_W > 320)

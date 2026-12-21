@@ -246,35 +246,44 @@ not stretched.
   Manley card. Enhancements on still skips them. Both cards now run wide
   (see "Intro screens" below). The title after them stays centered 4:3.
 
-- [ ] Bank. The opening loan, and a later visit to borrow or pay it off.
-  The dialog sits on the office picture.
+- [x] Bank. The opening loan, and a later visit to borrow or pay it off.
+  The dialog sits on the office picture. Verified centered 4:3 with clean black
+  sidebars and working mouse/dialog clicks at 16:9 (424x200 window).
 
-- [ ] Office. The desk in `office.pic`: the ledger, the calendar, the
-  guide, tickets, and the ways out to the mall and the park.
+- [x] Office. The desk in `office.pic`: the ledger, the calendar, the
+  guide, tickets, and the ways out to the mall and the park. Verified centered
+  4:3 with clean black sidebars and accurate desk hotspots at 16:9.
 
-- [ ] General ledger. The open book.
+- [x] General ledger. The open book. Verified centered 4:3 with black sidebars at 16:9.
 
-- [ ] Calendar. The month page, and a quarter-end.
+- [x] Calendar. The month page, and a quarter-end. Date dialog verified centered 4:3 at 16:9.
 
-- [ ] Guide to Dinosaurs. Its menu, then `about.pic`, `whatare.pic`,
+- [x] Guide to Dinosaurs. Its menu, then `about.pic`, `whatare.pic`,
   `types.pic`, `sizes.pic`, `ages.pic`, `evol.pic`, `theories.pic`, and
-  `recons.pic`.
+  `recons.pic`. Verified menu and pages centered 4:3 at 16:9, including wide
+  Park/Dino City drop-to-320 and restore via `run_picker_screen`.
 
 - [x] Park. Draw past column 320 (`c532159`, PR #154). Defaults to 16:9
   (424x200) and resizes dynamically across 320..640x200 as the SDL window
   resizes, mapping the mouse and scroll (`ds:0x3DEE`, `0..640-SCREEN_W`)
   across the full park width while keeping 320x200 art screens centered.
 
-- [ ] Re-center the bottom `JUN`/thumbs-up icon bar on live mid-park window
-  resize (`layout_bottom_icon_bar` currently runs only on park screen entry,
-  so live resize leaves those hotspots at the previous horizontal offset until
-  re-entering the park view).
+- [x] Re-center the bottom `JUN`/thumbs-up icon bar on live mid-park window
+  resize. `vga_apply_resize_to_guest` (`runtime16.c`) now shifts active
+  `layout_bottom_icon_bar` records (`ds:[0x3C56]`, `ds:[0x95F3]`) and the
+  optional `JUN` widget (`ds:[0x3C68]`, `ds:[0x95ED]`) by `(new_w - old_w) / 2`
+  and re-strides the active Mode X display page in place before updating CRTC
+  Offset (0x13) so live resizes and wide->320 transitions never flash split
+  scanlines. Dino City's centered banner X (`ds:[0xBB22]`) is recomputed in
+  `fn_24896` on every frame, and MECC/Manley intro cards track their backdrop
+  colour (`g_intro_card_colour`) so live widening fills cleanly. Verified live
+  across 424<->568<->640 in Park, Dino City, and MECC card.
 
-- [ ] Mall. `mall.pic`, the way into the shops.
+- [x] Mall. `mall.pic`, the way into the shops. Verified centered 4:3 at 16:9 and 640x200 (including transition from wide Park).
 
-- [ ] Real estate. `realest.pic`, choosing the land.
+- [x] Real estate. `realest.pic`, choosing the land. Verified centered 4:3 and parcel selection/BUY at 16:9.
 
-- [ ] Blueprint. `blueprnt.pic`, buying the pens.
+- [x] Blueprint. `blueprnt.pic`, buying the pens. Verified centered 4:3 and plot purchase at 16:9.
 
 - [x] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
   pen. The view pans when the cursor reaches the side of the picture.
@@ -339,13 +348,13 @@ ending (`BAPA.PIC`), and the Guide to Dinosaurs pages (`ABOUT.PIC`,
 `RECONS.PIC`, `WHATARE.PIC`). Load/save and the Escape menu are dialogs
 over the current screen.
 
-- [ ] Diner. `diner.pic`. Meat, plants, and seeds.
+- [x] Diner. `diner.pic`. Meat, plants, and seeds. Verified centered 4:3 at 16:9.
 
-- [ ] General store. `store.pic`. Fences, concessions, and advertising.
+- [x] General store. `store.pic`. Fences, concessions, and advertising. Verified centered 4:3 at 16:9.
 
-- [ ] Window shopping. `winshop.pic`.
+- [x] Window shopping. `winshop.pic`. Verified centered 4:3 at 16:9 (including transition from wide Dino City).
 
-- [ ] Employees. `empoff.pic`. Hire and fire.
+- [x] Employees. `empoff.pic`. Hire and fire. Both corkboard views verified centered 4:3 at 16:9.
 
 - [ ] Auction. `auction.pic`. Bidding, then placing the dinosaur.
 
@@ -356,11 +365,15 @@ over the current screen.
 - [ ] Ending picture `bapa.pic`. One 320×200 picture, stored beside
   `nicetry.pic`. Its title is not in the strings.
 
-- [ ] Load and save. The name list and the save-name field, from Old Game
-  and from the Escape menu.
+- [x] Load and save. The name list and the save-name field, from Old Game
+  and from the Escape menu. Fixed `escape_menu` (`recomp_007.c`) calling
+  `settings_menu_begin`/`end` outside its `run_dialog` loop, which had caused
+  the port rows (`ENHANCEMENTS/ECONOMY/WIDESCREEN`) to paint over and steal
+  clicks in Save Game, Load Game, and confirmation sub-dialogs. Verified clean
+  at 16:9.
 
-- [ ] Escape menu. Over the office and over the park, including the port
-  rows. The hamburger opens it.
+- [x] Escape menu. Over the office and over the park, including the port
+  rows. Verified centered over Office (16:9) and wide Park (640x200).
 
 - [ ] Tighten the economy. With the switch on, admission is 500 and the
   three off-season attendance slots are 50, and the game is now very easy.

@@ -2075,6 +2075,38 @@ void vga_apply_resize_to_guest(CPU *cpu)
     if (!cpu || !cpu->mem) return;
     int old_w = g_resize_old_w;
     int new_w = g_vga_w;
+    /* Re-stride the active Mode X display page in place before updating CRTC
+     * Offset (0x13) so the immediate vga_flush frame never reads old_w-strided
+     * scanlines at new_w stride (which produced split/skewed frames on live
+     * resize and wide->320 transitions). */
+    if (!g_chain4 && old_w != new_w && g_crtc[0x13] == (uint8_t)(old_w / 8)) {
+        unsigned start = ((unsigned)g_crtc[0x0C] << 8) | g_crtc[0x0D];
+        unsigned old_row = (unsigned)old_w / 4u;
+        unsigned new_row = (unsigned)new_w / 4u;
+        unsigned max_row = old_row > new_row ? old_row : new_row;
+        unsigned copy_row = old_row < new_row ? old_row : new_row;
+        uint8_t fill_byte = 0x00;
+#ifdef DINO_DYNAMIC_VGA
+        {
+            extern int g_intro_card_wide;
+            extern uint8_t g_intro_card_colour;
+            if (g_intro_card_wide) fill_byte = g_intro_card_colour;
+        }
+#endif
+        if (start + (unsigned)VGA_H * max_row <= VGA_PLANE_SIZE) {
+            static uint8_t tmp[VGA_H * (VGA_MAX_W / 4)];
+            for (int p = 0; p < 4; p++) {
+                for (int y = 0; y < VGA_H; y++) {
+                    memcpy(tmp + (size_t)y * new_row,
+                           g_plane[p] + start + (size_t)y * old_row, copy_row);
+                    if (new_row > old_row)
+                        memset(tmp + (size_t)y * new_row + old_row,
+                               fill_byte, new_row - old_row);
+                }
+                memcpy(g_plane[p] + start, tmp, (size_t)VGA_H * new_row);
+            }
+        }
+    }
     if (g_crtc[0x13] != 0)
         g_crtc[0x13] = (uint8_t)(new_w / 8);
     /* Update Mode X plane stride cs:[0x2C] if it currently holds the screen stride. */
@@ -2092,6 +2124,36 @@ void vga_apply_resize_to_guest(CPU *cpu)
         mem_write16(cpu, dg, 0x3DEE, (uint16_t)scroll_max);
         mem_write16(cpu, dg, 0x3C58, (uint16_t)scroll_max);
     }
+#ifdef DINO_DYNAMIC_VGA
+    /* Re-center active bottom icon bar (layout_bottom_icon_bar / fn_0BCB4)
+     * and its optional leading JUN/month widget (ds:[0x3C68], ds:[0x95ED])
+     * on live window resize. On the next frame fn_0C029 shifts by any scroll
+     * delta (ds:[0x3DEE] - ds:[0x3D11]) and redraws at the centered positions. */
+    {
+        int16_t dx = (int16_t)((new_w - old_w) / 2);
+        uint16_t n_icons = mem_read16(cpu, dg, 0x3C56);
+        uint16_t base = mem_read16(cpu, dg, 0x95F3);
+        if (dx != 0 && n_icons > 0 && n_icons <= 16 && base != 0xFFFF
+            && (uint32_t)base + n_icons <= 30) {
+            for (uint16_t i = 0; i < n_icons; i++) {
+                uint16_t rec = (uint16_t)(0x95FD + ((base + i) << 4));
+                mem_write16(cpu, dg, rec,
+                            (uint16_t)(mem_read16(cpu, dg, rec) + dx));
+                mem_write16(cpu, dg, (uint16_t)(rec + 4),
+                            (uint16_t)(mem_read16(cpu, dg, (uint16_t)(rec + 4)) + dx));
+            }
+            if (mem_read8(cpu, dg, 0x3C68) != 0 && base > 0) {
+                mem_write16(cpu, dg, 0x95ED,
+                            (uint16_t)(mem_read16(cpu, dg, 0x95ED) + dx));
+                uint16_t jrec = (uint16_t)(0x95ED + (base << 4));
+                mem_write16(cpu, dg, jrec,
+                            (uint16_t)(mem_read16(cpu, dg, jrec) + dx));
+                mem_write16(cpu, dg, (uint16_t)(jrec + 4),
+                            (uint16_t)(mem_read16(cpu, dg, (uint16_t)(jrec + 4)) + dx));
+            }
+        }
+    }
+#endif
     mem_write16(cpu, dg, 0x3D13, 0xFFFF);
     mem_write16(cpu, dg, 0x3D15, 0xFFFF);
 }
