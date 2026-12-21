@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 550 |
+| Status `lifted` | 542 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 384 |
+| Status `named` | 392 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 486 (166 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 493 (165 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -427,16 +427,24 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x208E6 | enter_picture_view | named | enter_picture_view.c:210; enter_picture_view.c:314 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A2A | add_hotspot_list | named | add_hotspot_list.c:131; add_hotspot_list.c:176 | cleaned body in add_hotspot_list.c; name inferred (loops count 16-byte records at a far ptr |
 | 0x20A85 | setup_screen_hotspots | named | setup_screen_hotspots.c:104; setup_screen_hotspots.c:135 | cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B |
+| 0x20ADE | draw_report_year_button | named | draw_report_year_button.c:184; draw_report_year_button.c:307 | cleaned body in draw_report_year_button.c; name inferred; fn_20ADE is the shim; fidelity fn_20ADE_test 4000 cases; deviations: none |
+| 0x20C80 | compute_month_ledger_totals | named | compute_month_ledger_totals.c:263; compute_month_ledger_totals.c:393 | cleaned body in compute_month_ledger_totals.c; name inferred; fn_20C80 is the shim; fidelity fn_20C80_test 4000 cases; deviations: none |
 | 0x2197A | draw_admission_prices | named | draw_admission_prices.c:168; draw_admission_prices.c:309 | cleaned body in draw_admission_prices.c; name inferred (for quarters 0..3 fill box from records fn_0BACC(0x145+q)/fn_0BACC(0x149+q) and draw low word of ds:0xBFCB[q] as $d.dd centred); fn_2197A is the shim; fidelity fn_2197A_test 4000 cases; deviations: none |
 | 0x21D62 | format_money | named | format_money.c:153; format_money.c:273 | cleaned body in format_money.c; name inferred (formats signed long as "-$"/"$" + digits with comma groups into ds:0xBADC |
+| 0x21E45 | sum_year_ledger | named | sum_year_ledger.c:91; sum_year_ledger.c:147 | cleaned body in sum_year_ledger.c; name inferred; fn_21E45 is the shim; fidelity fn_21E45_test 4000 cases; deviations: none |
+| 0x21EB6 | draw_money_value | named | draw_money_value.c:110; draw_money_value.c:171 | cleaned body in draw_money_value.c; name inferred; fn_21EB6 is the shim; fidelity fn_21EB6_test 4000 cases; deviations: none |
 | 0x2220C | office_screen_handler | named | office_screen_handler.c:965; office_screen_handler.c:1798 | cleaned body in office_screen_handler.c; name inferred (office screen page handler: loads office.pic |
 | 0x22A6D | office_report_handler | named | office_report_handler.c:1308; office_report_handler.c:2518 | cleaned body in office_report_handler.c; name inferred (office screen controls and report buttons; two jump tables as switches); fn_22A6D is the shim; fidelity fn_22A6D_test 4000 cases; deviations: none |
 | 0x23373 | enter_snapshot_screen | named | enter_snapshot_screen.c:206; enter_snapshot_screen.c:301 | cleaned body in enter_snapshot_screen.c; name inferred (save_period_snapshot; handlers at ds:0x97DF; stride 0x280 + 0x140x0xC8 blit from ds:[0xA240]; stride reset 0x140; flags ds:0xBAF2); fn_23373 is the shim; fidelity fn_23373_test 2000 cases; deviations: none |
+| 0x234B8 | update_buy_icon_state | named | update_buy_icon_state.c:76; update_buy_icon_state.c:129 | cleaned body in update_buy_icon_state.c; name inferred; fn_234B8 is the shim; fidelity fn_234B8_test 4000 cases; deviations: none |
+| 0x235BF | draw_store_building_counts | named | draw_store_building_counts.c:120; draw_store_building_counts.c:198 | cleaned body in draw_store_building_counts.c; name inferred; fn_235BF is the shim; fidelity fn_235BF_test 4000 cases; deviations: none |
 | 0x2366D | refresh_store_ad_flags | named | refresh_store_ad_flags.c:130; refresh_store_ad_flags.c:200 | cleaned body in refresh_store_ad_flags.c; name inferred (ads 0..3: rec fn_0BACC(0xD1+i); ad flag ds:0x6895[i] set -> draw_shape_clipped(0x10+i) at rec+(2;2); fn_0C2EF; clear selection ds:0x6864 if i; rec+0xE = flag == 0); fn_2366D is the shim; fidelity fn_2366D_test 4000 cases; deviations: none |
 | 0x236F5 | refresh_store_tab | named | refresh_store_tab.c:381; refresh_store_tab.c:541 | cleaned body in refresh_store_tab.c; name inferred (DG_SCROLL = 0; settings compare via fn_04F90; switch on tab ds:[0x685C]; buttons 9/2 via fn_0BF31); fn_236F5 is the shim; fidelity fn_236F5_test 3000 cases; jump-table bytes after retf dropped; deviations: none |
+| 0x23936 | show_store_tab | named | show_store_tab.c:270; show_store_tab.c:392 | cleaned body in show_store_tab.c; name inferred; fn_23936 is the shim; fidelity fn_23936_test 4000 cases; deviations: none |
 | 0x23B05 | store_screen_handler | named | store_screen_handler.c:1357; store_screen_handler.c:2628 | cleaned body in store_screen_handler.c; name inferred (store screen click handler: fence placement |
 | 0x243AE | blink_store_selection | named | blink_store_selection.c:243; blink_store_selection.c:415 | cleaned body in blink_store_selection.c; name inferred (general store: blink the selected fence/building/ad); fn_243AE is the shim; fidelity fn_243AE_test 4000 cases; deviations: none |
 | 0x24646 | open_item_screen | named | open_item_screen.c:247; open_item_screen.c:362 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
+| 0x24781 | show_dinomart_refund_icon | named | show_dinomart_refund_icon.c:91; show_dinomart_refund_icon.c:150 | cleaned body in show_dinomart_refund_icon.c; name inferred; fn_24781 is the shim; fidelity fn_24781_test 4000 cases; deviations: none |
 | 0x248B2 | animate_dinomart_scene | named | animate_dinomart_scene.c:627; animate_dinomart_scene.c:1133 | cleaned body in animate_dinomart_scene.c; name inferred (DinoMart dino shop animation tick; Vegasaurus refund); fn_248B2 is the shim; fidelity fn_248B2_test 4000 cases; deviations: none |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |

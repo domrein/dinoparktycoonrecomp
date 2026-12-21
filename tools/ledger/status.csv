@@ -412,3 +412,11 @@ address,status,name,note
 0x1DAC2,named,step_land_sprite_2,cleaned body in step_land_sprite_2.c; name inferred; fn_1DAC2 is the shim; fidelity fn_1DAC2_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none
 0x1E440,named,draw_left_cash_caption,cleaned body in draw_left_cash_caption.c; name inferred; fn_1E440 is the shim; fidelity fn_1E440_test 4000 cases; widescreen hook 0xB9 + ((SCREEN_W - 320) >> 1) preserved; deviations: none
 0x1FF1C,named,update_flyby_sound,cleaned body in update_flyby_sound.c; name inferred; fn_1FF1C is the shim; fidelity fn_1FF1C_test 4000 cases; deviations: none
+0x20ADE,named,draw_report_year_button,cleaned body in draw_report_year_button.c; name inferred; fn_20ADE is the shim; fidelity fn_20ADE_test 4000 cases; deviations: none
+0x20C80,named,compute_month_ledger_totals,cleaned body in compute_month_ledger_totals.c; name inferred; fn_20C80 is the shim; fidelity fn_20C80_test 4000 cases; deviations: none
+0x21E45,named,sum_year_ledger,cleaned body in sum_year_ledger.c; name inferred; fn_21E45 is the shim; fidelity fn_21E45_test 4000 cases; deviations: none
+0x21EB6,named,draw_money_value,cleaned body in draw_money_value.c; name inferred; fn_21EB6 is the shim; fidelity fn_21EB6_test 4000 cases; deviations: none
+0x234B8,named,update_buy_icon_state,cleaned body in update_buy_icon_state.c; name inferred; fn_234B8 is the shim; fidelity fn_234B8_test 4000 cases; deviations: none
+0x235BF,named,draw_store_building_counts,cleaned body in draw_store_building_counts.c; name inferred; fn_235BF is the shim; fidelity fn_235BF_test 4000 cases; deviations: none
+0x23936,named,show_store_tab,cleaned body in show_store_tab.c; name inferred; fn_23936 is the shim; fidelity fn_23936_test 4000 cases; deviations: none
+0x24781,named,show_dinomart_refund_icon,cleaned body in show_dinomart_refund_icon.c; name inferred; fn_24781 is the shim; fidelity fn_24781_test 4000 cases; deviations: none
