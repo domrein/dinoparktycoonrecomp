@@ -1071,8 +1071,10 @@ void fn_20A2A(CPU *cpu);
 void setup_screen_hotspots(CPU *cpu); /* 0x20A85; name inferred from behavior, fn_20A85 is its shim */
 void fn_20A85(CPU *cpu);
 void fn_20ADE(CPU *cpu);
+void draw_report_year_button(CPU *cpu); /* 0x20ADE; name inferred from behavior, fn_20ADE is its shim */
 void fn_20BF0(CPU *cpu);
 void fn_20C80(CPU *cpu);
+void compute_month_ledger_totals(CPU *cpu); /* 0x20C80; name inferred from behavior, fn_20C80 is its shim */
 void fn_20E28(CPU *cpu);
 void fn_20E95(CPU *cpu);
 void fn_2197A(CPU *cpu);
@@ -1082,7 +1084,9 @@ void fn_21CAC(CPU *cpu);
 void fn_21D62(CPU *cpu);
 void format_money(CPU *cpu); /* 0x21D62; name inferred from behavior, fn_21D62 is its shim */
 void fn_21E45(CPU *cpu);
+void sum_year_ledger(CPU *cpu); /* 0x21E45; name inferred from behavior, fn_21E45 is its shim */
 void fn_21EB6(CPU *cpu);
+void draw_money_value(CPU *cpu); /* 0x21EB6; name inferred from behavior, fn_21EB6 is its shim */
 void fn_21F3B(CPU *cpu);
 void fn_2220C(CPU *cpu);
 void office_screen_handler(CPU *cpu); /* 0x2220C; name inferred from behavior, fn_2220C is its shim */
@@ -1095,13 +1099,16 @@ void office_report_handler(CPU *cpu); /* 0x22A6D; name inferred from behavior, f
 void enter_snapshot_screen(CPU *cpu); /* 0x23373; name inferred from behavior, fn_23373 is its shim */
 void fn_23373(CPU *cpu);
 void fn_234B8(CPU *cpu);
+void update_buy_icon_state(CPU *cpu); /* 0x234B8; name inferred from behavior, fn_234B8 is its shim */
 void fn_23514(CPU *cpu);
 void fn_235BF(CPU *cpu);
+void draw_store_building_counts(CPU *cpu); /* 0x235BF; name inferred from behavior, fn_235BF is its shim */
 void fn_2366D(CPU *cpu);
 void refresh_store_ad_flags(CPU *cpu); /* 0x2366D; name inferred from behavior, fn_2366D is its shim */
 void refresh_store_tab(CPU *cpu); /* 0x236F5; name inferred from behavior, fn_236F5 is its shim */
 void fn_236F5(CPU *cpu);
 void fn_23936(CPU *cpu);
+void show_store_tab(CPU *cpu); /* 0x23936; name inferred from behavior, fn_23936 is its shim */
 void fn_23AAE(CPU *cpu);
 void fn_23B05(CPU *cpu);
 void store_screen_handler(CPU *cpu); /* 0x23B05; name inferred from behavior, fn_23B05 is its shim */
@@ -1112,6 +1119,7 @@ void fn_24626(CPU *cpu);
 void open_item_screen(CPU *cpu); /* 0x24646; name inferred from behavior, fn_24646 is its shim */
 void fn_24646(CPU *cpu);
 void fn_24781(CPU *cpu);
+void show_dinomart_refund_icon(CPU *cpu); /* 0x24781; name inferred from behavior, fn_24781 is its shim */
 void fn_247FA(CPU *cpu);
 void fn_24896(CPU *cpu);
 void fn_248B2(CPU *cpu);
