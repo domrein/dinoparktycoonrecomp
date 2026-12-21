@@ -3182,6 +3182,9 @@ L_fn_27E7E_00004B:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
+/* Auction bid step: raises current bid ds:[0xBE68/0xBE6A] by 5% (* 105 / 100),
+ * rounded down to a multiple of $50 (or +$50 if unchanged), and saves the
+ * previous bid in ds:[0xBE6C/0xBE6E]. */
 void fn_27ECA(CPU *cpu)
 {
     cpu->cs = SEG_27B0;
@@ -3918,6 +3921,9 @@ L_fn_28063_0004E8:;
     if (cc_ne(cpu)) goto L_fn_28063_00050C;  /* jne 0x050C */
     goto L_fn_28063_0006CD;                  /* jmp 0x06CD */
 L_fn_28063_00050C:;
+    /* Auction seller cash settlement: pays out 90% of final bid (amount * 90 / 100,
+     * 10% auction fee) into the 32-bit cash long at ds:0xBAD4 (low) / ds:0xBAD6 (high),
+     * mirrored to ds:0x5C3A/0x5C3C and the quarter ledger slot. */
     mem_write8(cpu, cpu->ds, (uint16_t)(cpu->bx - 0x40F0), (uint8_t)(0x0)); /* mov byte ds:[bx+-0x40F0], 0x0 */
     { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
     cpu->dx = (uint16_t)(0x64);              /* mov dx, 0x64 */

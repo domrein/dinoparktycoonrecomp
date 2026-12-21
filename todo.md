@@ -211,10 +211,10 @@ A name is earned from a traced read, a traced write, or a caller.
   `/tmp/dino-click.txt` from `runtime16.c`. It was never on main. The
   fixed list, `sweep`, and `monkey` modes stay.
 
-- [ ] Cover the economy table with `make test`. On writes admission 500 and
+- [x] Cover the economy table with `make test`. On writes admission 500 and
   the three 33s as 50. Off restores the snapshot. The other slots, starting
   cash, and the loan ceiling stay. The test does not open the game or touch
-  `VARS.DAT`.
+  `VARS.DAT`. Added `bin/economy_test` (`src/recomp/economy_test.c`).
 
 - [ ] Keep replacing Borland helpers, one commit each, with a `make test`
   case. The shift helper `fn_017DD` is done. The five entries in
@@ -227,10 +227,10 @@ A name is earned from a traced read, a traced write, or a caller.
   continues with the dividend still in the registers. Leave that path until
   a caller shows a wrong result.
 
-- [ ] Name the cash settlement now. `fn_27ECA` applies the 5% step.
+- [x] Name the cash settlement now. `fn_27ECA` applies the 5% step.
   `fn_28063` adds amount × 90 / 100 into the cash long at `ds:0xBAD4`
-  (low) and `ds:0xBAD6` (high). Comment those two where they stand. Do not
-  rewrite the surrounding screen to get there.
+  (low) and `ds:0xBAD6` (high). Commented both in place in
+  `src/recomp/gen/recomp_013.c` without rewriting the surrounding screen.
 
 - [x] Correct the widescreen sentence in `settings.h`. The window fills
   the usable display and keeps the 4:3 picture centered.
@@ -363,14 +363,20 @@ over the current screen.
 
 - [x] Employees. `empoff.pic`. Hire and fire. Both corkboard views verified centered 4:3 at 16:9.
 
-- [ ] Auction. `auction.pic`. Bidding, then placing the dinosaur.
+- [x] Auction. `auction.pic`. Bidding, then placing the dinosaur. Verified
+  centered 4:3 at 16:9 (entry from both wide Park and Mall, live bidding,
+  dual-page `BLUEPRNT.PIC` placement, and exit back to wide Park).
 
-- [ ] Top ten. `topten.pic`.
+- [x] Top ten. `topten.pic`. Verified centered 4:3 at 16:9 (flames, table,
+  score badge, click-to-exit back to Title).
 
-- [ ] Foreclosure. `nicetry.pic`.
+- [x] Foreclosure. `nicetry.pic`. Verified centered 4:3 at 16:9 (plaque drop
+  animation and clean transition to Top Ten).
 
-- [ ] Ending picture `bapa.pic`. One 320×200 picture, stored beside
-  `nicetry.pic`. Its title is not in the strings.
+- [x] Ending picture `bapa.pic`. One 320×200 picture, stored beside
+  `nicetry.pic` ("BEST AMUSEMENT PARK AWARD", shown for a #1 Top Ten finish).
+  Verified centered 4:3 at 16:9 (name entry dialog, zoom animation, and clean
+  transition to Top Ten).
 
 - [x] Load and save. The name list and the save-name field, from Old Game
   and from the Escape menu. Fixed `escape_menu` (`recomp_007.c`) calling
