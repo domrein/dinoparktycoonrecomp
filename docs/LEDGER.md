@@ -9,18 +9,18 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 717 |
+| Status `lifted` | 709 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 217 |
+| Status `named` | 225 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 394 (221 still lifted) |
-| In a recursive cycle | 18 |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 398 (220 still lifted) |
+| In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (5 still lifted) |
-| Max depth | 17 |
+| Max depth | 15 |
 
 ## Columns
 
@@ -53,30 +53,30 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 14 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
 | 15 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
 | 16 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 17 | 0x0BB0B |  | 0 | 7 | 21 | yes | no |  |
-| 18 | 0x0C1E1 |  | 0 | 7 | 3 | yes | no |  |
-| 19 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 20 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 21 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 22 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 23 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 24 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 25 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 26 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 27 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 28 | 0x24896 |  | 0 | 8 | 0 | yes | no |  |
-| 29 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 30 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 31 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 32 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 33 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 34 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
-| 35 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 36 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 37 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 38 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
-| 39 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
-| 40 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
+| 17 | 0x0C1E1 |  | 0 | 7 | 3 | yes | no |  |
+| 18 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 19 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 20 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 21 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 22 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 23 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 24 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
+| 25 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 26 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 27 | 0x24896 |  | 0 | 8 | 0 | yes | no |  |
+| 28 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 29 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 30 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 31 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 32 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 33 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 34 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 35 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 36 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 37 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 38 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
+| 39 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
+| 40 | 0x1092C |  | 0 | 9 | 1 | yes | no |  |
 
 ## Widescreen top 10
 
@@ -86,9 +86,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x09429 | named |  | 0 | yes |  | 0 | A |
 | 3 | 0x0765B | named |  | 0 | yes |  | 1 | B |
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
-| 5 | 0x17C46 | named |  | 8 | no |  | 1 | B |
+| 5 | 0x17C46 | named |  | 5 | no |  | 1 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
-| 7 | 0x06A12 | named |  | 0 | no |  | 5 | B |
+| 7 | 0x06A12 | named |  | 0 | no |  | 4 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 2 | A |
 | 9 | 0x0A4C0 | named |  | 0 | yes |  | 1 | A |
 | 10 | 0x0C434 | named |  | 0 | yes |  | 4 | B |
@@ -98,10 +98,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2B10F | named |  | 0 | yes |  | 1 | VE |
-| 2 | 0x2DC93 | lifted | 715 | 16 | no | 811 | 0 | TEDS |
+| 2 | 0x2DC93 | lifted | 607 | 6 | no | 811 | 0 | TEDS |
 | 3 | 0x28FF0 | named |  | 2 | no |  | 0 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 1 | TE |
-| 5 | 0x2BB56 | lifted | 352 | 2 | no | 756 | 1 | VE |
+| 5 | 0x2BB56 | lifted | 363 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | named |  | 0 | yes |  | 1 | SE |
 | 7 | 0x2D817 | named |  | 0 | yes |  | 0 | TSE |
 | 8 | 0x2CD45 | named |  | 0 | yes |  | 1 | RE |
@@ -176,8 +176,10 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0B198 | blit_transparent_to_bitmap_clipped | named | blit_transparent_to_bitmap_clipped.c:220; blit_transparent_to_bitmap_clipped.c:320 | cleaned body in blit_transparent_to_bitmap_clipped.c; name inferred (0-skipping bitmap blit; width clipped to cs:[0x2C] - x; rows clipped at 200); fn_0B198 is the shim; fidelity fn_0B198_test 3000 cases; deviations: none |
 | 0x0B299 | flush_keys_reset_cursor | named | flush_keys_reset_cursor.c:85; flush_keys_reset_cursor.c:124 | cleaned body in flush_keys_reset_cursor.c; name inferred (fn_07BA2 until 0 |
 | 0x0B73A | run_view_event_loop | named | run_view_event_loop.c:342; run_view_event_loop.c:576 | cleaned body in run_view_event_loop.c; name inferred (view event loop: saves state |
+| 0x0BB0B | reset_object_tables | named | reset_object_tables.c:41; reset_object_tables.c:54 | cleaned body in reset_object_tables.c; name inferred (clears object count ds:[0x3C54] |
 | 0x0BCB4 | layout_bottom_icon_bar | named | layout_bottom_icon_bar.c:222; layout_bottom_icon_bar.c:338 | cleaned body in layout_bottom_icon_bar.c; name inferred (panel at y 0xC8 - h - 1 |
 | 0x0BDD6 | draw_park_item | named | draw_park_item.c:178; draw_park_item.c:225 | cleaned body in draw_park_item.c; name inferred (picture table ds:0x913B; screen at x - scroll or map via fn_0C392; mode 0 overlay 0x20 with stride 0x140); fn_0BDD6 is the shim; fidelity fn_0BDD6_test 3000 cases; deviations: none |
+| 0x0BF31 | set_icon_state | named | set_icon_state.c:167; set_icon_state.c:278 | cleaned body in set_icon_state.c; name inferred (set bottom-bar icon state |
 | 0x0C1F6 | refresh_back_window | named | refresh_back_window.c:201; refresh_back_window.c:309 | cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:215; mark_dirty_tiles.c:321 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0C4EE | draw_centred_image3 | named | draw_centred_image3.c:226; draw_centred_image3.c:290 | cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224 |
@@ -190,6 +192,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0EC68 | draw_library_picture | named | draw_library_picture.c:351; draw_library_picture.c:583 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
 | 0x0F033 | load_picture_slot | named | load_picture_slot.c:456; load_picture_slot.c:528 | cleaned body in load_picture_slot.c; name inferred (loads picture into slot 0/1 of window 2 at stride 640; DINO_DYNAMIC_VGA wide_wings_set_load_slot hooks kept); fn_0F033 is the shim; fidelity fn_0F033_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x0F0C5 | init_graphics_driver | named | init_graphics_driver.c:377; init_graphics_driver.c:683 | cleaned body in init_graphics_driver.c; name inferred (startup graphics init: allocates buffers and installs Mode X (mode 4) or linear (mode 3) driver table); fn_0F0C5 is the shim; fidelity fn_0F0C5_test 4000 cases; deviations: none |
+| 0x0F5C8 | fade_out_palette | named | fade_out_palette.c:151; fade_out_palette.c:225 | cleaned body in fade_out_palette.c; name inferred (fade palette to black in 17 steps unless already faded); fn_0F5C8 is the shim; fidelity fn_0F5C8_test 4000 cases; deviations: unreachable fn_0F659 copy after retf kept only in commented lifted copy |
 | 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:253; fill_rect_cols.c:362 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:227; fill_rect_rows.c:331 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FA1E | fill_rect_on_page | named | fill_rect_on_page.c:223; fill_rect_on_page.c:328 | cleaned body in fill_rect_on_page.c; name inferred (page-selected filled rectangle; Mode X slot 0xA258 hlines with stride 0x280/0x140 for page 2 |
@@ -203,6 +206,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x10AE8 | load_font | named | load_font.c:418; load_font.c:553 | cleaned body in load_font.c; name inferred (record ds:0xA2EE + n*0x92: alloc 0x2008 via fn_2EF2B |
 | 0x10C86 | init_text_system | named | init_text_system.c:136; init_text_system.c:189 | cleaned body in init_text_system.c; name inferred (load_font 0/1 with +0x10 = 8/6 |
 | 0x10E25 | blit_buffer_clamped_to_screen | named | blit_buffer_clamped_to_screen.c:193; blit_buffer_clamped_to_screen.c:255 | cleaned body in blit_buffer_clamped_to_screen.c; name inferred (buffer ds:[0xA2E8] w/h ds:[0xA2E0]/[0xA2E2] clamped to 320x200 |
+| 0x10FD9 | string_pixel_width | named | string_pixel_width.c:48; string_pixel_width.c:67 | cleaned body in string_pixel_width.c; name inferred (pixel width of a whole string via fn_10F77(string |
 | 0x11049 | draw_text | named | draw_text.c:386; draw_text.c:575 | cleaned body in draw_text.c; name inferred (glyph loop with font[0x12+c]+1 advance; returns end x); fn_11049 is the shim; fidelity fn_11049_test 3000 cases; deviations: none; 0x280 clip and 0x280/0x140 strides kept |
 | 0x1127F | wrap_text_lines | named | wrap_text_lines.c:316; wrap_text_lines.c:479 | cleaned body in wrap_text_lines.c; name inferred (in-place word wrap with fn_10F77 widths and fn_10F4A height; default/limit width 0xC8); fn_1127F is the shim; fidelity fn_1127F_test 3000 cases; deviations: 2 (dead tail past retf at 0x113E9 dropped; unreachable jmps) |
 | 0x113FA | type0_control_handler | named | type0_control_handler.c:106; type0_control_handler.c:174 | cleaned body in type0_control_handler.c; name inferred (DG_CTRLS type 0 handler; msg 0x35 -> fill_rect_on_page(0 |
@@ -255,6 +259,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x18E2B | place_centered_text | named | place_centered_text.c:86; place_centered_text.c:117 | cleaned body in place_centered_text.c; name inferred from the store of (0x140 - font width) >> 1 to the centered-text x word; fn_18E2B is the shim; fidelity fn_18E2B_test 195 cases; deviations: none |
 | 0x18E69 | title_button_handler | named | title_button_handler.c:388; title_button_handler.c:682 | cleaned body in title_button_handler.c; name inferred (title New/Old/Exit hotspot handler: highlight |
 | 0x1941C | step_credits_slide | named | step_credits_slide.c:241; step_credits_slide.c:352 | cleaned body in step_credits_slide.c; name inferred (credits slide step: countdown |
+| 0x195ED | get_string | named | get_string.c:146; get_string.c:251 | cleaned body in get_string.c; name inferred (read string n from strings.dat into buffer ds:[0xA27A] |
+| 0x1972E | close_file | named | close_file.c:58; close_file.c:88 | cleaned body in close_file.c; name inferred (fclose fn_03F37; on error reports Error closing file); fn_1972E is the shim; fidelity fn_1972E_test 4000 cases; deviations: none |
 | 0x1B793 | run_mall_scene | named | run_mall_scene.c:426; run_mall_scene.c:742 | cleaned body in run_mall_scene.c; name inferred (mall scene setup; working cash = committed cash); fn_1B793 is the shim; fidelity fn_1B793_test 4000 cases; deviations: none |
 | 0x1BA8F | start_day_report | named | start_day_report.c:568; start_day_report.c:741 | cleaned body in start_day_report.c; name inferred (picks a day report message |
 | 0x1C1DC | redraw_dirty_tile_world | named | redraw_dirty_tile_world.c:136; redraw_dirty_tile_world.c:211 | cleaned body in redraw_dirty_tile_world.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none |
@@ -344,3 +350,5 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2DB46 | carnivore_eats_neighbour | named | carnivore_eats_neighbour.c:196; carnivore_eats_neighbour.c:351 | cleaned body in carnivore_eats_neighbour.c; name inferred (pens 0..ds:0x444C-1 until one meal: meat eater diet +0x12 == 0 eats smaller neighbour from list ds:0x6FDE; message string 0xD1; fn_2C75E(n); fn_2CD14); fn_2DB46 is the shim; fidelity fn_2DB46_test 4000 cases; deviations: none |
 | 0x2E3ED | monthly_loan_payment | named | monthly_loan_payment.c:118; monthly_loan_payment.c:170 | cleaned body in monthly_loan_payment.c; name inferred (ceil(loan ds:0xBFBB / vars[0]) * vars[80] via fn_0173E |
 | 0x2E46F | sell_park_value | named | sell_park_value.c:217; sell_park_value.c:352 | cleaned body in sell_park_value.c; name inferred (committed cash += pen land value price[land]*(year+10)/10 for pens with field > -2; += species price*count*(rand%50+50)/100; -= loan; += buildings count*price*(year+5)/10; working cash = committed cash); fn_2E46F is the shim; fidelity fn_2E46F_test 4000 cases; deviations: none |
+| 0x2EF2B | alloc_handle | named | alloc_handle.c:151; alloc_handle.c:275 | cleaned body in alloc_handle.c; name inferred (resource memory manager: allocate handle and block); fn_2EF2B is the shim; fidelity fn_2EF2B_test 4000 cases; deviations: none |
+| 0x2F498 | lock_handle | named | lock_handle.c:150; lock_handle.c:259 | cleaned body in lock_handle.c; name inferred (resource memory manager: lock handle |

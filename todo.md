@@ -326,6 +326,13 @@ A name is earned from a traced read, a traced write, or a caller.
   Widescreen rows still lifted: 3 of 142 (0 not balance; all 3 are
   balance-tagged: `0x2220C`, `0x22A6D`, `0x23B05`).
 
+- [x] Decompile top-caller core game helpers batch 1 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `reset_object_tables`
+  (`0x0BB0B`), `string_pixel_width` (`0x10FD9`), `close_file` (`0x1972E`),
+  `alloc_handle` (`0x2EF2B`), `lock_handle` (`0x2F498`), `get_string`
+  (`0x195ED`), `fade_out_palette` (`0x0F5C8`) and `set_icon_state`
+  (`0x0BF31`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
