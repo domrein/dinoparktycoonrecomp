@@ -353,9 +353,19 @@ not stretched.
   (`office.pic` index 1 Ledger, etc.) drop back to centered 320×200; index 10
   (Bank) now has its own wings (see Bank). Escape menu, hotspots, and live resize verified.
 
-- [x] General ledger. The open book. Verified centered 4:3 with black sidebars at 16:9.
+- [x] General ledger. The open book. Extended widescreen side-wing art for the
+  closed ledger cover (`OFFICE.PIC` index 1, `src/recomp/wings/wing_ledger1.h`:
+  newly created green-veined gray marble with the torn-paper speckled top and
+  bottom edges) and the open ledger pages (`OFFICE.PIC` indices 2..8,
+  `wing_ledger2.h`..`wing_ledger8.h`: ledger paper continuing each page
+  background with the torn-paper edges) via `wide_wings.c`, around the
+  pixel-exact 320×200 picture. Cover verified in game at 16:9 (424×200);
+  pages 2..8 checked as palette-matched previews, not yet captured in game.
 
-- [x] Calendar. The month page, and a quarter-end. Date dialog verified centered 4:3 at 16:9.
+- [x] Calendar. The month page, and a quarter-end. The month grid and date
+  dialog are drawn over the ledger cover (`OFFICE.PIC` index 1), so they get
+  the same marble wings (`wing_ledger1.h`). Date dialog over the cover
+  verified in game at 16:9.
 
 - [x] Guide to Dinosaurs. Its menu, then `about.pic`, `whatare.pic`,
   `types.pic`, `sizes.pic`, `ages.pic`, `evol.pic`, `theories.pic`, and
@@ -406,7 +416,12 @@ not stretched.
   picture, on both the land-type and plot-selection views. Verified parcel
   selection, BUY, and plot purchase at 16:9.
 
-- [x] Blueprint. `blueprnt.pic`, buying the pens. Verified centered 4:3 and plot purchase at 16:9.
+- [x] Blueprint. `blueprnt.pic`, buying the pens. Extended widescreen
+  side-wing art (`BLUEPRNT.PIC` index 0, `src/recomp/wings/wing_blueprnt.h`):
+  newly created solid black wings (palette index 0xFF) matching the picture's
+  4-pixel black outer border. Earlier captures showed the Real Estate
+  corkboard wings still on the sides of the plot screen; not re-captured
+  after the black wings were wired.
 
 - [x] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
   pen. The view pans when the cursor reaches the side of the picture.
@@ -460,7 +475,8 @@ Intro screens (branch `widescreen/intro-screens`):
   320 wide. `make test` 138/138.
 
 Remaining widescreen screens all use single 320x200 art and need art
-adjustments before they can go wide: title (`CREDITS.PIC` index 2), bank / office / ledger / calendar (`OFFICE.PIC`), mall
+adjustments before they can go wide (ledger, calendar, blueprint, top ten,
+foreclosure and ending now have wings; see their entries above): title (`CREDITS.PIC` index 2), bank / office / ledger / calendar (`OFFICE.PIC`), mall
 (`MALL.PIC`), real estate (`REALEST.PIC`) and blueprint (`BLUEPRNT.PIC`,
 two separate 320x200 screens), employees (`EMPOFF.PIC`, two separate
 320x200 corkboards), diner (`DINER.PIC`), general store (`STORE.PIC` +
@@ -492,15 +508,22 @@ over the current screen.
   centered 4:3 at 16:9 (entry from both wide Park and Mall, live bidding,
   dual-page `BLUEPRNT.PIC` placement, and exit back to wide Park).
 
-- [x] Top ten. `topten.pic`. Verified centered 4:3 at 16:9 (flames, table,
-  score badge, click-to-exit back to Title).
+- [x] Top ten. `topten.pic`. Extended widescreen side-wing art (`TOPTEN.PIC`
+  index 0, `src/recomp/wings/wing_topten.h`): newly created solid teal wings
+  matching the background. Checked as a preview; flames, table,
+  score badge, click-to-exit back to Title verified centered 4:3 at 16:9.
 
-- [x] Foreclosure. `nicetry.pic`. Verified centered 4:3 at 16:9 (plaque drop
-  animation and clean transition to Top Ten).
+- [x] Foreclosure. `nicetry.pic`. Extended widescreen side-wing art
+  (`NICETRY.PIC` index 0, `src/recomp/wings/wing_nicetry.h`): newly created
+  vertical brown wood-grain wings. Checked as a preview; plaque drop
+  animation and clean transition to Top Ten verified centered 4:3 at 16:9.
 
 - [x] Ending picture `bapa.pic`. One 320×200 picture, stored beside
   `nicetry.pic` ("BEST AMUSEMENT PARK AWARD", shown for a #1 Top Ten finish).
-  Verified centered 4:3 at 16:9 (name entry dialog, zoom animation, and clean
+  Extended widescreen side-wing art (`BAPA.PIC` index 0,
+  `src/recomp/wings/wing_bapa.h`): newly created pink dithered gradient, light
+  on the left and dark on the right. Checked as a preview; verified centered
+  4:3 at 16:9 (name entry dialog, zoom animation, and clean
   transition to Top Ten).
 
 - [x] Load and save. The name list and the save-name field, from Old Game
