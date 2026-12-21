@@ -184,6 +184,14 @@ A name is earned from a traced read, a traced write, or a caller.
   event handler), `fn_125DA` (`text_edit`), and the control painters `fn_11493`,
   `fn_11856`, `fn_11C1D`.
 
+- [x] Continue the dialog toolkit cleanup with four DG_CTRLS control type
+  handlers, each with a 4000-case full-state fidelity test:
+  `type1_control_handler` (`0x11493`, type 1), `frame_control_handler`
+  (`0x122E6`, type 4), `type6_control_handler` (`0x1231F`, type 6), and
+  `text_control_handler` (`0x125DA`, type 7). Still lifted nearby: `fn_1280E`
+  (dialog event handler), `fn_113FA` (type 0), `fn_11856` (type 3),
+  `fn_11C1D` (type 5), and `fn_123D6` (called by the text control).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

@@ -632,13 +632,17 @@ void wrap_text_lines(CPU *cpu); /* 0x1127F; name inferred from behavior, fn_1127
 void fn_1127F(CPU *cpu);
 void fn_113FA(CPU *cpu);
 void fn_11493(CPU *cpu);
+void type1_control_handler(CPU *cpu); /* 0x11493; name inferred from behavior, fn_11493 is its shim */
 void checkbox(CPU *cpu);            /* linear 0x115FC */
 void fn_11856(CPU *cpu);
 void fn_11C1D(CPU *cpu);
 void fn_122E6(CPU *cpu);
+void frame_control_handler(CPU *cpu); /* 0x122E6; name inferred from behavior, fn_122E6 is its shim */
 void fn_1231F(CPU *cpu);
+void type6_control_handler(CPU *cpu); /* 0x1231F; name inferred from behavior, fn_1231F is its shim */
 void fn_123D6(CPU *cpu);
 void fn_125DA(CPU *cpu);
+void text_control_handler(CPU *cpu); /* 0x125DA; name inferred from behavior, fn_125DA is its shim */
 void find_dialog_control_index(CPU *cpu); /* 0x1273E; name inferred from behavior, fn_1273E is its shim */
 void fn_1273E(CPU *cpu);
 void find_dialog_control(CPU *cpu); /* 0x1277C; name inferred from behavior, fn_1277C is its shim */
