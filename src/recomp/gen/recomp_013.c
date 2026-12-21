@@ -4906,7 +4906,6 @@ L_fn_29A05_0005B3:;
 }
 
 /* write_save_game (fn_29FEE), linear 0x29FEE, is in write_save_game.c. */
-void fn_29FEE(CPU *cpu) { write_save_game(cpu); }
 
 void fn_2A6EC(CPU *cpu)
 {
@@ -4992,7 +4991,6 @@ L_fn_2A6EC_000011:;
 }
 
 /* read_save_game (fn_2A79F), linear 0x2A79F, is in read_save_game.c. */
-void fn_2A79F(CPU *cpu) { read_save_game(cpu); }
 
 void fn_2B038(CPU *cpu)
 {

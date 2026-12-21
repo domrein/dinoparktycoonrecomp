@@ -1288,7 +1288,6 @@ L_fn_0CC83_00004A:;
 }
 
 /* check_save_path (fn_0CCD7), linear 0x0CCD7, is in check_save_path.c. */
-void fn_0CCD7(CPU *cpu) { check_save_path(cpu); }
 
 void fn_0CF75(CPU *cpu)
 {

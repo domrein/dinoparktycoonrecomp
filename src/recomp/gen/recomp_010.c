@@ -195,7 +195,6 @@ L_fn_18C63_00002F:;
 
 
 /* title_button_handler (fn_18E69), linear 0x18E69, is in title_button_handler.c. */
-void fn_18E69(CPU *cpu) { title_button_handler(cpu); }
 
 void fn_19158(CPU *cpu)
 {

@@ -18,8 +18,12 @@
 
 void play_mecc_card(CPU *cpu);
 #ifdef DINO_DYNAMIC_VGA
-/* The widescreen hook helpers live in src/recomp/gen/recomp_009.c and call
- * fn_0FA1E / vga_set_wide_screen; the test compiles without the hook. */
+int g_vga_w = 320; /* SCREEN_W under DINO_DYNAMIC_VGA */
+/* Recording stand-ins for the widescreen hook helpers that live in
+ * src/recomp/gen/recomp_009.c. Both the lifted copy and the cleaned body
+ * call the same stand-ins, so the hook call itself is compared. */
+void intro_card_wide_begin(CPU *cpu, uint8_t colour) { fid_rec(cpu, 'W', 0x17E58, colour); }
+void intro_card_fill_right(CPU *cpu, uint8_t colour) { fid_rec(cpu, 'F', 0x17E58, colour); }
 #endif
 static int poll_n;
 FID_FAR_STUB(fn_0F57D, 0x0F57D)

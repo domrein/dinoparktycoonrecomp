@@ -7796,7 +7796,6 @@ L_fn_17E0D_000044:;
 }
 
 /* play_mecc_card (fn_17E58), linear 0x17E58, is in play_mecc_card.c. */
-void fn_17E58(CPU *cpu) { play_mecc_card(cpu); }
 
 void fn_180AF(CPU *cpu)
 {

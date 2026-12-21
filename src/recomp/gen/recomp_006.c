@@ -2730,7 +2730,6 @@ L_fn_0B6CD_00005A:;
 }
 
 /* run_view_event_loop (fn_0B73A), linear 0x0B73A, is in run_view_event_loop.c. */
-void fn_0B73A(CPU *cpu) { run_view_event_loop(cpu); }
 
 void fn_0B977(CPU *cpu)
 {
