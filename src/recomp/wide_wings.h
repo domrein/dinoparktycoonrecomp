@@ -30,6 +30,15 @@ struct CPU;
  * Activates matching side wings if registered, or clears wings otherwise. */
 void wide_wings_on_picture(const char *path, uint16_t index);
 
+/* Set target 320px world-buffer slot (0 = x:0..319, 1 = x:320..639) for the
+ * next load_picture call from fn_0F033, or -1 for single-slot screens. */
+void wide_wings_set_load_slot(int slot);
+
+/* Sync active wings to the current horizontal world scroll (ds:0x3DEE) for
+ * dual-slot 320x200 screens (e.g. Real Estate/Blueprint, Auction/Blueprint,
+ * Employees view 0/view 1). No-op on wide screens or single-slot screens. */
+void wide_wings_sync_scroll(int scroll_x);
+
 /* Clear active wings (e.g. when entering a native wide screen like Park). */
 void wide_wings_clear(void);
 

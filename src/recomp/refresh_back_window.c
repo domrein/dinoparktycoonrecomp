@@ -219,6 +219,7 @@ void refresh_back_window(CPU *cpu)
     cpu->ax = inc16(cpu, cpu->ax);
     set_local16(cpu, 0xA, cpu->ax);
 #ifdef DINO_DYNAMIC_VGA
+    wide_wings_sync_scroll((int16_t)mem_read16(cpu, cpu->ds, DG_SCROLL));
     if (wide_wings_active())
         wide_wings_reset_page((int)local16(cpu, 0xA));
 #endif

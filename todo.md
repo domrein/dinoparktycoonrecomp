@@ -430,9 +430,13 @@ not stretched.
 - [x] Blueprint. `blueprnt.pic`, buying the pens. Extended widescreen
   side-wing art (`BLUEPRNT.PIC` index 0, `src/recomp/wings/wing_blueprnt.h`):
   newly created solid black wings (palette index 0xFF) matching the picture's
-  4-pixel black outer border. Earlier captures showed the Real Estate
-  corkboard wings still on the sides of the plot screen; not re-captured
-  after the black wings were wired.
+  4-pixel black outer border. Fixed dual-slot wing tracking for `fn_0F033`
+  (`wide_wings_set_load_slot` + `wide_wings_sync_scroll` in `refresh_back_window`
+  and `vga_flush`) so switching between Real Estate/Auction (`DG_SCROLL=0`)
+  and Blueprint (`DG_SCROLL=320`), or between `EMPOFF.PIC` views 0 and 1,
+  immediately swaps and resets both Mode X page wing buffers. Verified
+  in-game at 16:9 (424×200): stale corkboard wings gone, seamless black
+  border.
 
 - [x] Dino City. `dinomart.pic`. Buying a dinosaur, then placing it in a
   pen. The view pans when the cursor reaches the side of the picture.
@@ -485,9 +489,9 @@ Intro screens (branch `widescreen/intro-screens`):
   318.5, full-width flat backdrops, black transition frames, title back at
   320 wide. `make test` 138/138.
 
-Remaining widescreen screens all use single 320x200 art and need art
-adjustments before they can go wide (ledger, calendar, blueprint, top ten,
-foreclosure and ending now have wings; see their entries above): title (`CREDITS.PIC` index 2), bank / office / ledger / calendar (`OFFICE.PIC`), mall
+All 320x200 screens now have extended widescreen side-wing art (except
+pure-black-border Guide pages `WHATARE.PIC`, `SIZES.PIC`, `AGES.PIC` which
+are already seamless at 16:9): title (`CREDITS.PIC` index 2), bank / office / ledger / calendar (`OFFICE.PIC`), mall
 (`MALL.PIC`), real estate (`REALEST.PIC`) and blueprint (`BLUEPRNT.PIC`,
 two separate 320x200 screens), employees (`EMPOFF.PIC`, two separate
 320x200 corkboards), diner (`DINER.PIC`), general store (`STORE.PIC` +
@@ -508,16 +512,33 @@ over the current screen.
   `src/recomp/wings/wing_store.h`): newly created 160×200 wood-grain
   table-top wings around the pixel-exact 320×200 picture.
 
-- [x] Window shopping. `winshop.pic`. Verified centered 4:3 at 16:9 (including transition from wide Dino City).
+- [x] Window shopping. `winshop.pic`. Extended widescreen side-wing art
+  (`WINSHOP.PIC` index 0, `src/recomp/wings/wing_winshop.h`): newly created
+  160×200 4×4 Bayer ordered-dither periwinkle-to-cobalt vertical gradient
+  matching the background ramp. Verified in-game at 16:9 (424×200).
 
 - [x] Employees. `empoff.pic`. Hire and fire. Extended widescreen side-wing
   art for both corkboard views (`EMPOFF.PIC` index 0 and index 1,
   `src/recomp/wings/wing_empoff0.h`, `wing_empoff1.h`): newly created 160×200
   corkboard wings around the pixel-exact 320×200 picture.
 
-- [x] Auction. `auction.pic`. Bidding, then placing the dinosaur. Verified
-  centered 4:3 at 16:9 (entry from both wide Park and Mall, live bidding,
-  dual-page `BLUEPRNT.PIC` placement, and exit back to wide Park).
+- [x] Auction. `auction.pic`. Bidding, then placing the dinosaur. Extended
+  widescreen side-wing art (`AUCTION.PIC` index 0,
+  `src/recomp/wings/wing_auction.h`): newly created 160×200 warm brown barn
+  interior walls, perspective cage-bar bay + timber post on the right, and
+  speckled sandy floor; dual-slot `BLUEPRNT.PIC` placement switches wings
+  automatically via `wide_wings_sync_scroll`. Verified via palette-matched
+  16:9 (424×200) preview (in-game entry/bidding/placement previously
+  verified at 16:9).
+
+- [x] Guide to Dinosaurs. `OFFICE.PIC` index 9 (main menu) and topic pages
+  (`THEORIES.PIC`[0], `RECONS.PIC`[0], `ABOUT.PIC`[0..20], `TYPES.PIC`[0..6],
+  `EVOL.PIC`[0..1]; `WHATARE.PIC`, `SIZES.PIC`, `AGES.PIC` already have
+  pure black backgrounds). Extended widescreen side-wing art
+  (`src/recomp/wings/wing_guide.h`): newly created 160×200 solid-background
+  wings matched to each screen's VGA palette index. Verified in-game at 16:9
+  for `OFFICE.PIC`[9] and `THEORIES.PIC`[0] (plus `ABOUT.PIC`[0] wing
+  activation in log); remaining topic pages verified via palette analysis.
 
 - [x] Top ten. `topten.pic`. Extended widescreen side-wing art (`TOPTEN.PIC`
   index 0, `src/recomp/wings/wing_topten.h`): newly created solid teal wings
