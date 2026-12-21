@@ -493,6 +493,7 @@ void fn_0B354(CPU *cpu);
 void fn_0B37E(CPU *cpu);
 void fn_0B40A(CPU *cpu);
 void fn_0B4CC(CPU *cpu);
+void ctrl_key_down(CPU *cpu); /* 0x0B4CC; name inferred from behavior, fn_0B4CC is its shim */
 void fn_0B4E7(CPU *cpu);
 void fn_0B5A0(CPU *cpu);
 void fn_0B666(CPU *cpu);
@@ -523,6 +524,7 @@ void fn_0C029(CPU *cpu);
 void fn_0C0D9(CPU *cpu);
 void fn_0C15D(CPU *cpu);
 void fn_0C1E1(CPU *cpu);
+void invalidate_window_scrolls(CPU *cpu); /* 0x0C1E1; name inferred from behavior, fn_0C1E1 is its shim */
 void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_0C1F6 is its shim */
 void fn_0C1F6(CPU *cpu);
 void fn_0C2C3(CPU *cpu);
@@ -541,6 +543,7 @@ void fn_0C4EE(CPU *cpu);
 void fn_0C596(CPU *cpu);
 void mark_state_changed(CPU *cpu); /* 0x0C596; name inferred from behavior, fn_0C596 is its shim */
 void fn_0C5AC(CPU *cpu);
+void unmark_state_changed(CPU *cpu); /* 0x0C5AC; name inferred from behavior, fn_0C5AC is its shim */
 void fn_0C5D0(CPU *cpu);
 void fn_0C5DF(CPU *cpu);
 void fn_0C607(CPU *cpu);
@@ -836,6 +839,7 @@ void fn_19801(CPU *cpu);
 void seek_file(CPU *cpu); /* 0x19801; name inferred from behavior, fn_19801 is its shim */
 void fn_19840(CPU *cpu);
 void fn_19878(CPU *cpu);
+void reset_object_record(CPU *cpu); /* 0x19878; name inferred from behavior, fn_19878 is its shim */
 void fn_19962(CPU *cpu);
 void fn_19D34(CPU *cpu);
 void fn_1A39A(CPU *cpu);
@@ -883,6 +887,7 @@ void fn_1C161(CPU *cpu);
 void redraw_dirty_tile_world(CPU *cpu); /* 0x1C1DC; name inferred from behavior, fn_1C1DC is its shim */
 void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);
+void reset_click_state(CPU *cpu); /* 0x1C27D; name inferred from behavior, fn_1C27D is its shim */
 void park_frame(CPU *cpu); /* linear 0x1C2A6 */
 void park_tick_and_click(CPU *cpu); /* 0x1C6F8; name inferred from behavior, fn_1C6F8 is its shim */
 void fn_1C6F8(CPU *cpu);
@@ -1054,6 +1059,7 @@ void enter_text_screen(CPU *cpu); /* 0x26544; name inferred from behavior, fn_26
 void fn_26544(CPU *cpu);
 void fn_266F3(CPU *cpu);
 void fn_26707(CPU *cpu);
+void step_palette_toward(CPU *cpu); /* 0x26707; name inferred from behavior, fn_26707 is its shim */
 void fn_267E8(CPU *cpu);
 void fn_26876(CPU *cpu);
 void fn_26C68(CPU *cpu);
@@ -1080,6 +1086,7 @@ void fn_27764(CPU *cpu);
 void fn_2782A(CPU *cpu);
 void fn_27879(CPU *cpu);
 void fn_27925(CPU *cpu);
+void draw_types_page(CPU *cpu); /* 0x27925; name inferred from behavior, fn_27925 is its shim */
 void fn_2796E(CPU *cpu);
 void fn_279A7(CPU *cpu);
 void fn_27A52(CPU *cpu);
@@ -1201,6 +1208,7 @@ void fn_2F0CD(CPU *cpu);
 void fn_2F28C(CPU *cpu);
 void free_handle(CPU *cpu); /* 0x2F28C; name inferred from behavior, fn_2F28C is its shim */
 void fn_2F30B(CPU *cpu);
+void free_mem(CPU *cpu); /* 0x2F30B; name inferred from behavior, fn_2F30B is its shim */
 void fn_2F33A(CPU *cpu);
 void fn_2F3C6(CPU *cpu);
 void fn_2F40B(CPU *cpu);

@@ -51,25 +51,7 @@ L_fn_0C3F6_00000E:;
 
 /* mark_state_changed, linear 0x0C596, is cleaned in mark_state_changed.c. */
 
-void fn_0C5AC(CPU *cpu)
-{
-    cpu->cs = SEG_0B29;
-    RECOMP_ENTER("fn_0C5AC");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_0C5AC_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_0B29); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_0C5AC_00000B:;
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3D17), 0x0); /* cmp word ds:[0x3D17], 0x0 */
-    if (cc_e(cpu)) goto L_fn_0C5AC_000016;   /* je 0x0016 */
-    { int _cf = cf(cpu); mem_write16(cpu, cpu->ds, 0x3D17, (uint16_t)(flags_sub16(cpu, mem_read16(cpu, cpu->ds, 0x3D17), 1))); if (_cf) cpu->flags |= FLAG_CF; else cpu->flags &= ~FLAG_CF; } /* dec word ds:[0x3D17] */
-L_fn_0C5AC_000016:;
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3D17), 0x0); /* cmp word ds:[0x3D17], 0x0 */
-    if (cc_ne(cpu)) goto L_fn_0C5AC_000023;  /* jne 0x0023 */
-    mem_write16(cpu, cpu->ds, 0x3C60, (uint16_t)(0x0)); /* mov word ds:[0x3C60], 0x0 */
-L_fn_0C5AC_000023:;
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* unmark_state_changed, linear 0x0C5AC, is cleaned in unmark_state_changed.c. */
 
 void fn_0C5D0(CPU *cpu)
 {
