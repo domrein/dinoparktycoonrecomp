@@ -946,23 +946,31 @@ void set_act_velocity_x(CPU *cpu); /* 0x1ADEF; name inferred from behavior, fn_1
 void fn_1AE13(CPU *cpu);
 void set_act_velocity_y(CPU *cpu); /* 0x1AE13; name inferred from behavior, fn_1AE13 is its shim */
 void fn_1AE37(CPU *cpu);
+void set_act_target_x(CPU *cpu); /* 0x1AE37; name inferred from behavior, fn_1AE37 is its shim */
 void fn_1AE5B(CPU *cpu);
+void set_act_target_y(CPU *cpu); /* 0x1AE5B; name inferred from behavior, fn_1AE5B is its shim */
 void fn_1AE7F(CPU *cpu);
+void set_act_wait_condition(CPU *cpu); /* 0x1AE7F; name inferred from behavior, fn_1AE7F is its shim */
 void fn_1AEC5(CPU *cpu);
+void set_act_object_id(CPU *cpu); /* 0x1AEC5; name inferred from behavior, fn_1AEC5 is its shim */
 void fn_1AEE6(CPU *cpu);
+void eval_act_script_condition(CPU *cpu); /* 0x1AEE6; name inferred from behavior, fn_1AEE6 is its shim */
 void fn_1B1C4(CPU *cpu);
 void fn_1B2AC(CPU *cpu);
 void fn_1B51C(CPU *cpu);
 void detect_tandy_bios(CPU *cpu); /* 0x1B51C; name inferred from behavior, fn_1B51C is its shim */
 void fn_1B55B(CPU *cpu);
+void detect_video_adapter(CPU *cpu); /* 0x1B55B; name inferred from behavior, fn_1B55B is its shim */
 void fn_1B5D1(CPU *cpu);
 void fn_1B677(CPU *cpu);
+void show_next_ticker_message(CPU *cpu); /* 0x1B677; name inferred from behavior, fn_1B677 is its shim */
 void fn_1B793(CPU *cpu);
 void run_mall_scene(CPU *cpu); /* 0x1B793; name inferred from behavior, fn_1B793 is its shim */
 void start_day_report(CPU *cpu); /* 0x1BA8F; name inferred from behavior, fn_1BA8F is its shim */
 void fn_1BA8F(CPU *cpu);
 void fn_1BDA2(CPU *cpu);
 void fn_1C161(CPU *cpu);
+void tick_script_flag_timer(CPU *cpu); /* 0x1C161; name inferred from behavior, fn_1C161 is its shim */
 void redraw_dirty_tile_world(CPU *cpu); /* 0x1C1DC; name inferred from behavior, fn_1C1DC is its shim */
 void fn_1C1DC(CPU *cpu);
 void fn_1C27D(CPU *cpu);

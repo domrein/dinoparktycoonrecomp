@@ -396,3 +396,11 @@ address,status,name,note
 0x1ADCB,named,set_act_field_ce,cleaned body in set_act_field_ce.c; name inferred; fn_1ADCB is the shim; fidelity fn_1ADCB_test 4000 cases; deviations: none
 0x1ADEF,named,set_act_velocity_x,cleaned body in set_act_velocity_x.c; name inferred; fn_1ADEF is the shim; fidelity fn_1ADEF_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_on_set_vx hook preserved)
 0x1AE13,named,set_act_velocity_y,cleaned body in set_act_velocity_y.c; name inferred; fn_1AE13 is the shim; fidelity fn_1AE13_test 4000 cases; deviations: none
+0x1AE37,named,set_act_target_x,cleaned body in set_act_target_x.c; name inferred; fn_1AE37 is the shim; fidelity fn_1AE37_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_target_x hook preserved)
+0x1AE5B,named,set_act_target_y,cleaned body in set_act_target_y.c; name inferred; fn_1AE5B is the shim; fidelity fn_1AE5B_test 4000 cases; deviations: none
+0x1AE7F,named,set_act_wait_condition,cleaned body in set_act_wait_condition.c; name inferred; fn_1AE7F is the shim; fidelity fn_1AE7F_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_target_x hook preserved)
+0x1AEC5,named,set_act_object_id,cleaned body in set_act_object_id.c; name inferred; fn_1AEC5 is the shim; fidelity fn_1AEC5_test 4000 cases; deviations: none
+0x1AEE6,named,eval_act_script_condition,cleaned body in eval_act_script_condition.c; name inferred; fn_1AEE6 is the shim; fidelity fn_1AEE6_test 4000 cases; deviations: none
+0x1B55B,named,detect_video_adapter,cleaned body in detect_video_adapter.c; name inferred; fn_1B55B is the shim; fidelity fn_1B55B_test 4000 cases; deviations: none
+0x1B677,named,show_next_ticker_message,cleaned body in show_next_ticker_message.c; name inferred; fn_1B677 is the shim; fidelity fn_1B677_test 4000 cases; deviations: none
+0x1C161,named,tick_script_flag_timer,cleaned body in tick_script_flag_timer.c; name inferred; fn_1C161 is the shim; fidelity fn_1C161_test 4000 cases; deviations: none
