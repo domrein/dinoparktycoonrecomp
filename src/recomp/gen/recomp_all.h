@@ -910,13 +910,21 @@ void fn_1A649(CPU *cpu);
 void fn_1A965(CPU *cpu);
 void set_script_flag(CPU *cpu); /* 0x1A965; name inferred from behavior, fn_1A965 is its shim */
 void fn_1A986(CPU *cpu);
+void add_act_flag(CPU *cpu); /* 0x1A986; name inferred from behavior, fn_1A986 is its shim */
 void fn_1A9A7(CPU *cpu);
+void clear_act_flag(CPU *cpu); /* 0x1A9A7; name inferred from behavior, fn_1A9A7 is its shim */
 void fn_1A9E4(CPU *cpu);
+void set_act_wait_timer(CPU *cpu); /* 0x1A9E4; name inferred from behavior, fn_1A9E4 is its shim */
 void fn_1AA17(CPU *cpu);
+void set_act_custom_anim(CPU *cpu); /* 0x1AA17; name inferred from behavior, fn_1AA17 is its shim */
 void fn_1AAAE(CPU *cpu);
+void set_act_anim_mode(CPU *cpu); /* 0x1AAAE; name inferred from behavior, fn_1AAAE is its shim */
 void fn_1AB88(CPU *cpu);
+void set_act_object_x(CPU *cpu); /* 0x1AB88; name inferred from behavior, fn_1AB88 is its shim */
 void fn_1ABAC(CPU *cpu);
+void set_act_object_y(CPU *cpu); /* 0x1ABAC; name inferred from behavior, fn_1ABAC is its shim */
 void fn_1ABD0(CPU *cpu);
+void set_act_object_priority(CPU *cpu); /* 0x1ABD0; name inferred from behavior, fn_1ABD0 is its shim */
 void fn_1ABF4(CPU *cpu);
 void fn_1AC18(CPU *cpu);
 void fn_1AC58(CPU *cpu);
