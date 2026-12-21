@@ -981,7 +981,9 @@ void fn_1C6F8(CPU *cpu);
 void draw_objects_to_wide_buffer(CPU *cpu); /* 0x1CA93; name inferred from behavior, fn_1CA93 is its shim */
 void fn_1CA93(CPU *cpu);
 void fn_1CB77(CPU *cpu);
+void advance_day_night_palette(CPU *cpu); /* 0x1CB77; name inferred from behavior, fn_1CB77 is its shim */
 void fn_1CD27(CPU *cpu);
+void update_mall_sound(CPU *cpu); /* 0x1CD27; name inferred from behavior, fn_1CD27 is its shim */
 void fn_1CE0B(CPU *cpu);
 void animate_mall_object(CPU *cpu); /* 0x1CE0B; name inferred from behavior, fn_1CE0B is its shim */
 void save_period_snapshot(CPU *cpu); /* 0x1D0A0; name inferred from behavior, fn_1D0A0 is its shim */
@@ -989,6 +991,7 @@ void fn_1D0A0(CPU *cpu);
 void fn_1D11F(CPU *cpu);
 void draw_right_cash_caption(CPU *cpu); /* 0x1D11F; name inferred from behavior, fn_1D11F is its shim */
 void fn_1D14B(CPU *cpu);
+void draw_bottom_cash_caption(CPU *cpu); /* 0x1D14B; name inferred from behavior, fn_1D14B is its shim */
 void fn_1D1A4(CPU *cpu);
 void fn_1D253(CPU *cpu);
 void fn_1D591(CPU *cpu);
@@ -999,9 +1002,12 @@ void fn_1D600(CPU *cpu);
 void confirm_cancel_purchases(CPU *cpu); /* 0x1D600; name inferred from behavior, fn_1D600 is its shim */
 void fn_1D656(CPU *cpu);
 void fn_1D746(CPU *cpu);
+void reset_land_sprites(CPU *cpu); /* 0x1D746; name inferred from behavior, fn_1D746 is its shim */
 void fn_1D786(CPU *cpu);
 void fn_1D8F3(CPU *cpu);
+void step_land_sprite_1(CPU *cpu); /* 0x1D8F3; name inferred from behavior, fn_1D8F3 is its shim */
 void fn_1DAC2(CPU *cpu);
+void step_land_sprite_2(CPU *cpu); /* 0x1DAC2; name inferred from behavior, fn_1DAC2 is its shim */
 void fn_1DBE5(CPU *cpu);
 void tally_table_changes(CPU *cpu); /* 0x1DD42; name inferred from behavior, fn_1DD42 is its shim */
 void fn_1DD42(CPU *cpu);
@@ -1011,6 +1017,7 @@ void fn_1DFF3(CPU *cpu);
 void start_period_view(CPU *cpu); /* 0x1E2C1; name inferred from behavior, fn_1E2C1 is its shim */
 void fn_1E2C1(CPU *cpu);
 void fn_1E440(CPU *cpu);
+void draw_left_cash_caption(CPU *cpu); /* 0x1E440; name inferred from behavior, fn_1E440 is its shim */
 void draw_centered_caption(CPU *cpu); /* 0x1E47D; name inferred from behavior, fn_1E47D is its shim */
 void fn_1E47D(CPU *cpu);
 void fn_1E556(CPU *cpu);
@@ -1045,6 +1052,7 @@ void fn_1FCA3(CPU *cpu);
 void setup_critter_screen(CPU *cpu); /* 0x1FCA3; name inferred from behavior, fn_1FCA3 is its shim */
 void fn_1FE28(CPU *cpu);
 void fn_1FF1C(CPU *cpu);
+void update_flyby_sound(CPU *cpu); /* 0x1FF1C; name inferred from behavior, fn_1FF1C is its shim */
 void update_flyby_critter(CPU *cpu); /* 0x1FFA3; name inferred from behavior, fn_1FFA3 is its shim */
 void fn_1FFA3(CPU *cpu);
 void fn_201E8(CPU *cpu);

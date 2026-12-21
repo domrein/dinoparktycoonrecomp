@@ -404,3 +404,11 @@ address,status,name,note
 0x1B55B,named,detect_video_adapter,cleaned body in detect_video_adapter.c; name inferred; fn_1B55B is the shim; fidelity fn_1B55B_test 4000 cases; deviations: none
 0x1B677,named,show_next_ticker_message,cleaned body in show_next_ticker_message.c; name inferred; fn_1B677 is the shim; fidelity fn_1B677_test 4000 cases; deviations: none
 0x1C161,named,tick_script_flag_timer,cleaned body in tick_script_flag_timer.c; name inferred; fn_1C161 is the shim; fidelity fn_1C161_test 4000 cases; deviations: none
+0x1CB77,named,advance_day_night_palette,cleaned body in advance_day_night_palette.c; name inferred; fn_1CB77 is the shim; fidelity fn_1CB77_test 4000 cases; deviations: none
+0x1CD27,named,update_mall_sound,cleaned body in update_mall_sound.c; name inferred; fn_1CD27 is the shim; fidelity fn_1CD27_test 4000 cases; deviations: none
+0x1D14B,named,draw_bottom_cash_caption,cleaned body in draw_bottom_cash_caption.c; name inferred; fn_1D14B is the shim; fidelity fn_1D14B_test 4000 cases; deviations: none
+0x1D746,named,reset_land_sprites,cleaned body in reset_land_sprites.c; name inferred; fn_1D746 is the shim; fidelity fn_1D746_test 4000 cases; deviations: none
+0x1D8F3,named,step_land_sprite_1,cleaned body in step_land_sprite_1.c; name inferred; fn_1D8F3 is the shim; fidelity fn_1D8F3_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none
+0x1DAC2,named,step_land_sprite_2,cleaned body in step_land_sprite_2.c; name inferred; fn_1DAC2 is the shim; fidelity fn_1DAC2_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none
+0x1E440,named,draw_left_cash_caption,cleaned body in draw_left_cash_caption.c; name inferred; fn_1E440 is the shim; fidelity fn_1E440_test 4000 cases; widescreen hook 0xB9 + ((SCREEN_W - 320) >> 1) preserved; deviations: none
+0x1FF1C,named,update_flyby_sound,cleaned body in update_flyby_sound.c; name inferred; fn_1FF1C is the shim; fidelity fn_1FF1C_test 4000 cases; deviations: none
