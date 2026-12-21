@@ -313,6 +313,19 @@ A name is earned from a traced read, a traced write, or a caller.
   auction scene animation) and `update_attendance_and_admission` (`0x2B10F`,
   daily attendance and admission revenue). Balance rows still lifted: 5 of 65.
 
+- [x] Decompile the final batch of lifted widescreen functions (not tagged
+  balance), each with a 4000-case full-state fidelity test:
+  `draw_brush_mode_x` (`0x09C8E`, Mode X brush command stream),
+  `escape_menu` (`0x0D1FE`, Escape dialog; settings menu hooks kept),
+  `update_pen_dinos` (`0x1446A`, per-frame pen dinosaur update/draw;
+  multi_dino hooks kept), `draw_pens_screen` (`0x17257`, pens.pic/pens.act),
+  `park_frame` (`0x1C2A6`, per-frame park input; settings hooks kept),
+  `setup_critter_screen` (`0x1FCA3`, critter screen setup; unreachable
+  routines after its retf kept only in the commented lifted copy) and
+  `run_save_load_dialog` (`0x29A05`, save/load game list dialog).
+  Widescreen rows still lifted: 3 of 142 (0 not balance; all 3 are
+  balance-tagged: `0x2220C`, `0x22A6D`, `0x23B05`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
