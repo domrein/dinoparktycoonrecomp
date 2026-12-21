@@ -237,6 +237,16 @@ A name is earned from a traced read, a traced write, or a caller.
   `auction_bid_step` (`0x27ECA`, +5 % bid rounded to $50, at least +$50).
   Balance rows still lifted: 39 of 65.
 
+- [x] Decompile the fourth batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `bank_loan_buttons`
+  (`0x25E11`, borrow/repay/leave on the bank screen), `payroll`
+  (`0x2B864`, pays wage/4 per employee while cash allows, unpaid staff
+  quit), `top_ten_insert` (`0x1834F`, inserts the score and asks for a
+  name), `draw_top_ten` (`0x184C6`, draws the ten rows and highlights the
+  player's entry), `draw_staff_tab` (`0x1E5D8`, staff type tab and name)
+  and `draw_staff_payroll` (`0x1F1E2`, staff counts and count*wage costs
+  with a total). Balance rows still lifted: 33 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
