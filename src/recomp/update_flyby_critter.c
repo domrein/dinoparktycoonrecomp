@@ -37,6 +37,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_011.c), kept for review:
 //
@@ -413,6 +416,15 @@ static void spawn(CPU *cpu)
     cpu->dx = flags_add16(cpu, cpu->dx, 0xA);
     s(cpu, TGT_Y, cpu->dx);
     pick_side(cpu, POS_X, SCREEN_W, TGT_X, 0x0089);   /* right edge = screen width */
+#ifdef DINO_DYNAMIC_VGA
+    {
+        int m = wide_wings_margin();
+        if (m > 0) {
+            int16_t px = (int16_t)g(cpu, POS_X);
+            s(cpu, POS_X, (uint16_t)(px <= 0 ? (px - m) : (px + m)));
+        }
+    }
+#endif
     pick_side(cpu, POS_Y, SCREEN_H, TGT_Y, 0x00B0);   /* bottom edge = screen height */
     reroll_timer(cpu, 0x64, 0x00D7);
     near_call(cpu, fn_1FF1C);
@@ -470,9 +482,13 @@ static void retarget(CPU *cpu, uint16_t vel, uint16_t tgt, uint16_t ip)
  * y < -20, evaluated in that order with signed compares. */
 static int off_screen(CPU *cpu)
 {
-    flags_cmp16(cpu, g(cpu, POS_X), SCREEN_W + MARGIN);  /* 0x154: screen width + 20 */
+    int16_t wing_m = 0;
+#ifdef DINO_DYNAMIC_VGA
+    wing_m = (int16_t)wide_wings_margin();
+#endif
+    flags_cmp16(cpu, g(cpu, POS_X), (uint16_t)(SCREEN_W + MARGIN + wing_m));  /* 0x154 + wing_m */
     if (cc_g(cpu)) return 1;
-    flags_cmp16(cpu, g(cpu, POS_X), (uint16_t)-MARGIN);  /* 0xFFEC */
+    flags_cmp16(cpu, g(cpu, POS_X), (uint16_t)(-(MARGIN + wing_m)));  /* 0xFFEC - wing_m */
     if (cc_l(cpu)) return 1;
     flags_cmp16(cpu, g(cpu, POS_Y), SCREEN_H + MARGIN);  /* 0xDC: screen height + 20 */
     if (cc_g(cpu)) return 1;

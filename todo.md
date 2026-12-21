@@ -412,7 +412,14 @@ not stretched.
   actors untouched. Verified headlessly at 424×200 (16:9), 640×200 (ultrawide),
   and 320×200 (`DINO_WIDE=0`) on Title (teal sauropod & edge dinos unclipped),
   Mall (hot-dog cart & roller-skating dino traveling across both wings), and
-  Office/Escape menu.
+  Office/Escape menu. Follow-up full clipping audit (all 57 `.ACT` files and
+  sprite/animation blitters): extended Diner buzzing fly (`update_flyby_critter`
+  / `fn_1FFA3`) horizontal spawn and off-screen despawn bounds by
+  `wide_wings_margin()` under `DINO_DYNAMIC_VGA`, and guarded
+  `wide_wings_draw_rle_sprite` on `clip_left <= 0` / `clip_right >= 319` so
+  sub-rectangle horizontal clips (e.g. Bank window walkers) cannot leak into
+  side wings. Verified live window resize (16:9 <-> ultrawide 640×200), Title,
+  Mall, Office, and Bank in-game.
 
 - [x] Mall. Extended widescreen side-wing art (`MALL.PIC` index 0) via
   `wide_wings.c` (`src/recomp/wings/wing_mall.h`): newly created 160×200

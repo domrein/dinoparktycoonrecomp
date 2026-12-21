@@ -60,6 +60,7 @@ void wide_wings_draw_rle_sprite(const struct CPU *cpu, int page,
                                 uint16_t cmd_seg, uint16_t cmd_off,
                                 uint16_t pix_seg, uint16_t pix_off,
                                 int16_t x, int16_t y, int mirror,
+                                int16_t clip_left, int16_t clip_right,
                                 int16_t clip_top, int16_t clip_bottom);
 
 /* Compose a dst_w x 200 (320 <= dst_w <= 640, even) frame from the centered
