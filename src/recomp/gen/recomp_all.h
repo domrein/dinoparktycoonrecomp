@@ -954,11 +954,13 @@ void fn_21E45(CPU *cpu);
 void fn_21EB6(CPU *cpu);
 void fn_21F3B(CPU *cpu);
 void fn_2220C(CPU *cpu);
+void office_screen_handler(CPU *cpu); /* 0x2220C; name inferred from behavior, fn_2220C is its shim */
 void fn_228FB(CPU *cpu);
 void fn_22964(CPU *cpu);
 void fn_229E8(CPU *cpu);
 void fn_22A4B(CPU *cpu);
 void fn_22A6D(CPU *cpu);
+void office_report_handler(CPU *cpu); /* 0x22A6D; name inferred from behavior, fn_22A6D is its shim */
 void enter_snapshot_screen(CPU *cpu); /* 0x23373; name inferred from behavior, fn_23373 is its shim */
 void fn_23373(CPU *cpu);
 void fn_234B8(CPU *cpu);
@@ -971,6 +973,7 @@ void fn_236F5(CPU *cpu);
 void fn_23936(CPU *cpu);
 void fn_23AAE(CPU *cpu);
 void fn_23B05(CPU *cpu);
+void store_screen_handler(CPU *cpu); /* 0x23B05; name inferred from behavior, fn_23B05 is its shim */
 void fn_243AE(CPU *cpu);
 void blink_store_selection(CPU *cpu); /* 0x243AE; name inferred from behavior, fn_243AE is its shim */
 void fn_24532(CPU *cpu);
@@ -1100,6 +1103,7 @@ void fn_2BA4A(CPU *cpu);
 void fn_2BAE7(CPU *cpu);
 void concession_staff_share(CPU *cpu); /* 0x2BAE7; name inferred from behavior, fn_2BAE7 is its shim */
 void fn_2BB56(CPU *cpu);
+void concession_sales(CPU *cpu); /* 0x2BB56; name inferred from behavior, fn_2BB56 is its shim */
 void fn_2C1BE(CPU *cpu);
 void concession_stock_decay(CPU *cpu); /* 0x2C1BE; name inferred from behavior, fn_2C1BE is its shim */
 void fn_2C335(CPU *cpu);
@@ -1131,6 +1135,7 @@ void end_quarter(CPU *cpu); /* 0x2D817; name inferred from behavior, fn_2D817 is
 void fn_2DB46(CPU *cpu);
 void carnivore_eats_neighbour(CPU *cpu); /* 0x2DB46; name inferred from behavior, fn_2DB46 is its shim */
 void fn_2DC93(CPU *cpu);
+void daily_simulation_step(CPU *cpu); /* 0x2DC93; name inferred from behavior, fn_2DC93 is its shim */
 void fn_2E3ED(CPU *cpu);
 void monthly_loan_payment(CPU *cpu); /* 0x2E3ED; name inferred from behavior, fn_2E3ED is its shim */
 void fn_2E46F(CPU *cpu);
