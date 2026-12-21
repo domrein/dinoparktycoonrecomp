@@ -2972,30 +2972,7 @@ L_fn_2F87F_000102:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2F984(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2F984");
-    push16(cpu, cpu->bx);                    /* push bx */
-    mem_write16(cpu, cpu->ds, (uint16_t)(cpu->si + 0xE), (uint16_t)(cpu->ax)); /* mov word ds:[si+0xE], ax */
-    cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ds, (uint16_t)(cpu->si + 0xA))); /* mov bx, word ds:[si+0xA] */
-    cpu->cl = (uint8_t)(0x4);                /* mov cl, 0x4 */
-    { uint16_t _v = cpu->bx; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shr bx, cl */
-    cpu->bx = (uint16_t)(flags_add16(cpu, cpu->bx, cpu->ax)); /* add bx, ax */
-    push16(cpu, cpu->bx);                    /* push bx */
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, (uint16_t)(cpu->si + 0xE))); /* mov ax, word ds:[si+0xE] */
-    cpu->es = (uint16_t)(cpu->ax);           /* mov es, ax */
-    cpu->cx = (uint16_t)(mem_read16(cpu, cpu->ds, (uint16_t)(cpu->si + 0xA))); /* mov cx, word ds:[si+0xA] */
-    { uint16_t _v = cpu->cx; uint8_t _c = (0x1) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->cx = (uint16_t)(_r); } } /* shr cx, 0x1 */
-    cpu->ax = (uint16_t)(0xFFFF);            /* mov ax, 0xFFFF */
-    { uint16_t _r = cpu->di ^ cpu->di; flags_logic16(cpu, _r); cpu->di = (uint16_t)(_r); } /* xor di, di */
-    while (cpu->cx != 0) { cpu->cx--;        /* rep stosw */
-        mem_write16(cpu, cpu->es, cpu->di, cpu->ax); cpu->di += df(cpu) ? -2 : 2; /* stosw */
-    }
-    cpu->ax = (uint16_t)(pop16(cpu));        /* pop ax */
-    cpu->bx = (uint16_t)(pop16(cpu));        /* pop bx */
-    cpu->sp += 2; return;                    /* ret */
-}
+/* init_block_table, linear 0x2F984, is cleaned in init_block_table.c. */
 
 void fn_2F9A6(CPU *cpu)
 {
@@ -3189,28 +3166,4 @@ L_fn_2FAC1_00001C:;
     cpu->sp += 2; return;                    /* ret */
 }
 
-void fn_2FB1A(CPU *cpu)
-{
-    cpu->cs = SEG_2EE1;
-    RECOMP_ENTER("fn_2FB1A");
-    push16(cpu, cpu->dx);                    /* push dx */
-    push16(cpu, cpu->cx);                    /* push cx */
-    push16(cpu, cpu->bx);                    /* push bx */
-    push16(cpu, cpu->dx);                    /* push dx */
-    cpu->bx = (uint16_t)(cpu->dx);           /* mov bx, dx */
-    cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7467)); /* mov dx, word ds:[0x7467] */
-    cpu->ax = (uint16_t)(0x4400);            /* mov ax, 0x4400 */
-    cpu->cl = (uint8_t)(0x6);                /* mov cl, 0x6 */
-    { uint16_t _v = cpu->bx; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v >> _c); int _cf = (_c <= 16) ? ((_v >> (_c - 1)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | (((_v >> (16 - 1)) & 1) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->bx = (uint16_t)(_r); } } /* shr bx, cl */
-    int_handler(cpu, 0x67);                  /* int 0x67 */
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0x7469)); /* mov ax, word ds:[0x7469] */
-    cpu->es = (uint16_t)(cpu->ax);           /* mov es, ax */
-    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
-    { uint16_t _r = cpu->di & 0x3F; flags_logic16(cpu, _r); cpu->di = (uint16_t)(_r); } /* and di, 0x3F */
-    cpu->cl = (uint8_t)(0x8);                /* mov cl, 0x8 */
-    { uint16_t _v = cpu->di; uint8_t _c = (cpu->cl) & 0x1F; if (_c) { uint16_t _r = (_c >= 16) ? 0 : (uint16_t)(_v << _c); int _cf = (_c <= 16) ? ((_v >> (16 - _c)) & 1) : 0; cpu->flags = (cpu->flags & ~(FLAG_CF | FLAG_OF)) | (_cf ? FLAG_CF : 0) | ((((_r >> (16 - 1)) & 1) ^ _cf) ? FLAG_OF : 0); flags_shift16(cpu, _r); cpu->di = (uint16_t)(_r); } } /* shl di, cl */
-    cpu->bx = (uint16_t)(pop16(cpu));        /* pop bx */
-    cpu->cx = (uint16_t)(pop16(cpu));        /* pop cx */
-    cpu->dx = (uint16_t)(pop16(cpu));        /* pop dx */
-    cpu->sp += 2; return;                    /* ret */
-}
+/* map_ems_block, linear 0x2FB1A, is cleaned in map_ems_block.c. */
