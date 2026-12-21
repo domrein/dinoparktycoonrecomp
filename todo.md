@@ -296,6 +296,15 @@ A name is earned from a traced read, a traced write, or a caller.
   mall object animation) and `update_coin_counter` (`0x205B0`, counter
   state machine that adds $1). Balance rows still lifted: 15 of 65.
 
+- [x] Decompile the eighth batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `draw_land_slot` (`0x1D253`,
+  redraw one land screen pen slot), `animate_land_screen` (`0x1DBE5`, land
+  screen animation handler), `land_screen_handler` (`0x1DFF3`, land screen
+  click handler: pen buy/sell, land selection), `animate_dinomart_scene`
+  (`0x248B2`, DinoMart dino shop animation tick, Vegasaurus refund) and
+  `dinomart_screen_handler` (`0x25216`, DinoMart dino shop click handler,
+  jump table as switch). Balance rows still lifted: 10 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

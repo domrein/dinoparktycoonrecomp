@@ -1058,6 +1058,11 @@ void state10_hotspot_handler(CPU *cpu); /* 0x28C00; name inferred from behavior,
 void fn_28C00(CPU *cpu);
 void fn_28DF1(CPU *cpu);
 void run_auction_scene(CPU *cpu); /* 0x28DF1; name inferred from behavior, fn_28DF1 is its shim */
+void draw_land_slot(CPU *cpu); /* 0x1D253; name inferred from behavior, fn_1D253 is its shim */
+void animate_land_screen(CPU *cpu); /* 0x1DBE5; name inferred from behavior, fn_1DBE5 is its shim */
+void land_screen_handler(CPU *cpu); /* 0x1DFF3; name inferred from behavior, fn_1DFF3 is its shim */
+void animate_dinomart_scene(CPU *cpu); /* 0x248B2; name inferred from behavior, fn_248B2 is its shim */
+void dinomart_screen_handler(CPU *cpu); /* 0x25216; name inferred from behavior, fn_25216 is its shim */
 void fn_28FF0(CPU *cpu);
 void load_vars_dat(CPU *cpu); /* 0x28FF0; name inferred from behavior, fn_28FF0 is its shim */
 void reset_park_session_state(CPU *cpu); /* 0x290BC; name inferred from behavior, fn_290BC is its shim */
