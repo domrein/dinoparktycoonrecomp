@@ -348,6 +348,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `find_object_by_id` (`0x0BACC`), `fatal_exit` (`0x0F4FE`),
   `draw_shape_and_mark_dirty` (`0x0C392`) and `mark_all_dirty_tiles`
   (`0x0C2EF`).
+- [x] Decompile top-caller core game helpers batch 3 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `mark_dirty_rect_both`
+  (`0x0C33E`), `free_handle` (`0x2F28C`), `set_actor_sprite_size`
+  (`0x15723`), `add_hotspot` (`0x0B977`), `release_view_levels`
+  (`0x0E659`), `unlock_handle` (`0x2F5A7`), `update_hotspot` (`0x0BA53`)
+  and `clear_dirty_map` (`0x0C2C3`).
 
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became

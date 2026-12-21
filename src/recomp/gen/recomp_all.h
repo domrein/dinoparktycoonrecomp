@@ -499,8 +499,10 @@ void fn_0B6CD(CPU *cpu);
 void fn_0B73A(CPU *cpu);
 void run_view_event_loop(CPU *cpu); /* 0x0B73A; name inferred from behavior, fn_0B73A is its shim */
 void fn_0B977(CPU *cpu);
+void add_hotspot(CPU *cpu); /* 0x0B977; name inferred from behavior, fn_0B977 is its shim */
 void fn_0B9EE(CPU *cpu);
 void fn_0BA53(CPU *cpu);
+void update_hotspot(CPU *cpu); /* 0x0BA53; name inferred from behavior, fn_0BA53 is its shim */
 void fn_0BACC(CPU *cpu);
 void find_object_by_id(CPU *cpu); /* 0x0BACC; name inferred from behavior, fn_0BACC is its shim */
 void fn_0BB0B(CPU *cpu);
@@ -523,9 +525,11 @@ void fn_0C1E1(CPU *cpu);
 void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_0C1F6 is its shim */
 void fn_0C1F6(CPU *cpu);
 void fn_0C2C3(CPU *cpu);
+void clear_dirty_map(CPU *cpu); /* 0x0C2C3; name inferred from behavior, fn_0C2C3 is its shim */
 void fn_0C2EF(CPU *cpu);
 void mark_all_dirty_tiles(CPU *cpu); /* 0x0C2EF; name inferred from behavior, fn_0C2EF is its shim */
 void fn_0C33E(CPU *cpu);
+void mark_dirty_rect_both(CPU *cpu); /* 0x0C33E; name inferred from behavior, fn_0C33E is its shim */
 void fn_0C392(CPU *cpu);
 void draw_shape_and_mark_dirty(CPU *cpu); /* 0x0C392; name inferred from behavior, fn_0C392 is its shim */
 void fn_0C3F6(CPU *cpu);
@@ -569,6 +573,7 @@ void fn_0E281(CPU *cpu);
 void fn_0E359(CPU *cpu);
 void fn_0E4CB(CPU *cpu);
 void fn_0E659(CPU *cpu);
+void release_view_levels(CPU *cpu); /* 0x0E659; name inferred from behavior, fn_0E659 is its shim */
 void fn_0E7C8(CPU *cpu);
 void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 is its shim */
 void fn_0E7F5(CPU *cpu);
@@ -728,6 +733,7 @@ void fn_15437(CPU *cpu);
 void fn_1555C(CPU *cpu);
 void fn_15615(CPU *cpu);
 void fn_15723(CPU *cpu);
+void set_actor_sprite_size(CPU *cpu); /* 0x15723; name inferred from behavior, fn_15723 is its shim */
 void fn_15764(CPU *cpu);
 void fn_15ABA(CPU *cpu);
 void fn_15BE6(CPU *cpu);
@@ -1173,6 +1179,7 @@ void fn_2F079(CPU *cpu);
 void fn_2F0C3(CPU *cpu);
 void fn_2F0CD(CPU *cpu);
 void fn_2F28C(CPU *cpu);
+void free_handle(CPU *cpu); /* 0x2F28C; name inferred from behavior, fn_2F28C is its shim */
 void fn_2F30B(CPU *cpu);
 void fn_2F33A(CPU *cpu);
 void fn_2F3C6(CPU *cpu);
@@ -1183,6 +1190,7 @@ void lock_handle(CPU *cpu); /* 0x2F498; name inferred from behavior, fn_2F498 is
 void fn_2F55B(CPU *cpu);
 void fn_2F576(CPU *cpu);
 void fn_2F5A7(CPU *cpu);
+void unlock_handle(CPU *cpu); /* 0x2F5A7; name inferred from behavior, fn_2F5A7 is its shim */
 void fn_2F603(CPU *cpu);
 void fn_2F6A1(CPU *cpu);
 void fn_2F831(CPU *cpu);
