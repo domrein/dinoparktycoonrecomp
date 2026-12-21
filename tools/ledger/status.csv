@@ -420,3 +420,11 @@ address,status,name,note
 0x235BF,named,draw_store_building_counts,cleaned body in draw_store_building_counts.c; name inferred; fn_235BF is the shim; fidelity fn_235BF_test 4000 cases; deviations: none
 0x23936,named,show_store_tab,cleaned body in show_store_tab.c; name inferred; fn_23936 is the shim; fidelity fn_23936_test 4000 cases; deviations: none
 0x24781,named,show_dinomart_refund_icon,cleaned body in show_dinomart_refund_icon.c; name inferred; fn_24781 is the shim; fidelity fn_24781_test 4000 cases; deviations: none
+0x267E8,named,fade_palette_fully,cleaned body in fade_palette_fully.c; name inferred; fn_267E8 is the shim; fidelity fn_267E8_test 4000 cases; deviations: none
+0x27B39,named,set_text_wrap_width,cleaned body in set_text_wrap_width.c; name inferred; fn_27B39 is the shim; fidelity fn_27B39_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none
+0x27C84,named,wrap_text_into_lines,cleaned body in wrap_text_into_lines.c; name inferred; fn_27C84 is the shim; fidelity fn_27C84_test 4000 cases; deviations: none
+0x27E31,named,pick_random_bidder_string,cleaned body in pick_random_bidder_string.c; name inferred; fn_27E31 is the shim; fidelity fn_27E31_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none
+0x29462,named,is_valid_save_file,cleaned body in is_valid_save_file.c; name inferred; fn_29462 is the shim; fidelity fn_29462_test 4000 cases; deviations: none
+0x294F3,named,save_name_is_unique,cleaned body in save_name_is_unique.c; name inferred; fn_294F3 is the shim; fidelity fn_294F3_test 4000 cases; deviations: none
+0x2A6EC,named,save_game_to_slot,cleaned body in save_game_to_slot.c; name inferred; fn_2A6EC is the shim; fidelity fn_2A6EC_test 4000 cases; deviations: none
+0x2B038,named,load_game_from_slot,cleaned body in load_game_from_slot.c; name inferred; fn_2B038 is the shim; fidelity fn_2B038_test 4000 cases; deviations: none

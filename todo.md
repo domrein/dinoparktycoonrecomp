@@ -469,6 +469,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `sum_year_ledger` (`0x21E45`), `draw_money_value` (`0x21EB6`),
   `update_buy_icon_state` (`0x234B8`), `draw_store_building_counts` (`0x235BF`),
   `show_store_tab` (`0x23936`) and `show_dinomart_refund_icon` (`0x24781`).
+- [x] Decompile core game helpers batch 22 (8 lifted 1-caller game functions in `recomp_013.c`), each with a
+  4000-case full-state fidelity test: `fade_palette_fully` (`0x267E8`),
+  `set_text_wrap_width` (`0x27B39`), `wrap_text_into_lines` (`0x27C84`),
+  `pick_random_bidder_string` (`0x27E31`), `is_valid_save_file` (`0x29462`),
+  `save_name_is_unique` (`0x294F3`), `save_game_to_slot` (`0x2A6EC`) and
+  `load_game_from_slot` (`0x2B038`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
