@@ -926,15 +926,25 @@ void set_act_object_y(CPU *cpu); /* 0x1ABAC; name inferred from behavior, fn_1AB
 void fn_1ABD0(CPU *cpu);
 void set_act_object_priority(CPU *cpu); /* 0x1ABD0; name inferred from behavior, fn_1ABD0 is its shim */
 void fn_1ABF4(CPU *cpu);
+void set_act_anim_delay(CPU *cpu); /* 0x1ABF4; name inferred from behavior, fn_1ABF4 is its shim */
 void fn_1AC18(CPU *cpu);
+void set_act_frame(CPU *cpu); /* 0x1AC18; name inferred from behavior, fn_1AC18 is its shim */
 void fn_1AC58(CPU *cpu);
+void set_act_shape(CPU *cpu); /* 0x1AC58; name inferred from behavior, fn_1AC58 is its shim */
 void fn_1AD18(CPU *cpu);
+void set_act_frame_count(CPU *cpu); /* 0x1AD18; name inferred from behavior, fn_1AD18 is its shim */
 void fn_1AD4C(CPU *cpu);
+void set_act_move_delay(CPU *cpu); /* 0x1AD4C; name inferred from behavior, fn_1AD4C is its shim */
 void fn_1AD70(CPU *cpu);
+void set_act_visible(CPU *cpu); /* 0x1AD70; name inferred from behavior, fn_1AD70 is its shim */
 void fn_1ADA7(CPU *cpu);
+void set_act_mirror(CPU *cpu); /* 0x1ADA7; name inferred from behavior, fn_1ADA7 is its shim */
 void fn_1ADCB(CPU *cpu);
+void set_act_field_ce(CPU *cpu); /* 0x1ADCB; name inferred from behavior, fn_1ADCB is its shim */
 void fn_1ADEF(CPU *cpu);
+void set_act_velocity_x(CPU *cpu); /* 0x1ADEF; name inferred from behavior, fn_1ADEF is its shim */
 void fn_1AE13(CPU *cpu);
+void set_act_velocity_y(CPU *cpu); /* 0x1AE13; name inferred from behavior, fn_1AE13 is its shim */
 void fn_1AE37(CPU *cpu);
 void fn_1AE5B(CPU *cpu);
 void fn_1AE7F(CPU *cpu);

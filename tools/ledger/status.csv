@@ -386,3 +386,13 @@ address,status,name,note
 0x1AB88,named,set_act_object_x,cleaned body in set_act_object_x.c; name inferred; fn_1AB88 is the shim; fidelity fn_1AB88_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_set_x hook preserved)
 0x1ABAC,named,set_act_object_y,cleaned body in set_act_object_y.c; name inferred; fn_1ABAC is the shim; fidelity fn_1ABAC_test 4000 cases; deviations: none
 0x1ABD0,named,set_act_object_priority,cleaned body in set_act_object_priority.c; name inferred; fn_1ABD0 is the shim; fidelity fn_1ABD0_test 4000 cases; deviations: none
+0x1ABF4,named,set_act_anim_delay,cleaned body in set_act_anim_delay.c; name inferred; fn_1ABF4 is the shim; fidelity fn_1ABF4_test 4000 cases; deviations: none
+0x1AC18,named,set_act_frame,cleaned body in set_act_frame.c; name inferred; fn_1AC18 is the shim; fidelity fn_1AC18_test 4000 cases; deviations: none
+0x1AC58,named,set_act_shape,cleaned body in set_act_shape.c; name inferred; fn_1AC58 is the shim; fidelity fn_1AC58_test 4000 cases; deviations: none
+0x1AD18,named,set_act_frame_count,cleaned body in set_act_frame_count.c; name inferred; fn_1AD18 is the shim; fidelity fn_1AD18_test 4000 cases; deviations: none
+0x1AD4C,named,set_act_move_delay,cleaned body in set_act_move_delay.c; name inferred; fn_1AD4C is the shim; fidelity fn_1AD4C_test 4000 cases; deviations: none
+0x1AD70,named,set_act_visible,cleaned body in set_act_visible.c; name inferred; fn_1AD70 is the shim; fidelity fn_1AD70_test 4000 cases; deviations: none
+0x1ADA7,named,set_act_mirror,cleaned body in set_act_mirror.c; name inferred; fn_1ADA7 is the shim; fidelity fn_1ADA7_test 4000 cases; deviations: none
+0x1ADCB,named,set_act_field_ce,cleaned body in set_act_field_ce.c; name inferred; fn_1ADCB is the shim; fidelity fn_1ADCB_test 4000 cases; deviations: none
+0x1ADEF,named,set_act_velocity_x,cleaned body in set_act_velocity_x.c; name inferred; fn_1ADEF is the shim; fidelity fn_1ADEF_test 4000 cases; deviations: none (DINO_DYNAMIC_VGA wide_wings_act_on_set_vx hook preserved)
+0x1AE13,named,set_act_velocity_y,cleaned body in set_act_velocity_y.c; name inferred; fn_1AE13 is the shim; fidelity fn_1AE13_test 4000 cases; deviations: none

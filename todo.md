@@ -445,6 +445,13 @@ A name is earned from a traced read, a traced write, or a caller.
   `set_act_custom_anim` (`0x1AA17`), `set_act_anim_mode` (`0x1AAAE`),
   `set_act_object_x` (`0x1AB88`), `set_act_object_y` (`0x1ABAC`) and
   `set_act_object_priority` (`0x1ABD0`).
+- [x] Decompile script command handlers batch 18 (10 ACT script command handlers in `recomp_010.c`), each with a
+  4000-case full-state fidelity test: `set_act_anim_delay` (`0x1ABF4`),
+  `set_act_frame` (`0x1AC18`), `set_act_shape` (`0x1AC58`),
+  `set_act_frame_count` (`0x1AD18`), `set_act_move_delay` (`0x1AD4C`),
+  `set_act_visible` (`0x1AD70`), `set_act_mirror` (`0x1ADA7`),
+  `set_act_field_ce` (`0x1ADCB`), `set_act_velocity_x` (`0x1ADEF`) and
+  `set_act_velocity_y` (`0x1AE13`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
