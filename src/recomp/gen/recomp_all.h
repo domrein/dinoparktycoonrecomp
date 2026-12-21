@@ -631,6 +631,7 @@ void fn_11049(CPU *cpu);
 void wrap_text_lines(CPU *cpu); /* 0x1127F; name inferred from behavior, fn_1127F is its shim */
 void fn_1127F(CPU *cpu);
 void fn_113FA(CPU *cpu);
+void type0_control_handler(CPU *cpu); /* 0x113FA; name inferred from behavior, fn_113FA is its shim */
 void fn_11493(CPU *cpu);
 void type1_control_handler(CPU *cpu); /* 0x11493; name inferred from behavior, fn_11493 is its shim */
 void checkbox(CPU *cpu);            /* linear 0x115FC */
@@ -641,6 +642,7 @@ void frame_control_handler(CPU *cpu); /* 0x122E6; name inferred from behavior, f
 void fn_1231F(CPU *cpu);
 void type6_control_handler(CPU *cpu); /* 0x1231F; name inferred from behavior, fn_1231F is its shim */
 void fn_123D6(CPU *cpu);
+void draw_text_control(CPU *cpu); /* 0x123D6; name inferred from behavior, fn_123D6 is its shim */
 void fn_125DA(CPU *cpu);
 void text_control_handler(CPU *cpu); /* 0x125DA; name inferred from behavior, fn_125DA is its shim */
 void find_dialog_control_index(CPU *cpu); /* 0x1273E; name inferred from behavior, fn_1273E is its shim */
@@ -654,12 +656,14 @@ void fn_127EA(CPU *cpu);
 void fn_127F8(CPU *cpu);
 void set_dialog_pending_control(CPU *cpu); /* 0x127F8; name inferred from behavior, fn_127F8 is its shim */
 void fn_1280E(CPU *cpu);
+void dialog_event_handler(CPU *cpu); /* 0x1280E; name inferred from behavior, fn_1280E is its shim */
 void run_dialog(CPU *cpu);          /* linear 0x129CD */
 void fn_12D38(CPU *cpu);
 void draw_bevel_panel_page0(CPU *cpu); /* 0x12D38; name inferred from behavior, fn_12D38 is its shim */
 void draw_bevel_panel(CPU *cpu); /* 0x12D5F; name inferred from behavior, fn_12D5F is its shim */
 void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
+void draw_control_frame(CPU *cpu); /* 0x12E9A; name inferred from behavior, fn_12E9A is its shim */
 void fn_12F32(CPU *cpu);
 void fn_1303B(CPU *cpu);
 void message_box_callback(CPU *cpu); /* 0x1303B; name inferred from behavior, fn_1303B is its shim */
