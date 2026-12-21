@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 788 |
+| Status `lifted` | 782 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 146 |
+| Status `named` | 152 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 351 (223 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 356 (222 still lifted) |
 | In a recursive cycle | 39 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (57 still lifted) |
+| Balance-relevant (survey) | 65 (51 still lifted) |
 | Max depth | 21 |
 
 ## Columns
@@ -38,45 +38,45 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x09570 |  | 0 | 85 | 0 | yes | yes | A |
-| 2 | 0x25852 |  | 0 | 35 | 3 | yes | no |  |
-| 3 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 4 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 5 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 6 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
-| 7 | 0x0C5D0 |  | 0 | 5 | 6 | no | no |  |
-| 8 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 9 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
-| 10 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 11 | 0x0C596 |  | 0 | 6 | 12 | yes | no |  |
-| 12 | 0x10F4A |  | 0 | 6 | 21 | no | no |  |
-| 13 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 14 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 15 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 16 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 17 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 18 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 19 | 0x0BB0B |  | 0 | 7 | 30 | yes | no |  |
-| 20 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
-| 21 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
-| 22 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 23 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 24 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 25 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 26 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 27 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
-| 28 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 29 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
-| 30 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
-| 31 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 32 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 33 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 34 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 35 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
-| 36 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
-| 37 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 38 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 39 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 40 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 2 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
+| 3 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
+| 4 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 5 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
+| 6 | 0x0C5D0 |  | 0 | 5 | 6 | no | no |  |
+| 7 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
+| 8 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 9 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 10 | 0x0C596 |  | 0 | 6 | 12 | yes | no |  |
+| 11 | 0x10F4A |  | 0 | 6 | 21 | no | no |  |
+| 12 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
+| 13 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 14 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 15 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 16 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 17 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 18 | 0x0BB0B |  | 0 | 7 | 30 | yes | no |  |
+| 19 | 0x0C1E1 |  | 0 | 7 | 5 | yes | no |  |
+| 20 | 0x26290 |  | 0 | 7 | 0 | no | no |  |
+| 21 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
+| 22 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
+| 23 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 24 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 25 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 26 | 0x02B85 |  | 0 | 8 | 3 | no | yes |  |
+| 27 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 28 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 29 | 0x24896 |  | 0 | 8 | 2 | yes | no |  |
+| 30 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 31 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 32 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 33 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 34 | 0x01673 |  | 0 | 9 | 3 | yes | yes |  |
+| 35 | 0x01686 |  | 0 | 9 | 3 | yes | yes |  |
+| 36 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 37 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 38 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 39 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 40 | 0x0F01D |  | 0 | 9 | 2 | yes | no |  |
 
 ## Widescreen top 10
 
@@ -97,16 +97,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 356 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 744 | 17 | no | 811 | 1 | TEDS |
-| 3 | 0x28FF0 | lifted | 655 | 11 | no | 423 | 2 | T |
+| 1 | 0x2B10F | lifted | 353 | 2 | no | 627 | 1 | VE |
+| 2 | 0x2DC93 | lifted | 738 | 17 | no | 811 | 1 | TEDS |
+| 3 | 0x28FF0 | lifted | 652 | 11 | no | 423 | 2 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 4 | TE |
-| 5 | 0x2BB56 | lifted | 357 | 2 | no | 756 | 1 | VE |
-| 6 | 0x2B864 | lifted | 674 | 12 | no | 191 | 1 | SE |
-| 7 | 0x2D817 | lifted | 735 | 16 | no | 296 | 1 | TSE |
-| 8 | 0x2CD45 | lifted | 736 | 16 | no | 522 | 1 | RE |
-| 9 | 0x2D380 | lifted | 737 | 16 | no | 386 | 1 | D |
-| 10 | 0x2C335 | lifted | 675 | 12 | no | 302 | 1 | D |
+| 5 | 0x2BB56 | lifted | 354 | 2 | no | 756 | 1 | VE |
+| 6 | 0x2B864 | lifted | 671 | 12 | no | 191 | 1 | SE |
+| 7 | 0x2D817 | lifted | 729 | 16 | no | 296 | 1 | TSE |
+| 8 | 0x2CD45 | lifted | 730 | 16 | no | 522 | 1 | RE |
+| 9 | 0x2D380 | lifted | 731 | 16 | no | 386 | 1 | D |
+| 10 | 0x2C335 | lifted | 672 | 12 | no | 302 | 1 | D |
 
 ## Rows that are not plain lifted, or carry a name
 
@@ -247,6 +247,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1C6F8 | park_tick_and_click | named | park_tick_and_click.c:801; park_tick_and_click.c:854 | cleaned body in park_tick_and_click.c; name inferred (marker ds:0x584E via fn_0C392/fn_27D79; strip from far ds:0x91D1 at x=+0x89+0x17 |
 | 0x1CA93 | draw_objects_to_wide_buffer | named | draw_objects_to_wide_buffer.c:162; draw_objects_to_wide_buffer.c:228 | cleaned body in draw_objects_to_wide_buffer.c; name inferred (stride 0x280; draw table ds:0x585E via fn_10224 + mark dirty fn_0C33E; reset stride 0x140); fn_1CA93 is the shim; fidelity fn_1CA93_test 3000 cases; deviations: none |
 | 0x1D0A0 | save_period_snapshot | named | save_period_snapshot.c:127; save_period_snapshot.c:157 | cleaned body in save_period_snapshot.c; name inferred (copies 0x5C3A dword |
+| 0x1D5B1 | warn_cart_overspent | named | warn_cart_overspent.c:86; warn_cart_overspent.c:145 | cleaned body in warn_cart_overspent.c; name inferred (working cash ds:0xBAD4 < 0 and committed cash ds:0x5C3A >= 0 -> message box string 0x99 and return 0; else 1); fn_1D5B1 is the shim; fidelity fn_1D5B1_test 4000 cases; deviations: none |
+| 0x1D600 | confirm_cancel_purchases | named | confirm_cancel_purchases.c:85; confirm_cancel_purchases.c:137 | cleaned body in confirm_cancel_purchases.c; name inferred (working cash ds:0xBAD4 == committed cash ds:0x5C3A -> 1; else message box string 0xD0 |
 | 0x1DD42 | tally_table_changes | named | tally_table_changes.c:158; tally_table_changes.c:236 | cleaned body in tally_table_changes.c; name inferred (10-entry table at ds:0x4384 vs saved copy ds:0xB91C); widescreen hit 0xC8 is a 200-byte copy length (false positive); fn_1DD42 is the shim; fidelity fn_1DD42_test 3000 cases; deviations: none |
 | 0x1DE25 | setup_view_hotspots | named | setup_view_hotspots.c:347; setup_view_hotspots.c:440 | cleaned body in setup_view_hotspots.c; name inferred (stride 0x140 |
 | 0x1E2C1 | start_period_view | named | start_period_view.c:301; start_period_view.c:368 | cleaned body in start_period_view.c; name inferred (save_period_snapshot |
@@ -265,7 +267,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x24646 | open_item_screen | named | open_item_screen.c:247; open_item_screen.c:362 | cleaned body in open_item_screen.c; name inferred (scroll saved to ds:0x6870 and set to 320 |
 | 0x24DF9 | draw_page2_message_panel | named | draw_page2_message_panel.c:196; draw_page2_message_panel.c:282 | cleaned body in draw_page2_message_panel.c; name inferred (fixed 200x27 panel at 334 |
 | 0x24ECF | assign_slot_item | named | assign_slot_item.c:272; assign_slot_item.c:374 | cleaned body in assign_slot_item.c; name inferred (slot records ds:0xB91C |
+| 0x251CE | refund_vegasaurus_selection | named | refund_vegasaurus_selection.c:81; refund_vegasaurus_selection.c:119 | cleaned body in refund_vegasaurus_selection.c; name inferred (ds:0xBB14/0xBB18 = scroll + SCREEN_W (+1); fn_08C17; if ds:0x68A5 == 0x13 Vegasaurus: fn_24781 |
 | 0x256B5 | return_to_park_screen | named | return_to_park_screen.c:259; return_to_park_screen.c:362 | cleaned body in return_to_park_screen.c; name inferred (restores scroll from ds:0x6870 |
+| 0x25852 | bank_credit_offer | named | bank_credit_offer.c:94; bank_credit_offer.c:153 | cleaned body in bank_credit_offer.c; name inferred (offer = vars[0] |
 | 0x25AAD | init_side_walker | named | init_side_walker.c:219; init_side_walker.c:299 | cleaned body in init_side_walker.c; name inferred (random side x 0x6E/+1 or 0x131/-1; y 0xC8; lane 0x60 - height +-1); fn_25AAD is the shim; fidelity fn_25AAD_test 3000 cases; dead tail after retf dropped; deviations: none |
 | 0x25C25 | tick_walkers | named | tick_walkers.c:291; tick_walkers.c:466 | cleaned body in tick_walkers.c; name inferred (countdown ds:[0xBA92]; banner; message box; walker records ds:[0xBB0A] x ds:[0x452C] moved/drawn under clip (0x46;0x73;0x6E;0x12F); clip reset (0;0;0xC7;0x13F)); fn_25C25 is the shim; fidelity fn_25C25_test 3000 cases; deviations: none |
 | 0x26398 | start_picture_screen | named | start_picture_screen.c:241; start_picture_screen.c:381 | cleaned body in start_picture_screen.c; name inferred (picture request block 0xBE46 |
@@ -275,3 +279,5 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2745B | scroll_park_view | named | scroll_park_view.c:182; scroll_park_view.c:238 | cleaned body in scroll_park_view.c; name inferred (event 1 id 6/7 -> speed -4/+4; event 3 -> 0; DG_SCROLL += speed clamped 0..0x140; mirror 0x3C58; fn_17C46); fn_2745B is the shim; fidelity fn_2745B_test 3000 cases; dead tail after retf dropped; deviations: none |
 | 0x28C00 | state10_hotspot_handler | named | state10_hotspot_handler.c:456; state10_hotspot_handler.c:479 | cleaned body in state10_hotspot_handler.c; name inferred (event 3 only: ids 5000..5009 -> fn_24ECF + fn_0BF31(2 |
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |
+| 0x2BAE7 | concession_staff_share | named | concession_staff_share.c:107; concession_staff_share.c:173 | cleaned body in concession_staff_share.c; name inferred (fn_2BA4A(kind |
+| 0x2E3ED | monthly_loan_payment | named | monthly_loan_payment.c:118; monthly_loan_payment.c:170 | cleaned body in monthly_loan_payment.c; name inferred (ceil(loan ds:0xBFBB / vars[0]) * vars[80] via fn_0173E |

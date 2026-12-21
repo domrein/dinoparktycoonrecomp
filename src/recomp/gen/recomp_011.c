@@ -3477,97 +3477,9 @@ L_fn_1D591_000019:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_1D5B1(CPU *cpu)
-{
-    cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1D5B1");
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_1D5B1_00000B;   /* ja 0x000B */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_1D5B1_00000B:;
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBAD6), 0x0); /* cmp word ds:[0xBAD6], 0x0 */
-    if (cc_g(cpu)) goto L_fn_1D5B1_00004B;   /* jg 0x004B */
-    if (cc_l(cpu)) goto L_fn_1D5B1_00001B;   /* jl 0x001B */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xBAD4), 0x0); /* cmp word ds:[0xBAD4], 0x0 */
-    if (cc_ae(cpu)) goto L_fn_1D5B1_00004B;  /* jae 0x004B */
-L_fn_1D5B1_00001B:;
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x5C3C), 0x0); /* cmp word ds:[0x5C3C], 0x0 */
-    if (cc_l(cpu)) goto L_fn_1D5B1_00004B;   /* jl 0x004B */
-    if (cc_ne(cpu)) goto L_fn_1D5B1_00002B;  /* jne 0x002B */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x5C3A), 0x0); /* cmp word ds:[0x5C3A], 0x0 */
-    if (cc_b(cpu)) goto L_fn_1D5B1_00004B;   /* jb 0x004B */
-L_fn_1D5B1_00002B:;
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    push16(cpu, cpu->ax);                    /* push ax */
-    { uint16_t _r = cpu->dx ^ cpu->dx; flags_logic16(cpu, _r); cpu->dx = (uint16_t)(_r); } /* xor dx, dx */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->dx);                    /* push dx */
-    cpu->ax = (uint16_t)(0x99);              /* mov ax, 0x99 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_195ED(cpu);                           /* call 195E:000D */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
-    push16(cpu, cpu->dx);                    /* push dx */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13336(cpu);                           /* call 10AE:2856 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-L_fn_1D5B1_00004B:;
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* warn_cart_overspent (fn_1D5B1), linear 0x1D5B1, is in warn_cart_overspent.c. */
 
-void fn_1D600(CPU *cpu)
-{
-    cpu->cs = SEG_1D0A;
-    RECOMP_ENTER("fn_1D600");
-    push16(cpu, cpu->si);                    /* push si */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_1D600_00000C;   /* ja 0x000C */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_1D600_00000C:;
-    cpu->ax = (uint16_t)(mem_read16(cpu, cpu->ds, 0xBAD6)); /* mov ax, word ds:[0xBAD6] */
-    cpu->dx = (uint16_t)(mem_read16(cpu, cpu->ds, 0xBAD4)); /* mov dx, word ds:[0xBAD4] */
-    flags_cmp16(cpu, cpu->ax, mem_read16(cpu, cpu->ds, 0x5C3C)); /* cmp ax, word ds:[0x5C3C] */
-    if (cc_ne(cpu)) goto L_fn_1D600_000024;  /* jne 0x0024 */
-    flags_cmp16(cpu, cpu->dx, mem_read16(cpu, cpu->ds, 0x5C3A)); /* cmp dx, word ds:[0x5C3A] */
-    if (cc_ne(cpu)) goto L_fn_1D600_000024;  /* jne 0x0024 */
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-L_fn_1D600_000024:;
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    { uint16_t _r = cpu->dx ^ cpu->dx; flags_logic16(cpu, _r); cpu->dx = (uint16_t)(_r); } /* xor dx, dx */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->dx);                    /* push dx */
-    cpu->ax = (uint16_t)(0xD0);              /* mov ax, 0xD0 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_195ED(cpu);                           /* call 195E:000D */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x2)); /* add sp, 0x2 */
-    push16(cpu, cpu->dx);                    /* push dx */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_1D0A); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_13336(cpu);                           /* call 10AE:2856 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
-    cpu->si = (uint16_t)(cpu->ax);           /* mov si, ax */
-    flags_cmp16(cpu, cpu->si, 0x2);          /* cmp si, 0x2 */
-    if (cc_ne(cpu)) goto L_fn_1D600_000050;  /* jne 0x0050 */
-    cpu->si = (uint16_t)(0x1);               /* mov si, 0x1 */
-    goto L_fn_1D600_000052;                  /* jmp 0x0052 */
-L_fn_1D600_000050:;
-    { uint16_t _r = cpu->si ^ cpu->si; flags_logic16(cpu, _r); cpu->si = (uint16_t)(_r); } /* xor si, si */
-L_fn_1D600_000052:;
-    cpu->ax = (uint16_t)(cpu->si);           /* mov ax, si */
-    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* confirm_cancel_purchases (fn_1D600), linear 0x1D600, is in confirm_cancel_purchases.c. */
 
 void fn_1D656(CPU *cpu)
 {

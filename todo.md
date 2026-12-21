@@ -207,6 +207,17 @@ A name is earned from a traced read, a traced write, or a caller.
   decompiled. Still lifted nearby: `run_dialog` (`0x129CD`) and `text_edit`
   (`0x139AC`).
 
+- [x] Decompile the first batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `warn_cart_overspent`
+  (`0x1D5B1`, string 0x99 when working cash `ds:0xBAD4` < 0 but committed
+  cash `ds:0x5C3A` >= 0), `confirm_cancel_purchases` (`0x1D600`, string
+  0xD0 when working cash differs from committed cash), `bank_credit_offer`
+  (`0x25852`, vars[0] capped by vars[83] - loan `ds:0xBFBB`),
+  `monthly_loan_payment` (`0x2E3ED`, ceil(loan / vars[0]) * vars[80]),
+  `refund_vegasaurus_selection` (`0x251CE`, adds the Vegasaurus price to
+  working cash) and `concession_staff_share` (`0x2BAE7`). Balance rows
+  still lifted: 51 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

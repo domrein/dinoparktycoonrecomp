@@ -850,7 +850,9 @@ void fn_1D1A4(CPU *cpu);
 void fn_1D253(CPU *cpu);
 void fn_1D591(CPU *cpu);
 void fn_1D5B1(CPU *cpu);
+void warn_cart_overspent(CPU *cpu); /* 0x1D5B1; name inferred from behavior, fn_1D5B1 is its shim */
 void fn_1D600(CPU *cpu);
+void confirm_cancel_purchases(CPU *cpu); /* 0x1D600; name inferred from behavior, fn_1D600 is its shim */
 void fn_1D656(CPU *cpu);
 void fn_1D746(CPU *cpu);
 void fn_1D786(CPU *cpu);
@@ -952,10 +954,12 @@ void fn_24ECF(CPU *cpu);
 void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
 void fn_251CE(CPU *cpu);
+void refund_vegasaurus_selection(CPU *cpu); /* 0x251CE; name inferred from behavior, fn_251CE is its shim */
 void fn_25216(CPU *cpu);
 void return_to_park_screen(CPU *cpu); /* 0x256B5; name inferred from behavior, fn_256B5 is its shim */
 void fn_256B5(CPU *cpu);
 void fn_25852(CPU *cpu);
+void bank_credit_offer(CPU *cpu); /* 0x25852; name inferred from behavior, fn_25852 is its shim */
 void fn_258BB(CPU *cpu);
 void fn_2597F(CPU *cpu);
 void init_side_walker(CPU *cpu); /* 0x25AAD; name inferred from behavior, fn_25AAD is its shim */
@@ -1036,6 +1040,7 @@ void fn_2B10F(CPU *cpu);
 void fn_2B864(CPU *cpu);
 void fn_2BA4A(CPU *cpu);
 void fn_2BAE7(CPU *cpu);
+void concession_staff_share(CPU *cpu); /* 0x2BAE7; name inferred from behavior, fn_2BAE7 is its shim */
 void fn_2BB56(CPU *cpu);
 void fn_2C1BE(CPU *cpu);
 void fn_2C335(CPU *cpu);
@@ -1059,6 +1064,7 @@ void fn_2D817(CPU *cpu);
 void fn_2DB46(CPU *cpu);
 void fn_2DC93(CPU *cpu);
 void fn_2E3ED(CPU *cpu);
+void monthly_loan_payment(CPU *cpu); /* 0x2E3ED; name inferred from behavior, fn_2E3ED is its shim */
 void fn_2E46F(CPU *cpu);
 void fn_2E598(CPU *cpu);
 void fn_2E5C1(CPU *cpu);
