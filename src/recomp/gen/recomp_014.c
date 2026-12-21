@@ -872,53 +872,7 @@ L_fn_2E927_0000D8:;
     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
 }
 
-void fn_2EA04(CPU *cpu)
-{
-    cpu->cs = SEG_2E79;
-    RECOMP_ENTER("fn_2EA04");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    cpu->sp = (uint16_t)(flags_sub16(cpu, cpu->sp, 0x10)); /* sub sp, 0x10 */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_2EA04_000011;   /* ja 0x0011 */
-    push16(cpu, SEG_2E79); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_2EA04_000011:;
-    flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x7D), 0x3); /* cmp byte ds:[0x7D], 0x3 */
-    if (cc_ne(cpu)) goto L_fn_2EA04_00001F;  /* jne 0x001F */
-    flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x7E), 0x0); /* cmp byte ds:[0x7E], 0x0 */
-    if (cc_e(cpu)) goto L_fn_2EA04_000026;   /* je 0x0026 */
-L_fn_2EA04_00001F:;
-    flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x7D), 0x3); /* cmp byte ds:[0x7D], 0x3 */
-    if (cc_ae(cpu)) goto L_fn_2EA04_00002C;  /* jae 0x002C */
-L_fn_2EA04_000026:;
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    cpu->sp = (uint16_t)(cpu->bp);           /* mov sp, bp */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-L_fn_2EA04_00002C:;
-    mem_write8(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xF), (uint8_t)(0x44)); /* mov byte ss:[bp+-0xF], 0x44 */
-    mem_write8(cpu, cpu->ss, (uint16_t)(cpu->bp - 0x10), (uint8_t)(0x9)); /* mov byte ss:[bp+-0x10], 0x9 */
-    mem_write8(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xE), (uint8_t)(0x0)); /* mov byte ss:[bp+-0xE], 0x0 */
-    push16(cpu, cpu->ss);                    /* push ss */
-    cpu->ax = (uint16_t)((uint16_t)(cpu->bp - 0x10)); /* lea ax, word ss:[bp+-0x10] */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->ss);                    /* push ss */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_2E79); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_02ACE(cpu);                           /* call 0000:2ACE */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
-    flags_logic16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp - 0xA)) & 0x1000); /* test word ss:[bp+-0xA], 0x1000 */
-    if (cc_be(cpu)) goto L_fn_2EA04_000053;  /* jbe 0x0053 */
-    cpu->ax = (uint16_t)(0x1);               /* mov ax, 0x1 */
-    goto L_fn_2EA04_000055;                  /* jmp 0x0055 */
-L_fn_2EA04_000053:;
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-L_fn_2EA04_000055:;
-    cpu->sp = (uint16_t)(cpu->bp);           /* mov sp, bp */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* default_drive_is_remote, linear 0x2EA04, is cleaned in default_drive_is_remote.c. */
 
 void fn_2EA5D(CPU *cpu)
 {
