@@ -694,6 +694,7 @@ void fn_13E1C(CPU *cpu);
 void fn_13E5D(CPU *cpu);
 void fn_13F21(CPU *cpu);
 void fn_13F47(CPU *cpu);
+void create_dino_instance(CPU *cpu); /* 0x13F47; name inferred from behavior, fn_13F47 is its shim */
 void fn_140D1(CPU *cpu);
 void fn_14177(CPU *cpu);
 void fn_141ED(CPU *cpu);
@@ -876,7 +877,9 @@ void fn_1E5D8(CPU *cpu);
 void draw_staff_tab(CPU *cpu); /* 0x1E5D8; name inferred from behavior, fn_1E5D8 is its shim */
 void fn_1E6DB(CPU *cpu);
 void fn_1E74D(CPU *cpu);
+void draw_staff_hire_summary(CPU *cpu); /* 0x1E74D; name inferred from behavior, fn_1E74D is its shim */
 void fn_1E948(CPU *cpu);
+void show_control_help(CPU *cpu); /* 0x1E948; name inferred from behavior, fn_1E948 is its shim */
 void update_object_animations(CPU *cpu); /* 0x1EA48; name inferred from behavior, fn_1EA48 is its shim */
 void fn_1EA48(CPU *cpu);
 void shift_objects_d_e_by_viewport(CPU *cpu); /* 0x1EC32; name inferred from behavior, fn_1EC32 is its shim */
@@ -884,6 +887,7 @@ void fn_1EC32(CPU *cpu);
 void handle_object_panel_control(CPU *cpu); /* 0x1ECE4; name inferred from behavior, fn_1ECE4 is its shim */
 void fn_1ECE4(CPU *cpu);
 void fn_1EFD9(CPU *cpu);
+void setup_staff_screen(CPU *cpu); /* 0x1EFD9; name inferred from behavior, fn_1EFD9 is its shim */
 void fn_1F1E2(CPU *cpu);
 void draw_staff_payroll(CPU *cpu); /* 0x1F1E2; name inferred from behavior, fn_1F1E2 is its shim */
 void start_view3(CPU *cpu); /* 0x1F360; name inferred from behavior, fn_1F360 is its shim */
@@ -904,6 +908,7 @@ void fn_201E8(CPU *cpu);
 void fn_202CA(CPU *cpu);
 void fn_20319(CPU *cpu);
 void fn_20345(CPU *cpu);
+void draw_park_status_summary(CPU *cpu); /* 0x20345; name inferred from behavior, fn_20345 is its shim */
 void fn_205B0(CPU *cpu);
 void fn_2078E(CPU *cpu);
 void fn_20817(CPU *cpu);
@@ -960,6 +965,7 @@ void assign_slot_item(CPU *cpu); /* 0x24ECF; name inferred from behavior, fn_24E
 void fn_24ECF(CPU *cpu);
 void fn_25019(CPU *cpu);
 void fn_2508C(CPU *cpu);
+void setup_dinomart_screen(CPU *cpu); /* 0x2508C; name inferred from behavior, fn_2508C is its shim */
 void fn_251CE(CPU *cpu);
 void refund_vegasaurus_selection(CPU *cpu); /* 0x251CE; name inferred from behavior, fn_251CE is its shim */
 void fn_25216(CPU *cpu);

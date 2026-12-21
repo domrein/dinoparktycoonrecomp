@@ -247,6 +247,17 @@ A name is earned from a traced read, a traced write, or a caller.
   and `draw_staff_payroll` (`0x1F1E2`, staff counts and count*wage costs
   with a total). Balance rows still lifted: 33 of 65.
 
+- [x] Decompile the fifth batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `create_dino_instance`
+  (`0x13F47`, adds a dino to the dino table from its species record),
+  `show_control_help` (`0x1E948`, control id to help string message box),
+  `draw_staff_hire_summary` (`0x1E74D`, saved staff counts and count*wage
+  costs with a total), `setup_staff_screen` (`0x1EFD9`, staff screen
+  hotspots, staff records and pictures), `draw_park_status_summary`
+  (`0x20345`, six park status rows including food days) and
+  `setup_dinomart_screen` (`0x2508C`, Dinomart picture, hotspots, scroll
+  and items). Balance rows still lifted: 27 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
