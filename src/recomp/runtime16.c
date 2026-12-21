@@ -809,7 +809,8 @@ void vga_flush(CPU *cpu)
         int pw = vga_present_width();
         if (pw > VGA_MIN_W && pw <= VGA_MAX_W) {
             static uint8_t wide_frame[VGA_MAX_W * VGA_H];
-            wide_wings_compose(wide_frame, pw, shown);
+            int active_page = (!g_chain4 && (((unsigned)g_crtc[0x0C] << 8) | g_crtc[0x0D]) != 0) ? 1 : 0;
+            wide_wings_compose(wide_frame, pw, shown, active_page);
             film_note(wide_frame, pw);
             vga_window_present(wide_frame, (const uint8_t *)g_palette);
             return;
