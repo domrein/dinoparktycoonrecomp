@@ -502,6 +502,7 @@ void fn_0B977(CPU *cpu);
 void fn_0B9EE(CPU *cpu);
 void fn_0BA53(CPU *cpu);
 void fn_0BACC(CPU *cpu);
+void find_object_by_id(CPU *cpu); /* 0x0BACC; name inferred from behavior, fn_0BACC is its shim */
 void fn_0BB0B(CPU *cpu);
 void reset_object_tables(CPU *cpu); /* 0x0BB0B; name inferred from behavior, fn_0BB0B is its shim */
 void fn_0BB29(CPU *cpu);
@@ -523,8 +524,10 @@ void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_
 void fn_0C1F6(CPU *cpu);
 void fn_0C2C3(CPU *cpu);
 void fn_0C2EF(CPU *cpu);
+void mark_all_dirty_tiles(CPU *cpu); /* 0x0C2EF; name inferred from behavior, fn_0C2EF is its shim */
 void fn_0C33E(CPU *cpu);
 void fn_0C392(CPU *cpu);
+void draw_shape_and_mark_dirty(CPU *cpu); /* 0x0C392; name inferred from behavior, fn_0C392 is its shim */
 void fn_0C3F6(CPU *cpu);
 void mark_dirty_tiles(CPU *cpu);  /* 0x0C434; name inferred from behavior, fn_0C434 is its shim */
 void fn_0C434(CPU *cpu);
@@ -584,6 +587,7 @@ void fn_0F0C5(CPU *cpu);
 void init_graphics_driver(CPU *cpu); /* 0x0F0C5; name inferred from behavior, fn_0F0C5 is its shim */
 void fn_0F4E8(CPU *cpu);
 void fn_0F4FE(CPU *cpu);
+void fatal_exit(CPU *cpu); /* 0x0F4FE; name inferred from behavior, fn_0F4FE is its shim */
 void fn_0F57D(CPU *cpu);
 void fn_0F5C8(CPU *cpu);
 void fade_out_palette(CPU *cpu); /* 0x0F5C8; name inferred from behavior, fn_0F5C8 is its shim */
@@ -629,6 +633,7 @@ void blit_buffer_clamped_to_screen(CPU *cpu); /* 0x10E25; name inferred from beh
 void fn_10E25(CPU *cpu);
 void fn_10EEB(CPU *cpu);
 void fn_10F17(CPU *cpu);
+void select_font(CPU *cpu); /* 0x10F17; name inferred from behavior, fn_10F17 is its shim */
 void fn_10F4A(CPU *cpu);
 void fn_10F5E(CPU *cpu);
 void fn_10F77(CPU *cpu);
@@ -636,6 +641,7 @@ void fn_10FD9(CPU *cpu);
 void string_pixel_width(CPU *cpu); /* 0x10FD9; name inferred from behavior, fn_10FD9 is its shim */
 void fn_10FFA(CPU *cpu);
 void fn_1101A(CPU *cpu);
+void draw_string(CPU *cpu); /* 0x1101A; name inferred from behavior, fn_1101A is its shim */
 void draw_text(CPU *cpu); /* 0x11049; name inferred from behavior, fn_11049 is its shim */
 void fn_11049(CPU *cpu);
 void wrap_text_lines(CPU *cpu); /* 0x1127F; name inferred from behavior, fn_1127F is its shim */
@@ -800,9 +806,11 @@ void fn_19509(CPU *cpu);
 void fn_195ED(CPU *cpu);
 void get_string(CPU *cpu); /* 0x195ED; name inferred from behavior, fn_195ED is its shim */
 void fn_196CF(CPU *cpu);
+void open_file(CPU *cpu); /* 0x196CF; name inferred from behavior, fn_196CF is its shim */
 void fn_1972E(CPU *cpu);
 void close_file(CPU *cpu); /* 0x1972E; name inferred from behavior, fn_1972E is its shim */
 void fn_19767(CPU *cpu);
+void read_file(CPU *cpu); /* 0x19767; name inferred from behavior, fn_19767 is its shim */
 void fn_197AD(CPU *cpu);
 void fn_197E0(CPU *cpu);
 void fn_19801(CPU *cpu);
