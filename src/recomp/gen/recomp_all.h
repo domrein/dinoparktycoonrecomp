@@ -502,7 +502,9 @@ void ctrl_key_down(CPU *cpu); /* 0x0B4CC; name inferred from behavior, fn_0B4CC 
 void fn_0B4E7(CPU *cpu);
 void handle_ctrl_hotkeys(CPU *cpu); /* 0x0B4E7; name inferred from behavior, fn_0B4E7 is its shim */
 void fn_0B5A0(CPU *cpu);
+void play_demo_record(CPU *cpu); /* 0x0B5A0; name inferred from behavior, fn_0B5A0 is its shim */
 void fn_0B666(CPU *cpu);
+void play_view_music(CPU *cpu); /* 0x0B666; name inferred from behavior, fn_0B666 is its shim */
 void fn_0B6CD(CPU *cpu);
 void fn_0B73A(CPU *cpu);
 void run_view_event_loop(CPU *cpu); /* 0x0B73A; name inferred from behavior, fn_0B73A is its shim */
@@ -516,7 +518,9 @@ void find_object_by_id(CPU *cpu); /* 0x0BACC; name inferred from behavior, fn_0B
 void fn_0BB0B(CPU *cpu);
 void reset_object_tables(CPU *cpu); /* 0x0BB0B; name inferred from behavior, fn_0BB0B is its shim */
 void fn_0BB29(CPU *cpu);
+void find_hotspot_at(CPU *cpu); /* 0x0BB29; name inferred from behavior, fn_0BB29 is its shim */
 void fn_0BBB0(CPU *cpu);
+void find_park_item_index(CPU *cpu); /* 0x0BBB0; name inferred from behavior, fn_0BBB0 is its shim */
 void fn_0BBF0(CPU *cpu);
 void layout_bottom_icon_bar(CPU *cpu); /* 0x0BCB4; name inferred from behavior, fn_0BCB4 is its shim */
 void fn_0BCB4(CPU *cpu);
@@ -527,6 +531,7 @@ void fn_0BEEA(CPU *cpu);
 void fn_0BF31(CPU *cpu);
 void set_icon_state(CPU *cpu); /* 0x0BF31; name inferred from behavior, fn_0BF31 is its shim */
 void fn_0C029(CPU *cpu);
+void scroll_bottom_icon_bar(CPU *cpu); /* 0x0C029; name inferred from behavior, fn_0C029 is its shim */
 void fn_0C0D9(CPU *cpu);
 void fn_0C15D(CPU *cpu);
 void fn_0C1E1(CPU *cpu);
@@ -551,15 +556,18 @@ void mark_state_changed(CPU *cpu); /* 0x0C596; name inferred from behavior, fn_0
 void fn_0C5AC(CPU *cpu);
 void unmark_state_changed(CPU *cpu); /* 0x0C5AC; name inferred from behavior, fn_0C5AC is its shim */
 void fn_0C5D0(CPU *cpu);
+void get_state_changed(CPU *cpu); /* 0x0C5D0; name inferred from behavior, fn_0C5D0 is its shim */
 void fn_0C5DF(CPU *cpu);
 void check_timer_expired(CPU *cpu); /* 0x0C5DF; name inferred from behavior, fn_0C5DF is its shim */
 void fn_0C607(CPU *cpu);
 void fn_0C631(CPU *cpu);
 void fn_0C662(CPU *cpu);
 void fn_0C6A6(CPU *cpu);
+void game_startup(CPU *cpu); /* 0x0C6A6; name inferred from behavior, fn_0C6A6 is its shim */
 void fn_0CC2C(CPU *cpu);
 void exit_with_farewell(CPU *cpu); /* 0x0CC2C; name inferred from behavior, fn_0CC2C is its shim */
 void fn_0CC83(CPU *cpu);
+void get_path_buffer(CPU *cpu); /* 0x0CC83; name inferred from behavior, fn_0CC83 is its shim */
 void fn_0CCD7(CPU *cpu);
 void check_save_path(CPU *cpu); /* 0x0CCD7; name inferred from behavior, fn_0CCD7 is its shim */
 void run_game_state_machine(CPU *cpu); /* 0x0CDDB; name inferred from behavior, fn_0CDDB is its shim */
