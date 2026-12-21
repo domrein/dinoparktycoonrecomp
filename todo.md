@@ -355,6 +355,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x0E659`), `unlock_handle` (`0x2F5A7`), `update_hotspot` (`0x0BA53`)
   and `clear_dirty_map` (`0x0C2C3`).
 
+- [x] Decompile top-caller core game helpers batch 4 (none tagged balance),
+  each with a 4000-case full-state fidelity test: `font_height` (`0x10F4A`),
+  `set_dino_pen_field8` (`0x170D0`), `alloc_mem` (`0x2EFE1`), `pop_font`
+  (`0x0DC76`), `push_font` (`0x0DC3F`), `mark_state_changed` (`0x0C596`),
+  `draw_all_land_slots` (`0x1D591`) and `free_heap_block` (`0x2F40B`).
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
