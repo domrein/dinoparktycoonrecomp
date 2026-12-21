@@ -416,6 +416,7 @@ void set_mode_x(CPU *cpu);  /* 0x09078; name inferred from behavior, fn_09078 is
 void fn_09078(CPU *cpu);
 void fn_090C9(CPU *cpu);
 void fn_090E4(CPU *cpu);
+void set_video_mode_for_driver(CPU *cpu); /* 0x090E4; name inferred from behavior, fn_090E4 is its shim */
 void fn_0912E(CPU *cpu);
 void copy_window_to_vga(CPU *cpu); /* 0x0920E; name inferred from behavior, fn_0920E is its shim */
 void fn_0920E(CPU *cpu);
@@ -494,6 +495,7 @@ void fn_0B342(CPU *cpu);
 void fn_0B354(CPU *cpu);
 void set_month_widget(CPU *cpu); /* 0x0B354; name inferred from behavior, fn_0B354 is its shim */
 void fn_0B37E(CPU *cpu);
+void draw_month_widget(CPU *cpu); /* 0x0B37E; name inferred from behavior, fn_0B37E is its shim */
 void fn_0B40A(CPU *cpu);
 void fn_0B4CC(CPU *cpu);
 void ctrl_key_down(CPU *cpu); /* 0x0B4CC; name inferred from behavior, fn_0B4CC is its shim */
@@ -858,9 +860,11 @@ void fn_19962(CPU *cpu);
 void animate_level_actors(CPU *cpu); /* 0x19962; name inferred from behavior, fn_19962 is its shim */
 void fn_19D34(CPU *cpu);
 void fn_1A39A(CPU *cpu);
+void step_level_object_scripts(CPU *cpu); /* 0x1A39A; name inferred from behavior, fn_1A39A is its shim */
 void fn_1A4A6(CPU *cpu);
 void set_item_records_byte(CPU *cpu); /* 0x1A4A6; name inferred from behavior, fn_1A4A6 is its shim */
 void fn_1A4EA(CPU *cpu);
+void step_object_script(CPU *cpu); /* 0x1A4EA; name inferred from behavior, fn_1A4EA is its shim */
 void fn_1A566(CPU *cpu);
 void fn_1A5DA(CPU *cpu);
 void fn_1A649(CPU *cpu);
@@ -1168,6 +1172,7 @@ void feed_dinos(CPU *cpu); /* 0x2C335; name inferred from behavior, fn_2C335 is 
 void fn_2C621(CPU *cpu);
 void dino_births(CPU *cpu); /* 0x2C621; name inferred from behavior, fn_2C621 is its shim */
 void fn_2C75E(CPU *cpu);
+void remove_pen_dino(CPU *cpu); /* 0x2C75E; name inferred from behavior, fn_2C75E is its shim */
 void fn_2C7E2(CPU *cpu);
 void fn_2C849(CPU *cpu);
 void year_end_tax_and_ledger_shift(CPU *cpu); /* 0x2C849; name inferred from behavior, fn_2C849 is its shim */
@@ -1203,9 +1208,11 @@ void fn_2E634(CPU *cpu);
 void fn_2E79A(CPU *cpu);
 void fn_2E89F(CPU *cpu);
 void fn_2E927(CPU *cpu);
+void write_network_use_stamp(CPU *cpu); /* 0x2E927; name inferred from behavior, fn_2E927 is its shim */
 void fn_2EA04(CPU *cpu);
 void default_drive_is_remote(CPU *cpu); /* 0x2EA04; name inferred from behavior, fn_2EA04 is its shim */
 void fn_2EA5D(CPU *cpu);
+void check_network_use_stamp(CPU *cpu); /* 0x2EA5D; name inferred from behavior, fn_2EA5D is its shim */
 void fn_2EB23(CPU *cpu);
 void fn_2EBB5(CPU *cpu);
 void fn_2EC25(CPU *cpu);
@@ -1230,6 +1237,7 @@ void free_handle(CPU *cpu); /* 0x2F28C; name inferred from behavior, fn_2F28C is
 void fn_2F30B(CPU *cpu);
 void free_mem(CPU *cpu); /* 0x2F30B; name inferred from behavior, fn_2F30B is its shim */
 void fn_2F33A(CPU *cpu);
+void alloc_heap_block(CPU *cpu); /* 0x2F33A; name inferred from behavior, fn_2F33A is its shim */
 void fn_2F3C6(CPU *cpu);
 void fn_2F40B(CPU *cpu);
 void free_heap_block(CPU *cpu); /* 0x2F40B; name inferred from behavior, fn_2F40B is its shim */
