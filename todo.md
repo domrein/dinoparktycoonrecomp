@@ -305,6 +305,14 @@ A name is earned from a traced read, a traced write, or a caller.
   `dinomart_screen_handler` (`0x25216`, DinoMart dino shop click handler,
   jump table as switch). Balance rows still lifted: 10 of 65.
 
+- [x] Decompile the ninth batch of lifted balance/economy functions, each
+  with a 4000-case full-state fidelity test: `setup_auction_scene` (`0x2873B`,
+  sets up one auction), `food_shop_handler` (`0x1F773`, food shop control
+  handler, jump table as switch), `year_end_tax_and_ledger_shift` (`0x2C849`,
+  year end income tax and ledger shift), `animate_auction_scene` (`0x28063`,
+  auction scene animation) and `update_attendance_and_admission` (`0x2B10F`,
+  daily attendance and admission revenue). Balance rows still lifted: 5 of 65.
+
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

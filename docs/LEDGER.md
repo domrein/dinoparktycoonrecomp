@@ -9,17 +9,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 729 |
+| Status `lifted` | 724 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 205 |
+| Status `named` | 210 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 388 (221 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 390 (221 still lifted) |
 | In a recursive cycle | 18 |
 | Widescreen-relevant (survey) | 142 |
-| Balance-relevant (survey) | 65 (10 still lifted) |
+| Balance-relevant (survey) | 65 (5 still lifted) |
 | Max depth | 17 |
 
 ## Columns
@@ -42,8 +42,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 3 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
 | 4 | 0x0B342 |  | 0 | 5 | 1 | yes | no |  |
 | 5 | 0x0C5D0 |  | 0 | 5 | 3 | no | no |  |
-| 6 | 0x2D760 |  | 0 | 5 | 1 | yes | no |  |
-| 7 | 0x2D808 |  | 0 | 5 | 1 | no | no |  |
+| 6 | 0x2D760 |  | 0 | 5 | 0 | yes | no |  |
+| 7 | 0x2D808 |  | 0 | 5 | 0 | no | no |  |
 | 8 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
 | 9 | 0x0C596 |  | 0 | 6 | 8 | yes | no |  |
 | 10 | 0x10F4A |  | 0 | 6 | 12 | no | no |  |
@@ -97,11 +97,11 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | rank | address | status | order | depth | leaf | insns | callers | category |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x2B10F | lifted | 353 | 2 | no | 627 | 1 | VE |
-| 2 | 0x2DC93 | lifted | 727 | 17 | no | 811 | 0 | TEDS |
+| 1 | 0x2B10F | named |  | 0 | yes |  | 1 | VE |
+| 2 | 0x2DC93 | lifted | 722 | 17 | no | 811 | 0 | TEDS |
 | 3 | 0x28FF0 | named |  | 2 | no |  | 0 | T |
 | 4 | 0x290BC | named |  | 1 | no |  | 1 | TE |
-| 5 | 0x2BB56 | lifted | 354 | 2 | no | 756 | 1 | VE |
+| 5 | 0x2BB56 | lifted | 353 | 2 | no | 756 | 1 | VE |
 | 6 | 0x2B864 | named |  | 0 | yes |  | 1 | SE |
 | 7 | 0x2D817 | named |  | 0 | yes |  | 0 | TSE |
 | 8 | 0x2CD45 | named |  | 0 | yes |  | 1 | RE |
@@ -280,6 +280,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1F47F | refresh_selection_panel | named | refresh_selection_panel.c:260; refresh_selection_panel.c:384 | cleaned body in refresh_selection_panel.c; name inferred (sel ds:[0x5EE1] drives buttons 0x67..0x76 via fn_0BA53; stride 0x280 text fn_0EC68 then reset 0x140; row pictures ds:0xBA10); fn_1F47F is the shim; fidelity fn_1F47F_test 3000 cases; deviations: none |
 | 0x1F6A5 | food_purchase_affordability | named | food_purchase_affordability.c:178; food_purchase_affordability.c:262 | cleaned body in food_purchase_affordability.c; name inferred (item ds:0x5EDF != -1: saved ds:0xB9E4[k] > stock ds:0x6F94[k] -> fn_0C392(0 |
+| 0x1F773 | food_shop_handler | named | food_shop_handler.c:667; food_shop_handler.c:1289 | cleaned body in food_shop_handler.c; name inferred (food shop control handler: buy/sell food with auto-repeat |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:510; update_flyby_critter.c:584 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
 | 0x20345 | draw_park_status_summary | named | draw_park_status_summary.c:372; draw_park_status_summary.c:670 | cleaned body in draw_park_status_summary.c; name inferred (totals over 10 pens; six rows: total dinos |
 | 0x205B0 | update_coin_counter | named | update_coin_counter.c:401; update_coin_counter.c:730 | cleaned body in update_coin_counter.c; name inferred (counter state machine; adds $1 to working and committed cash); fn_205B0 is the shim; fidelity fn_205B0_test 4000 cases; deviations: none |
@@ -314,6 +315,8 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2745B | scroll_park_view | named | scroll_park_view.c:182; scroll_park_view.c:238 | cleaned body in scroll_park_view.c; name inferred (event 1 id 6/7 -> speed -4/+4; event 3 -> 0; DG_SCROLL += speed clamped 0..0x140; mirror 0x3C58; fn_17C46); fn_2745B is the shim; fidelity fn_2745B_test 3000 cases; dead tail after retf dropped; deviations: none |
 | 0x27B6F | auction_removed_proceeds | named | auction_removed_proceeds.c:175; auction_removed_proceeds.c:295 | cleaned body in auction_removed_proceeds.c; name inferred (sum over removed species ds:0xBF10 of price*(rand%50+50)/100; fn_27B4F; minus 10 %; message string 0xA3 if nonzero; ledger ds:0xC4EB[month]; working and committed cash += total); fn_27B6F is the shim; fidelity fn_27B6F_test 4000 cases; deviations: none |
 | 0x27ECA | auction_bid_step | named | auction_bid_step.c:208; auction_bid_step.c:407 | cleaned body in auction_bid_step.c; name inferred (bid ds:0xBE68 = bid*105/100/50*50 and +50 if unchanged; auction message ds:0x6ED7; bid button off if bid > working cash ds:0xBAD4; unreachable tail after retf kept verbatim); fn_27ECA is the shim; fidelity fn_27ECA_test 4000 cases; deviations: none |
+| 0x28063 | animate_auction_scene | named | animate_auction_scene.c:825; animate_auction_scene.c:1518 | cleaned body in animate_auction_scene.c; name inferred (per-frame auction scene animation: crowd |
+| 0x2873B | setup_auction_scene | named | setup_auction_scene.c:630; setup_auction_scene.c:1186 | cleaned body in setup_auction_scene.c; name inferred (sets up one auction: species pool |
 | 0x28A6E | setup_auction_hotspots | named | setup_auction_hotspots.c:241; setup_auction_hotspots.c:425 | cleaned body in setup_auction_hotspots.c; name inferred (auction pen/lot buttons; disable icon 8 when lots full or bid > cash); fn_28A6E is the shim; fidelity fn_28A6E_test 4000 cases; deviations: none |
 | 0x28C00 | state10_hotspot_handler | named | state10_hotspot_handler.c:456; state10_hotspot_handler.c:479 | cleaned body in state10_hotspot_handler.c; name inferred (event 3 only: ids 5000..5009 -> fn_24ECF + fn_0BF31(2 |
 | 0x28DF1 | run_auction_scene | named | run_auction_scene.c:287; run_auction_scene.c:473 | cleaned body in run_auction_scene.c; name inferred (auction scene setup |
@@ -321,11 +324,13 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:610 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |
 | 0x29FEE | write_save_game | named | write_save_game.c:902; write_save_game.c:1608 | cleaned body in write_save_game.c; name inferred (writes save file: name |
 | 0x2A79F | read_save_game | named | read_save_game.c:1092; read_save_game.c:1987 | cleaned body in read_save_game.c; name inferred (reads save file: name |
+| 0x2B10F | update_attendance_and_admission | named | update_attendance_and_admission.c:828; update_attendance_and_admission.c:1652 | cleaned body in update_attendance_and_admission.c; name inferred (daily attendance and admission revenue); fn_2B10F is the shim; fidelity fn_2B10F_test 4000 cases; deviations: none |
 | 0x2B864 | payroll | named | payroll.c:347; payroll.c:543 | cleaned body in payroll.c; name inferred (pending hire ds:0xBF97 counted in; passes over staff types paying wage/4 per employee from committed cash while affordable; unpaid staff quit with string 0x1B; ledger ds:0xC3FB[month] += paid; temporary hire undone); fn_2B864 is the shim; fidelity fn_2B864_test 4000 cases; deviations: none |
 | 0x2BAE7 | concession_staff_share | named | concession_staff_share.c:107; concession_staff_share.c:173 | cleaned body in concession_staff_share.c; name inferred (fn_2BA4A(kind |
 | 0x2C1BE | concession_stock_decay | named | concession_stock_decay.c:210; concession_stock_decay.c:390 | cleaned body in concession_stock_decay.c; name inferred (for kinds 0..2: ds:0x6F94 loses stock*vars[47+k]/100; ds:0x6F9A gains ds:0x6FA0*vars[59+3k+land]/100 capped at 999 then loses ds:0x6F9A*vars[50+3k+land]/100; ds:0x6FA0 loses ds:0x6FA0*vars[81]/100; saved copies ds:0xB9E4/0xB9EA/0xB9F0 follow); fn_2C1BE is the shim; fidelity fn_2C1BE_test 4000 cases; deviations: none |
 | 0x2C335 | feed_dinos | named | feed_dinos.c:394; feed_dinos.c:746 | cleaned body in feed_dinos.c; name inferred (count dinos and staff; food need per diet; take food from stands ds:0x6F94 and copy ds:0xB9E4; hunger counter ds:0x6FC0; hungry/no keepers messages); fn_2C335 is the shim; fidelity fn_2C335_test 4000 cases; deviations: none |
 | 0x2C621 | dino_births | named | dino_births.c:189; dino_births.c:356 | cleaned body in dino_births.c; name inferred (for 10 pens: count > 1 and rand%100 < 50/(count-1) and rand%100 < vars[72] -> count++ and message string 0x87); fn_2C621 is the shim; fidelity fn_2C621_test 4000 cases; deviations: none |
+| 0x2C849 | year_end_tax_and_ledger_shift | named | year_end_tax_and_ledger_shift.c:681; year_end_tax_and_ledger_shift.c:1311 | cleaned body in year_end_tax_and_ledger_shift.c; name inferred (year end: income tax on cash gained |
 | 0x2CA76 | daily_random_events | named | daily_random_events.c:388; daily_random_events.c:707 | cleaned body in daily_random_events.c; name inferred (event bits 1..0x20 gated by ds:0xBF5C and chance period day*100/12; jump table cs:0x3D14 as switch: tour guide message; vandals halve food; dino dies without vets; parking lot message); fn_2CA76 is the shim; fidelity fn_2CA76_test 4000 cases; deviations: none |
 | 0x2CD45 | disaster_events | named | disaster_events.c:689; disaster_events.c:1309 | cleaned body in disaster_events.c; name inferred (cash gate VARS 86; month 6 license fee VARS 89; month 1 repaving VARS 88; random start bit; 8 event bits gated by ds:0xBF5A; periods and VARS 87); fn_2CD45 is the shim; fidelity fn_2CD45_test 4000 cases; deviations: none |
 | 0x2D269 | remove_escaped_pen_dinos | named | remove_escaped_pen_dinos.c:113; remove_escaped_pen_dinos.c:182 | cleaned body in remove_escaped_pen_dinos.c; name inferred (pen index arg; while pen[+0x10] != 0: ds:0x6FB0++ and fn_2C75E(index); saved copy ds:0xB91C +0xA/+0xC cleared if unchanged; pen +0xA = -1 and +0xC = 0; called after escape messages); fn_2D269 is the shim; fidelity fn_2D269_test 4000 cases; deviations: none |
