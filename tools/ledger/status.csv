@@ -362,3 +362,11 @@ address,status,name,note
 0x0D825,named,is_running_under_windows,cleaned body in is_running_under_windows.c; name inferred; fn_0D825 is the shim; fidelity fn_0D825_test 4000 cases; deviations: none
 0x0E281,named,load_sprite_from_file,cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none
 0x0EA3E,named,unpack_rle_bytes,cleaned body in unpack_rle_bytes.c; name inferred; fn_0EA3E is the shim; fidelity fn_0EA3E_test 4000 cases; deviations: none
+0x0EC2D,named,load_source_palette,cleaned body in load_source_palette.c; name inferred; fn_0EC2D is the shim; fidelity fn_0EC2D_test 4000 cases; deviations: none
+0x1092C,named,set_rect_fill_rows,cleaned body in set_rect_fill_rows.c; name inferred; fn_1092C is the shim; fidelity fn_1092C_test 4000 cases; deviations: none
+0x13916,named,wait_key_blink_cursor,cleaned body in wait_key_blink_cursor.c; name inferred; fn_13916 is the shim; fidelity fn_13916_test 4000 cases; deviations: none
+0x13F21,named,clear_dino_slots,cleaned body in clear_dino_slots.c; name inferred; fn_13F21 is the shim; fidelity fn_13F21_test 4000 cases; deviations: none
+0x15437,named,step_park_actor,cleaned body in step_park_actor.c; name inferred; fn_15437 is the shim; fidelity fn_15437_test 4000 cases; deviations: none (unreachable tail after retf at L_fn_15437_000120 kept only in the commented lifted copy)
+0x15ABA,named,step_dino_ai_4bd0,cleaned body in step_dino_ai_4bd0.c; name inferred; fn_15ABA is the shim; fidelity fn_15ABA_test 4000 cases; deviations: none
+0x16527,named,step_dino_ai_5008,cleaned body in step_dino_ai_5008.c; name inferred; fn_16527 is the shim; fidelity fn_16527_test 4000 cases; deviations: none
+0x17198,named,release_pen_sprite,cleaned body in release_pen_sprite.c; name inferred; fn_17198 is the shim; fidelity fn_17198_test 4000 cases; deviations: none

@@ -411,6 +411,12 @@ A name is earned from a traced read, a traced write, or a caller.
   (`0x0BB29`), `find_park_item_index` (`0x0BBB0`), `scroll_bottom_icon_bar`
   (`0x0C029`), `get_state_changed` (`0x0C5D0`), `game_startup`
   (`0x0C6A6`) and `get_path_buffer` (`0x0CC83`).
+- [x] Decompile core game helpers batch 15 (none tagged balance), each with a
+  4000-case full-state fidelity test: `load_source_palette` (`0x0EC2D`),
+  `set_rect_fill_rows` (`0x1092C`), `wait_key_blink_cursor` (`0x13916`),
+  `clear_dino_slots` (`0x13F21`), `step_park_actor` (`0x15437`),
+  `step_dino_ai_4bd0` (`0x15ABA`), `step_dino_ai_5008` (`0x16527`) and
+  `release_pen_sprite` (`0x17198`).
 
 - [x] Decompile core game helpers batch 12 (the final 6 two-caller lifted game
   functions plus the first 2 one-caller ones), each with a 4000-case full-state

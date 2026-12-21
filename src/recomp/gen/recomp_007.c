@@ -1397,40 +1397,7 @@ L_fn_0EB09_00000E:;
 }
 
 
-void fn_0EC2D(CPU *cpu)
-{
-    cpu->cs = SEG_0D88;
-    RECOMP_ENTER("fn_0EC2D");
-    push16(cpu, cpu->bp);                    /* push bp */
-    cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
-    flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
-    if (cc_a(cpu)) goto L_fn_0EC2D_00000E;   /* ja 0x000E */
-    push16(cpu, SEG_0D88); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_031FF(cpu);                           /* call 0000:31FF */
-L_fn_0EC2D_00000E:;
-    cpu->ax = (uint16_t)(0x300);             /* mov ax, 0x300 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x8))); /* push word ss:[bp+0x8] */
-    push16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x6))); /* push word ss:[bp+0x6] */
-    push16(cpu, cpu->ds);                    /* push ds */
-    cpu->ax = (uint16_t)(0x9ABF);            /* mov ax, 0x9ABF */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_0D88); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_04FB8(cpu);                           /* call 0000:4FB8 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
-    cpu->ax = (uint16_t)(0x3);               /* mov ax, 0x3 */
-    push16(cpu, cpu->ax);                    /* push ax */
-    { uint16_t _r = cpu->ax ^ cpu->ax; flags_logic16(cpu, _r); cpu->ax = (uint16_t)(_r); } /* xor ax, ax */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, cpu->ds);                    /* push ds */
-    cpu->ax = (uint16_t)(0x9ABF);            /* mov ax, 0x9ABF */
-    push16(cpu, cpu->ax);                    /* push ax */
-    push16(cpu, SEG_0D88); push16(cpu, 0xFFFF); /* far call return addr */
-    fn_05000(cpu);                           /* call 0000:5000 */
-    cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0x8)); /* add sp, 0x8 */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
-}
+/* load_source_palette, linear 0x0EC2D, is cleaned in load_source_palette.c. */
 
 
 /* rotate_palette_ranges, linear 0x0EEDB, is cleaned in rotate_palette_ranges.c. */
