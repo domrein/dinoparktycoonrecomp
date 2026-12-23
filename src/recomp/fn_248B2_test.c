@@ -24,7 +24,13 @@ FID_FAR_STUB(fn_10224, 0x10224)
 FID_FAR_STUB(fn_1A4A6, 0x1A4A6)
 FID_FAR_STUB(fn_1D11F, 0x1D11F)
 FID_NEAR_STUB(fn_234B8, 0x234B8)
-FID_NEAR_STUB(fn_24646, 0x24646)
+static int g_24646_sets_busy = 0;
+void fn_24646(CPU *cpu)
+{
+    if (g_24646_sets_busy)
+        mem_write16(cpu, cpu->ds, 0x685E, 1); /* open_item_screen sets STORE_BUSY = 1 */
+    fid_stub(cpu, 0x24646, 1); /* push cs + near call -> far return (retf) */
+}
 FID_NEAR_STUB(fn_24781, 0x24781)
 FID_NEAR_STUB(fn_247FA, 0x247FA)
 FID_NEAR_STUB(fn_24896, 0x24896)
@@ -600,6 +606,31 @@ int main(void)
         fid_far_frame(&c, NULL, 0, 0x234B, ret_ip);
         fid_run(fn_248B2_lifted, animate_dinomart_scene, &c);
     }
+    /* Regression: when open_item_screen (fn_24646) sets STORE_BUSY (ds:[0x685E])
+     * to 1 mid-call as the sprite moves past the right edge, animate_dinomart_scene
+     * must jump to the single final epilogue rather than running a duplicate epilogue
+     * and falling through to pop 10 extra bytes off the caller's stack frame. */
+    g_24646_sets_busy = 1;
+    for (int f = 0; f < 2; f++) {
+        CPU c = fid_random_cpu();
+        c.ds = 0x2000;
+        c.ss = 0x8000;
+        c.sp = 0xF000;
+        fid_poke16(c.ds, 0x3DE4, 0xFFFF);
+        fid_poke16(c.ds, 0x685E, 0);        /* STORE_BUSY = 0 on entry */
+        fid_poke8(c.ds, 0x3DFE, 0);         /* MOUSE_BUTTONS */
+        fid_poke16(c.ds, 0x68A7, 0);        /* PREV_BUTTONS */
+        fid_poke16(c.ds, 0x68A5, 2);        /* SELECTED_SPECIES = Coelophysis (not 0x13) */
+        fid_poke16(c.ds, 0xBB1A, 0);        /* ANIM_STEP != 0xFFFF */
+        fid_poke16(c.ds, 0xBB12, f == 0 ? 0x15 : 0x11); /* SPRITE_FRAME: both moving branches */
+        fid_poke16(c.ds, 0x3DEE, 0);        /* DG_SCROLL = 0 */
+        fid_poke16(c.ds, 0xBB14, 0x2B2);    /* TARGET_POS = 0x2B2 */
+        fid_poke16(c.ds, 0xBB18, 0x140);    /* SPRITE_POS = right edge, step pushes it past */
+        fid_poke16(c.ds, 0xBB10, 0x10);     /* MOVE_SPEED */
+        fid_far_frame(&c, NULL, 0, 0x234B, 0xFFFF);
+        fid_run(fn_248B2_lifted, animate_dinomart_scene, &c);
+    }
+    g_24646_sets_busy = 0;
     fid_done("fn_248B2");
     return 0;
 }

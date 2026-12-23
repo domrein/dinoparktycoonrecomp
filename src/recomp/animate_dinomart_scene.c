@@ -870,11 +870,8 @@ void animate_dinomart_scene(CPU *cpu)
     far_return(cpu);                         /* retf */
                 return;
             }
-            /* Unreachable duplicate epilogue, kept verbatim. */
-    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
-    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    far_return(cpu);                         /* retf */
+            /* STORE_BUSY != 0 (e.g. open_item_screen set it to 1): lifted code
+             * jumps to L_fn_248B2_0004CD (the single final epilogue below). */
         } else {
             /* Arrived: ds:SPRITE_POS >= target. Draw the sprite. */
     cpu->ax = logic16(cpu, 0); /* xor ax, ax */
@@ -952,11 +949,6 @@ void animate_dinomart_scene(CPU *cpu)
     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
     far_return(cpu);                         /* retf */
                     return;
-                    /* Unreachable duplicate epilogue, kept verbatim. */
-    cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
-    cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
-    cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
-    far_return(cpu);                         /* retf */
                 }
             } else {
                 /* Vegasaurus (species 0x13): longer animation sequence. */
