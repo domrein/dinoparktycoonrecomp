@@ -10,7 +10,7 @@
  * ledger marks port_int) and the separate species handler at linear 0x160F9
  * (Panaplosaurus, pointer at ds:0x4690), whose push bp and mov bp, sp were
  * decoded as part of the table. Nothing in fn_15F9E jumps there. 0x160F9 is
- * not in the dispatch table. It is cleaned separately in step_dino_ai_4ea0.c.
+ * was not in the dispatch table until the park-open fix. It is cleaned separately in step_dino_ai_4ea0.c.
  *
  * The name step_dino_ai_4e0a is inferred from behavior (script table at
  * ds:0x4E0A). fn_15F9E is a one-line shim.

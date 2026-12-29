@@ -9,7 +9,7 @@
  * table at cs:0x1CB2 decoded as code, and the separate species handler at
  * linear 0x1590A (Allosaurus, species table entry 1, pointer at ds:0x4556),
  * whose push bp byte was decoded as part of the table. Nothing in fn_15764
- * jumps there. 0x1590A is not in the dispatch table. It is cleaned
+ * jumps there. 0x1590A was not in the dispatch table until the park-open fix. It is cleaned
  * separately in step_dino_ai_4ab2.c.
  *
  * The name step_dino_ai_4a3a is inferred from behavior (script table at

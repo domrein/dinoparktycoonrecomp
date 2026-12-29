@@ -11,9 +11,9 @@
  *
  * Far call, entry 13C5:1CBA. Two far pointer arguments: ss:[bp+6]:[bp+8]
  * (dinosaur instance record) and ss:[bp+0xA] (a second record). SI saved.
- * Stack check. 0x1590A has no dispatch table entry, so an indirect call
- * through the species pointer currently misses; the dispatch table is left
- * at 947 entries.
+ * Stack check. 0x1590A had no dispatch table entry, so an indirect call
+ * through the species pointer missed; the dispatch table was left
+ * at 947 entries. It is now dispatched; the table has 955 entries.
  *
  * The name step_dino_ai_4ab2 is inferred from behavior (script table at
  * ds:0x4AB2). fn_1590A is a one-line shim.
@@ -339,5 +339,5 @@ void step_dino_ai_4ab2(CPU *cpu)
     far_return(cpu);                         /* retf */
 }
 
-/* 0x1590A: address of this handler; no dispatch entry reaches it yet. */
+/* 0x1590A: address of this handler; dispatch entry added with the park-open fix. */
 void fn_1590A(CPU *cpu) { step_dino_ai_4ab2(cpu); }

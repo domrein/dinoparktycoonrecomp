@@ -4,7 +4,7 @@
 
 typedef void (*recomp_fn)(CPU *);
 typedef struct { unsigned addr; recomp_fn fn; } DispEntry;
-static const DispEntry g_disp[947] = {
+static const DispEntry g_disp[955] = {
   {0x00000, fn_00000},
   {0x00157, fn_00157},
   {0x0016A, empty_far_proc},
@@ -584,16 +584,24 @@ static const DispEntry g_disp[947] = {
   {0x15615, update_park_actor_sprites},
   {0x15723, set_actor_sprite_size},
   {0x15764, step_dino_ai_4a3a},
+  {0x1590A, fn_1590A},
   {0x15ABA, step_dino_ai_4bd0},
   {0x15BE6, step_dino_ai_4ca2},
   {0x15CBF, step_dino_ai_4cde},
+  {0x15E16, fn_15E16},
   {0x15F9E, step_dino_ai_4e0a},
+  {0x160F9, step_dino_ai_4ea0},
   {0x161C8, step_dino_ai_4edc},
+  {0x163B8, step_dino_ai_4f72},
   {0x16527, step_dino_ai_5008},
   {0x16692, step_dino_ai_5062},
+  {0x16897, step_dino_ai_5116},
   {0x169B3, step_dino_ai_51e8},
   {0x16B49, step_dino_ai_52ba},
+  {0x16A9A, step_dino_ai_529c},
+  {0x16DD5, fn_16DD5},
   {0x16C7B, fn_16C7B},
+  {0x16FF2, fn_16FF2},
   {0x170D0, set_dino_pen_field8},
   {0x17118, load_pens_picture},
   {0x17167, randomize_pen_frame_offsets},
@@ -954,7 +962,7 @@ static const DispEntry g_disp[947] = {
   {0x301F5, fn_301F5},
 };
 
-#define N_DISP 947
+#define N_DISP 955
 #define CODE_END 0x00295u  /* startup end; real code begins here */
 #define CODE_TOP 0x301F5u
 

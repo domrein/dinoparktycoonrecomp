@@ -76,12 +76,18 @@ A name is earned from a traced read, a traced write, or a caller.
 
 ## To do
 
-- [ ] Top priority: opening the park after the guided opening purchases quits with the game's own memory err 3. Unfixed.
-  Reproduction, window 1280x720: New Game, dismiss the bank loan, choose OK on the guided-tutorial prompt (or Cancel to skip it), buy Desert land, a Wood fence on the first plot, hire a Tour Guide, buy an Ornithomimus and place it on that plot, buy Grass & Flowers, then click PARK. The log loads ORINTH.ACT and prints memory err 3 at -1703914... bytes=217152 maxblk=112784 lokd=167328, then exits.
-  Evidence: the same line and the same byte counts on origin/main at d215d10 in both guided and skipped games, and on 7e49679 (PR #214, this morning) and 96b9168 (PR #213, Dec 23) with the same purchases and no tutorial prompt. A gdb backtrace at the error printer fn_2E5C1 (show_memory_error) is lock_handle <- draw_shape_clipped <- draw_shape_and_mark_dirty <- update_pen_dinos <- run_view_event_loop <- enter_park_view. So error 3 is lock_handle failing to bring back a block whose handle has the moved bit set.
-  Ruled out: today's decomp batches, because Dec 23 already fails the same way. The guided tutorial itself, because Cancel fails too. The shutdown heap dump (13 blocks, [ems] 0 of 128 pages allocated) is after the game's own exit and is not the crash state. EMS is detected and mapped during the employment office (handle 1: 64 pages, then maps), so 0 pages allocated at exit does not show that EMS was never set up.
-  Still unknown: the root cause. Whether the loader list at ds:[0x7442] is empty or a loader has no capacity when swap-out fails. Whether the locked total is the reason nothing can be swapped. Whether another dinosaur species fails: a Coelophysis click run stayed up 15 seconds, but COEL.ACT never appeared in its log, so that run does not answer it. Builds older than 96b9168 were not tested. A later diagnostic build reached strings.dat after ORINTH.ACT and the log ends there with no memory err line and no diagnostic dump, so it does not show a survival.
-  Next step: dump the active loader list and each loader capacity, and the handle being locked, at the lock_handle error-3 path, before changing any memory-manager code. Do not enlarge the heap or ignore the error.
+- [x] Top priority: opening the park after the opening purchases quit with the game's own memory err 3. Fixed by adding the missing species dispatch entries.
+  Reproduction, window 1280x720: New Game, dismiss the bank loan, choose OK on the guided-tutorial prompt (or Cancel to skip it), buy Desert land, a Wood fence on the first plot, hire a Tour Guide, buy an Ornithomimus and place it on that plot, buy Grass & Flowers, then click PARK. Before the fix the log loaded ORINTH.ACT and printed memory err 3 at -1703914... bytes=217152 maxblk=112784 lokd=167328, then exited.
+  This was not an out-of-memory failure and not a failed reload. bytes, maxblk and lokd are the free-byte, largest-free-block and locked-byte totals from get_heap_stats, and the heap still had 217152 free bytes. A diagnostic at the failing lock_handle call showed the handle argument was 0016:0178, which is not an entry in the handle table at ds:0x3F51. The bytes there are code (06 CD 66 5E 1F 8B E5 5D CB, ending in mov bp, sp; pop bp; retf). lock_handle read those code bytes as a moved handle whose size field was 386656 bytes, then reported error 3 when it could not allocate that bogus block.
+  Root cause: the Ornithomimus species handler at linear 0x16FF2 (13C5:33A2) was not in the dispatch table. update_pen_dinos calls the species method at dino +0x3C through dispatch_far. On a miss the handler never ran, so the animation-table pointer at dino +0x34 stayed 0000:0000. update_pen_dinos then read shape indices from 0000:0000 + frame*2. Frame 0x11 produced shape index 912E, and draw_shape_clipped read that DG_FONT record's handle field, which was 0016:0178. The cleaned bodies of update_pen_dinos, draw_shape_and_mark_dirty and draw_shape_clipped match the original instructions for the shape-index push and the handle lock. The failing lock was the original path, not the widescreen wings path.
+  Fix: add dispatch entries for every species handler that was missing: 0x1590A Allosaurus, 0x15E16 Diplodocus, 0x160F9 Panaplosaurus, 0x163B8 Saurolophus, 0x16897 Triceratops, 0x16A9A Hypsilophodon, 0x16DD5 Apatosaurus and 0x16FF2 Ornithomimus. Apatosaurus and Ornithomimus had no separate compiled body, because the lifter folded them into the tail of fn_16C7B and dropped the opening push bp (and, for Apatosaurus, mov bp, sp). Those two bodies are in step_dino_ai_538c.c and step_dino_ai_5440.c, restored from the image. The dispatch table was 947 entries and is now 955. The declared array size, N_DISP and the entry count are all 955. GCC only warns on excess initializers and drops them, so a table declared smaller than its initializer silently loses the last entries.
+  recomp_dispatch on an unknown target: it records the miss for the lifter list, prints a MISS line only when DINO_TRACE is set, and returns 0. It does not itself remove the dummy return address. The callers do: dispatch_far adds 4 to SP and dispatch_near adds 2 to SP when recomp_dispatch returns 0, so a miss leaves the stack balanced. The called handler simply does not run, which is why dino +0x34 stayed null.
+  Regression test: bin/species_dispatch_test checks that all 19 species handlers in the species table (record +4, copied to dino +0x3C) are present in recomp_dispatch.c, and that the declared size, N_DISP and entry count match. Vegasaurus is a twentieth record with a null function pointer and is not a handler.
+  Evidence before the fix: the same memory err line on origin/main in both guided and skipped games, and on 7e49679 and 96b9168. A gdb backtrace at show_memory_error is lock_handle <- draw_shape_clipped <- draw_shape_and_mark_dirty <- update_pen_dinos <- run_view_event_loop <- enter_park_view.
+
+- [ ] Follow-up, not checked here: look for other function-pointer tables whose targets are missing from the dispatch table.
+- [ ] Follow-up, not investigated: three shots a few seconds apart did not confirm that the Ornithomimus moves or animates. One clean guided shot shows it at the left edge of the pen. Later shots either had a dialog open or had scrolled away from the pen.
+- [ ] Note: the "[stall] the screen has not changed in 30s" line in the park runs was an open dialog (hungry, or end of winter quarter), not a freeze. Before those dialogs the visitors moved and the cash total changed, and both guided and skipped runs stayed up for 3 minutes with no memory err.
 
 - [ ] Unverified, playthrough cut off before checking: the General Ledger thumbs-up button may not close the ledger.
 - [ ] Unverified, playthrough cut off before checking: how to exit the General Store catalog.
@@ -971,8 +977,8 @@ over the current screen.
   The lifted tails of `0x15764` and `0x15CBF` also held two separate species
   handlers, `0x1590A` (Allosaurus, `step_dino_ai_4ab2`) and `0x15E16`
   (Diplodocus, `step_dino_ai_4d56`); both are cleaned in their own files with
-  their own tests, but neither is in the 947-entry dispatch table, so indirect
-  calls through their species pointers still miss, as before.
+  their own tests, but neither was in the dispatch table at that time (947 entries), so indirect
+  calls through their species pointers missed. Both were added later with the park-open fix; the dispatch table is now 955 entries.
   Constants recorded, unchanged: `0x14326` compares a slot position with
   `0x280` (640), a coordinate limit rather than a 320/200 screen size;
   the Diplodocus init at `0x15E16` stores `0x7B` (123) and `0x15` (21) to
@@ -987,7 +993,7 @@ over the current screen.
   The lifted tails also held four separate species handlers, cleaned in their own files with their own tests:
   `0x160F9` (Panaplosaurus, `step_dino_ai_4ea0`), `0x163B8` (Saurolophus, `step_dino_ai_4f72`),
   `0x16897` (Triceratops, `step_dino_ai_5116`) and `0x16A9A` (Hypsilophodon, `step_dino_ai_529c`).
-  None of the four is in the 947-entry dispatch table, so indirect calls through their species pointers still miss, as before.
+  None of the four was in the dispatch table at that time (947 entries), so indirect calls through their species pointers missed. All four were added later with the park-open fix; the dispatch table is now 955 entries.
   Constants recorded, unchanged: `0x15F9E` is port_int in the ledger only because a word of its tail jump table
   decodes as `in al, dx`; it does not access a port. `0x16692` has `mov bx, 0xC8` twice, the divisor of
   `rand() % 200` stored to record +0x28, a random range rather than the 200-line screen height.

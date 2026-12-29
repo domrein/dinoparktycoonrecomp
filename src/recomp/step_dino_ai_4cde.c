@@ -9,7 +9,7 @@
  * decoded as code and the separate species handler at linear 0x15E16
  * (Diplodocus, species table entry 7, pointer at ds:0x45F2), whose push bp
  * byte was decoded as part of the table. Nothing in fn_15CBF jumps there.
- * 0x15E16 is not in the dispatch table. It is cleaned separately in
+ * 0x15E16 was not in the dispatch table until the park-open fix. It is cleaned separately in
  * step_dino_ai_4d56.c.
  *
  * The name step_dino_ai_4cde is inferred from behavior (script table at

@@ -11,9 +11,9 @@
  *
  * Far call, entry 13C5:24A9. One far pointer argument ss:[bp+6]:[bp+8]
  * (dinosaur instance record). SI saved. Stack check.
- * 0x160F9 has no dispatch table entry, so an indirect call through the
- * species pointer currently misses; the dispatch table is left at 947
- * entries.
+ * 0x160F9 had no dispatch table entry, so an indirect call through the
+ * species pointer missed; the dispatch table was left at 947
+ * entries. It is now dispatched; the table has 955 entries.
  *
  * The name step_dino_ai_4ea0 is inferred from behavior (script table at
  * ds:0x4EA0). fn_160F9 is a one-line shim.

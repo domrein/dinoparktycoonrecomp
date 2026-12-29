@@ -12,7 +12,7 @@
  * (Saurolophus, pointer at ds:0x46C4), whose push bp was decoded as part of
  * the table. After that handler's retf comes its jump table at cs:0x28CD,
  * decoded as code, and the lift falls through into fn_16527. Nothing in
- * fn_161C8 jumps into the tail. 0x163B8 is not in the dispatch table. It is
+ * fn_161C8 jumps into the tail. 0x163B8 was not in the dispatch table until the park-open fix. It is
  * cleaned separately in step_dino_ai_4f72.c.
  *
  * The name step_dino_ai_4edc is inferred from behavior (script table at

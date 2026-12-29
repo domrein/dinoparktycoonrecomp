@@ -11,9 +11,9 @@
  *
  * Far call, entry 13C5:21C6. Two far pointer arguments: ss:[bp+6]:[bp+8]
  * (dinosaur instance record) and ss:[bp+0xA]. SI saved. Stack check.
- * 0x15E16 has no dispatch table entry, so an indirect call through the
- * species pointer currently misses; the dispatch table is left at 947
- * entries.
+ * 0x15E16 had no dispatch table entry, so an indirect call through the
+ * species pointer missed; the dispatch table was left at 947
+ * entries. It is now dispatched; the table has 955 entries.
  *
  * Widescreen: the ledger flags fn_15CBF, whose lifted body holds this
  * routine. Its constants 0x7B (123) and 0x15 (21) are stored to the record
@@ -309,5 +309,5 @@ void step_dino_ai_4d56(CPU *cpu)
     far_return(cpu);                         /* retf */
 }
 
-/* 0x15E16: address of this handler; no dispatch entry reaches it yet. */
+/* 0x15E16: address of this handler; dispatch entry added with the park-open fix. */
 void fn_15E16(CPU *cpu) { step_dino_ai_4d56(cpu); }
