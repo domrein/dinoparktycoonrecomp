@@ -1018,3 +1018,17 @@ over the current screen.
   those entries are in segment 2742 (split tails); kept as lifted. `0x2710D` has four
   unreachable duplicate jmps, kept only in the commented lifted copy. The other lifted
   functions in `recomp_013.c` are left for later. No timing busy-waits in this batch.
+
+- [x] Decompile core game helpers batch 42 (9 lifted functions in `recomp_013.c`), each with a
+  4000-case full-state fidelity test: `enter_ages_screen` (`0x27764`),
+  `whatare_screen_click_handler` (`0x279A7`), `enter_whatare_screen` (`0x27A52`),
+  `mark_auction_species_removed` (`0x27C6A`), `draw_centered_text_lines` (`0x27D79`),
+  `auction_bidding_continues` (`0x27E7E`), `disable_auction_icons` (`0x28025`),
+  `read_save_slot_name` (`0x2994D`) and `shift_ledger_entries` (`0x2C7E2`).
+  Screen constants: none of these 9 has a 320/200/4:3 constant. The lifted body of `0x27764`
+  runs past its retf into `0x2782A`, and that of `0x279A7` into `0x27A52` and `0x27B0F`;
+  nothing before the retf jumps there, so the cleaned bodies stop at the retf (the tails stay
+  in the commented lifted copies). `0x279A7` sets `cpu->cs = SEG_2619` although it is in
+  segment 2742; kept as lifted. Comment fix: `draw_types_page` said ds:0x6BED is "types.pic";
+  the EXE string there is "whatare.pic". The three big ones in `recomp_013.c` (`0x26876`,
+  `0x2769D`, `0x2954F`) are left for later. No timing busy-waits in this batch.

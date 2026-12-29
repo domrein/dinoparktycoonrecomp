@@ -577,3 +577,12 @@ address,status,name,note
 0x2796E,named,enter_whatare_picture_screen,cleaned body in enter_whatare_picture_screen.c; name inferred; fn_2796E is the shim; fidelity fn_2796E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
 0x27B0F,named,reset_auction_state,cleaned body in reset_auction_state.c; name inferred; fn_27B0F is the shim; fidelity fn_27B0F_test 4000 cases; deviations: none
 0x27B4F,named,clear_auction_removed_flags,cleaned body in clear_auction_removed_flags.c; name inferred; fn_27B4F is the shim; fidelity fn_27B4F_test 4000 cases; deviations: none
+0x27764,named,enter_ages_screen,cleaned body in enter_ages_screen.c; name inferred; fn_27764 is the shim; fidelity fn_27764_test 4000 cases; unreachable tail fn_2782A kept only in comment; deviations: none
+0x279A7,named,whatare_screen_click_handler,cleaned body in whatare_screen_click_handler.c; name inferred; fn_279A7 is the shim; fidelity fn_279A7_test 4000 cases; lifted cs SEG_2619 kept; unreachable tail fn_27A52/fn_27B0F kept only in comment; deviations: none
+0x27A52,named,enter_whatare_screen,cleaned body in enter_whatare_screen.c; name inferred; fn_27A52 is the shim; fidelity fn_27A52_test 4000 cases; deviations: none
+0x27C6A,named,mark_auction_species_removed,cleaned body in mark_auction_species_removed.c; name inferred; fn_27C6A is the shim; fidelity fn_27C6A_test 4000 cases; deviations: none
+0x27D79,named,draw_centered_text_lines,cleaned body in draw_centered_text_lines.c; name inferred; fn_27D79 is the shim; fidelity fn_27D79_test 4000 cases; deviations: none
+0x27E7E,named,auction_bidding_continues,cleaned body in auction_bidding_continues.c; name inferred; fn_27E7E is the shim; fidelity fn_27E7E_test 4000 cases; deviations: none
+0x28025,named,disable_auction_icons,cleaned body in disable_auction_icons.c; name inferred; fn_28025 is the shim; fidelity fn_28025_test 4000 cases; deviations: none
+0x2994D,named,read_save_slot_name,cleaned body in read_save_slot_name.c; name inferred; fn_2994D is the shim; fidelity fn_2994D_test 4000 cases; deviations: none
+0x2C7E2,named,shift_ledger_entries,cleaned body in shift_ledger_entries.c; name inferred; fn_2C7E2 is the shim; fidelity fn_2C7E2_test 4000 cases; deviations: none
