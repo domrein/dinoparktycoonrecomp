@@ -537,3 +537,17 @@ address,status,name,note
 0x1D786,named,step_land_sprite_0,cleaned body in step_land_sprite_0.c; name inferred (steps the first land sprite record; jump table cs:0x845; 0xC8 is a random modulus); fn_1D786 is the shim; fidelity fn_1D786_test 4000 cases; deviations: none
 0x1E556,named,load_panel_object_view,cleaned body in load_panel_object_view.c; name inferred (loads the view level of a panel object record if not loaded); fn_1E556 is the shim; fidelity fn_1E556_test 4000 cases; deviations: none
 0x1E6DB,named,update_staff_hire_icons,cleaned body in update_staff_hire_icons.c; name inferred (enables the staff hire + and - icons from the saved staff count); fn_1E6DB is the shim; fidelity fn_1E6DB_test 4000 cases; deviations: none
+
+0x23514,named,store_help_key_handler,cleaned body in store_help_key_handler.c; name inferred; fn_23514 is the shim; fidelity fn_23514_test 4000 cases; deviations: none
+0x23AAE,named,enter_store_screen,cleaned body in enter_store_screen.c; name inferred; fn_23AAE is the shim; fidelity fn_23AAE_test 4000 cases; deviations: none
+0x24532,named,setup_store_screen,cleaned body in setup_store_screen.c; name inferred; fn_24532 is the shim; fidelity fn_24532_test 4000 cases; deviations: none
+0x24626,named,reload_blueprint_picture,cleaned body in reload_blueprint_picture.c; name inferred; fn_24626 is the shim; fidelity fn_24626_test 4000 cases; deviations: none
+0x247FA,named,draw_dinomart_species_picture,cleaned body in draw_dinomart_species_picture.c; name inferred; fn_247FA is the shim; fidelity fn_247FA_test 4000 cases; deviations: none
+0x24896,named,position_dinocity_banner,cleaned body in position_dinocity_banner.c; name inferred; fn_24896 is the shim; fidelity fn_24896_test 4000 cases; deviations: none
+0x25019,named,species_has_pen_space,cleaned body in species_has_pen_space.c; name inferred; fn_25019 is the shim; fidelity fn_25019_test 4000 cases; deviations: none
+0x258BB,named,draw_centered_money_box,cleaned body in draw_centered_money_box.c; name inferred; fn_258BB is the shim; fidelity fn_258BB_test 4000 cases; deviations: none
+0x26197,named,enter_picture_text_screen,cleaned body in enter_picture_text_screen.c; name inferred; fn_26197 is the shim; fidelity fn_26197_test 4000 cases; deviations: none
+0x261C0,named,picture_screen_click_handler,cleaned body in picture_screen_click_handler.c; name inferred; fn_261C0 is the shim; fidelity fn_261C0_test 4000 cases; deviations: none
+0x26290,named,picture_text_draw_hook_noop,cleaned body in picture_text_draw_hook_noop.c; name inferred; fn_26290 is the shim; fidelity fn_26290_test 4000 cases; deviations: none
+0x262A0,named,unreferenced_noop_hook,cleaned body in unreferenced_noop_hook.c; name inferred; fn_262A0 is the shim; fidelity fn_262A0_test 4000 cases; deviations: none
+0x26319,named,picture_text_help_key_handler,cleaned body in picture_text_help_key_handler.c; name inferred; fn_26319 is the shim; fidelity fn_26319_test 4000 cases; deviations: none
