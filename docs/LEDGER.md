@@ -11,9 +11,9 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 483 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 451 |
+| Status `named` | 452 |
 | Status `native` | 0 |
-| Status `blocked` | 1 |
+| Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
 | Leaves (no calls except `fn_031FF`, no indirect dispatch) | 531 (149 still lifted) |
@@ -183,7 +183,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0ABE8 | init_linear_window | named | init_linear_window.c:121; init_linear_window.c:171 | cleaned body in init_linear_window.c; name inferred; fn_0ABE8 is the shim; fidelity fn_0ABE8_test 4000 cases; deviations: none |
 | 0x0AC38 | copy_linear_block | named | copy_linear_block.c:144; copy_linear_block.c:199 | cleaned body in copy_linear_block.c; name inferred; fn_0AC38 is the shim; fidelity fn_0AC38_test 4000 cases; deviations: none |
 | 0x0ACC7 | copy_far_bytes | named | copy_far_bytes.c:88; copy_far_bytes.c:126 | cleaned body in copy_far_bytes.c; name inferred; fn_0ACC7 is the shim; fidelity fn_0ACC7_test 4000 cases; quirk kept: AX read from ss:[bp+0x12] after BP restored (caller bp); deviations: none |
-| 0x0ACEC |  | blocked | recomp_006.c:26 | stopped on the timing guardrail: busy-waits on port 0x3DA (vertical retrace) before the DAC upload; post-retf entry sets cs:[0x1C]=0x140 when the destination segment is 0; question for Paul in cleanup-log.md Open questions |
+| 0x0ACEC | load_palette_retrace | named | load_palette_retrace.c:263; load_palette_retrace.c:473 | cleaned body in load_palette_retrace.c; name inferred; fn_0ACEC is the shim; fidelity fn_0ACEC_test 4000 cases; deviations: none; retrace wait unchanged (approved by Paul 2026-12-29); unreachable post-retf tail kept verbatim with cs:[0x1C]=0x140 |
 | 0x0AE54 | draw_sheet_cell | named | draw_sheet_cell.c:215; draw_sheet_cell.c:345 | cleaned body in draw_sheet_cell.c; name inferred (8x8/16x16 cells of a 128-wide sheet; copy/transparent/fill); screen path hardcodes stride 0x140; no caller found; fn_0AE54 is the shim; fidelity fn_0AE54_test 3000 cases; deviations: none |
 | 0x0AF6F | blit_sprite_mode_x | named | blit_sprite_mode_x.c:226; blit_sprite_mode_x.c:337 | cleaned body in blit_sprite_mode_x.c; name inferred (planar bitmap blit with transparency/recolor); fn_0AF6F is the shim; fidelity fn_0AF6F_test 600 cases; deviations: none; widescreen: reads stride cs:[0x2C] |
 | 0x0B099 | set_plane_stride | named | set_plane_stride.c:81; set_plane_stride.c:120 | cleaned body in set_plane_stride.c; name inferred from the cs:[0x2C] stride write; fn_0B099 is the shim; fidelity fn_0B099_test 6160 cases; deviations: none |

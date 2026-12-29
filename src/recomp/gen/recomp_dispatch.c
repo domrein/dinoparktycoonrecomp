@@ -397,7 +397,7 @@ static const DispEntry g_disp[947] = {
   {0x0ABE8, init_linear_window},
   {0x0AC38, copy_linear_block},
   {0x0ACC7, copy_far_bytes},
-  {0x0ACEC, fn_0ACEC},
+  {0x0ACEC, load_palette_retrace},
   {0x0AE54, draw_sheet_cell},
   {0x0AF6F, blit_sprite_mode_x},
   {0x0B099, set_plane_stride},

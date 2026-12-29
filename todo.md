@@ -512,6 +512,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `load_level_entries` (`0x0DD23`) and `create_object_from_entry` (`0x0E1D5`).
   No 320/200/4:3 constants in these functions. `0x0CF9D`, `0x0D847` and
   `0x0DC9E` have no caller found in DINOPARK.EXE (possibly unused code).
+- [x] Decompile `fn_0ACEC` (`0x0ACEC`, the last lifted function in `recomp_006.c`) as
+  `load_palette_retrace` (inferred), with a 4000-case full-state fidelity test.
+  Paul approved this on 2026-12-29 with the port 0x3DA refresh wait kept exactly
+  as is; no other timing code is approved. The separate routine after its retf
+  is preserved verbatim, including `cs:[0x1C] = 0x140` for a destination segment
+  of 0 (widescreen: still to be handled there).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

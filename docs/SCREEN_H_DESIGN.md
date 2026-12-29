@@ -100,7 +100,7 @@ that constant there (guide section 2).
 | linear_getpixel (fn_0A34C), draw_hline (fn_0A379), xor_hline (fn_0A41E), linear_blit (fn_0A2D2, row skip 320 - width), blit_bitmap_clipped (fn_0A207, row step +320) | cleaned | linear y * 320 address math |
 | linear_vline (fn_0A4C0) | cleaned | y * 320, and row step 0x13F (see SCREEN_LAST_X) |
 | draw_sheet_cell | cleaned | cs:[0x1C] = 0x140 default destination stride when the destination segment is 0 (survey: uncertain) |
-| fn_0ACEC | lifted | same cs:[0x1C] = 0x140 default (uncertain) |
+| fn_0ACEC | cleaned | same cs:[0x1C] = 0x140 default (uncertain); only in the separate post-retf tail, kept verbatim |
 | fn_0BDD6, fn_1446A, fn_17AA6 | lifted | argument 320 to fn_0B099 |
 | fn_17AA6, fn_17B50, fn_0F033, fn_0F0C5 | lifted | argument 320 to fn_09429 virtual-width setup |
 | clip_screen_rect, redraw_dirty_tile, redraw_dirty_tile_world, blit_buffer_clamped_to_screen, shift_objects_d_e_by_viewport | cleaned | right clip / viewport compare (see clip edges) |
