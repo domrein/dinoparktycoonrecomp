@@ -828,14 +828,17 @@ void animate_pen_records(CPU *cpu); /* 0x14177; name inferred from behavior, fn_
 void fn_141ED(CPU *cpu);
 void clear_draw_list(CPU *cpu); /* 0x141ED; name inferred from behavior, fn_141ED is its shim */
 void fn_14211(CPU *cpu);
+void draw_draw_list(CPU *cpu); /* 0x14211; name inferred from behavior, fn_14211 is its shim */
 void fn_1426B(CPU *cpu);
 void add_draw_list_entry(CPU *cpu); /* 0x1426B; name inferred from behavior, fn_1426B is its shim */
 void fn_142D0(CPU *cpu);
 void remove_park_actor(CPU *cpu); /* 0x142D0; name inferred from behavior, fn_142D0 is its shim */
 void fn_14326(CPU *cpu);
+void update_actor_slots(CPU *cpu); /* 0x14326; name inferred from behavior, fn_14326 is its shim */
 void fn_1446A(CPU *cpu);
 void update_pen_dinos(CPU *cpu); /* 0x1446A; name inferred from behavior, fn_1446A is its shim */
 void fn_14AB3(CPU *cpu);
+void plan_actor_path(CPU *cpu); /* 0x14AB3; name inferred from behavior, fn_14AB3 is its shim */
 void fn_14CAB(CPU *cpu);
 void commit_actor_location(CPU *cpu); /* 0x14CAB; name inferred from behavior, fn_14CAB is its shim */
 void fn_14CFC(CPU *cpu);
@@ -845,14 +848,23 @@ void spawn_park_actor(CPU *cpu); /* 0x1518F; name inferred from behavior, fn_151
 void fn_15437(CPU *cpu);
 void step_park_actor(CPU *cpu); /* 0x15437; name inferred from behavior, fn_15437 is its shim */
 void fn_1555C(CPU *cpu);
+void init_park_actors(CPU *cpu); /* 0x1555C; name inferred from behavior, fn_1555C is its shim */
 void fn_15615(CPU *cpu);
+void update_park_actor_sprites(CPU *cpu); /* 0x15615; name inferred from behavior, fn_15615 is its shim */
 void fn_15723(CPU *cpu);
 void set_actor_sprite_size(CPU *cpu); /* 0x15723; name inferred from behavior, fn_15723 is its shim */
 void fn_15764(CPU *cpu);
+void step_dino_ai_4a3a(CPU *cpu); /* 0x15764; name inferred from behavior, fn_15764 is its shim */
+void fn_1590A(CPU *cpu);
+void step_dino_ai_4ab2(CPU *cpu); /* 0x1590A; name inferred from behavior, fn_1590A is its shim; not in the dispatch table */
 void fn_15ABA(CPU *cpu);
 void step_dino_ai_4bd0(CPU *cpu); /* 0x15ABA; name inferred from behavior, fn_15ABA is its shim */
 void fn_15BE6(CPU *cpu);
+void step_dino_ai_4ca2(CPU *cpu); /* 0x15BE6; name inferred from behavior, fn_15BE6 is its shim */
 void fn_15CBF(CPU *cpu);
+void step_dino_ai_4cde(CPU *cpu); /* 0x15CBF; name inferred from behavior, fn_15CBF is its shim */
+void fn_15E16(CPU *cpu);
+void step_dino_ai_4d56(CPU *cpu); /* 0x15E16; name inferred from behavior, fn_15E16 is its shim; not in the dispatch table */
 void fn_15F9E(CPU *cpu);
 void fn_161C8(CPU *cpu);
 void fn_16527(CPU *cpu);

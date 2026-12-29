@@ -8,15 +8,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | Measure | Count |
 |---|---|
-| Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 446 |
+| Functions (dispatch table plus defined bodies) | 949 |
+| Status `lifted` | 438 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 489 |
+| Status `named` | 499 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 550 (140 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 557 (140 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -356,15 +356,25 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x140D1 | draw_pen_overlays | named | draw_pen_overlays.c:92; draw_pen_overlays.c:165 | cleaned body in draw_pen_overlays.c; name inferred; fn_140D1 is the shim; fidelity fn_140D1_test 4000 cases; deviations: none |
 | 0x14177 | animate_pen_records | named | animate_pen_records.c:90; animate_pen_records.c:144 | cleaned body in animate_pen_records.c; name inferred; fn_14177 is the shim; fidelity fn_14177_test 4000 cases; unreachable copy of clear_draw_list (fn_141ED) after retf kept in comment; deviations: none |
 | 0x141ED | clear_draw_list | named | clear_draw_list.c:46; clear_draw_list.c:64 | cleaned body in clear_draw_list.c; name inferred (memset(far ds:[0xA490] |
+| 0x14211 | draw_draw_list | named | draw_draw_list.c:69; draw_draw_list.c:112 | cleaned body in draw_draw_list.c; name inferred; fn_14211 is the shim; fidelity fn_14211_test 4000 cases; deviations: none |
 | 0x1426B | add_draw_list_entry | named | add_draw_list_entry.c:90; add_draw_list_entry.c:138 | cleaned body in add_draw_list_entry.c; name inferred; fn_1426B is the shim; fidelity fn_1426B_test 4000 cases; deviations: none |
 | 0x142D0 | remove_park_actor | named | remove_park_actor.c:78; remove_park_actor.c:120 | cleaned body in remove_park_actor.c; name inferred (0x30-byte actor record far ds:[0xA5EE][index]: +0x12 = -1; linked 11-byte slot +6 = -1; dec ds:[0x452C] |
+| 0x14326 | update_actor_slots | named | update_actor_slots.c:150; update_actor_slots.c:266 | cleaned body in update_actor_slots.c; name inferred; fn_14326 is the shim; fidelity fn_14326_test 4000 cases; compares slot position with 0x280 (640; not a screen constant); deviations: none |
 | 0x1446A | update_pen_dinos | named | update_pen_dinos.c:688; update_pen_dinos.c:1278 | cleaned body in update_pen_dinos.c; name inferred (per-frame update and draw of pen dinosaurs: animation |
+| 0x14AB3 | plan_actor_path | named | plan_actor_path.c:232; plan_actor_path.c:436 | cleaned body in plan_actor_path.c; name inferred; fn_14AB3 is the shim; fidelity fn_14AB3_test 4000 cases; deviations: none |
 | 0x14CAB | commit_actor_location | named | commit_actor_location.c:70; commit_actor_location.c:108 | cleaned body in commit_actor_location.c; name inferred (0x30-byte actor record: +0x1A = (+0x26 == -1) ? 0 : 1; dec ds:0xA498[+4]; inc ds:0xA498[+6]; if +0xC == 2 then +0x1C = 0); fn_14CAB is the shim; fidelity fn_14CAB_test 4000 cases; deviations: none |
 | 0x14CFC | update_park_actor | named | update_park_actor.c:801; update_park_actor.c:1104 | cleaned body in update_park_actor.c; name inferred; fn_14CFC is the shim; fidelity fn_14CFC_test 4000 cases; deviations: none |
 | 0x1518F | spawn_park_actor | named | spawn_park_actor.c:357; spawn_park_actor.c:595 | cleaned body in spawn_park_actor.c; name inferred; fn_1518F is the shim; fidelity fn_1518F_test 4000 cases; deviations: none |
 | 0x15437 | step_park_actor | named | step_park_actor.c:285; step_park_actor.c:428 | cleaned body in step_park_actor.c; name inferred; fn_15437 is the shim; fidelity fn_15437_test 4000 cases; deviations: none (unreachable tail after retf at L_fn_15437_000120 kept only in the commented lifted copy) |
+| 0x1555C | init_park_actors | named | init_park_actors.c:113; init_park_actors.c:203 | cleaned body in init_park_actors.c; name inferred; fn_1555C is the shim; fidelity fn_1555C_test 4000 cases; deviations: none |
+| 0x15615 | update_park_actor_sprites | named | update_park_actor_sprites.c:125; update_park_actor_sprites.c:226 | cleaned body in update_park_actor_sprites.c; name inferred; fn_15615 is the shim; fidelity fn_15615_test 4000 cases; deviations: none |
 | 0x15723 | set_actor_sprite_size | named | set_actor_sprite_size.c:64; set_actor_sprite_size.c:95 | cleaned body in set_actor_sprite_size.c; name inferred (copy sprite width/height from ds:0xA4E0[actor+0x2C] to actor +0x16/+0x18); fn_15723 is the shim; fidelity fn_15723_test 4000 cases; deviations: none |
+| 0x15764 | step_dino_ai_4a3a | named | step_dino_ai_4a3a.c:369; step_dino_ai_4a3a.c:523 | cleaned body in step_dino_ai_4a3a.c; name inferred; Albertosaurus species handler; fn_15764 is the shim; fidelity fn_15764_test 4000 cases; lifted tail held the separate Allosaurus handler 0x1590A; deviations: none |
+| 0x1590A | step_dino_ai_4ab2 | named | step_dino_ai_4ab2.c:193; step_dino_ai_4ab2.c:343 | cleaned body in step_dino_ai_4ab2.c; name inferred; Allosaurus species handler folded into the lifted tail of fn_15764; fn_1590A is the shim; not in the dispatch table; fidelity fn_1590A_test 4000 cases; deviations: none |
 | 0x15ABA | step_dino_ai_4bd0 | named | step_dino_ai_4bd0.c:192; step_dino_ai_4bd0.c:309 | cleaned body in step_dino_ai_4bd0.c; name inferred; fn_15ABA is the shim; fidelity fn_15ABA_test 4000 cases; deviations: none |
+| 0x15BE6 | step_dino_ai_4ca2 | named | step_dino_ai_4ca2.c:110; step_dino_ai_4ca2.c:192 | cleaned body in step_dino_ai_4ca2.c; name inferred; Coelophysis species handler; fn_15BE6 is the shim; fidelity fn_15BE6_test 4000 cases; deviations: none |
+| 0x15CBF | step_dino_ai_4cde | named | step_dino_ai_4cde.c:318; step_dino_ai_4cde.c:446 | cleaned body in step_dino_ai_4cde.c; name inferred; Corythosaurus species handler; fn_15CBF is the shim; fidelity fn_15CBF_test 4000 cases; ledger port_int yes comes from tail data decoded as code; lifted tail held the separate Diplodocus handler 0x15E16; deviations: none |
+| 0x15E16 | step_dino_ai_4d56 | named | step_dino_ai_4d56.c:180; step_dino_ai_4d56.c:313 | cleaned body in step_dino_ai_4d56.c; name inferred; Diplodocus species handler folded into the lifted tail of fn_15CBF; fn_15E16 is the shim; not in the dispatch table; fidelity fn_15E16_test 4000 cases; init stores 0x7B and 0x15 to record +0xC/+0xE; deviations: none |
 | 0x16527 | step_dino_ai_5008 | named | step_dino_ai_5008.c:231; step_dino_ai_5008.c:358 | cleaned body in step_dino_ai_5008.c; name inferred; fn_16527 is the shim; fidelity fn_16527_test 4000 cases; deviations: none |
 | 0x170D0 | set_dino_pen_field8 | named | set_dino_pen_field8.c:70; set_dino_pen_field8.c:102 | cleaned body in set_dino_pen_field8.c; name inferred; fn_170D0 is the shim; fidelity fn_170D0_test 4000 cases; deviations: none |
 | 0x17198 | release_pen_sprite | named | release_pen_sprite.c:131; release_pen_sprite.c:231 | cleaned body in release_pen_sprite.c; name inferred; fn_17198 is the shim; fidelity fn_17198_test 4000 cases; deviations: none |

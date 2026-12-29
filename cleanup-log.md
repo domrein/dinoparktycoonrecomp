@@ -2057,3 +2057,20 @@ fn_193A8 enter_credits_screen, fn_193CE credits_click_handler, fn_193F2 fade_cre
 fn_19509 run_exit_sequence, fn_19840 reset_all_object_records, fn_1A649 run_object_script_command
 (names inferred). Each has a 4000-case full-state fidelity test. Deviations: none.
 No timing busy-waits in this batch. fn_19224 widescreen hook and fn_19509 enhancements hook kept.
+## 2026-12-29 — core helpers batch 33 (recomp_009.c)
+
+Cleaned 8 functions: fn_14211 draw_draw_list, fn_14326 update_actor_slots,
+fn_14AB3 plan_actor_path, fn_1555C init_park_actors,
+fn_15615 update_park_actor_sprites, fn_15764 step_dino_ai_4a3a,
+fn_15BE6 step_dino_ai_4ca2, fn_15CBF step_dino_ai_4cde (names inferred).
+Also cleaned the two species handlers folded into lifted tails:
+0x1590A step_dino_ai_4ab2 (Allosaurus) and 0x15E16 step_dino_ai_4d56
+(Diplodocus). They are not added to the dispatch table (still 947 entries).
+Each has a 4000-case full-state fidelity test. Deviations: none.
+
+The fn_15CBF test initially did not seed the jump table cs:0x21BE, so both
+copies took the switch default. After seeding it, the test found that the
+cleaned state 3 case had dropped `mov word es:[bx+0x28], dx`. Restored.
+The fn_15764 and fn_1590A tests now seed their tables too.
+
+fn_13638 was handled separately (now dialog_park_loop) and was not touched by this batch.

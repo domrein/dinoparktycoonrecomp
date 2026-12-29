@@ -940,3 +940,20 @@ over the current screen.
   `0x19840` has no caller found in DINOPARK.EXE (dispatch only).
   `0x19158`, `0x19224` and `0x193CE` carry unreachable copies of the next routines after their retf;
   kept in the comments. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 33 (the 8 lifted functions in `recomp_009.c` from `0x14211`), each with a
+  4000-case full-state fidelity test: `draw_draw_list` (`0x14211`),
+  `update_actor_slots` (`0x14326`), `plan_actor_path` (`0x14AB3`),
+  `init_park_actors` (`0x1555C`), `update_park_actor_sprites` (`0x15615`),
+  `step_dino_ai_4a3a` (`0x15764`, Albertosaurus), `step_dino_ai_4ca2`
+  (`0x15BE6`, Coelophysis) and `step_dino_ai_4cde` (`0x15CBF`, Corythosaurus).
+  The lifted tails of `0x15764` and `0x15CBF` also held two separate species
+  handlers, `0x1590A` (Allosaurus, `step_dino_ai_4ab2`) and `0x15E16`
+  (Diplodocus, `step_dino_ai_4d56`); both are cleaned in their own files with
+  their own tests, but neither is in the 947-entry dispatch table, so indirect
+  calls through their species pointers still miss, as before.
+  Constants recorded, unchanged: `0x14326` compares a slot position with
+  `0x280` (640), a coordinate limit rather than a 320/200 screen size;
+  the Diplodocus init at `0x15E16` stores `0x7B` (123) and `0x15` (21) to
+  record +0xC and +0xE. `0x15CBF` is port_int in the ledger only because its
+  tail data decodes as port instructions; its widescreen column is no.
+  No timing waits in these functions.
