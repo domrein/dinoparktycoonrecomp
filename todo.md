@@ -542,6 +542,14 @@ A name is earned from a traced read, a traced write, or a caller.
   without asking as well, as long as the timing stays exactly the same.
   The BIOS tick wait ds:[0x25A]:ds:[0x258] against ds:[0x3C69] is unchanged.
   No 320/200/4:3 constants in this function.
+- [x] Decompile core game helpers batch 30 (the last 8 lifted functions in `recomp_007.c`), each with a
+  4000-case full-state fidelity test: `load_unc_level_entries` (`0x0E4CB`),
+  `set_picture_header_size` (`0x0E7C8`), `copy_bytes_return_zero` (`0x0EB09`),
+  `set_palette_slot` (`0x0F01D`), `set_palette_color_count` (`0x0F4E8`),
+  `blackout_palette` (`0x0F57D`), `restore_saved_palette` (`0x0F659`) and
+  `draw_rect_outline` (`0x0F732`). No 320/200/4:3 constants in these functions.
+  `0x0F732` has no caller found in DINOPARK.EXE (possibly unused code); `0x0EB09`
+  is stored in driver slot ds:[0xA2BE], which no instruction reads.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

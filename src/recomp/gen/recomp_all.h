@@ -638,14 +638,17 @@ void load_sprite_from_file(CPU *cpu); /* 0x0E281; name inferred from behavior, f
 void fn_0E359(CPU *cpu);
 void load_sprite_control(CPU *cpu); /* 0x0E359; name inferred from behavior, fn_0E359 is its shim */
 void fn_0E4CB(CPU *cpu);
+void load_unc_level_entries(CPU *cpu); /* 0x0E4CB; name inferred from behavior, fn_0E4CB is its shim */
 void fn_0E659(CPU *cpu);
 void release_view_levels(CPU *cpu); /* 0x0E659; name inferred from behavior, fn_0E659 is its shim */
 void fn_0E7C8(CPU *cpu);
+void set_picture_header_size(CPU *cpu); /* 0x0E7C8; name inferred from behavior, fn_0E7C8 is its shim */
 void load_picture(CPU *cpu); /* 0x0E7F5; name inferred from behavior, fn_0E7F5 is its shim */
 void fn_0E7F5(CPU *cpu);
 void fn_0EA3E(CPU *cpu);
 void unpack_rle_bytes(CPU *cpu); /* 0x0EA3E; name inferred from behavior, fn_0EA3E is its shim */
 void fn_0EB09(CPU *cpu);
+void copy_bytes_return_zero(CPU *cpu); /* 0x0EB09; name inferred from behavior, fn_0EB09 is its shim */
 void show_fatal_error(CPU *cpu); /* 0x0EB32; name inferred from behavior, fn_0EB32 is its shim */
 void fn_0EB32(CPU *cpu);
 void fn_0EC2D(CPU *cpu);
@@ -655,20 +658,25 @@ void fn_0EC68(CPU *cpu);
 void fn_0EEDB(CPU *cpu);
 void rotate_palette_ranges(CPU *cpu); /* 0x0EEDB; name inferred from behavior, fn_0EEDB is its shim */
 void fn_0F01D(CPU *cpu);
+void set_palette_slot(CPU *cpu); /* 0x0F01D; name inferred from behavior, fn_0F01D is its shim */
 void fn_0F033(CPU *cpu);
 void load_picture_slot(CPU *cpu); /* 0x0F033; name inferred from behavior, fn_0F033 is its shim */
 void fn_0F0C5(CPU *cpu);
 void init_graphics_driver(CPU *cpu); /* 0x0F0C5; name inferred from behavior, fn_0F0C5 is its shim */
 void fn_0F4E8(CPU *cpu);
+void set_palette_color_count(CPU *cpu); /* 0x0F4E8; name inferred from behavior, fn_0F4E8 is its shim */
 void fn_0F4FE(CPU *cpu);
 void fatal_exit(CPU *cpu); /* 0x0F4FE; name inferred from behavior, fn_0F4FE is its shim */
 void fn_0F57D(CPU *cpu);
+void blackout_palette(CPU *cpu); /* 0x0F57D; name inferred from behavior, fn_0F57D is its shim */
 void fn_0F5C8(CPU *cpu);
 void fade_out_palette(CPU *cpu); /* 0x0F5C8; name inferred from behavior, fn_0F5C8 is its shim */
 void fn_0F659(CPU *cpu);
+void restore_saved_palette(CPU *cpu); /* 0x0F659; name inferred from behavior, fn_0F659 is its shim */
 void fn_0F6A4(CPU *cpu);
 void fade_in_palette(CPU *cpu); /* 0x0F6A4; name inferred from behavior, fn_0F6A4 is its shim */
 void fn_0F732(CPU *cpu);
+void draw_rect_outline(CPU *cpu); /* 0x0F732; name inferred from behavior, fn_0F732 is its shim */
 void fn_0F7A8(CPU *cpu);
 void fill_bitmap_rect(CPU *cpu); /* 0x0F7A8; name inferred from behavior, fn_0F7A8 is its shim */
 void fill_rect_cols(CPU *cpu); /* 0x0F7E9; name inferred from behavior, fn_0F7E9 is its shim */
