@@ -8,15 +8,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | Measure | Count |
 |---|---|
-| Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 380 |
+| Functions (dispatch table plus defined bodies) | 953 |
+| Status `lifted` | 360 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 557 |
+| Status `named` | 581 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 605 (128 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 607 (121 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -38,45 +38,45 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 2 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 3 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 4 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 5 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 6 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 7 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 8 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 9 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 10 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 11 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 12 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 13 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
-| 14 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 15 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
-| 16 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 17 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 18 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 19 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 20 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
-| 21 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
-| 22 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 23 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 24 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 25 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
-| 26 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
-| 27 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
-| 28 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
-| 29 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
-| 30 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
-| 31 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
-| 32 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
-| 33 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
-| 34 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
-| 35 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
-| 36 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
-| 37 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
-| 38 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
-| 39 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
-| 40 | 0x00328 |  | 0 | 12 | 0 | no | yes |  |
+| 2 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 3 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 4 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 5 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 6 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 7 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 8 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 9 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 10 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
+| 11 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 12 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
+| 13 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 14 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 15 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 16 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
+| 17 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
+| 18 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 19 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 20 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 21 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 22 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
+| 23 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
+| 24 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
+| 25 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
+| 26 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
+| 27 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
+| 28 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
+| 29 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
+| 30 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
+| 31 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
+| 32 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
+| 33 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
+| 34 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
+| 35 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
+| 36 | 0x00328 |  | 0 | 12 | 0 | no | yes |  |
+| 37 | 0x0074F |  | 0 | 12 | 0 | no | yes |  |
+| 38 | 0x00A51 |  | 0 | 12 | 0 | no | yes |  |
+| 39 | 0x027E6 |  | 0 | 12 | 2 | yes | no |  |
+| 40 | 0x075AA |  | 0 | 12 | 1 | yes | yes |  |
 
 ## Widescreen top 10
 
@@ -367,11 +367,23 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x15BE6 | step_dino_ai_4ca2 | named | step_dino_ai_4ca2.c:110; step_dino_ai_4ca2.c:192 | cleaned body in step_dino_ai_4ca2.c; name inferred; Coelophysis species handler; fn_15BE6 is the shim; fidelity fn_15BE6_test 4000 cases; deviations: none |
 | 0x15CBF | step_dino_ai_4cde | named | step_dino_ai_4cde.c:318; step_dino_ai_4cde.c:446 | cleaned body in step_dino_ai_4cde.c; name inferred; Corythosaurus species handler; fn_15CBF is the shim; fidelity fn_15CBF_test 4000 cases; ledger port_int yes comes from tail data decoded as code; lifted tail held the separate Diplodocus handler 0x15E16; deviations: none |
 | 0x15E16 | step_dino_ai_4d56 | named | step_dino_ai_4d56.c:180; step_dino_ai_4d56.c:313 | cleaned body in step_dino_ai_4d56.c; name inferred; Diplodocus species handler folded into the lifted tail of fn_15CBF; fn_15E16 is the shim; not in the dispatch table; fidelity fn_15E16_test 4000 cases; init stores 0x7B and 0x15 to record +0xC/+0xE; deviations: none |
+| 0x15F9E | step_dino_ai_4e0a | named | step_dino_ai_4e0a.c:263; step_dino_ai_4e0a.c:404 | cleaned body in step_dino_ai_4e0a.c; name inferred; Edmontosaurus species handler; fn_15F9E is the shim; fidelity fn_15F9E_test 4000 cases; ledger port_int yes comes from tail jump-table data decoded as in al dx; lifted tail held the separate Panaplosaurus handler 0x160F9; deviations: none |
+| 0x160F9 | step_dino_ai_4ea0 | named | step_dino_ai_4ea0.c:118; step_dino_ai_4ea0.c:221 | cleaned body in step_dino_ai_4ea0.c; name inferred; Panaplosaurus species handler folded into the lifted tail of fn_15F9E; fn_160F9 is the shim; not in the dispatch table; fidelity fn_160F9_test 4000 cases; deviations: none |
+| 0x161C8 | step_dino_ai_4edc | named | step_dino_ai_4edc.c:377; step_dino_ai_4edc.c:557 | cleaned body in step_dino_ai_4edc.c; name inferred; Pentaceratops species handler; fn_161C8 is the shim; fidelity fn_161C8_test 4000 cases; lifted tail held the separate Saurolophus handler 0x163B8; deviations: none |
+| 0x163B8 | step_dino_ai_4f72 | named | step_dino_ai_4f72.c:184; step_dino_ai_4f72.c:331 | cleaned body in step_dino_ai_4f72.c; name inferred; Saurolophus species handler folded into the lifted tail of fn_161C8; fn_163B8 is the shim; not in the dispatch table; fidelity fn_163B8_test 4000 cases; deviations: none |
 | 0x16527 | step_dino_ai_5008 | named | step_dino_ai_5008.c:231; step_dino_ai_5008.c:358 | cleaned body in step_dino_ai_5008.c; name inferred; fn_16527 is the shim; fidelity fn_16527_test 4000 cases; deviations: none |
+| 0x16692 | step_dino_ai_5062 | named | step_dino_ai_5062.c:337; step_dino_ai_5062.c:545 | cleaned body in step_dino_ai_5062.c; name inferred; Tyrannosaurus species handler; fn_16692 is the shim; fidelity fn_16692_test 4000 cases; mov bx 0xC8 is rand() %% 200 not screen height; lifted tail held the separate Triceratops handler 0x16897; deviations: none |
+| 0x16897 | step_dino_ai_5116 | named | step_dino_ai_5116.c:139; step_dino_ai_5116.c:246 | cleaned body in step_dino_ai_5116.c; name inferred; Triceratops species handler folded into the lifted tail of fn_16692; fn_16897 is the shim; not in the dispatch table; fidelity fn_16897_test 4000 cases; deviations: none |
+| 0x169B3 | step_dino_ai_51e8 | named | step_dino_ai_51e8.c:197; step_dino_ai_51e8.c:293 | cleaned body in step_dino_ai_51e8.c; name inferred; Deinonychus species handler; fn_169B3 is the shim; fidelity fn_169B3_test 4000 cases; lifted tail held the separate Hypsilophodon handler 0x16A9A; deviations: none |
+| 0x16A9A | step_dino_ai_529c | named | step_dino_ai_529c.c:106; step_dino_ai_529c.c:181 | cleaned body in step_dino_ai_529c.c; name inferred; Hypsilophodon species handler folded into the lifted tail of fn_169B3; fn_16A9A is the shim; not in the dispatch table; fidelity fn_16A9A_test 4000 cases; deviations: none |
+| 0x16B49 | step_dino_ai_52ba | named | step_dino_ai_52ba.c:150; step_dino_ai_52ba.c:277 | cleaned body in step_dino_ai_52ba.c; name inferred; Hadrosaurus species handler; fn_16B49 is the shim; fidelity fn_16B49_test 4000 cases; deviations: none |
 | 0x170D0 | set_dino_pen_field8 | named | set_dino_pen_field8.c:70; set_dino_pen_field8.c:102 | cleaned body in set_dino_pen_field8.c; name inferred; fn_170D0 is the shim; fidelity fn_170D0_test 4000 cases; deviations: none |
+| 0x17118 | load_pens_picture | named | load_pens_picture.c:91; load_pens_picture.c:131 | cleaned body in load_pens_picture.c; name inferred; loads pens.pic into slots 0 and 1; fn_17118 is the shim; fidelity fn_17118_test 4000 cases; deviations: none |
+| 0x17167 | randomize_pen_frame_offsets | named | randomize_pen_frame_offsets.c:50; randomize_pen_frame_offsets.c:78 | cleaned body in randomize_pen_frame_offsets.c; name inferred; stores rand() %% 7 for ten pen frame offsets and clears ds:0xBFA1; fn_17167 is the shim; fidelity fn_17167_test 4000 cases; deviations: none |
 | 0x17198 | release_pen_sprite | named | release_pen_sprite.c:131; release_pen_sprite.c:231 | cleaned body in release_pen_sprite.c; name inferred; fn_17198 is the shim; fidelity fn_17198_test 4000 cases; deviations: none |
 | 0x17257 | draw_pens_screen | named | draw_pens_screen.c:567; draw_pens_screen.c:1042 | cleaned body in draw_pens_screen.c; name inferred (draws the pens screen from pens.pic/pens.act: pen slots |
 | 0x176EC | mark_table_records_for_id | named | mark_table_records_for_id.c:109; mark_table_records_for_id.c:162 | cleaned body in mark_table_records_for_id.c; name inferred; fn_176EC is the shim; fidelity fn_176EC_test 4000 cases; deviations: none |
+| 0x17751 | clear_pen_record_marks | named | clear_pen_record_marks.c:44; clear_pen_record_marks.c:66 | cleaned body in clear_pen_record_marks.c; name inferred; clears word +8 of each 0xC-byte pen record; fn_17751 is the shim; fidelity fn_17751_test 4000 cases; deviations: none |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
 | 0x17874 | load_pen_dino_sprites | named | load_pen_dino_sprites.c:237; load_pen_dino_sprites.c:352 | cleaned body in load_pen_dino_sprites.c; name inferred; fn_17874 is the shim; fidelity fn_17874_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:250; handle_scroll_view_event.c:314 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
@@ -681,5 +693,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2F9C0 | find_free_table_slot | named | find_free_table_slot.c:59; find_free_table_slot.c:90 | cleaned body in find_free_table_slot.c; name inferred (find first 0xFFFF slot in descriptor BX table; DX = offset; dec free count); fn_2F9C0 is the shim; fidelity fn_2F9C0_test 4000 cases; deviations: none |
 | 0x2F9E2 | copy_huge_words | named | copy_huge_words.c:68; copy_huge_words.c:117 | cleaned body in copy_huge_words.c; name inferred (near copy of DX:CX words DS:SI -> ES:DI in 0x7FF8-word chunks across segments); fn_2F9E2 is the shim; fidelity fn_2F9E2_test 4000 cases; deviations: none |
 | 0x2FB1A | map_ems_block | named | map_ems_block.c:56; map_ems_block.c:86 | cleaned body in map_ems_block.c; name inferred (near; INT 67h AX=4400 BX=DX>>6 DX=ds:0x7467; ES = ds:0x7469; DI = (DX & 0x3F) << 8); fn_2FB1A is the shim; fidelity fn_2FB1A_test 4000 cases; deviations: none |
+| 0x2FB3E | probe_ems_driver | named | probe_ems_driver.c:98; probe_ems_driver.c:155 | cleaned body in probe_ems_driver.c; name inferred; fn_2FB3E is the shim; fidelity fn_2FB3E_test 4000 cases; deviations: none |
+| 0x2FB80 | init_swap_file_loader | named | init_swap_file_loader.c:72; init_swap_file_loader.c:88 | cleaned body in init_swap_file_loader.c; name inferred; fn_2FB80 is the shim; fidelity fn_2FB80_test 4000 cases; deviations: none |
+| 0x2FB90 | close_swap_file | named | close_swap_file.c:70; close_swap_file.c:84 | cleaned body in close_swap_file.c; name inferred; fn_2FB90 is the shim; fidelity fn_2FB90_test 4000 cases; deviations: none |
+| 0x2FB9B | store_block_in_swap_file | named | store_block_in_swap_file.c:126; store_block_in_swap_file.c:198 | cleaned body in store_block_in_swap_file.c; name inferred; fn_2FB9B is the shim; fidelity fn_2FB9B_test 4000 cases; deviations: none |
+| 0x2FC0D | load_block_from_swap_file | named | load_block_from_swap_file.c:118; load_block_from_swap_file.c:185 | cleaned body in load_block_from_swap_file.c; name inferred; fn_2FC0D is the shim; fidelity fn_2FC0D_test 4000 cases; deviations: none |
 | 0x2FC6C | seek_swap_block | named | seek_swap_block.c:59; seek_swap_block.c:83 | cleaned body in seek_swap_block.c; name inferred (near; INT 21h AX=4200h seek handle ds:[0x7482] to DX*256); fn_2FC6C is the shim; fidelity fn_2FC6C_test 4000 cases; deviations: none |
+| 0x2FC9C | open_swap_file | named | open_swap_file.c:71; open_swap_file.c:86 | cleaned body in open_swap_file.c; name inferred; fn_2FC9C is the shim; fidelity fn_2FC9C_test 4000 cases; deviations: none |
+| 0x2FCAB | misaligned_init_xms_loader | named | misaligned_init_xms_loader.c:107; misaligned_init_xms_loader.c:167 | cleaned body in misaligned_init_xms_loader.c; name inferred; fn_2FCAB is the shim; fidelity fn_2FCAB_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot |
+| 0x2FCF9 | free_xms_block | named | free_xms_block.c:68; free_xms_block.c:80 | cleaned body in free_xms_block.c; name inferred; fn_2FCF9 is the shim; fidelity fn_2FCF9_test 4000 cases; deviations: none |
+| 0x2FD04 | store_block_in_xms | named | store_block_in_xms.c:137; store_block_in_xms.c:226 | cleaned body in store_block_in_xms.c; name inferred; fn_2FD04 is the shim; fidelity fn_2FD04_test 4000 cases; deviations: none |
+| 0x2FDAF | load_block_from_xms | named | load_block_from_xms.c:131; load_block_from_xms.c:216 | cleaned body in load_block_from_xms.c; name inferred; fn_2FDAF is the shim; fidelity fn_2FDAF_test 4000 cases; deviations: none |
+| 0x2FE4B | probe_xms_driver | named | probe_xms_driver.c:81; probe_xms_driver.c:109 | cleaned body in probe_xms_driver.c; name inferred; fn_2FE4B is the shim; fidelity fn_2FE4B_test 4000 cases; deviations: none |
+| 0x2FE69 | misaligned_init_extmem_loader | named | misaligned_init_extmem_loader.c:171; misaligned_init_extmem_loader.c:285 | cleaned body in misaligned_init_extmem_loader.c; name inferred; fn_2FE69 is the shim; fidelity fn_2FE69_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot |
 | 0x30100 | store_extmem_block_addr | named | store_extmem_block_addr.c:59; store_extmem_block_addr.c:84 | cleaned body in store_extmem_block_addr.c; name inferred (near; CX:AX = DX << 8; add word ds:[0x7516] to AH:CL; store 24-bit base + DX*256 at ds:[si]); fn_30100 is the shim; fidelity fn_30100_test 4000 cases; deviations: none |

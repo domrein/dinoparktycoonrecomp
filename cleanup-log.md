@@ -2074,6 +2074,23 @@ cleaned state 3 case had dropped `mov word es:[bx+0x28], dx`. Restored.
 The fn_15764 and fn_1590A tests now seed their tables too.
 
 fn_13638 was handled separately (now dialog_park_loop) and was not touched by this batch.
+## 2026-12-29 — core helpers batch 36 (recomp_009.c)
+
+Cleaned 8 functions: fn_15F9E step_dino_ai_4e0a, fn_161C8 step_dino_ai_4edc,
+fn_16692 step_dino_ai_5062, fn_169B3 step_dino_ai_51e8, fn_16B49 step_dino_ai_52ba,
+fn_17118 load_pens_picture, fn_17167 randomize_pen_frame_offsets,
+fn_17751 clear_pen_record_marks (names inferred).
+Also cleaned four species handlers folded into lifted tails:
+0x160F9 step_dino_ai_4ea0 (Panaplosaurus), 0x163B8 step_dino_ai_4f72 (Saurolophus),
+0x16897 step_dino_ai_5116 (Triceratops), 0x16A9A step_dino_ai_529c (Hypsilophodon).
+They are not added to the dispatch table (still 947 entries).
+Each has a 4000-case full-state fidelity test. Deviations: none.
+
+The generated species handlers first returned through an early `far_return`
+without a C `return`, so the init path fell through and ran a second epilogue.
+A `return;` was added after each early `far_return`.
+
+No timing busy-waits in this batch.
 
 ## 2026-12-29 — core helpers batch 35 (recomp_012.c)
 
@@ -2129,6 +2146,23 @@ fn_2782A enter_types_picture_screen, fn_27879 enter_types_screen, fn_2796E enter
 fn_27B0F reset_auction_state, fn_27B4F clear_auction_removed_flags (names inferred).
 Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
 The lifted cs = SEG_2619 of the split-tail entries in segment 2742 is kept as lifted.
+
+## 2026-12-29 — core helpers batch 40 (recomp_015.c)
+
+Cleaned 12 functions: fn_2FB3E probe_ems_driver, fn_2FB80 init_swap_file_loader,
+fn_2FB90 close_swap_file, fn_2FB9B store_block_in_swap_file, fn_2FC0D
+load_block_from_swap_file, fn_2FC9C open_swap_file, fn_2FCAB
+misaligned_init_xms_loader, fn_2FCF9 free_xms_block, fn_2FD04 store_block_in_xms,
+fn_2FDAF load_block_from_xms, fn_2FE4B probe_xms_driver, fn_2FE69
+misaligned_init_extmem_loader (names inferred). Each has a 4000-case full-state
+fidelity test that compares every register, the flags and carry. Deviations: none.
+No timing busy-waits in this batch. fn_2FCAB and fn_2FE69 are lifted one byte
+before the real entries 0x2FCAC and 0x2FE6A that the loader descriptors name;
+they are cleaned as lifted and the missing real entries are an open question.
+fn_2FF5F, fn_2FF76, fn_2FFE7, fn_3007A, fn_30132 and fn_301F5 left lifted.
+
+Open questions: the real XMS and extended-memory loader init entries 0x2FCAC and
+0x2FE6A are not lifted and not in the dispatch table (see todo.md).
 
 ## 2026-12-29 — core helpers batch 42 (recomp_013.c)
 

@@ -858,17 +858,28 @@ void step_dino_ai_4cde(CPU *cpu); /* 0x15CBF; name inferred from behavior, fn_15
 void fn_15E16(CPU *cpu);
 void step_dino_ai_4d56(CPU *cpu); /* 0x15E16; name inferred from behavior, fn_15E16 is its shim; not in the dispatch table */
 void fn_15F9E(CPU *cpu);
+void step_dino_ai_4ea0(CPU *cpu); /* 0x160F9; name inferred from behavior, fn_160F9 is its shim; not in the dispatch table */
+void step_dino_ai_4e0a(CPU *cpu); /* 0x15F9E; name inferred from behavior, fn_15F9E is its shim */
 void fn_161C8(CPU *cpu);
+void step_dino_ai_4f72(CPU *cpu); /* 0x163B8; name inferred from behavior, fn_163B8 is its shim; not in the dispatch table */
+void step_dino_ai_4edc(CPU *cpu); /* 0x161C8; name inferred from behavior, fn_161C8 is its shim */
 void fn_16527(CPU *cpu);
 void step_dino_ai_5008(CPU *cpu); /* 0x16527; name inferred from behavior, fn_16527 is its shim */
 void fn_16692(CPU *cpu);
+void step_dino_ai_5116(CPU *cpu); /* 0x16897; name inferred from behavior, fn_16897 is its shim; not in the dispatch table */
+void step_dino_ai_5062(CPU *cpu); /* 0x16692; name inferred from behavior, fn_16692 is its shim */
 void fn_169B3(CPU *cpu);
+void step_dino_ai_529c(CPU *cpu); /* 0x16A9A; name inferred from behavior, fn_16A9A is its shim; not in the dispatch table */
+void step_dino_ai_51e8(CPU *cpu); /* 0x169B3; name inferred from behavior, fn_169B3 is its shim */
 void fn_16B49(CPU *cpu);
+void step_dino_ai_52ba(CPU *cpu); /* 0x16B49; name inferred from behavior, fn_16B49 is its shim */
 void fn_16C7B(CPU *cpu);
 void fn_170D0(CPU *cpu);
 void set_dino_pen_field8(CPU *cpu); /* 0x170D0; name inferred from behavior, fn_170D0 is its shim */
 void fn_17118(CPU *cpu);
+void load_pens_picture(CPU *cpu); /* 0x17118; name inferred from behavior, fn_17118 is its shim */
 void fn_17167(CPU *cpu);
+void randomize_pen_frame_offsets(CPU *cpu); /* 0x17167; name inferred from behavior, fn_17167 is its shim */
 void fn_17198(CPU *cpu);
 void release_pen_sprite(CPU *cpu); /* 0x17198; name inferred from behavior, fn_17198 is its shim */
 void fn_17257(CPU *cpu);
@@ -876,6 +887,7 @@ void draw_pens_screen(CPU *cpu); /* 0x17257; name inferred from behavior, fn_172
 void fn_176EC(CPU *cpu);
 void mark_table_records_for_id(CPU *cpu); /* 0x176EC; name inferred from behavior, fn_176EC is its shim */
 void fn_17751(CPU *cpu);
+void clear_pen_record_marks(CPU *cpu); /* 0x17751; name inferred from behavior, fn_17751 is its shim */
 void setup_park_screen(CPU *cpu); /* 0x17777; name inferred from behavior, fn_17777 is its shim */
 void fn_17777(CPU *cpu);
 void fn_17874(CPU *cpu);
@@ -1450,19 +1462,31 @@ void fn_2FAC1(CPU *cpu);
 void fn_2FB1A(CPU *cpu);
 void map_ems_block(CPU *cpu); /* 0x2FB1A; name inferred from behavior, fn_2FB1A is its shim */
 void fn_2FB3E(CPU *cpu);
+void probe_ems_driver(CPU *cpu); /* 0x2FB3E; name inferred from behavior, fn_2FB3E is its shim */
 void fn_2FB80(CPU *cpu);
+void init_swap_file_loader(CPU *cpu); /* 0x2FB80; name inferred from behavior, fn_2FB80 is its shim */
 void fn_2FB90(CPU *cpu);
+void close_swap_file(CPU *cpu); /* 0x2FB90; name inferred from behavior, fn_2FB90 is its shim */
 void fn_2FB9B(CPU *cpu);
+void store_block_in_swap_file(CPU *cpu); /* 0x2FB9B; name inferred from behavior, fn_2FB9B is its shim */
 void fn_2FC0D(CPU *cpu);
+void load_block_from_swap_file(CPU *cpu); /* 0x2FC0D; name inferred from behavior, fn_2FC0D is its shim */
 void fn_2FC6C(CPU *cpu);
 void seek_swap_block(CPU *cpu); /* 0x2FC6C; name inferred from behavior, fn_2FC6C is its shim */
 void fn_2FC9C(CPU *cpu);
+void open_swap_file(CPU *cpu); /* 0x2FC9C; name inferred from behavior, fn_2FC9C is its shim */
 void fn_2FCAB(CPU *cpu);
+void misaligned_init_xms_loader(CPU *cpu); /* 0x2FCAB; name inferred from behavior, fn_2FCAB is its shim */
 void fn_2FCF9(CPU *cpu);
+void free_xms_block(CPU *cpu); /* 0x2FCF9; name inferred from behavior, fn_2FCF9 is its shim */
 void fn_2FD04(CPU *cpu);
+void store_block_in_xms(CPU *cpu); /* 0x2FD04; name inferred from behavior, fn_2FD04 is its shim */
 void fn_2FDAF(CPU *cpu);
+void load_block_from_xms(CPU *cpu); /* 0x2FDAF; name inferred from behavior, fn_2FDAF is its shim */
 void fn_2FE4B(CPU *cpu);
+void probe_xms_driver(CPU *cpu); /* 0x2FE4B; name inferred from behavior, fn_2FE4B is its shim */
 void fn_2FE69(CPU *cpu);
+void misaligned_init_extmem_loader(CPU *cpu); /* 0x2FE69; name inferred from behavior, fn_2FE69 is its shim */
 void fn_2FF5F(CPU *cpu);
 void fn_2FF76(CPU *cpu);
 void fn_2FFE7(CPU *cpu);
