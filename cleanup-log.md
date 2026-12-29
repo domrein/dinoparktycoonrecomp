@@ -2120,6 +2120,16 @@ a 4000-case full-state fidelity test. No timing waits. Deviations: none.
 
 Open questions: none.
 
+## 2026-12-29 — core helpers batch 38 (recomp_013.c)
+
+Cleaned 13 functions: fn_266F3 theories_screen_enter_hook, fn_2709F picker_screen_draw_hook,
+fn_2710D picker_screen_event_handler, fn_2742F evol_screen_enter_hook, fn_2744B evol_screen_draw_noop,
+fn_274F1 enter_evol_screen, fn_2763E enter_ages_picture_screen, fn_2768D ages_types_draw_noop,
+fn_2782A enter_types_picture_screen, fn_27879 enter_types_screen, fn_2796E enter_whatare_picture_screen,
+fn_27B0F reset_auction_state, fn_27B4F clear_auction_removed_flags (names inferred).
+Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The lifted cs = SEG_2619 of the split-tail entries in segment 2742 is kept as lifted.
+
 ## Core helpers batch 41 (recomp_011.c), 2026-12-29
 
 Cleaned the last 6 lifted functions in recomp_011.c: fn_1BDA2

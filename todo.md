@@ -1004,6 +1004,20 @@ over the current screen.
   `0x2F55B` and `0x2F576` have no direct caller found in DINOPARK.EXE (dispatch only).
   Original quirk kept: `0x2D34A` tests the byte before an empty name (len 0, dec ax = 0xFFFF).
   No timing waits in these functions.
+
+- [x] Decompile core game helpers batch 38 (13 lifted functions in `recomp_013.c`), each with a
+  4000-case full-state fidelity test: `theories_screen_enter_hook` (`0x266F3`),
+  `picker_screen_draw_hook` (`0x2709F`), `picker_screen_event_handler` (`0x2710D`),
+  `evol_screen_enter_hook` (`0x2742F`), `evol_screen_draw_noop` (`0x2744B`),
+  `enter_evol_screen` (`0x274F1`), `enter_ages_picture_screen` (`0x2763E`),
+  `ages_types_draw_noop` (`0x2768D`), `enter_types_picture_screen` (`0x2782A`),
+  `enter_types_screen` (`0x27879`), `enter_whatare_picture_screen` (`0x2796E`),
+  `reset_auction_state` (`0x27B0F`) and `clear_auction_removed_flags` (`0x27B4F`).
+  Screen constants: none of these 13 has a 320/200/4:3 constant. The lifted bodies of
+  `0x2742F`, `0x2744B`, `0x2763E`, `0x2768D` and `0x2796E` set `cpu->cs = SEG_2619` although
+  those entries are in segment 2742 (split tails); kept as lifted. `0x2710D` has four
+  unreachable duplicate jmps, kept only in the commented lifted copy. The other lifted
+  functions in `recomp_013.c` are left for later. No timing busy-waits in this batch.
 - [x] Decompile core game helpers batch 41 (last 6 lifted functions in `recomp_011.c`), each with a
   4000-case full-state fidelity test: `update_mall_scene` (`0x1BDA2`),
   `food_shop_help_key_handler` (`0x1F5FF`), `draw_food_stock_counts` (`0x1FB8B`),

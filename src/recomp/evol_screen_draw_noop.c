@@ -1,0 +1,49 @@
+/*
+ * evol_screen_draw_noop.c - cleaned body of fn_2744B (linear 0x2744B, 2742:002B).
+ *
+ * Far. BP saved, no locals. Stack check.
+ * Screen draw hook installed as ds:[0x97E3] = 2742:002B by enter_evol_screen
+ * (fn_274F1). run_view_event_loop calls that slot with one word argument (the
+ * page), which this body does not read.
+ * Checks the stack and returns with every register unchanged (AX is not set).
+ *
+ * The lifted body sets cpu->cs = SEG_2619 although the entry is in segment
+ * 2742; kept as lifted.
+ *
+ * The name evol_screen_draw_noop is inferred from behavior. fn_2744B is a one-line shim.
+ *
+ * src/recomp/fn_2744B_test.c runs a verbatim lifted copy beside this body.
+ */
+#include "gen/recomp_all.h"
+#include "clean_ops.h"
+
+/* Lifted body from src/recomp/gen/recomp_013.c (verbatim): */
+// void fn_2744B(CPU *cpu)
+// {
+//     cpu->cs = SEG_2619;
+//     RECOMP_ENTER("fn_2744B");
+//     push16(cpu, cpu->bp);                    /* push bp */
+//     cpu->bp = (uint16_t)(cpu->sp);           /* mov bp, sp */
+//     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x3DE4), cpu->sp); /* cmp word ds:[0x3DE4], sp */
+//     if (cc_a(cpu)) goto L_fn_2744B_00000E;   /* ja 0x000E */
+//     push16(cpu, SEG_2619); push16(cpu, 0xFFFF); /* far call return addr */
+//     fn_031FF(cpu);                           /* call 0000:31FF */
+// L_fn_2744B_00000E:;
+//     cpu->bp = (uint16_t)(pop16(cpu));        /* pop bp */
+//     { uint16_t _ip=pop16(cpu); uint16_t _cs=pop16(cpu); if (_ip != 0xFFFF && _ip != 0) recomp_dispatch(cpu,_cs,_ip); return; } /* retf */
+// }
+
+/* Linear 0x2744B. */
+void evol_screen_draw_noop(CPU *cpu)
+{
+    cpu->cs = SEG_2619;                       /* as lifted */
+    RECOMP_ENTER("fn_2744B");
+    push16(cpu, cpu->bp);
+    cpu->bp = cpu->sp;
+    stack_check(cpu, SEG_2619);
+    cpu->bp = pop16(cpu);
+    far_return(cpu);
+}
+
+/* 0x2744B: address shim for existing call sites. */
+void fn_2744B(CPU *cpu) { evol_screen_draw_noop(cpu); }

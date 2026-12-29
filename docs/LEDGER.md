@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 396 |
+| Status `lifted` | 383 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 541 |
+| Status `named` | 554 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 596 (135 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 603 (129 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -41,42 +41,42 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 2 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
 | 3 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
 | 4 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 5 | 0x266F3 |  | 0 | 6 | 0 | yes | no |  |
-| 6 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 7 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 8 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 9 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 10 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 11 | 0x2744B |  | 0 | 7 | 0 | no | no |  |
-| 12 | 0x2768D |  | 0 | 7 | 0 | no | no |  |
-| 13 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 14 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 15 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 16 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
-| 17 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 18 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
-| 19 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 20 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 21 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 22 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 23 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
-| 24 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
-| 25 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 26 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 27 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 28 | 0x08B4A |  | 0 | 9 | 0 | no | no |  |
-| 29 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
-| 30 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
-| 31 | 0x2742F |  | 0 | 9 | 0 | yes | no |  |
-| 32 | 0x27B0F |  | 0 | 9 | 0 | yes | no |  |
-| 33 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
-| 34 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
-| 35 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
-| 36 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
-| 37 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
-| 38 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
-| 39 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
-| 40 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
+| 5 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
+| 6 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 7 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 8 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 9 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 10 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
+| 11 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 12 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 13 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
+| 14 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 15 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
+| 16 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
+| 17 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 18 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 19 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 20 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
+| 21 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
+| 22 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 23 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 24 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 25 | 0x08B4A |  | 0 | 9 | 0 | no | no |  |
+| 26 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
+| 27 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
+| 28 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
+| 29 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
+| 30 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
+| 31 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
+| 32 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
+| 33 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
+| 34 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
+| 35 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
+| 36 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
+| 37 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
+| 38 | 0x27C6A |  | 0 | 11 | 0 | yes | no |  |
+| 39 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
+| 40 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -570,16 +570,29 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x26319 | picture_text_help_key_handler | named | picture_text_help_key_handler.c:93; picture_text_help_key_handler.c:147 | cleaned body in picture_text_help_key_handler.c; name inferred; fn_26319 is the shim; fidelity fn_26319_test 4000 cases; deviations: none |
 | 0x26398 | start_picture_screen | named | start_picture_screen.c:241; start_picture_screen.c:381 | cleaned body in start_picture_screen.c; name inferred (picture request block 0xBE46 |
 | 0x26544 | enter_text_screen | named | enter_text_screen.c:226; enter_text_screen.c:372 | cleaned body in enter_text_screen.c; name inferred (window record ds:0xBE46; 0x140x0xC8 blit; picture 9 + text ds:0x69A6; handlers ds:0x97DF; DG_SCROLL = 0); fn_26544 is the shim; fidelity fn_26544_test 2000 cases; dead tail after retf dropped; deviations: none |
+| 0x266F3 | theories_screen_enter_hook | named | theories_screen_enter_hook.c:38; theories_screen_enter_hook.c:49 | cleaned body in theories_screen_enter_hook.c; name inferred; fn_266F3 is the shim; fidelity fn_266F3_test 4000 cases; deviations: none |
 | 0x26707 | step_palette_toward | named | step_palette_toward.c:156; step_palette_toward.c:274 | cleaned body in step_palette_toward.c; name inferred (one palette fade step: current bytes move toward target by at most step over first..last; set_palette_range; AX = count - already equal); fn_26707 is the shim; fidelity fn_26707_test 4000 cases; deviations: none |
 | 0x267E8 | fade_palette_fully | named | fade_palette_fully.c:124; fade_palette_fully.c:207 | cleaned body in fade_palette_fully.c; name inferred; fn_267E8 is the shim; fidelity fn_267E8_test 4000 cases; deviations: none |
 | 0x26C68 | draw_text_lines_panel | named | draw_text_lines_panel.c:527; draw_text_lines_panel.c:721 | cleaned body in draw_text_lines_panel.c; name inferred (draws a 0:0-terminated list of far strings in a panel |
 | 0x26E05 | enter_theories_screen | named | enter_theories_screen.c:301; enter_theories_screen.c:479 | cleaned body in enter_theories_screen.c; name inferred (theories screen setup: theories.pic/act |
 | 0x27075 | sync_park_scroll | named | sync_park_scroll.c:69; sync_park_scroll.c:97 | cleaned body in sync_park_scroll.c; name inferred from the writes to DG_SCROLL and its mirror; fn_27075 is the shim; fidelity fn_27075_test 555 cases; deviations: none |
+| 0x2709F | picker_screen_draw_hook | named | picker_screen_draw_hook.c:83; picker_screen_draw_hook.c:133 | cleaned body in picker_screen_draw_hook.c; name inferred; fn_2709F is the shim; fidelity fn_2709F_test 4000 cases; deviations: none |
+| 0x2710D | picker_screen_event_handler | named | picker_screen_event_handler.c:142; picker_screen_event_handler.c:239 | cleaned body in picker_screen_event_handler.c; name inferred; fn_2710D is the shim; fidelity fn_2710D_test 4000 cases; unreachable duplicate jmps kept in comment; deviations: none |
 | 0x271F1 | run_picker_screen | named | run_picker_screen.c:460; run_picker_screen.c:527 | cleaned body in run_picker_screen.c; name inferred (saves state 0x3C5E->0xBE44 |
+| 0x2742F | evol_screen_enter_hook | named | evol_screen_enter_hook.c:46; evol_screen_enter_hook.c:60 | cleaned body in evol_screen_enter_hook.c; name inferred; fn_2742F is the shim; fidelity fn_2742F_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x2744B | evol_screen_draw_noop | named | evol_screen_draw_noop.c:37; evol_screen_draw_noop.c:49 | cleaned body in evol_screen_draw_noop.c; name inferred; fn_2744B is the shim; fidelity fn_2744B_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
 | 0x2745B | scroll_park_view | named | scroll_park_view.c:182; scroll_park_view.c:238 | cleaned body in scroll_park_view.c; name inferred (event 1 id 6/7 -> speed -4/+4; event 3 -> 0; DG_SCROLL += speed clamped 0..0x140; mirror 0x3C58; fn_17C46); fn_2745B is the shim; fidelity fn_2745B_test 3000 cases; dead tail after retf dropped; deviations: none |
+| 0x274F1 | enter_evol_screen | named | enter_evol_screen.c:132; enter_evol_screen.c:203 | cleaned body in enter_evol_screen.c; name inferred; fn_274F1 is the shim; fidelity fn_274F1_test 4000 cases; deviations: none |
 | 0x275D2 | show_picture_page | named | show_picture_page.c:128; show_picture_page.c:182 | cleaned body in show_picture_page.c; name inferred (load_picture_slot page; ds:[0x6BBC] = page; dirty tiles; icons 6/7 prev/next enabled by page); fn_275D2 is the shim; fidelity fn_275D2_test 4000 cases; deviations: the screen-enter code split out as fn_2763E |
+| 0x2763E | enter_ages_picture_screen | named | enter_ages_picture_screen.c:73; enter_ages_picture_screen.c:103 | cleaned body in enter_ages_picture_screen.c; name inferred; fn_2763E is the shim; fidelity fn_2763E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x2768D | ages_types_draw_noop | named | ages_types_draw_noop.c:38; ages_types_draw_noop.c:50 | cleaned body in ages_types_draw_noop.c; name inferred; fn_2768D is the shim; fidelity fn_2768D_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x2782A | enter_types_picture_screen | named | enter_types_picture_screen.c:73; enter_types_picture_screen.c:103 | cleaned body in enter_types_picture_screen.c; name inferred; fn_2782A is the shim; fidelity fn_2782A_test 4000 cases; deviations: none |
+| 0x27879 | enter_types_screen | named | enter_types_screen.c:103; enter_types_screen.c:152 | cleaned body in enter_types_screen.c; name inferred; fn_27879 is the shim; fidelity fn_27879_test 4000 cases; deviations: none |
 | 0x27925 | draw_types_page | named | draw_types_page.c:101; draw_types_page.c:141 | cleaned body in draw_types_page.c; name inferred (clear page 2 area (9;0x31;0x12D;0x78); draw types.pic picture ds:[0x6BBC]+1 at (9;0x31); mark_all_dirty_tiles); fn_27925 is the shim; fidelity fn_27925_test 4000 cases; deviations: none |
+| 0x2796E | enter_whatare_picture_screen | named | enter_whatare_picture_screen.c:65; enter_whatare_picture_screen.c:89 | cleaned body in enter_whatare_picture_screen.c; name inferred; fn_2796E is the shim; fidelity fn_2796E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x27B0F | reset_auction_state | named | reset_auction_state.c:47; reset_auction_state.c:61 | cleaned body in reset_auction_state.c; name inferred; fn_27B0F is the shim; fidelity fn_27B0F_test 4000 cases; deviations: none |
 | 0x27B39 | set_text_wrap_width | named | set_text_wrap_width.c:62; set_text_wrap_width.c:97 | cleaned body in set_text_wrap_width.c; name inferred; fn_27B39 is the shim; fidelity fn_27B39_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none |
+| 0x27B4F | clear_auction_removed_flags | named | clear_auction_removed_flags.c:44; clear_auction_removed_flags.c:62 | cleaned body in clear_auction_removed_flags.c; name inferred; fn_27B4F is the shim; fidelity fn_27B4F_test 4000 cases; deviations: none |
 | 0x27B6F | auction_removed_proceeds | named | auction_removed_proceeds.c:175; auction_removed_proceeds.c:295 | cleaned body in auction_removed_proceeds.c; name inferred (sum over removed species ds:0xBF10 of price*(rand%50+50)/100; fn_27B4F; minus 10 %; message string 0xA3 if nonzero; ledger ds:0xC4EB[month]; working and committed cash += total); fn_27B6F is the shim; fidelity fn_27B6F_test 4000 cases; deviations: none |
 | 0x27C84 | wrap_text_into_lines | named | wrap_text_into_lines.c:173; wrap_text_into_lines.c:290 | cleaned body in wrap_text_into_lines.c; name inferred; fn_27C84 is the shim; fidelity fn_27C84_test 4000 cases; deviations: none |
 | 0x27E31 | pick_random_bidder_string | named | pick_random_bidder_string.c:105; pick_random_bidder_string.c:187 | cleaned body in pick_random_bidder_string.c; name inferred; fn_27E31 is the shim; fidelity fn_27E31_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none |
