@@ -901,6 +901,7 @@ void top_ten_insert(CPU *cpu); /* 0x1834F; name inferred from behavior, fn_1834F
 void fn_184C6(CPU *cpu);
 void draw_top_ten(CPU *cpu); /* 0x184C6; name inferred from behavior, fn_184C6 is its shim */
 void fn_1863E(CPU *cpu);
+void title_intro_click_handler(CPU *cpu); /* 0x1863E; name inferred from behavior, fn_1863E is its shim */
 void fn_18662(CPU *cpu);
 void cycle_rainbow_palette(CPU *cpu); /* 0x18662; name inferred from behavior, fn_18662 is its shim */
 void update_title_intro_frame(CPU *cpu); /* 0x1872E; name inferred from behavior, fn_1872E is its shim */
@@ -910,6 +911,7 @@ void fn_18824(CPU *cpu);
 void place_title_logo(CPU *cpu);  /* 0x18952; name inferred from behavior, fn_18952 is its shim */
 void fn_18952(CPU *cpu);
 void fn_1898A(CPU *cpu);
+void screen_mode_2_click_handler(CPU *cpu); /* 0x1898A; name inferred from behavior, fn_1898A is its shim */
 void step_centered_shape_sequence(CPU *cpu); /* 0x189BD; name inferred from behavior, fn_189BD is its shim */
 void fn_189BD(CPU *cpu);
 void enter_screen_mode_2(CPU *cpu); /* 0x18B26; name inferred from behavior, fn_18B26 is its shim */
@@ -917,6 +919,7 @@ void fn_18B26(CPU *cpu);
 void place_title_logo_slide(CPU *cpu);  /* 0x18C2B; name inferred from behavior, fn_18C2B is its shim */
 void fn_18C2B(CPU *cpu);
 void fn_18C63(CPU *cpu);
+void park_view_intro_click_handler(CPU *cpu); /* 0x18C63; name inferred from behavior, fn_18C63 is its shim */
 void animate_image_drop(CPU *cpu); /* 0x18C96; name inferred from behavior, fn_18C96 is its shim */
 void fn_18C96(CPU *cpu);
 void start_park_view(CPU *cpu); /* 0x18D26; name inferred from behavior, fn_18D26 is its shim */
@@ -926,13 +929,19 @@ void fn_18E2B(CPU *cpu);
 void fn_18E69(CPU *cpu);
 void title_button_handler(CPU *cpu); /* 0x18E69; name inferred from behavior, fn_18E69 is its shim */
 void fn_19158(CPU *cpu);
+void step_title_screen(CPU *cpu); /* 0x19158; name inferred from behavior, fn_19158 is its shim */
 void fn_19224(CPU *cpu);
+void start_title_screen(CPU *cpu); /* 0x19224; name inferred from behavior, fn_19224 is its shim */
 void fn_193A8(CPU *cpu);
+void enter_credits_screen(CPU *cpu); /* 0x193A8; name inferred from behavior, fn_193A8 is its shim */
 void fn_193CE(CPU *cpu);
+void credits_click_handler(CPU *cpu); /* 0x193CE; name inferred from behavior, fn_193CE is its shim */
 void fn_193F2(CPU *cpu);
+void fade_credits_palette(CPU *cpu); /* 0x193F2; name inferred from behavior, fn_193F2 is its shim */
 void fn_1941C(CPU *cpu);
 void step_credits_slide(CPU *cpu); /* 0x1941C; name inferred from behavior, fn_1941C is its shim */
 void fn_19509(CPU *cpu);
+void run_exit_sequence(CPU *cpu); /* 0x19509; name inferred from behavior, fn_19509 is its shim */
 void fn_195ED(CPU *cpu);
 void get_string(CPU *cpu); /* 0x195ED; name inferred from behavior, fn_195ED is its shim */
 void fn_196CF(CPU *cpu);
@@ -948,6 +957,7 @@ void get_file_length(CPU *cpu); /* 0x197E0; name inferred from behavior, fn_197E
 void fn_19801(CPU *cpu);
 void seek_file(CPU *cpu); /* 0x19801; name inferred from behavior, fn_19801 is its shim */
 void fn_19840(CPU *cpu);
+void reset_all_object_records(CPU *cpu); /* 0x19840; name inferred from behavior, fn_19840 is its shim */
 void fn_19878(CPU *cpu);
 void reset_object_record(CPU *cpu); /* 0x19878; name inferred from behavior, fn_19878 is its shim */
 void fn_19962(CPU *cpu);
@@ -965,6 +975,7 @@ void is_script_action_cmd(CPU *cpu); /* 0x1A566; name inferred from behavior, fn
 void fn_1A5DA(CPU *cpu);
 void is_script_cond_cmd(CPU *cpu); /* 0x1A5DA; name inferred from behavior, fn_1A5DA is its shim */
 void fn_1A649(CPU *cpu);
+void run_object_script_command(CPU *cpu); /* 0x1A649; name inferred from behavior, fn_1A649 is its shim */
 void fn_1A965(CPU *cpu);
 void set_script_flag(CPU *cpu); /* 0x1A965; name inferred from behavior, fn_1A965 is its shim */
 void fn_1A986(CPU *cpu);

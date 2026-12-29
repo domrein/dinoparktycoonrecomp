@@ -873,7 +873,7 @@ over the current screen.
   ceiling stay 5000 until a pass says otherwise. The file on disk stays
   original. Default on.
 
-- [ ] Make the tutorial optional, and make taking it a guided opening.
+- [x] Make the tutorial optional, and make taking it a guided opening.
   The one in the game barely says what to do, and a new player can ruin
   the park before it starts. At the start they choose. Skip leaves every
   purchase open. Taking it walks them through one plot of the right land,
@@ -928,3 +928,15 @@ over the current screen.
   changes.
 - Commit with a one-shot author. Do not change git config. Do not force-push.
 - The remote is `git@github.com:domrein/dinoparktycoonrecomp.git`.
+- [x] Decompile core game helpers batch 32 (all 11 lifted functions left in `recomp_010.c`), each with a
+  4000-case full-state fidelity test: `title_intro_click_handler` (`0x1863E`),
+  `screen_mode_2_click_handler` (`0x1898A`), `park_view_intro_click_handler` (`0x18C63`),
+  `step_title_screen` (`0x19158`), `start_title_screen` (`0x19224`), `enter_credits_screen` (`0x193A8`),
+  `credits_click_handler` (`0x193CE`), `fade_credits_palette` (`0x193F2`), `run_exit_sequence` (`0x19509`),
+  `reset_all_object_records` (`0x19840`) and `run_object_script_command` (`0x1A649`).
+  Screen constants: `0x19224` keeps its existing widescreen hook `intro_card_wide_end`
+  (title picture credits.pic index 2 is 320x200 painted art, stays centred 4:3), unchanged.
+  No other 320/200/4:3 constants in these functions. `0x19509` keeps its enhancements hook.
+  `0x19840` has no caller found in DINOPARK.EXE (dispatch only).
+  `0x19158`, `0x19224` and `0x193CE` carry unreachable copies of the next routines after their retf;
+  kept in the comments. No timing busy-waits in this batch.

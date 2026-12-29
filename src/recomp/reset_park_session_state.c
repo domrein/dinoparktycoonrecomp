@@ -567,6 +567,7 @@ void reset_park_session_state(CPU *cpu)
     set_dg(cpu, 0xBFC3, 0);
     set_dg(cpu, 0xBFC5, 0);
     mem_write8(cpu, cpu->ds, 0xBFBA, 0);
+    { extern void tutorial_on_new_game(void); tutorial_on_new_game(); }
     mem_write8(cpu, cpu->ds, 0xBFB9, 0);
     mem_write8(cpu, cpu->ds, 0xBF5C, 0);
     set_dg(cpu, 0xBF5A, 0);

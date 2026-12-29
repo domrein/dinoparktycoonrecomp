@@ -505,3 +505,14 @@ address,status,name,note
 0x13E5D,named,place_dino_hotspot,cleaned body in place_dino_hotspot.c; name inferred; fn_13E5D is the shim; fidelity fn_13E5D_test 4000 cases; unreachable copy of clear_dino_slots (fn_13F21) after retf kept in comment; deviations: none
 0x140D1,named,draw_pen_overlays,cleaned body in draw_pen_overlays.c; name inferred; fn_140D1 is the shim; fidelity fn_140D1_test 4000 cases; deviations: none
 0x14177,named,animate_pen_records,cleaned body in animate_pen_records.c; name inferred; fn_14177 is the shim; fidelity fn_14177_test 4000 cases; unreachable copy of clear_draw_list (fn_141ED) after retf kept in comment; deviations: none
+0x1863E,named,title_intro_click_handler,cleaned body in title_intro_click_handler.c; name inferred; fn_1863E is the shim; fidelity fn_1863E_test 4000 cases; deviations: none
+0x1898A,named,screen_mode_2_click_handler,cleaned body in screen_mode_2_click_handler.c; name inferred; fn_1898A is the shim; fidelity fn_1898A_test 4000 cases; deviations: none
+0x18C63,named,park_view_intro_click_handler,cleaned body in park_view_intro_click_handler.c; name inferred; fn_18C63 is the shim; fidelity fn_18C63_test 4000 cases; deviations: none
+0x19158,named,step_title_screen,cleaned body in step_title_screen.c; name inferred; fn_19158 is the shim; fidelity fn_19158_test 4000 cases; unreachable copies of fn_19224 and fn_193A8 after retfs kept in comment; deviations: none
+0x19224,named,start_title_screen,cleaned body in start_title_screen.c; name inferred; fn_19224 is the shim; fidelity fn_19224_test 4000 cases; widescreen hook intro_card_wide_end kept; unreachable copy of fn_193A8 after retf kept in comment; deviations: none
+0x193A8,named,enter_credits_screen,cleaned body in enter_credits_screen.c; name inferred; fn_193A8 is the shim; fidelity fn_193A8_test 4000 cases; deviations: none
+0x193CE,named,credits_click_handler,cleaned body in credits_click_handler.c; name inferred; fn_193CE is the shim; fidelity fn_193CE_test 4000 cases; unreachable copy of fn_193F2 after retf kept in comment; deviations: none
+0x193F2,named,fade_credits_palette,cleaned body in fade_credits_palette.c; name inferred; fn_193F2 is the shim; fidelity fn_193F2_test 4000 cases; deviations: none
+0x19509,named,run_exit_sequence,cleaned body in run_exit_sequence.c; name inferred; fn_19509 is the shim; fidelity fn_19509_test 4000 cases; enhancements hook kept; deviations: none
+0x19840,named,reset_all_object_records,cleaned body in reset_all_object_records.c; name inferred; fn_19840 is the shim; fidelity fn_19840_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none
+0x1A649,named,run_object_script_command,cleaned body in run_object_script_command.c; name inferred; fn_1A649 is the shim; fidelity fn_1A649_test 4000 cases; jump tables after final retf kept in comment; deviations: none

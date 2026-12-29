@@ -11,6 +11,9 @@
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
 #include "test/harness.h"
+void tutorial_on_mall_locks(CPU *cpu) { (void)cpu; }
+void tutorial_on_mall_report(CPU *cpu) { (void)cpu; }
+int tutorial_mall_bubble_text(CPU *cpu) { (void)cpu; return 0; }
 
 #define CLEANED start_day_report
 

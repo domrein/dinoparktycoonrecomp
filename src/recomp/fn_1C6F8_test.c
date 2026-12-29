@@ -12,6 +12,7 @@
 #include "gen/recomp_all.h"
 #define FID_STUB_031FF
 #include "test/harness.h"
+int tutorial_mall_block_click(CPU *cpu, uint16_t id) { (void)cpu; (void)id; return 0; }
 
 #define CLEANED fn_1C6F8
 

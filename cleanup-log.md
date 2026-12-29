@@ -2021,3 +2021,39 @@ fn_13638 open question from batch 31.
 
 Deviations: none.
 Open questions: none for this function.
+
+## Optional guided opening tutorial (port behavior)
+
+| | |
+|---|---|
+| Files | src/recomp/tutorial.c, tutorial.h, tutorial_test.c; hooks in tick_walkers.c, start_day_report.c, park_tick_and_click.c, land_screen_handler.c, store_screen_handler.c, handle_object_panel_control.c, dinomart_screen_handler.c, food_shop_handler.c, reset_park_session_state.c, read_save_game.c, settings.c |
+| Switch | Options row TUTORIAL, env DINO_TUTORIAL, port.cfg `tutorial`, default on |
+| Test | tutorial_test |
+
+With the tutorial on, the bank loan message at New Game is followed by
+"Take the guided opening tutorial?". OK starts the guided opening: the mall
+opens one shop at a time (Real Estate, General Store, Department of
+Employment, Dino City, Dino Diner) and the mall speech bubble names the step.
+Wrong choices are blocked with an explanation: Plains or Marsh, a second
+plot, non-fence catalog tabs and fences other than Wood, staff other than a
+Tour Guide and a second guide, species other than Ornithomimus and a second
+dinosaur, and food other than Grass & Flowers on the Plants tab. When all
+five are done the bubble reads "Park ready! Click PARK to open." and the
+guide ends. Cancel skips it: every shop is open and nothing is blocked.
+With TUTORIAL off, no prompt appears and the original tutorial behavior is
+unchanged; every hook returns early. A new game resets the guide state to
+pending; loading a save sets it inactive.
+
+Guided picks: Desert ($500), Wood fence ($1,000), Tour Guide, Ornithomimus
+($1,250, cash $2,250 after purchase), Grass & Flowers ($18).
+
+Deviations: port behavior only; original code paths unchanged when off.
+
+## 2026-12-29 — core helpers batch 32 (recomp_010.c)
+
+Cleaned 11 functions: fn_1863E title_intro_click_handler, fn_1898A screen_mode_2_click_handler,
+fn_18C63 park_view_intro_click_handler, fn_19158 step_title_screen, fn_19224 start_title_screen,
+fn_193A8 enter_credits_screen, fn_193CE credits_click_handler, fn_193F2 fade_credits_palette,
+fn_19509 run_exit_sequence, fn_19840 reset_all_object_records, fn_1A649 run_object_script_command
+(names inferred). Each has a 4000-case full-state fidelity test. Deviations: none.
+No timing busy-waits in this batch. fn_19224 widescreen hook and fn_19509 enhancements hook kept.
