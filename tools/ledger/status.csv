@@ -602,6 +602,15 @@ address,status,name,note
 0x2FDAF,named,load_block_from_xms,cleaned body in load_block_from_xms.c; name inferred; fn_2FDAF is the shim; fidelity fn_2FDAF_test 4000 cases; deviations: none
 0x2FE4B,named,probe_xms_driver,cleaned body in probe_xms_driver.c; name inferred; fn_2FE4B is the shim; fidelity fn_2FE4B_test 4000 cases; deviations: none
 0x2FE69,named,misaligned_init_extmem_loader,cleaned body in misaligned_init_extmem_loader.c; name inferred; fn_2FE69 is the shim; fidelity fn_2FE69_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot
+0x27764,named,enter_ages_screen,cleaned body in enter_ages_screen.c; name inferred; fn_27764 is the shim; fidelity fn_27764_test 4000 cases; unreachable tail fn_2782A kept only in comment; deviations: none
+0x279A7,named,whatare_screen_click_handler,cleaned body in whatare_screen_click_handler.c; name inferred; fn_279A7 is the shim; fidelity fn_279A7_test 4000 cases; lifted cs SEG_2619 kept; unreachable tail fn_27A52/fn_27B0F kept only in comment; deviations: none
+0x27A52,named,enter_whatare_screen,cleaned body in enter_whatare_screen.c; name inferred; fn_27A52 is the shim; fidelity fn_27A52_test 4000 cases; deviations: none
+0x27C6A,named,mark_auction_species_removed,cleaned body in mark_auction_species_removed.c; name inferred; fn_27C6A is the shim; fidelity fn_27C6A_test 4000 cases; deviations: none
+0x27D79,named,draw_centered_text_lines,cleaned body in draw_centered_text_lines.c; name inferred; fn_27D79 is the shim; fidelity fn_27D79_test 4000 cases; deviations: none
+0x27E7E,named,auction_bidding_continues,cleaned body in auction_bidding_continues.c; name inferred; fn_27E7E is the shim; fidelity fn_27E7E_test 4000 cases; deviations: none
+0x28025,named,disable_auction_icons,cleaned body in disable_auction_icons.c; name inferred; fn_28025 is the shim; fidelity fn_28025_test 4000 cases; deviations: none
+0x2994D,named,read_save_slot_name,cleaned body in read_save_slot_name.c; name inferred; fn_2994D is the shim; fidelity fn_2994D_test 4000 cases; deviations: none
+0x2C7E2,named,shift_ledger_entries,cleaned body in shift_ledger_entries.c; name inferred; fn_2C7E2 is the shim; fidelity fn_2C7E2_test 4000 cases; deviations: none
 0x1BDA2,named,update_mall_scene,cleaned body in update_mall_scene.c; name inferred (mall scene animation handler ds:[0x97E3] = 1B5D:07D2: timers, mall object, sound, hotspot 0x6A, clock/temperature display); fn_1BDA2 is the shim; fidelity fn_1BDA2_test 4000 cases; no timing wait; deviations: none
 0x1F5FF,named,food_shop_help_key_handler,cleaned body in food_shop_help_key_handler.c; name inferred (help key handler ds:[0x97F3] installed by start_food_shop_screen; help texts 0x3F..0x46 by hovered id; jump table cs:0x25FD); fn_1F5FF is the shim; fidelity fn_1F5FF_test 4000 cases; jump table data after retf not code; deviations: none
 0x1FB8B,named,draw_food_stock_counts,cleaned body in draw_food_stock_counts.c; name inferred (draws the three saved food stock counts ds:0xB9E4 of food page ds:[0x5EE1]); fn_1FB8B is the shim; fidelity fn_1FB8B_test 4000 cases; deviations: none

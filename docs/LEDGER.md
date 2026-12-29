@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 953 |
-| Status `lifted` | 363 |
+| Status `lifted` | 354 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 578 |
+| Status `named` | 587 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 605 (122 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 613 (121 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -70,13 +70,13 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 31 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
 | 32 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
 | 33 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
-| 34 | 0x27C6A |  | 0 | 11 | 0 | yes | no |  |
-| 35 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
-| 36 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
-| 37 | 0x00328 |  | 0 | 12 | 0 | no | yes |  |
-| 38 | 0x0074F |  | 0 | 12 | 0 | no | yes |  |
-| 39 | 0x00A51 |  | 0 | 12 | 0 | no | yes |  |
-| 40 | 0x027E6 |  | 0 | 12 | 2 | yes | no |  |
+| 34 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
+| 35 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
+| 36 | 0x00328 |  | 0 | 12 | 0 | no | yes |  |
+| 37 | 0x0074F |  | 0 | 12 | 0 | no | yes |  |
+| 38 | 0x00A51 |  | 0 | 12 | 0 | no | yes |  |
+| 39 | 0x027E6 |  | 0 | 12 | 2 | yes | no |  |
+| 40 | 0x075AA |  | 0 | 12 | 1 | yes | yes |  |
 
 ## Widescreen top 10
 
@@ -598,17 +598,24 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x275D2 | show_picture_page | named | show_picture_page.c:128; show_picture_page.c:182 | cleaned body in show_picture_page.c; name inferred (load_picture_slot page; ds:[0x6BBC] = page; dirty tiles; icons 6/7 prev/next enabled by page); fn_275D2 is the shim; fidelity fn_275D2_test 4000 cases; deviations: the screen-enter code split out as fn_2763E |
 | 0x2763E | enter_ages_picture_screen | named | enter_ages_picture_screen.c:73; enter_ages_picture_screen.c:103 | cleaned body in enter_ages_picture_screen.c; name inferred; fn_2763E is the shim; fidelity fn_2763E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
 | 0x2768D | ages_types_draw_noop | named | ages_types_draw_noop.c:38; ages_types_draw_noop.c:50 | cleaned body in ages_types_draw_noop.c; name inferred; fn_2768D is the shim; fidelity fn_2768D_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x27764 | enter_ages_screen | named | enter_ages_screen.c:153; enter_ages_screen.c:212 | cleaned body in enter_ages_screen.c; name inferred; fn_27764 is the shim; fidelity fn_27764_test 4000 cases; unreachable tail fn_2782A kept only in comment; deviations: none |
 | 0x2782A | enter_types_picture_screen | named | enter_types_picture_screen.c:73; enter_types_picture_screen.c:103 | cleaned body in enter_types_picture_screen.c; name inferred; fn_2782A is the shim; fidelity fn_2782A_test 4000 cases; deviations: none |
 | 0x27879 | enter_types_screen | named | enter_types_screen.c:103; enter_types_screen.c:152 | cleaned body in enter_types_screen.c; name inferred; fn_27879 is the shim; fidelity fn_27879_test 4000 cases; deviations: none |
 | 0x27925 | draw_types_page | named | draw_types_page.c:101; draw_types_page.c:141 | cleaned body in draw_types_page.c; name inferred (clear page 2 area (9;0x31;0x12D;0x78); draw types.pic picture ds:[0x6BBC]+1 at (9;0x31); mark_all_dirty_tiles); fn_27925 is the shim; fidelity fn_27925_test 4000 cases; deviations: none |
 | 0x2796E | enter_whatare_picture_screen | named | enter_whatare_picture_screen.c:65; enter_whatare_picture_screen.c:89 | cleaned body in enter_whatare_picture_screen.c; name inferred; fn_2796E is the shim; fidelity fn_2796E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none |
+| 0x279A7 | whatare_screen_click_handler | named | whatare_screen_click_handler.c:210; whatare_screen_click_handler.c:263 | cleaned body in whatare_screen_click_handler.c; name inferred; fn_279A7 is the shim; fidelity fn_279A7_test 4000 cases; lifted cs SEG_2619 kept; unreachable tail fn_27A52/fn_27B0F kept only in comment; deviations: none |
+| 0x27A52 | enter_whatare_screen | named | enter_whatare_screen.c:113; enter_whatare_screen.c:170 | cleaned body in enter_whatare_screen.c; name inferred; fn_27A52 is the shim; fidelity fn_27A52_test 4000 cases; deviations: none |
 | 0x27B0F | reset_auction_state | named | reset_auction_state.c:47; reset_auction_state.c:61 | cleaned body in reset_auction_state.c; name inferred; fn_27B0F is the shim; fidelity fn_27B0F_test 4000 cases; deviations: none |
 | 0x27B39 | set_text_wrap_width | named | set_text_wrap_width.c:62; set_text_wrap_width.c:97 | cleaned body in set_text_wrap_width.c; name inferred; fn_27B39 is the shim; fidelity fn_27B39_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none |
 | 0x27B4F | clear_auction_removed_flags | named | clear_auction_removed_flags.c:44; clear_auction_removed_flags.c:62 | cleaned body in clear_auction_removed_flags.c; name inferred; fn_27B4F is the shim; fidelity fn_27B4F_test 4000 cases; deviations: none |
 | 0x27B6F | auction_removed_proceeds | named | auction_removed_proceeds.c:175; auction_removed_proceeds.c:295 | cleaned body in auction_removed_proceeds.c; name inferred (sum over removed species ds:0xBF10 of price*(rand%50+50)/100; fn_27B4F; minus 10 %; message string 0xA3 if nonzero; ledger ds:0xC4EB[month]; working and committed cash += total); fn_27B6F is the shim; fidelity fn_27B6F_test 4000 cases; deviations: none |
+| 0x27C6A | mark_auction_species_removed | named | mark_auction_species_removed.c:43; mark_auction_species_removed.c:59 | cleaned body in mark_auction_species_removed.c; name inferred; fn_27C6A is the shim; fidelity fn_27C6A_test 4000 cases; deviations: none |
 | 0x27C84 | wrap_text_into_lines | named | wrap_text_into_lines.c:173; wrap_text_into_lines.c:290 | cleaned body in wrap_text_into_lines.c; name inferred; fn_27C84 is the shim; fidelity fn_27C84_test 4000 cases; deviations: none |
+| 0x27D79 | draw_centered_text_lines | named | draw_centered_text_lines.c:150; draw_centered_text_lines.c:228 | cleaned body in draw_centered_text_lines.c; name inferred; fn_27D79 is the shim; fidelity fn_27D79_test 4000 cases; deviations: none |
 | 0x27E31 | pick_random_bidder_string | named | pick_random_bidder_string.c:105; pick_random_bidder_string.c:187 | cleaned body in pick_random_bidder_string.c; name inferred; fn_27E31 is the shim; fidelity fn_27E31_test 4000 cases; unreachable tail after retf kept verbatim; deviations: none |
+| 0x27E7E | auction_bidding_continues | named | auction_bidding_continues.c:70; auction_bidding_continues.c:109 | cleaned body in auction_bidding_continues.c; name inferred; fn_27E7E is the shim; fidelity fn_27E7E_test 4000 cases; deviations: none |
 | 0x27ECA | auction_bid_step | named | auction_bid_step.c:208; auction_bid_step.c:407 | cleaned body in auction_bid_step.c; name inferred (bid ds:0xBE68 = bid*105/100/50*50 and +50 if unchanged; auction message ds:0x6ED7; bid button off if bid > working cash ds:0xBAD4; unreachable tail after retf kept verbatim); fn_27ECA is the shim; fidelity fn_27ECA_test 4000 cases; deviations: none |
+| 0x28025 | disable_auction_icons | named | disable_auction_icons.c:66; disable_auction_icons.c:79 | cleaned body in disable_auction_icons.c; name inferred; fn_28025 is the shim; fidelity fn_28025_test 4000 cases; deviations: none |
 | 0x28063 | animate_auction_scene | named | animate_auction_scene.c:825; animate_auction_scene.c:1518 | cleaned body in animate_auction_scene.c; name inferred (per-frame auction scene animation: crowd |
 | 0x2873B | setup_auction_scene | named | setup_auction_scene.c:630; setup_auction_scene.c:1186 | cleaned body in setup_auction_scene.c; name inferred (sets up one auction: species pool |
 | 0x28A6E | setup_auction_hotspots | named | setup_auction_hotspots.c:241; setup_auction_hotspots.c:425 | cleaned body in setup_auction_hotspots.c; name inferred (auction pen/lot buttons; disable icon 8 when lots full or bid > cash); fn_28A6E is the shim; fidelity fn_28A6E_test 4000 cases; deviations: none |
@@ -618,6 +625,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x290BC | reset_park_session_state | named | reset_park_session_state.c:481; reset_park_session_state.c:611 | cleaned body in reset_park_session_state.c; name inferred (resets session globals |
 | 0x29462 | is_valid_save_file | named | is_valid_save_file.c:115; is_valid_save_file.c:190 | cleaned body in is_valid_save_file.c; name inferred; fn_29462 is the shim; fidelity fn_29462_test 4000 cases; deviations: none |
 | 0x294F3 | save_name_is_unique | named | save_name_is_unique.c:93; save_name_is_unique.c:145 | cleaned body in save_name_is_unique.c; name inferred; fn_294F3 is the shim; fidelity fn_294F3_test 4000 cases; deviations: none |
+| 0x2994D | read_save_slot_name | named | read_save_slot_name.c:123; read_save_slot_name.c:196 | cleaned body in read_save_slot_name.c; name inferred; fn_2994D is the shim; fidelity fn_2994D_test 4000 cases; deviations: none |
 | 0x29A05 | run_save_load_dialog | named | run_save_load_dialog.c:615; run_save_load_dialog.c:1149 | cleaned body in run_save_load_dialog.c; name inferred (save/load game list dialog: scans dinosg.* slots |
 | 0x29FEE | write_save_game | named | write_save_game.c:902; write_save_game.c:1608 | cleaned body in write_save_game.c; name inferred (writes save file: name |
 | 0x2A6EC | save_game_to_slot | named | save_game_to_slot.c:131; save_game_to_slot.c:218 | cleaned body in save_game_to_slot.c; name inferred; fn_2A6EC is the shim; fidelity fn_2A6EC_test 4000 cases; deviations: none |
@@ -632,6 +640,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2C335 | feed_dinos | named | feed_dinos.c:394; feed_dinos.c:746 | cleaned body in feed_dinos.c; name inferred (count dinos and staff; food need per diet; take food from stands ds:0x6F94 and copy ds:0xB9E4; hunger counter ds:0x6FC0; hungry/no keepers messages); fn_2C335 is the shim; fidelity fn_2C335_test 4000 cases; deviations: none |
 | 0x2C621 | dino_births | named | dino_births.c:189; dino_births.c:356 | cleaned body in dino_births.c; name inferred (for 10 pens: count > 1 and rand%100 < 50/(count-1) and rand%100 < vars[72] -> count++ and message string 0x87); fn_2C621 is the shim; fidelity fn_2C621_test 4000 cases; deviations: none |
 | 0x2C75E | remove_pen_dino | named | remove_pen_dino.c:105; remove_pen_dino.c:162 | cleaned body in remove_pen_dino.c; name inferred (Far  entry 28FF:376E. One word argument ss:[bp+6] pen slot. Decrements the dino count +0x10 of the pen record ds:0x4384 + slot*0x14 and of its saved copy ds:0xB91C + slot*0x14  a record whose count reaches 0 gets +0x12 = 0 and species +0xE = -1. If word ds:[0x685E] != 0  draw_land_slot fn_1D253slot.); fn_2C75E is the shim; fidelity fn_2C75E_test 4000 cases; deviations: none |
+| 0x2C7E2 | shift_ledger_entries | named | shift_ledger_entries.c:87; shift_ledger_entries.c:143 | cleaned body in shift_ledger_entries.c; name inferred; fn_2C7E2 is the shim; fidelity fn_2C7E2_test 4000 cases; deviations: none |
 | 0x2C849 | year_end_tax_and_ledger_shift | named | year_end_tax_and_ledger_shift.c:681; year_end_tax_and_ledger_shift.c:1311 | cleaned body in year_end_tax_and_ledger_shift.c; name inferred (year end: income tax on cash gained |
 | 0x2CA18 | quarter_end_blocked_in_view | named | quarter_end_blocked_in_view.c:97; quarter_end_blocked_in_view.c:144 | cleaned body in quarter_end_blocked_in_view.c; name inferred; fn_2CA18 is the shim; fidelity fn_2CA18_test 4000 cases; unreachable jump-table bytes after retf kept verbatim in comment; deviations: none |
 | 0x2CA76 | daily_random_events | named | daily_random_events.c:388; daily_random_events.c:707 | cleaned body in daily_random_events.c; name inferred (event bits 1..0x20 gated by ds:0xBF5C and chance period day*100/12; jump table cs:0x3D14 as switch: tour guide message; vandals halve food; dino dies without vets; parking lot message); fn_2CA76 is the shim; fidelity fn_2CA76_test 4000 cases; deviations: none |

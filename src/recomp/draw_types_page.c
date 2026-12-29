@@ -6,7 +6,7 @@
  * button handler, which moves ds:[0x6BBC] to the previous/next page).
  *
  *   - fill_rect_on_page(2, 9, 0x31, 0x12D, 0x78, 0): clear the picture area;
- *   - draw_library_picture(ds:0x6BED "types.pic", ds:[0x6BBC] + 1, 9, 0x31);
+ *   - draw_library_picture(ds:0x6BED "whatare.pic", ds:[0x6BBC] + 1, 9, 0x31);
  *   - mark_all_dirty_tiles().
  *
  * The lifted body runs past its retf into fn_2796E; that stays only in the
@@ -20,8 +20,8 @@
 #include "gen/recomp_all.h"
 #include "clean_ops.h"
 
-#define DG_TYPES_PAGE   0x6BBC  /* current types.pic page, 0-based */
-#define TYPES_PIC_NAME  0x6BED  /* ds: "types.pic" */
+#define DG_TYPES_PAGE   0x6BBC  /* current whatare.pic page, 0-based */
+#define TYPES_PIC_NAME  0x6BED  /* ds: "whatare.pic" */
 #define PAGE_2          0x2
 #define AREA_X          0x9
 #define AREA_Y          0x31
@@ -120,7 +120,7 @@ void draw_types_page(CPU *cpu)
     far_call(cpu, SEG_2619, fill_rect_on_page); /* call 0F0B:096E */
     pop_args(cpu, 0xC);                      /* add sp, 0xC */
 
-    /* Draw picture ds:[0x6BBC] + 1 of "types.pic" at (9, 0x31) */
+    /* Draw picture ds:[0x6BBC] + 1 of "whatare.pic" at (9, 0x31) */
     cpu->ax = (uint16_t)(AREA_Y);            /* mov ax, 0x31 */
     push16(cpu, cpu->ax);                    /* push ax */
     cpu->ax = (uint16_t)(AREA_X);            /* mov ax, 0x9 */
