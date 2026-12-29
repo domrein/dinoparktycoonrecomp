@@ -1501,3 +1501,16 @@ void picture_screen_click_handler(CPU *cpu); /* 0x261C0; name inferred from beha
 void picture_text_draw_hook_noop(CPU *cpu); /* 0x26290; name inferred from behavior, fn_26290 is its shim */
 void unreferenced_noop_hook(CPU *cpu); /* 0x262A0; name inferred from behavior, fn_262A0 is its shim */
 void picture_text_help_key_handler(CPU *cpu); /* 0x26319; name inferred from behavior, fn_26319 is its shim */
+void theories_screen_enter_hook(CPU *cpu); /* 0x266F3; name inferred from behavior, fn_266F3 is its shim */
+void picker_screen_draw_hook(CPU *cpu); /* 0x2709F; name inferred from behavior, fn_2709F is its shim */
+void picker_screen_event_handler(CPU *cpu); /* 0x2710D; name inferred from behavior, fn_2710D is its shim */
+void evol_screen_enter_hook(CPU *cpu); /* 0x2742F; name inferred from behavior, fn_2742F is its shim */
+void evol_screen_draw_noop(CPU *cpu); /* 0x2744B; name inferred from behavior, fn_2744B is its shim */
+void enter_evol_screen(CPU *cpu); /* 0x274F1; name inferred from behavior, fn_274F1 is its shim */
+void enter_ages_picture_screen(CPU *cpu); /* 0x2763E; name inferred from behavior, fn_2763E is its shim */
+void ages_types_draw_noop(CPU *cpu); /* 0x2768D; name inferred from behavior, fn_2768D is its shim */
+void enter_types_picture_screen(CPU *cpu); /* 0x2782A; name inferred from behavior, fn_2782A is its shim */
+void enter_types_screen(CPU *cpu); /* 0x27879; name inferred from behavior, fn_27879 is its shim */
+void enter_whatare_picture_screen(CPU *cpu); /* 0x2796E; name inferred from behavior, fn_2796E is its shim */
+void reset_auction_state(CPU *cpu); /* 0x27B0F; name inferred from behavior, fn_27B0F is its shim */
+void clear_auction_removed_flags(CPU *cpu); /* 0x27B4F; name inferred from behavior, fn_27B4F is its shim */

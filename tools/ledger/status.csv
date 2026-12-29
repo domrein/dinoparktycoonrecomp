@@ -563,3 +563,17 @@ address,status,name,note
 0x2F0C3,named,compact_heap_far,cleaned body in compact_heap_far.c; name inferred (far wrapper of near compact_heap; called by load_view_level); fn_2F0C3 is the shim; fidelity fn_2F0C3_test 4000 cases; deviations: none
 0x2F55B,named,lock_resident_handle,cleaned body in lock_resident_handle.c; name inferred (if handle flags & 0x18 clear, tail-jumps into lock_handle's table check and lock at 0x2F50C, else returns 0:0); fn_2F55B is the shim; fidelity fn_2F55B_test 4000 cases; no direct caller found; deviations: none
 0x2F576,named,handle_block_size,cleaned body in handle_block_size.c; name inferred (DX:AX = (block size - 1) * 16 bytes, or 0 if handle flags & 8); fn_2F576 is the shim; fidelity fn_2F576_test 4000 cases; no direct caller found; deviations: none
+
+0x266F3,named,theories_screen_enter_hook,cleaned body in theories_screen_enter_hook.c; name inferred; fn_266F3 is the shim; fidelity fn_266F3_test 4000 cases; deviations: none
+0x2709F,named,picker_screen_draw_hook,cleaned body in picker_screen_draw_hook.c; name inferred; fn_2709F is the shim; fidelity fn_2709F_test 4000 cases; deviations: none
+0x2710D,named,picker_screen_event_handler,cleaned body in picker_screen_event_handler.c; name inferred; fn_2710D is the shim; fidelity fn_2710D_test 4000 cases; unreachable duplicate jmps kept in comment; deviations: none
+0x2742F,named,evol_screen_enter_hook,cleaned body in evol_screen_enter_hook.c; name inferred; fn_2742F is the shim; fidelity fn_2742F_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
+0x2744B,named,evol_screen_draw_noop,cleaned body in evol_screen_draw_noop.c; name inferred; fn_2744B is the shim; fidelity fn_2744B_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
+0x274F1,named,enter_evol_screen,cleaned body in enter_evol_screen.c; name inferred; fn_274F1 is the shim; fidelity fn_274F1_test 4000 cases; deviations: none
+0x2763E,named,enter_ages_picture_screen,cleaned body in enter_ages_picture_screen.c; name inferred; fn_2763E is the shim; fidelity fn_2763E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
+0x2768D,named,ages_types_draw_noop,cleaned body in ages_types_draw_noop.c; name inferred; fn_2768D is the shim; fidelity fn_2768D_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
+0x2782A,named,enter_types_picture_screen,cleaned body in enter_types_picture_screen.c; name inferred; fn_2782A is the shim; fidelity fn_2782A_test 4000 cases; deviations: none
+0x27879,named,enter_types_screen,cleaned body in enter_types_screen.c; name inferred; fn_27879 is the shim; fidelity fn_27879_test 4000 cases; deviations: none
+0x2796E,named,enter_whatare_picture_screen,cleaned body in enter_whatare_picture_screen.c; name inferred; fn_2796E is the shim; fidelity fn_2796E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
+0x27B0F,named,reset_auction_state,cleaned body in reset_auction_state.c; name inferred; fn_27B0F is the shim; fidelity fn_27B0F_test 4000 cases; deviations: none
+0x27B4F,named,clear_auction_removed_flags,cleaned body in clear_auction_removed_flags.c; name inferred; fn_27B4F is the shim; fidelity fn_27B4F_test 4000 cases; deviations: none
