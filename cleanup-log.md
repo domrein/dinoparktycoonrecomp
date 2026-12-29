@@ -2083,3 +2083,13 @@ fn_21A8F draw_quarterly_admission_columns, fn_21CAC draw_pen_selection_marker,
 fn_228FB enter_office_screen, fn_22964 office_help_key_handler, fn_229E8 office_screen_draw_hook,
 fn_22A4B plural_suffix (names inferred). Each has a 4000-case full-state fidelity test.
 Deviations: none. No timing busy-waits in this batch. Giants fn_20E95 and fn_21F3B left lifted.
+## 2026-12-29 — core helpers batch 34 (recomp_011.c)
+
+Cleaned 8 functions: fn_1B1C4 mirror_object_frame_rows, fn_1B2AC
+decode_object_script_command, fn_1B5D1 show_key_help_message, fn_1D1A4
+draw_land_slot_border, fn_1D656 show_land_screen_help, fn_1D786
+step_land_sprite_0, fn_1E556 load_panel_object_view, fn_1E6DB
+update_staff_hire_icons (names inferred). Each has a 4000-case full-state
+fidelity test. No timing waits in these functions. Deviations: none.
+
+Open questions: none.
