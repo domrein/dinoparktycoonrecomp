@@ -2146,3 +2146,45 @@ fn_2782A enter_types_picture_screen, fn_27879 enter_types_screen, fn_2796E enter
 fn_27B0F reset_auction_state, fn_27B4F clear_auction_removed_flags (names inferred).
 Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
 The lifted cs = SEG_2619 of the split-tail entries in segment 2742 is kept as lifted.
+
+## 2026-12-29 — core helpers batch 40 (recomp_015.c)
+
+Cleaned 12 functions: fn_2FB3E probe_ems_driver, fn_2FB80 init_swap_file_loader,
+fn_2FB90 close_swap_file, fn_2FB9B store_block_in_swap_file, fn_2FC0D
+load_block_from_swap_file, fn_2FC9C open_swap_file, fn_2FCAB
+misaligned_init_xms_loader, fn_2FCF9 free_xms_block, fn_2FD04 store_block_in_xms,
+fn_2FDAF load_block_from_xms, fn_2FE4B probe_xms_driver, fn_2FE69
+misaligned_init_extmem_loader (names inferred). Each has a 4000-case full-state
+fidelity test that compares every register, the flags and carry. Deviations: none.
+No timing busy-waits in this batch. fn_2FCAB and fn_2FE69 are lifted one byte
+before the real entries 0x2FCAC and 0x2FE6A that the loader descriptors name;
+they are cleaned as lifted and the missing real entries are an open question.
+fn_2FF5F, fn_2FF76, fn_2FFE7, fn_3007A, fn_30132 and fn_301F5 left lifted.
+
+Open questions: the real XMS and extended-memory loader init entries 0x2FCAC and
+0x2FE6A are not lifted and not in the dispatch table (see todo.md).
+
+## 2026-12-29 — core helpers batch 42 (recomp_013.c)
+
+Cleaned 9 functions: fn_27764 enter_ages_screen, fn_279A7 whatare_screen_click_handler,
+fn_27A52 enter_whatare_screen, fn_27C6A mark_auction_species_removed, fn_27D79 draw_centered_text_lines,
+fn_27E7E auction_bidding_continues, fn_28025 disable_auction_icons, fn_2994D read_save_slot_name,
+fn_2C7E2 shift_ledger_entries (names inferred).
+Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The lifted body of fn_27764 runs past its retf into fn_2782A, and that of fn_279A7 into fn_27A52 and
+fn_27B0F; nothing before the retf jumps there, so the cleaned bodies stop at the retf.
+fn_279A7's lifted cs = SEG_2619 is kept as lifted. Comment fix: ds:0x6BED is "whatare.pic" (draw_types_page).
+
+## Core helpers batch 41 (recomp_011.c), 2026-12-29
+
+Cleaned the last 6 lifted functions in recomp_011.c: fn_1BDA2
+update_mall_scene, fn_1F5FF food_shop_help_key_handler, fn_1FB8B
+draw_food_stock_counts, fn_1FE28 place_flyby_critter, fn_201E8
+start_food_shop_screen, fn_202CA show_buy_screen_help (names inferred).
+Each has a 4000-case full-state fidelity test. No timing waits.
+Deviations: none.
+
+Screen constants: fn_1FE28 placement bounds 0x13A and 0xB1; fn_1BDA2 box
+0xA4, 0x74, 0x19 by 7, centred on 0xB0. Recorded in todo.md, unchanged.
+
+Open questions: none.
