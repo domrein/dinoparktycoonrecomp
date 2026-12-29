@@ -2074,3 +2074,12 @@ cleaned state 3 case had dropped `mov word es:[bx+0x28], dx`. Restored.
 The fn_15764 and fn_1590A tests now seed their tables too.
 
 fn_13638 was handled separately (now dialog_park_loop) and was not touched by this batch.
+
+## 2026-12-29 — core helpers batch 35 (recomp_012.c)
+
+Cleaned 11 functions: fn_20319 draw_cash_caption, fn_2078E picture_view_click_handler,
+fn_20817 enter_picture_view_screen, fn_20BF0 draw_report_year_buttons, fn_20E28 draw_triple_line,
+fn_21A8F draw_quarterly_admission_columns, fn_21CAC draw_pen_selection_marker,
+fn_228FB enter_office_screen, fn_22964 office_help_key_handler, fn_229E8 office_screen_draw_hook,
+fn_22A4B plural_suffix (names inferred). Each has a 4000-case full-state fidelity test.
+Deviations: none. No timing busy-waits in this batch. Giants fn_20E95 and fn_21F3B left lifted.

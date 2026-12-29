@@ -518,3 +518,14 @@ address,status,name,note
 0x15CBF,named,step_dino_ai_4cde,cleaned body in step_dino_ai_4cde.c; name inferred; Corythosaurus species handler; fn_15CBF is the shim; fidelity fn_15CBF_test 4000 cases; ledger port_int yes comes from tail data decoded as code; lifted tail held the separate Diplodocus handler 0x15E16; deviations: none
 0x1590A,named,step_dino_ai_4ab2,cleaned body in step_dino_ai_4ab2.c; name inferred; Allosaurus species handler folded into the lifted tail of fn_15764; fn_1590A is the shim; not in the dispatch table; fidelity fn_1590A_test 4000 cases; deviations: none
 0x15E16,named,step_dino_ai_4d56,cleaned body in step_dino_ai_4d56.c; name inferred; Diplodocus species handler folded into the lifted tail of fn_15CBF; fn_15E16 is the shim; not in the dispatch table; fidelity fn_15E16_test 4000 cases; init stores 0x7B and 0x15 to record +0xC/+0xE; deviations: none
+0x20319,named,draw_cash_caption,cleaned body in draw_cash_caption.c; name inferred; fn_20319 is the shim; fidelity fn_20319_test 4000 cases; deviations: none
+0x2078E,named,picture_view_click_handler,cleaned body in picture_view_click_handler.c; name inferred; fn_2078E is the shim; fidelity fn_2078E_test 4000 cases; unreachable duplicate jmp kept in comment; deviations: none
+0x20817,named,enter_picture_view_screen,cleaned body in enter_picture_view_screen.c; name inferred; fn_20817 is the shim; fidelity fn_20817_test 4000 cases; deviations: none
+0x20BF0,named,draw_report_year_buttons,cleaned body in draw_report_year_buttons.c; name inferred; fn_20BF0 is the shim; fidelity fn_20BF0_test 4000 cases; deviations: none
+0x20E28,named,draw_triple_line,cleaned body in draw_triple_line.c; name inferred; fn_20E28 is the shim; fidelity fn_20E28_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none
+0x21A8F,named,draw_quarterly_admission_columns,cleaned body in draw_quarterly_admission_columns.c; name inferred; fn_21A8F is the shim; fidelity fn_21A8F_test 4000 cases; deviations: none
+0x21CAC,named,draw_pen_selection_marker,cleaned body in draw_pen_selection_marker.c; name inferred; fn_21CAC is the shim; fidelity fn_21CAC_test 4000 cases; deviations: none
+0x228FB,named,enter_office_screen,cleaned body in enter_office_screen.c; name inferred; fn_228FB is the shim; fidelity fn_228FB_test 4000 cases; deviations: none
+0x22964,named,office_help_key_handler,cleaned body in office_help_key_handler.c; name inferred; fn_22964 is the shim; fidelity fn_22964_test 4000 cases; unreachable duplicate jmp kept in comment; deviations: none
+0x229E8,named,office_screen_draw_hook,cleaned body in office_screen_draw_hook.c; name inferred; fn_229E8 is the shim; fidelity fn_229E8_test 4000 cases; deviations: none
+0x22A4B,named,plural_suffix,cleaned body in plural_suffix.c; name inferred; fn_22A4B is the shim; fidelity fn_22A4B_test 4000 cases; deviations: none
