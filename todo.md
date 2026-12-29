@@ -957,3 +957,14 @@ over the current screen.
   record +0xC and +0xE. `0x15CBF` is port_int in the ledger only because its
   tail data decodes as port instructions; its widescreen column is no.
   No timing waits in these functions.
+- [x] Decompile core game helpers batch 35 (11 lifted functions in `recomp_012.c`), each with a
+  4000-case full-state fidelity test: `draw_cash_caption` (`0x20319`),
+  `picture_view_click_handler` (`0x2078E`), `enter_picture_view_screen` (`0x20817`),
+  `draw_report_year_buttons` (`0x20BF0`), `draw_triple_line` (`0x20E28`),
+  `draw_quarterly_admission_columns` (`0x21A8F`), `draw_pen_selection_marker` (`0x21CAC`),
+  `enter_office_screen` (`0x228FB`), `office_help_key_handler` (`0x22964`),
+  `office_screen_draw_hook` (`0x229E8`) and `plural_suffix` (`0x22A4B`).
+  Screen constants: none of these 11 has a 320/200/4:3 constant. `0x21CAC` draws at world x `0x24F`
+  and `0x21A8F` starts its columns at x `0x188` (world coordinates), kept as in the image.
+  `0x20E28` has no caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95` and `0x21F3B`
+  in `recomp_012.c` are left lifted. No timing busy-waits in this batch.

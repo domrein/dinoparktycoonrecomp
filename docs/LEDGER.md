@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 438 |
+| Status `lifted` | 427 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 499 |
+| Status `named` | 510 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 557 (140 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 567 (139 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -88,7 +88,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 4 | 0x0FDC1 | named |  | 0 | yes |  | 0 | B |
 | 5 | 0x17C46 | named |  | 5 | no |  | 1 | B |
 | 6 | 0x0A34C | named |  | 0 | yes |  | 0 | A |
-| 7 | 0x06A12 | named |  | 0 | no |  | 4 | B |
+| 7 | 0x06A12 | named |  | 0 | no |  | 3 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 0 | A |
 | 9 | 0x0A4C0 | named |  | 0 | yes |  | 1 | A |
 | 10 | 0x0C434 | named |  | 0 | yes |  | 0 | B |
@@ -500,18 +500,29 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1FCA3 | setup_critter_screen | named | setup_critter_screen.c:690; setup_critter_screen.c:848 | cleaned body in setup_critter_screen.c; name inferred (critter screen setup: hotspots |
 | 0x1FF1C | update_flyby_sound | named | update_flyby_sound.c:93; update_flyby_sound.c:153 | cleaned body in update_flyby_sound.c; name inferred; fn_1FF1C is the shim; fidelity fn_1FF1C_test 4000 cases; deviations: none |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:510; update_flyby_critter.c:584 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
+| 0x20319 | draw_cash_caption | named | draw_cash_caption.c:49; draw_cash_caption.c:73 | cleaned body in draw_cash_caption.c; name inferred; fn_20319 is the shim; fidelity fn_20319_test 4000 cases; deviations: none |
 | 0x20345 | draw_park_status_summary | named | draw_park_status_summary.c:372; draw_park_status_summary.c:670 | cleaned body in draw_park_status_summary.c; name inferred (totals over 10 pens; six rows: total dinos |
 | 0x205B0 | update_coin_counter | named | update_coin_counter.c:401; update_coin_counter.c:730 | cleaned body in update_coin_counter.c; name inferred (counter state machine; adds $1 to working and committed cash); fn_205B0 is the shim; fidelity fn_205B0_test 4000 cases; deviations: none |
+| 0x2078E | picture_view_click_handler | named | picture_view_click_handler.c:112; picture_view_click_handler.c:172 | cleaned body in picture_view_click_handler.c; name inferred; fn_2078E is the shim; fidelity fn_2078E_test 4000 cases; unreachable duplicate jmp kept in comment; deviations: none |
+| 0x20817 | enter_picture_view_screen | named | enter_picture_view_screen.c:140; enter_picture_view_screen.c:218 | cleaned body in enter_picture_view_screen.c; name inferred; fn_20817 is the shim; fidelity fn_20817_test 4000 cases; deviations: none |
 | 0x208E6 | enter_picture_view | named | enter_picture_view.c:210; enter_picture_view.c:314 | cleaned body in enter_picture_view.c; name inferred (screen ds:0x64AC |
 | 0x20A2A | add_hotspot_list | named | add_hotspot_list.c:131; add_hotspot_list.c:176 | cleaned body in add_hotspot_list.c; name inferred (loops count 16-byte records at a far ptr |
 | 0x20A85 | setup_screen_hotspots | named | setup_screen_hotspots.c:104; setup_screen_hotspots.c:135 | cleaned body in setup_screen_hotspots.c; name inferred (fn_0BB0B |
 | 0x20ADE | draw_report_year_button | named | draw_report_year_button.c:184; draw_report_year_button.c:307 | cleaned body in draw_report_year_button.c; name inferred; fn_20ADE is the shim; fidelity fn_20ADE_test 4000 cases; deviations: none |
+| 0x20BF0 | draw_report_year_buttons | named | draw_report_year_buttons.c:112; draw_report_year_buttons.c:188 | cleaned body in draw_report_year_buttons.c; name inferred; fn_20BF0 is the shim; fidelity fn_20BF0_test 4000 cases; deviations: none |
 | 0x20C80 | compute_month_ledger_totals | named | compute_month_ledger_totals.c:263; compute_month_ledger_totals.c:393 | cleaned body in compute_month_ledger_totals.c; name inferred; fn_20C80 is the shim; fidelity fn_20C80_test 4000 cases; deviations: none |
+| 0x20E28 | draw_triple_line | named | draw_triple_line.c:90; draw_triple_line.c:147 | cleaned body in draw_triple_line.c; name inferred; fn_20E28 is the shim; fidelity fn_20E28_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
 | 0x2197A | draw_admission_prices | named | draw_admission_prices.c:168; draw_admission_prices.c:309 | cleaned body in draw_admission_prices.c; name inferred (for quarters 0..3 fill box from records fn_0BACC(0x145+q)/fn_0BACC(0x149+q) and draw low word of ds:0xBFCB[q] as $d.dd centred); fn_2197A is the shim; fidelity fn_2197A_test 4000 cases; deviations: none |
+| 0x21A8F | draw_quarterly_admission_columns | named | draw_quarterly_admission_columns.c:371; draw_quarterly_admission_columns.c:491 | cleaned body in draw_quarterly_admission_columns.c; name inferred; fn_21A8F is the shim; fidelity fn_21A8F_test 4000 cases; deviations: none |
+| 0x21CAC | draw_pen_selection_marker | named | draw_pen_selection_marker.c:123; draw_pen_selection_marker.c:209 | cleaned body in draw_pen_selection_marker.c; name inferred; fn_21CAC is the shim; fidelity fn_21CAC_test 4000 cases; deviations: none |
 | 0x21D62 | format_money | named | format_money.c:153; format_money.c:273 | cleaned body in format_money.c; name inferred (formats signed long as "-$"/"$" + digits with comma groups into ds:0xBADC |
 | 0x21E45 | sum_year_ledger | named | sum_year_ledger.c:91; sum_year_ledger.c:147 | cleaned body in sum_year_ledger.c; name inferred; fn_21E45 is the shim; fidelity fn_21E45_test 4000 cases; deviations: none |
 | 0x21EB6 | draw_money_value | named | draw_money_value.c:110; draw_money_value.c:171 | cleaned body in draw_money_value.c; name inferred; fn_21EB6 is the shim; fidelity fn_21EB6_test 4000 cases; deviations: none |
 | 0x2220C | office_screen_handler | named | office_screen_handler.c:965; office_screen_handler.c:1798 | cleaned body in office_screen_handler.c; name inferred (office screen page handler: loads office.pic |
+| 0x228FB | enter_office_screen | named | enter_office_screen.c:84; enter_office_screen.c:123 | cleaned body in enter_office_screen.c; name inferred; fn_228FB is the shim; fidelity fn_228FB_test 4000 cases; deviations: none |
+| 0x22964 | office_help_key_handler | named | office_help_key_handler.c:106; office_help_key_handler.c:171 | cleaned body in office_help_key_handler.c; name inferred; fn_22964 is the shim; fidelity fn_22964_test 4000 cases; unreachable duplicate jmp kept in comment; deviations: none |
+| 0x229E8 | office_screen_draw_hook | named | office_screen_draw_hook.c:80; office_screen_draw_hook.c:123 | cleaned body in office_screen_draw_hook.c; name inferred; fn_229E8 is the shim; fidelity fn_229E8_test 4000 cases; deviations: none |
+| 0x22A4B | plural_suffix | named | plural_suffix.c:49; plural_suffix.c:70 | cleaned body in plural_suffix.c; name inferred; fn_22A4B is the shim; fidelity fn_22A4B_test 4000 cases; deviations: none |
 | 0x22A6D | office_report_handler | named | office_report_handler.c:1308; office_report_handler.c:2518 | cleaned body in office_report_handler.c; name inferred (office screen controls and report buttons; two jump tables as switches); fn_22A6D is the shim; fidelity fn_22A6D_test 4000 cases; deviations: none |
 | 0x23373 | enter_snapshot_screen | named | enter_snapshot_screen.c:206; enter_snapshot_screen.c:301 | cleaned body in enter_snapshot_screen.c; name inferred (save_period_snapshot; handlers at ds:0x97DF; stride 0x280 + 0x140x0xC8 blit from ds:[0xA240]; stride reset 0x140; flags ds:0xBAF2); fn_23373 is the shim; fidelity fn_23373_test 2000 cases; deviations: none |
 | 0x234B8 | update_buy_icon_state | named | update_buy_icon_state.c:76; update_buy_icon_state.c:129 | cleaned body in update_buy_icon_state.c; name inferred; fn_234B8 is the shim; fidelity fn_234B8_test 4000 cases; deviations: none |

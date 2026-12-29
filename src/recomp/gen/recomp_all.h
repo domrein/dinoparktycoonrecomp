@@ -1485,3 +1485,14 @@ void res_0076EF(CPU *cpu);
 void far_4B5B_295A(CPU *cpu);
 
 #endif
+void draw_cash_caption(CPU *cpu); /* 0x20319; name inferred from behavior, fn_20319 is its shim */
+void picture_view_click_handler(CPU *cpu); /* 0x2078E; name inferred from behavior, fn_2078E is its shim */
+void enter_picture_view_screen(CPU *cpu); /* 0x20817; name inferred from behavior, fn_20817 is its shim */
+void draw_report_year_buttons(CPU *cpu); /* 0x20BF0; name inferred from behavior, fn_20BF0 is its shim */
+void draw_triple_line(CPU *cpu); /* 0x20E28; name inferred from behavior, fn_20E28 is its shim */
+void draw_quarterly_admission_columns(CPU *cpu); /* 0x21A8F; name inferred from behavior, fn_21A8F is its shim */
+void draw_pen_selection_marker(CPU *cpu); /* 0x21CAC; name inferred from behavior, fn_21CAC is its shim */
+void enter_office_screen(CPU *cpu); /* 0x228FB; name inferred from behavior, fn_228FB is its shim */
+void office_help_key_handler(CPU *cpu); /* 0x22964; name inferred from behavior, fn_22964 is its shim */
+void office_screen_draw_hook(CPU *cpu); /* 0x229E8; name inferred from behavior, fn_229E8 is its shim */
+void plural_suffix(CPU *cpu); /* 0x22A4B; name inferred from behavior, fn_22A4B is its shim */
