@@ -470,3 +470,12 @@ address,status,name,note
 0x0BEEA,named,enable_dragged_icons,cleaned body in enable_dragged_icons.c; name inferred; fn_0BEEA is the shim; fidelity fn_0BEEA_test 4000 cases; deviations: none
 0x0C0D9,named,save_screen_tables,cleaned body in save_screen_tables.c; name inferred; fn_0C0D9 is the shim; fidelity fn_0C0D9_test 4000 cases; deviations: none
 0x0C15D,named,restore_screen_tables,cleaned body in restore_screen_tables.c; name inferred; fn_0C15D is the shim; fidelity fn_0C15D_test 4000 cases; deviations: none
+0x0C3F6,named,mark_dirty_rect_other_map,cleaned body in mark_dirty_rect_other_map.c; name inferred; fn_0C3F6 is the shim; fidelity fn_0C3F6_test 4000 cases; deviations: none
+0x0C607,named,set_timer_deadline,cleaned body in set_timer_deadline.c; name inferred; fn_0C607 is the shim; fidelity fn_0C607_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none
+0x0C631,named,get_timer_deadline,cleaned body in get_timer_deadline.c; name inferred; fn_0C631 is the shim; fidelity fn_0C631_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none
+0x0C662,named,poll_skip_or_timeout,cleaned body in poll_skip_or_timeout.c; name inferred; fn_0C662 is the shim; fidelity fn_0C662_test 4000 cases; deviations: none
+0x0CF9D,named,write_be16,cleaned body in write_be16.c; name inferred; fn_0CF9D is the shim; fidelity fn_0CF9D_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none
+0x0D847,named,get_dos_version,cleaned body in get_dos_version.c; name inferred; fn_0D847 is the shim; fidelity fn_0D847_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none
+0x0DC9E,named,reload_view_level,cleaned body in reload_view_level.c; name inferred; fn_0DC9E is the shim; fidelity fn_0DC9E_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none
+0x0DD23,named,load_level_entries,cleaned body in load_level_entries.c; name inferred; fn_0DD23 is the shim; fidelity fn_0DD23_test 4000 cases; deviations: none
+0x0E1D5,named,create_object_from_entry,cleaned body in create_object_from_entry.c; name inferred; fn_0E1D5 is the shim; fidelity fn_0E1D5_test 4000 cases; deviations: none
