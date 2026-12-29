@@ -790,6 +790,7 @@ void send_control_message(CPU *cpu); /* 0x135BA; name inferred from behavior, fn
 void set_dialog_result(CPU *cpu); /* 0x13622; name inferred from behavior, fn_13622 is its shim */
 void fn_13622(CPU *cpu);
 void fn_13638(CPU *cpu);
+void dialog_park_loop(CPU *cpu); /* 0x13638; name inferred from behavior, fn_13638 is its shim */
 void set_control(CPU *cpu);         /* linear 0x13712 */
 void fn_13780(CPU *cpu);
 void dim_dialog_palette(CPU *cpu); /* 0x13780; name inferred from behavior, fn_13780 is its shim */

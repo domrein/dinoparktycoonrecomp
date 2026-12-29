@@ -11,12 +11,12 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Functions (dispatch table plus defined bodies) | 947 |
 | Status `lifted` | 465 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 469 |
+| Status `named` | 470 |
 | Status `native` | 0 |
-| Status `blocked` | 1 |
+| Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 540 (147 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 541 (147 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -57,7 +57,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 18 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
 | 19 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
 | 20 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 21 | 0x07C26 |  | 0 | 8 | 2 | yes | no |  |
+| 21 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
 | 22 | 0x24896 |  | 0 | 8 | 0 | yes | no |  |
 | 23 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
 | 24 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
@@ -332,13 +332,13 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x135AA | dialog_leave_noop | named | dialog_leave_noop.c:38; dialog_leave_noop.c:52 | cleaned body in dialog_leave_noop.c; name inferred (no-op with 1 ignored argument installed by run_dialog in ds:[0x97E3]; returns registers unchanged); fn_135AA is the shim; fidelity fn_135AA_test 4000 cases; deviations: none |
 | 0x135BA | send_control_message | named | send_control_message.c:81; send_control_message.c:140 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
-| 0x13638 |  | blocked | recomp_009.c:81 | batch 31: dialog park loop; inner loop waits on the BIOS tick count ds:[0x25A]:ds:[0x258] against ds:[0x3C69] (timing busy-wait |
+| 0x13638 | dialog_park_loop | named | dialog_park_loop.c:180; dialog_park_loop.c:242 | cleaned body in dialog_park_loop.c; name inferred; fn_13638 is the shim; fidelity fn_13638_test 4000 cases; clock wait unchanged (Paul approved 2026-12-29); deviations: none |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
 | 0x13780 | dim_dialog_palette | named | dim_dialog_palette.c:217; dim_dialog_palette.c:279 | cleaned body in dim_dialog_palette.c; name inferred; fn_13780 is the shim; fidelity fn_13780_test 4000 cases; deviations: none |
 | 0x13898 | restore_dialog_palette | named | restore_dialog_palette.c:64; restore_dialog_palette.c:110 | cleaned body in restore_dialog_palette.c; name inferred; fn_13898 is the shim; fidelity fn_13898_test 4000 cases; deviations: none |
 | 0x138F1 | read_key_extended | named | read_key_extended.c:51; read_key_extended.c:73 | cleaned body in read_key_extended.c; name inferred (SI = fn_027A6(); if 0 |
 | 0x13916 | wait_key_blink_cursor | named | wait_key_blink_cursor.c:117; wait_key_blink_cursor.c:202 | cleaned body in wait_key_blink_cursor.c; name inferred; fn_13916 is the shim; fidelity fn_13916_test 4000 cases; deviations: none |
-| 0x139AC | text_edit | lifted | recomp_009.c:191 | name only; body still lifted |
+| 0x139AC | text_edit | lifted | recomp_009.c:94 | name only; body still lifted |
 | 0x13C59 | advance_pen_field_a | named | advance_pen_field_a.c:75; advance_pen_field_a.c:110 | cleaned body in advance_pen_field_a.c; name inferred; fn_13C59 is the shim; fidelity fn_13C59_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
 | 0x13CA7 | build_pen_ground_tables | named | build_pen_ground_tables.c:190; build_pen_ground_tables.c:362 | cleaned body in build_pen_ground_tables.c; name inferred; fn_13CA7 is the shim; fidelity fn_13CA7_test 4000 cases; deviations: none |
 | 0x13E1C | free_pen_ground_tables | named | free_pen_ground_tables.c:51; free_pen_ground_tables.c:85 | cleaned body in free_pen_ground_tables.c; name inferred; fn_13E1C is the shim; fidelity fn_13E1C_test 4000 cases; deviations: none |

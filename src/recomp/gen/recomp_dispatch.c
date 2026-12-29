@@ -554,7 +554,7 @@ static const DispEntry g_disp[947] = {
   {0x135AA, dialog_leave_noop},
   {0x135BA, send_control_message},
   {0x13622, set_dialog_result},
-  {0x13638, fn_13638},
+  {0x13638, dialog_park_loop},
   {0x13712, set_control},
   {0x13780, dim_dialog_palette},
   {0x13898, restore_dialog_palette},
