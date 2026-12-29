@@ -2163,3 +2163,14 @@ fn_2FF5F, fn_2FF76, fn_2FFE7, fn_3007A, fn_30132 and fn_301F5 left lifted.
 
 Open questions: the real XMS and extended-memory loader init entries 0x2FCAC and
 0x2FE6A are not lifted and not in the dispatch table (see todo.md).
+
+## 2026-12-29 — core helpers batch 42 (recomp_013.c)
+
+Cleaned 9 functions: fn_27764 enter_ages_screen, fn_279A7 whatare_screen_click_handler,
+fn_27A52 enter_whatare_screen, fn_27C6A mark_auction_species_removed, fn_27D79 draw_centered_text_lines,
+fn_27E7E auction_bidding_continues, fn_28025 disable_auction_icons, fn_2994D read_save_slot_name,
+fn_2C7E2 shift_ledger_entries (names inferred).
+Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The lifted body of fn_27764 runs past its retf into fn_2782A, and that of fn_279A7 into fn_27A52 and
+fn_27B0F; nothing before the retf jumps there, so the cleaned bodies stop at the retf.
+fn_279A7's lifted cs = SEG_2619 is kept as lifted. Comment fix: ds:0x6BED is "whatare.pic" (draw_types_page).
