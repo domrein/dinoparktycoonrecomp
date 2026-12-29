@@ -1004,3 +1004,17 @@ over the current screen.
   `0x2F55B` and `0x2F576` have no direct caller found in DINOPARK.EXE (dispatch only).
   Original quirk kept: `0x2D34A` tests the byte before an empty name (len 0, dec ax = 0xFFFF).
   No timing waits in these functions.
+- [x] Decompile core game helpers batch 41 (last 6 lifted functions in `recomp_011.c`), each with a
+  4000-case full-state fidelity test: `update_mall_scene` (`0x1BDA2`),
+  `food_shop_help_key_handler` (`0x1F5FF`), `draw_food_stock_counts` (`0x1FB8B`),
+  `place_flyby_critter` (`0x1FE28`), `start_food_shop_screen` (`0x201E8`) and
+  `show_buy_screen_help` (`0x202CA`). Names inferred.
+  Screen constants: `0x1FE28` compares the mouse against placement bounds built from
+  `0x13A` (314, right) and `0xB1` (177, bottom), minus font extents. Not 320/200,
+  recorded here and unchanged. `0x1BDA2` draws its clock/temperature box at
+  x `0xA4`, y `0x74`, size `0x19` by 7, and centres the text on `0xB0`; these are
+  mall panel coordinates, recorded and unchanged. No other 320/200/4:3 constants.
+  `0x1F5FF` jump table data after its retf, and the tail of `0x202CA`
+  (draw_cash_caption), are unreachable and stay only in the commented lifted copies.
+  `0x202CA` has no direct caller found in DINOPARK.EXE (dispatch only).
+  No timing waits in these functions. `recomp_011.c` has no lifted functions left.

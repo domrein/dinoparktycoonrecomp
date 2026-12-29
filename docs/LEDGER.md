@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 402 |
+| Status `lifted` | 396 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 535 |
+| Status `named` | 541 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 590 (135 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 596 (135 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -64,7 +64,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 25 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
 | 26 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
 | 27 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 28 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 28 | 0x08B4A |  | 0 | 9 | 0 | no | no |  |
 | 29 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
 | 30 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
 | 31 | 0x2742F |  | 0 | 9 | 0 | yes | no |  |
@@ -454,6 +454,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1B677 | show_next_ticker_message | named | show_next_ticker_message.c:183; show_next_ticker_message.c:294 | cleaned body in show_next_ticker_message.c; name inferred; fn_1B677 is the shim; fidelity fn_1B677_test 4000 cases; deviations: none |
 | 0x1B793 | run_mall_scene | named | run_mall_scene.c:426; run_mall_scene.c:742 | cleaned body in run_mall_scene.c; name inferred (mall scene setup; working cash = committed cash); fn_1B793 is the shim; fidelity fn_1B793_test 4000 cases; deviations: none |
 | 0x1BA8F | start_day_report | named | start_day_report.c:572; start_day_report.c:747 | cleaned body in start_day_report.c; name inferred (picks a day report message |
+| 0x1BDA2 | update_mall_scene | named | update_mall_scene.c:915 | cleaned body in update_mall_scene.c; name inferred (mall scene animation handler ds:[0x97E3] = 1B5D:07D2: timers |
 | 0x1C161 | tick_script_flag_timer | named | tick_script_flag_timer.c:91; tick_script_flag_timer.c:148 | cleaned body in tick_script_flag_timer.c; name inferred; fn_1C161 is the shim; fidelity fn_1C161_test 4000 cases; deviations: none |
 | 0x1C1DC | redraw_dirty_tile_world | named | redraw_dirty_tile_world.c:136; redraw_dirty_tile_world.c:211 | cleaned body in redraw_dirty_tile_world.c; name inferred (dirty-map byte -> 16x16 copy via fn_10176); callback slot ds:[0x97DF]; view check 0x140 and 200-row trim; fn_1C1DC is the shim; fidelity fn_1C1DC_test 3000 cases; deviations: none |
 | 0x1C27D | reset_click_state | named | reset_click_state.c:46; reset_click_state.c:64 | cleaned body in reset_click_state.c; name inferred (clear ds:[0x5913..0x5919] (pressed object pointer; button held); fn_07A6D); fn_1C27D is the shim; fidelity fn_1C27D_test 4000 cases; deviations: none |
@@ -495,11 +496,16 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x1F1E2 | draw_staff_payroll | named | draw_staff_payroll.c:288; draw_staff_payroll.c:386 | cleaned body in draw_staff_payroll.c; name inferred (x;y args; for staff types 0..ds:0x5E63-1 draw saved count ds:0xB9F6 right-aligned at x+0x16 and format_money(count*wage) at x+0xA9; total line; rows 0xC apart); fn_1F1E2 is the shim; fidelity fn_1F1E2_test 4000 cases; deviations: none |
 | 0x1F360 | start_view3 | named | start_view3.c:424; start_view3.c:494 | cleaned body in start_view3.c; name inferred (save_period_snapshot |
 | 0x1F47F | refresh_selection_panel | named | refresh_selection_panel.c:260; refresh_selection_panel.c:384 | cleaned body in refresh_selection_panel.c; name inferred (sel ds:[0x5EE1] drives buttons 0x67..0x76 via fn_0BA53; stride 0x280 text fn_0EC68 then reset 0x140; row pictures ds:0xBA10); fn_1F47F is the shim; fidelity fn_1F47F_test 3000 cases; deviations: none |
+| 0x1F5FF | food_shop_help_key_handler | named | food_shop_help_key_handler.c:224 | cleaned body in food_shop_help_key_handler.c; name inferred (help key handler ds:[0x97F3] installed by start_food_shop_screen; help texts 0x3F..0x46 by hovered id; jump table cs:0x25FD); fn_1F5FF is the shim; fidelity fn_1F5FF_test 4000 cases; jump table data after retf not code; deviations: none |
 | 0x1F6A5 | food_purchase_affordability | named | food_purchase_affordability.c:178; food_purchase_affordability.c:262 | cleaned body in food_purchase_affordability.c; name inferred (item ds:0x5EDF != -1: saved ds:0xB9E4[k] > stock ds:0x6F94[k] -> fn_0C392(0 |
 | 0x1F773 | food_shop_handler | named | food_shop_handler.c:667; food_shop_handler.c:1292 | cleaned body in food_shop_handler.c; name inferred (food shop control handler: buy/sell food with auto-repeat |
+| 0x1FB8B | draw_food_stock_counts | named | draw_food_stock_counts.c:310 | cleaned body in draw_food_stock_counts.c; name inferred (draws the three saved food stock counts ds:0xB9E4 of food page ds:[0x5EE1]); fn_1FB8B is the shim; fidelity fn_1FB8B_test 4000 cases; deviations: none |
 | 0x1FCA3 | setup_critter_screen | named | setup_critter_screen.c:690; setup_critter_screen.c:848 | cleaned body in setup_critter_screen.c; name inferred (critter screen setup: hotspots |
+| 0x1FE28 | place_flyby_critter | named | place_flyby_critter.c:254 | cleaned body in place_flyby_critter.c; name inferred (places the flyby critter at the mouse if inside the area |
 | 0x1FF1C | update_flyby_sound | named | update_flyby_sound.c:93; update_flyby_sound.c:153 | cleaned body in update_flyby_sound.c; name inferred; fn_1FF1C is the shim; fidelity fn_1FF1C_test 4000 cases; deviations: none |
 | 0x1FFA3 | update_flyby_critter | named | update_flyby_critter.c:510; update_flyby_critter.c:584 | cleaned body in update_flyby_critter.c; name inferred (DG_ANIM-gated waiting/moving/perched sprite; spawn at -r%20 or SCREEN_W/SCREEN_H + r%20; despawn box -20..0x154 x -20..0xDC; frames 3/4 via fn_0C392); fn_1FFA3 is the shim; fidelity fn_1FFA3_test 6000 cases; deviations: none; screen constants named SCREEN_W/SCREEN_H/MARGIN |
+| 0x201E8 | start_food_shop_screen | named | start_food_shop_screen.c:190 | cleaned body in start_food_shop_screen.c; name inferred (game state 4: loads diner.act/diner.pic |
+| 0x202CA | show_buy_screen_help | named | show_buy_screen_help.c:133 | cleaned body in show_buy_screen_help.c; name inferred (id 0 shows the buy screen help text ds:0x644C); fn_202CA is the shim; fidelity fn_202CA_test 4000 cases; no direct caller found; tail after retf is draw_cash_caption; deviations: none |
 | 0x20319 | draw_cash_caption | named | draw_cash_caption.c:49; draw_cash_caption.c:73 | cleaned body in draw_cash_caption.c; name inferred; fn_20319 is the shim; fidelity fn_20319_test 4000 cases; deviations: none |
 | 0x20345 | draw_park_status_summary | named | draw_park_status_summary.c:372; draw_park_status_summary.c:670 | cleaned body in draw_park_status_summary.c; name inferred (totals over 10 pens; six rows: total dinos |
 | 0x205B0 | update_coin_counter | named | update_coin_counter.c:401; update_coin_counter.c:730 | cleaned body in update_coin_counter.c; name inferred (counter state machine; adds $1 to working and committed cash); fn_205B0 is the shim; fidelity fn_205B0_test 4000 cases; deviations: none |

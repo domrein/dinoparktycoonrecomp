@@ -2119,3 +2119,17 @@ lock_resident_handle, fn_2F576 handle_block_size (names inferred). Each has
 a 4000-case full-state fidelity test. No timing waits. Deviations: none.
 
 Open questions: none.
+
+## Core helpers batch 41 (recomp_011.c), 2026-12-29
+
+Cleaned the last 6 lifted functions in recomp_011.c: fn_1BDA2
+update_mall_scene, fn_1F5FF food_shop_help_key_handler, fn_1FB8B
+draw_food_stock_counts, fn_1FE28 place_flyby_critter, fn_201E8
+start_food_shop_screen, fn_202CA show_buy_screen_help (names inferred).
+Each has a 4000-case full-state fidelity test. No timing waits.
+Deviations: none.
+
+Screen constants: fn_1FE28 placement bounds 0x13A and 0xB1; fn_1BDA2 box
+0xA4, 0x74, 0x19 by 7, centred on 0xB0. Recorded in todo.md, unchanged.
+
+Open questions: none.
