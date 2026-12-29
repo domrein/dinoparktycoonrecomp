@@ -792,22 +792,30 @@ void fn_13622(CPU *cpu);
 void fn_13638(CPU *cpu);
 void set_control(CPU *cpu);         /* linear 0x13712 */
 void fn_13780(CPU *cpu);
+void dim_dialog_palette(CPU *cpu); /* 0x13780; name inferred from behavior, fn_13780 is its shim */
 void fn_13898(CPU *cpu);
+void restore_dialog_palette(CPU *cpu); /* 0x13898; name inferred from behavior, fn_13898 is its shim */
 void fn_138F1(CPU *cpu);
 void read_key_extended(CPU *cpu); /* 0x138F1; name inferred from behavior, fn_138F1 is its shim */
 void fn_13916(CPU *cpu);
 void wait_key_blink_cursor(CPU *cpu); /* 0x13916; name inferred from behavior, fn_13916 is its shim */
 void text_edit(CPU *cpu); /* linear 0x139AC */
 void fn_13C59(CPU *cpu);
+void advance_pen_field_a(CPU *cpu); /* 0x13C59; name inferred from behavior, fn_13C59 is its shim */
 void fn_13CA7(CPU *cpu);
+void build_pen_ground_tables(CPU *cpu); /* 0x13CA7; name inferred from behavior, fn_13CA7 is its shim */
 void fn_13E1C(CPU *cpu);
+void free_pen_ground_tables(CPU *cpu); /* 0x13E1C; name inferred from behavior, fn_13E1C is its shim */
 void fn_13E5D(CPU *cpu);
+void place_dino_hotspot(CPU *cpu); /* 0x13E5D; name inferred from behavior, fn_13E5D is its shim */
 void fn_13F21(CPU *cpu);
 void clear_dino_slots(CPU *cpu); /* 0x13F21; name inferred from behavior, fn_13F21 is its shim */
 void fn_13F47(CPU *cpu);
 void create_dino_instance(CPU *cpu); /* 0x13F47; name inferred from behavior, fn_13F47 is its shim */
 void fn_140D1(CPU *cpu);
+void draw_pen_overlays(CPU *cpu); /* 0x140D1; name inferred from behavior, fn_140D1 is its shim */
 void fn_14177(CPU *cpu);
+void animate_pen_records(CPU *cpu); /* 0x14177; name inferred from behavior, fn_14177 is its shim */
 void fn_141ED(CPU *cpu);
 void clear_draw_list(CPU *cpu); /* 0x141ED; name inferred from behavior, fn_141ED is its shim */
 void fn_14211(CPU *cpu);
