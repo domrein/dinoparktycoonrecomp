@@ -76,6 +76,19 @@ A name is earned from a traced read, a traced write, or a caller.
 
 ## To do
 
+- [ ] Top priority: opening the park after the guided opening purchases quits with the game's own memory err 3. Unfixed.
+  Reproduction, window 1280x720: New Game, dismiss the bank loan, choose OK on the guided-tutorial prompt (or Cancel to skip it), buy Desert land, a Wood fence on the first plot, hire a Tour Guide, buy an Ornithomimus and place it on that plot, buy Grass & Flowers, then click PARK. The log loads ORINTH.ACT and prints memory err 3 at -1703914... bytes=217152 maxblk=112784 lokd=167328, then exits.
+  Evidence: the same line and the same byte counts on origin/main at d215d10 in both guided and skipped games, and on 7e49679 (PR #214, this morning) and 96b9168 (PR #213, Dec 23) with the same purchases and no tutorial prompt. A gdb backtrace at the error printer fn_2E5C1 (show_memory_error) is lock_handle <- draw_shape_clipped <- draw_shape_and_mark_dirty <- update_pen_dinos <- run_view_event_loop <- enter_park_view. So error 3 is lock_handle failing to bring back a block whose handle has the moved bit set.
+  Ruled out: today's decomp batches, because Dec 23 already fails the same way. The guided tutorial itself, because Cancel fails too. The shutdown heap dump (13 blocks, [ems] 0 of 128 pages allocated) is after the game's own exit and is not the crash state. EMS is detected and mapped during the employment office (handle 1: 64 pages, then maps), so 0 pages allocated at exit does not show that EMS was never set up.
+  Still unknown: the root cause. Whether the loader list at ds:[0x7442] is empty or a loader has no capacity when swap-out fails. Whether the locked total is the reason nothing can be swapped. Whether another dinosaur species fails: a Coelophysis click run stayed up 15 seconds, but COEL.ACT never appeared in its log, so that run does not answer it. Builds older than 96b9168 were not tested. A later diagnostic build reached strings.dat after ORINTH.ACT and the log ends there with no memory err line and no diagnostic dump, so it does not show a survival.
+  Next step: dump the active loader list and each loader capacity, and the handle being locked, at the lock_handle error-3 path, before changing any memory-manager code. Do not enlarge the heap or ignore the error.
+
+- [ ] Unverified, playthrough cut off before checking: the General Ledger thumbs-up button may not close the ledger.
+- [ ] Unverified, playthrough cut off before checking: how to exit the General Store catalog.
+- [ ] Unverified, playthrough cut off before checking: the question mark in the dino shop may do nothing.
+- [ ] Unverified, playthrough cut off before checking: Options rows may be greyed out after save/load.
+
+
 - [x] Remove the stack probe. `sp_watch` logs every push from `cpu.h`, and
   `fn_031FF` in `recomp_002.c` calls it before printing "Stack overflow!".
   It found the Fences bug. It is not part of the game. Drop the function in
