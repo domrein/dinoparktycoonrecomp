@@ -536,11 +536,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `0x13C59` has no caller found in DINOPARK.EXE (possibly unused code).
   `0x13E5D` and `0x14177` carry unreachable copies of the next routines
   (`clear_dino_slots`, `clear_draw_list`) after their retf; kept in the comments.
-- [ ] `fn_13638` (`0x13638`, dialog park loop, `recomp_009.c`) is **blocked**: its
-  inner loop waits until the BIOS tick count ds:[0x25A]:ds:[0x258] has advanced
-  by ds:[0x3C69], calling `update_cursor` and fn_072B0 meanwhile (timing
-  busy-wait, playbook section 7). Left lifted until Paul decides, as the
-  fn_0ACEC approval covered only that function.
+- [x] Decompile `fn_13638` (`0x13638`, dialog park loop, `recomp_009.c`) as
+  `dialog_park_loop` (inferred), with a 4000-case full-state fidelity test.
+  Paul approved this on 2026-12-29, and approved cleaning other timing waits
+  without asking as well, as long as the timing stays exactly the same.
+  The BIOS tick wait ds:[0x25A]:ds:[0x258] against ds:[0x3C69] is unchanged.
+  No 320/200/4:3 constants in this function.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

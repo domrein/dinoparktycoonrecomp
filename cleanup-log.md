@@ -2010,3 +2010,14 @@ fn_13638 left lifted and marked blocked: its inner loop waits on the BIOS
 tick count ds:[0x25A]:ds:[0x258] against ds:[0x3C69] (timing busy-wait).
 
 Open questions: may fn_13638 be cleaned with its tick wait kept exactly as is?
+
+## 2026-12-29 — fn_13638 dialog park loop (recomp_009.c)
+
+Cleaned fn_13638 as dialog_park_loop (inferred), with a 4000-case full-state
+fidelity test. The BIOS tick wait is unchanged. Paul approved on 2026-12-29
+cleaning timing waits without asking when the timing stays exactly the same;
+changing any timing still needs him (playbook section 7). This resolves the
+fn_13638 open question from batch 31.
+
+Deviations: none.
+Open questions: none for this function.

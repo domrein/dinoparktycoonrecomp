@@ -84,7 +84,7 @@ The ledger computes this for you:
    is `lifted` and that nobody has an open PR or branch for
    (`gh pr list --state open`, `git branch -r`).
 2. Skip a row and note it in Open questions if it hits a stop condition
-   (section 7): timing loops, self-modifying code, or no way to test it.
+   (section 7): timing changes, self-modifying code, or no way to test it.
    Mark it `blocked` in `tools/ledger/status.csv` with the reason.
 3. Prefer batching 1-5 *related* functions in one PR (for example the
    Mode X primitives that all read `cs:[0x2C]`), but never more than five.
@@ -373,7 +373,7 @@ the emulated stack and memory. Phase 2 removes the CPU from signatures.
 - **Stop and ask Paul** (mark the row `blocked`, write the question in the
   log's Open questions and the PR) for:
   - timing-sensitive code: retrace polls (port 0x3DA), PIT/`int 8` handling,
-    busy-wait loops, anything that counts ticks;
+    busy-wait loops, anything that counts ticks, except as allowed below;
   - self-modifying code: writes into instruction bytes (data kept in the code
     segment, like `cs:[0x2C]`, is fine);
   - anything you cannot test by section 4 or 6;
@@ -381,6 +381,12 @@ the emulated stack and memory. Phase 2 removes the CPU from signatures.
     (section 0);
   - **any widescreen behavior change**: those belong to the implementing
     agent and need Paul's go-ahead (see the widescreen guide).
+- **Timing waits (Paul, 2026-12-29):** timing waits may be cleaned without
+  asking when the timing stays exactly the same. Keep the same clock or port
+  reads and re-reads, the same comparisons (including width, carry/borrow and
+  wrap behavior), the same calls inside the loop and the same exit conditions,
+  and cover the wait in the fidelity test. Changing any timing still needs
+  Paul's approval. Examples: fn_0ACEC and fn_13638.
 - **Reviewer bot for routine PRs** (decision 6). Routine means anything that
   is not a stop-and-ask case: cleaned bodies, names (inferred names are
   standard practice), declared deviations, test harness and Makefile
