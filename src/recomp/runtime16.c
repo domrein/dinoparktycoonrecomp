@@ -1792,7 +1792,13 @@ static void int21(CPU *cpu) {
               } }
             char name[128]; read_fname(cpu, cpu->ds, cpu->dx, name, sizeof name);
             int fh = -1; for (int i = 5; i < MAXFH; i++) if (!g_fh[i]) { fh = i; break; }
-            FILE *f = fh >= 0 ? open_game_file(name, "rb") : NULL;
+            /* AL bits 0-2 are the access mode: 0 read, 1 write, 2 read/write.
+             * Opening every file "rb" left a write or read/write handle on a
+             * read-only stream, so the writes that follow (saving a game over
+             * an existing dinosg.NNN) wrote nothing. DOS open never truncates,
+             * so the write modes map to "r+b". */
+            const char *omode = (cpu->al & 7) == 0 ? "rb" : "r+b";
+            FILE *f = fh >= 0 ? open_game_file(name, omode) : NULL;
             trace("[INT21] open '%s' -> %s fh=%d\n", name, f ? "ok" : "FAIL", fh);
             heap_summary(cpu, name);
             if (f) { g_fh[fh] = f; cpu->ax = fh; cpu->flags &= ~FLAG_CF; }
