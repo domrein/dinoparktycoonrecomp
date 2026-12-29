@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 474 |
+| Status `lifted` | 465 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 461 |
+| Status `named` | 469 |
 | Status `native` | 0 |
-| Status `blocked` | 0 |
+| Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 538 (147 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 540 (147 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -332,12 +332,21 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x135AA | dialog_leave_noop | named | dialog_leave_noop.c:38; dialog_leave_noop.c:52 | cleaned body in dialog_leave_noop.c; name inferred (no-op with 1 ignored argument installed by run_dialog in ds:[0x97E3]; returns registers unchanged); fn_135AA is the shim; fidelity fn_135AA_test 4000 cases; deviations: none |
 | 0x135BA | send_control_message | named | send_control_message.c:81; send_control_message.c:140 | cleaned body in send_control_message.c; name inferred (finds control by id via fn_1273E |
 | 0x13622 | set_dialog_result | named | set_dialog_result.c:39; set_dialog_result.c:56 | cleaned body in set_dialog_result.c; name inferred (stores dialog exit/return word into ds:[0x42A6]); fn_13622 is the shim; fidelity fn_13622_test 4000 cases; deviations: none |
+| 0x13638 |  | blocked | recomp_009.c:81 | batch 31: dialog park loop; inner loop waits on the BIOS tick count ds:[0x25A]:ds:[0x258] against ds:[0x3C69] (timing busy-wait |
 | 0x13712 | set_control | named | dialog.c:49 | host re-check; fidelity set_control_test; Deviations: auxiliary carry; dispatch entry is already set_control; docs/examples/set_control.md |
+| 0x13780 | dim_dialog_palette | named | dim_dialog_palette.c:217; dim_dialog_palette.c:279 | cleaned body in dim_dialog_palette.c; name inferred; fn_13780 is the shim; fidelity fn_13780_test 4000 cases; deviations: none |
+| 0x13898 | restore_dialog_palette | named | restore_dialog_palette.c:64; restore_dialog_palette.c:110 | cleaned body in restore_dialog_palette.c; name inferred; fn_13898 is the shim; fidelity fn_13898_test 4000 cases; deviations: none |
 | 0x138F1 | read_key_extended | named | read_key_extended.c:51; read_key_extended.c:73 | cleaned body in read_key_extended.c; name inferred (SI = fn_027A6(); if 0 |
 | 0x13916 | wait_key_blink_cursor | named | wait_key_blink_cursor.c:117; wait_key_blink_cursor.c:202 | cleaned body in wait_key_blink_cursor.c; name inferred; fn_13916 is the shim; fidelity fn_13916_test 4000 cases; deviations: none |
-| 0x139AC | text_edit | lifted | recomp_009.c:361 | name only; body still lifted |
+| 0x139AC | text_edit | lifted | recomp_009.c:191 | name only; body still lifted |
+| 0x13C59 | advance_pen_field_a | named | advance_pen_field_a.c:75; advance_pen_field_a.c:110 | cleaned body in advance_pen_field_a.c; name inferred; fn_13C59 is the shim; fidelity fn_13C59_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
+| 0x13CA7 | build_pen_ground_tables | named | build_pen_ground_tables.c:190; build_pen_ground_tables.c:362 | cleaned body in build_pen_ground_tables.c; name inferred; fn_13CA7 is the shim; fidelity fn_13CA7_test 4000 cases; deviations: none |
+| 0x13E1C | free_pen_ground_tables | named | free_pen_ground_tables.c:51; free_pen_ground_tables.c:85 | cleaned body in free_pen_ground_tables.c; name inferred; fn_13E1C is the shim; fidelity fn_13E1C_test 4000 cases; deviations: none |
+| 0x13E5D | place_dino_hotspot | named | place_dino_hotspot.c:119; place_dino_hotspot.c:197 | cleaned body in place_dino_hotspot.c; name inferred; fn_13E5D is the shim; fidelity fn_13E5D_test 4000 cases; unreachable copy of clear_dino_slots (fn_13F21) after retf kept in comment; deviations: none |
 | 0x13F21 | clear_dino_slots | named | clear_dino_slots.c:47; clear_dino_slots.c:68 | cleaned body in clear_dino_slots.c; name inferred; fn_13F21 is the shim; fidelity fn_13F21_test 4000 cases; deviations: none |
 | 0x13F47 | create_dino_instance | named | create_dino_instance.c:209; create_dino_instance.c:374 | cleaned body in create_dino_instance.c; name inferred (species -1 -> random |
+| 0x140D1 | draw_pen_overlays | named | draw_pen_overlays.c:92; draw_pen_overlays.c:165 | cleaned body in draw_pen_overlays.c; name inferred; fn_140D1 is the shim; fidelity fn_140D1_test 4000 cases; deviations: none |
+| 0x14177 | animate_pen_records | named | animate_pen_records.c:90; animate_pen_records.c:144 | cleaned body in animate_pen_records.c; name inferred; fn_14177 is the shim; fidelity fn_14177_test 4000 cases; unreachable copy of clear_draw_list (fn_141ED) after retf kept in comment; deviations: none |
 | 0x141ED | clear_draw_list | named | clear_draw_list.c:46; clear_draw_list.c:64 | cleaned body in clear_draw_list.c; name inferred (memset(far ds:[0xA490] |
 | 0x1426B | add_draw_list_entry | named | add_draw_list_entry.c:90; add_draw_list_entry.c:138 | cleaned body in add_draw_list_entry.c; name inferred; fn_1426B is the shim; fidelity fn_1426B_test 4000 cases; deviations: none |
 | 0x142D0 | remove_park_actor | named | remove_park_actor.c:78; remove_park_actor.c:120 | cleaned body in remove_park_actor.c; name inferred (0x30-byte actor record far ds:[0xA5EE][index]: +0x12 = -1; linked 11-byte slot +6 = -1; dec ds:[0x452C] |

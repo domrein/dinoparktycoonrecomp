@@ -1997,3 +1997,16 @@ The separate routine after the retf is kept verbatim, including
 cs:[0x1C] = 0x140.
 
 Deviations: none.
+
+## 2026-12-29 — core helpers batch 31 (recomp_009.c)
+
+Cleaned 8 functions: fn_13780 dim_dialog_palette, fn_13898 restore_dialog_palette,
+fn_13C59 advance_pen_field_a, fn_13CA7 build_pen_ground_tables,
+fn_13E1C free_pen_ground_tables, fn_13E5D place_dino_hotspot,
+fn_140D1 draw_pen_overlays, fn_14177 animate_pen_records (names inferred).
+Each has a 4000-case full-state fidelity test. Deviations: none.
+
+fn_13638 left lifted and marked blocked: its inner loop waits on the BIOS
+tick count ds:[0x25A]:ds:[0x258] against ds:[0x3C69] (timing busy-wait).
+
+Open questions: may fn_13638 be cleaned with its tick wait kept exactly as is?

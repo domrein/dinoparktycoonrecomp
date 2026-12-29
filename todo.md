@@ -527,6 +527,20 @@ A name is earned from a traced read, a traced write, or a caller.
   No hardcoded 320/200/4:3 constants in these nine; the clip rectangle is the
   global ds:[0xA282..0xA288], and the caller's full-screen call
   `fn_10032(0, 0, SCREEN_BOTTOM, SCREEN_RIGHT)` keeps its widescreen hook.
+- [x] Decompile core game helpers batch 31 (8 of the first 9 lifted functions in `recomp_009.c`), each with a
+  4000-case full-state fidelity test: `dim_dialog_palette` (`0x13780`),
+  `restore_dialog_palette` (`0x13898`), `advance_pen_field_a` (`0x13C59`),
+  `build_pen_ground_tables` (`0x13CA7`), `free_pen_ground_tables` (`0x13E1C`),
+  `place_dino_hotspot` (`0x13E5D`), `draw_pen_overlays` (`0x140D1`) and
+  `animate_pen_records` (`0x14177`). No 320/200/4:3 constants in these functions.
+  `0x13C59` has no caller found in DINOPARK.EXE (possibly unused code).
+  `0x13E5D` and `0x14177` carry unreachable copies of the next routines
+  (`clear_dino_slots`, `clear_draw_list`) after their retf; kept in the comments.
+- [ ] `fn_13638` (`0x13638`, dialog park loop, `recomp_009.c`) is **blocked**: its
+  inner loop waits until the BIOS tick count ds:[0x25A]:ds:[0x258] has advanced
+  by ds:[0x3C69], calling `update_cursor` and fn_072B0 meanwhile (timing
+  busy-wait, playbook section 7). Left lifted until Paul decides, as the
+  fn_0ACEC approval covered only that function.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
