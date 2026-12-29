@@ -569,6 +569,7 @@ void mark_dirty_rect_both(CPU *cpu); /* 0x0C33E; name inferred from behavior, fn
 void fn_0C392(CPU *cpu);
 void draw_shape_and_mark_dirty(CPU *cpu); /* 0x0C392; name inferred from behavior, fn_0C392 is its shim */
 void fn_0C3F6(CPU *cpu);
+void mark_dirty_rect_other_map(CPU *cpu); /* 0x0C3F6; name inferred from behavior, fn_0C3F6 is its shim */
 void mark_dirty_tiles(CPU *cpu);  /* 0x0C434; name inferred from behavior, fn_0C434 is its shim */
 void fn_0C434(CPU *cpu);
 void draw_centred_image3(CPU *cpu); /* 0x0C4EE; name inferred from behavior, fn_0C4EE is its shim */
@@ -582,8 +583,11 @@ void get_state_changed(CPU *cpu); /* 0x0C5D0; name inferred from behavior, fn_0C
 void fn_0C5DF(CPU *cpu);
 void check_timer_expired(CPU *cpu); /* 0x0C5DF; name inferred from behavior, fn_0C5DF is its shim */
 void fn_0C607(CPU *cpu);
+void set_timer_deadline(CPU *cpu); /* 0x0C607; name inferred from behavior, fn_0C607 is its shim */
 void fn_0C631(CPU *cpu);
+void get_timer_deadline(CPU *cpu); /* 0x0C631; name inferred from behavior, fn_0C631 is its shim */
 void fn_0C662(CPU *cpu);
+void poll_skip_or_timeout(CPU *cpu); /* 0x0C662; name inferred from behavior, fn_0C662 is its shim */
 void fn_0C6A6(CPU *cpu);
 void game_startup(CPU *cpu); /* 0x0C6A6; name inferred from behavior, fn_0C6A6 is its shim */
 void fn_0CC2C(CPU *cpu);
@@ -597,6 +601,7 @@ void fn_0CDDB(CPU *cpu);
 void fn_0CF75(CPU *cpu);
 void read_be16(CPU *cpu); /* 0x0CF75; name inferred from behavior, fn_0CF75 is its shim */
 void fn_0CF9D(CPU *cpu);
+void write_be16(CPU *cpu); /* 0x0CF9D; name inferred from behavior, fn_0CF9D is its shim */
 void escape_menu_callback(CPU *cpu); /* linear 0x0CFCC */
 void escape_menu(CPU *cpu);          /* linear 0x0D1FE */
 void fn_0D689(CPU *cpu);
@@ -612,6 +617,7 @@ void get_win30_mode(CPU *cpu); /* 0x0D794; name inferred from behavior, fn_0D794
 void fn_0D825(CPU *cpu);
 void is_running_under_windows(CPU *cpu); /* 0x0D825; name inferred from behavior, fn_0D825 is its shim */
 void fn_0D847(CPU *cpu);
+void get_dos_version(CPU *cpu); /* 0x0D847; name inferred from behavior, fn_0D847 is its shim */
 void fn_0D885(CPU *cpu);
 void load_view_level(CPU *cpu); /* 0x0D885; name inferred from behavior, fn_0D885 is its shim */
 void fn_0DBF1(CPU *cpu);
@@ -621,8 +627,11 @@ void push_font(CPU *cpu); /* 0x0DC3F; name inferred from behavior, fn_0DC3F is i
 void fn_0DC76(CPU *cpu);
 void pop_font(CPU *cpu); /* 0x0DC76; name inferred from behavior, fn_0DC76 is its shim */
 void fn_0DC9E(CPU *cpu);
+void reload_view_level(CPU *cpu); /* 0x0DC9E; name inferred from behavior, fn_0DC9E is its shim */
 void fn_0DD23(CPU *cpu);
+void load_level_entries(CPU *cpu); /* 0x0DD23; name inferred from behavior, fn_0DD23 is its shim */
 void fn_0E1D5(CPU *cpu);
+void create_object_from_entry(CPU *cpu); /* 0x0E1D5; name inferred from behavior, fn_0E1D5 is its shim */
 void fn_0E281(CPU *cpu);
 void load_sprite_from_file(CPU *cpu); /* 0x0E281; name inferred from behavior, fn_0E281 is its shim */
 void fn_0E359(CPU *cpu);

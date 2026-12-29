@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 492 |
+| Status `lifted` | 483 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 442 |
+| Status `named` | 451 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 524 (151 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 531 (149 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -91,7 +91,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 7 | 0x06A12 | named |  | 0 | no |  | 4 | B |
 | 8 | 0x09078 | named |  | 0 | yes |  | 0 | A |
 | 9 | 0x0A4C0 | named |  | 0 | yes |  | 1 | A |
-| 10 | 0x0C434 | named |  | 0 | yes |  | 1 | B |
+| 10 | 0x0C434 | named |  | 0 | yes |  | 0 | B |
 
 ## Balance top 10
 
@@ -224,19 +224,24 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0C2EF | mark_all_dirty_tiles | named | mark_all_dirty_tiles.c:72; mark_all_dirty_tiles.c:113 | cleaned body in mark_all_dirty_tiles.c; name inferred (memset both dirty-tile maps ds:0x91DB / ds:0x93E3 with 1); fn_0C2EF is the shim; fidelity fn_0C2EF_test 4000 cases; deviations: none |
 | 0x0C33E | mark_dirty_rect_both | named | mark_dirty_rect_both.c:82; mark_dirty_rect_both.c:131 | cleaned body in mark_dirty_rect_both.c; name inferred (mark dirty rectangle with fn_0C434 in both dirty-tile maps |
 | 0x0C392 | draw_shape_and_mark_dirty | named | draw_shape_and_mark_dirty.c:88; draw_shape_and_mark_dirty.c:138 | cleaned body in draw_shape_and_mark_dirty.c; name inferred (draw_shape_clipped(shape |
+| 0x0C3F6 | mark_dirty_rect_other_map | named | mark_dirty_rect_other_map.c:82; mark_dirty_rect_other_map.c:106 | cleaned body in mark_dirty_rect_other_map.c; name inferred; fn_0C3F6 is the shim; fidelity fn_0C3F6_test 4000 cases; deviations: none |
 | 0x0C434 | mark_dirty_tiles | named | mark_dirty_tiles.c:215; mark_dirty_tiles.c:321 | cleaned body in mark_dirty_tiles.c; name inferred from the 40-by-13 dirty-tile stores; fn_0C434 is the shim; fidelity fn_0C434_test 1498 cases; deviations: none |
 | 0x0C4EE | draw_centred_image3 | named | draw_centred_image3.c:226; draw_centred_image3.c:290 | cleaned body in draw_centred_image3.c; name inferred (image 3 of ds:0x57C centred on 0xA0/0x64 via fn_10224 |
 | 0x0C596 | mark_state_changed | named | mark_state_changed.c:40; mark_state_changed.c:51 | cleaned body in mark_state_changed.c; name inferred; fn_0C596 is the shim; fidelity fn_0C596_test 4000 cases; deviations: none |
 | 0x0C5AC | unmark_state_changed | named | unmark_state_changed.c:46; unmark_state_changed.c:65 | cleaned body in unmark_state_changed.c; name inferred (inverse of mark_state_changed: dec ds:[0x3D17] unless 0; if 0 then ds:[0x3C60] = 0); fn_0C5AC is the shim; fidelity fn_0C5AC_test 4000 cases; deviations: none |
 | 0x0C5D0 | get_state_changed | named | get_state_changed.c:34; get_state_changed.c:43 | cleaned body in get_state_changed.c; name inferred; fn_0C5D0 is the shim; fidelity fn_0C5D0_test 4000 cases; deviations: none |
 | 0x0C5DF | check_timer_expired | named | check_timer_expired.c:55; check_timer_expired.c:79 | cleaned body in check_timer_expired.c; name inferred (DX:AX = fn_0C631() deadline; if signed deadline < ticks ds:0x25A:0x258 set ds:0x3D19 = 1; AX = ds:0x3D19); fn_0C5DF is the shim; fidelity fn_0C5DF_test 4000 cases; deviations: none |
+| 0x0C607 | set_timer_deadline | named | set_timer_deadline.c:112; set_timer_deadline.c:131 | cleaned body in set_timer_deadline.c; name inferred; fn_0C607 is the shim; fidelity fn_0C607_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none |
+| 0x0C631 | get_timer_deadline | named | get_timer_deadline.c:53; get_timer_deadline.c:64 | cleaned body in get_timer_deadline.c; name inferred; fn_0C631 is the shim; fidelity fn_0C631_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none |
+| 0x0C662 | poll_skip_or_timeout | named | poll_skip_or_timeout.c:79; poll_skip_or_timeout.c:127 | cleaned body in poll_skip_or_timeout.c; name inferred; fn_0C662 is the shim; fidelity fn_0C662_test 4000 cases; deviations: none |
 | 0x0C6A6 | game_startup | named | game_startup.c:793; game_startup.c:1531 | cleaned body in game_startup.c; name inferred; fn_0C6A6 is the shim; fidelity fn_0C6A6_test 4000 cases; deviations: none |
 | 0x0CC2C | exit_with_farewell | named | exit_with_farewell.c:79; exit_with_farewell.c:127 | cleaned body in exit_with_farewell.c; name inferred (copy random farewell string 0xE1..0xE4 to local buffer; check_save_path(0); fatal_exit(buffer)); fn_0CC2C is the shim; fidelity fn_0CC2C_test 4000 cases; deviations: none |
 | 0x0CC83 | get_path_buffer | named | get_path_buffer.c:68; get_path_buffer.c:104 | cleaned body in get_path_buffer.c; name inferred; fn_0CC83 is the shim; fidelity fn_0CC83_test 4000 cases; deviations: none |
 | 0x0CCD7 | check_save_path | named | check_save_path.c:388; check_save_path.c:511 | cleaned body in check_save_path.c; name inferred (splits save path |
 | 0x0CDDB | run_game_state_machine | named | run_game_state_machine.c:409; run_game_state_machine.c:444 | cleaned body in run_game_state_machine.c; name inferred (setup fn_10032(0 |
 | 0x0CF75 | read_be16 | named | read_be16.c:47; read_be16.c:70 | cleaned body in read_be16.c; name inferred; fn_0CF75 is the shim; fidelity fn_0CF75_test 4000 cases; deviations: none |
-| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:248 | name only; body still lifted |
+| 0x0CF9D | write_be16 | named | write_be16.c:63; write_be16.c:87 | cleaned body in write_be16.c; name inferred; fn_0CF9D is the shim; fidelity fn_0CF9D_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
+| 0x0CFCC | escape_menu_callback | lifted | recomp_007.c:46 | name only; body still lifted |
 | 0x0D1FE | escape_menu | named | escape_menu.c:475 | cleaned body in escape_menu.c; Escape dialog: Music/Sound FX/Animation/Music Vol/Load/Save (while running)/Quit |
 | 0x0D689 | is_win30_real_or_std_mode | named | is_win30_real_or_std_mode.c:55; is_win30_real_or_std_mode.c:86 | cleaned body in is_win30_real_or_std_mode.c; name inferred; fn_0D689 is the shim; fidelity fn_0D689_test 4000 cases; deviations: none |
 | 0x0D6C3 | is_windows_enhanced_mode | named | is_windows_enhanced_mode.c:54; is_windows_enhanced_mode.c:85 | cleaned body in is_windows_enhanced_mode.c; name inferred; fn_0D6C3 is the shim; fidelity fn_0D6C3_test 4000 cases; deviations: none |
@@ -244,10 +249,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0D75A | get_windows_mode | named | get_windows_mode.c:63; get_windows_mode.c:96 | cleaned body in get_windows_mode.c; name inferred (INT 2Fh AX=160Ah via int86; AL==0 -> AX=CX else 0); fn_0D75A is the shim; fidelity fn_0D75A_test 4000 cases; deviations: none |
 | 0x0D794 | get_win30_mode | named | get_win30_mode.c:142; get_win30_mode.c:203 | cleaned body in get_win30_mode.c; name inferred; fn_0D794 is the shim; fidelity fn_0D794_test 4000 cases; deviations: none |
 | 0x0D825 | is_running_under_windows | named | is_running_under_windows.c:41; is_running_under_windows.c:67 | cleaned body in is_running_under_windows.c; name inferred; fn_0D825 is the shim; fidelity fn_0D825_test 4000 cases; deviations: none |
+| 0x0D847 | get_dos_version | named | get_dos_version.c:63; get_dos_version.c:94 | cleaned body in get_dos_version.c; name inferred; fn_0D847 is the shim; fidelity fn_0D847_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
 | 0x0D885 | load_view_level | named | load_view_level.c:549; load_view_level.c:757 | cleaned body in load_view_level.c; name inferred (Loads a view level from the named file and makes it current: checks the level count (< 0xE; else fatal "Act overload"); opens the file; reads the tag and level words; updates the entry ranges; dispatches on the tag to fn_0DD23 or fn_0E4CB (else fatal); closes the file; resets the level's object records; increments the count; selects the new level and returns count - 1); fn_0D885 is the shim; fidelity fn_0D885_test 4000 cases; deviations: none |
 | 0x0DBF1 | select_view_level | named | select_view_level.c:74; select_view_level.c:113 | cleaned body in select_view_level.c; name inferred (make view level current: ds:0x3F62; DG_FONT from ds:0xA204; object table ds:0x91D1 from ds:0xA1AA); fn_0DBF1 is the shim; fidelity fn_0DBF1_test 4000 cases; deviations: none |
 | 0x0DC3F | push_font | named | push_font.c:83; push_font.c:112 | cleaned body in push_font.c; name inferred; fn_0DC3F is the shim; fidelity fn_0DC3F_test 4000 cases; deviations: pop_font (fn_0DC76) appended after the retf kept only in the commented lifted copy |
 | 0x0DC76 | pop_font | named | pop_font.c:47; pop_font.c:66 | cleaned body in pop_font.c; name inferred; fn_0DC76 is the shim; fidelity fn_0DC76_test 4000 cases; deviations: none |
+| 0x0DC9E | reload_view_level | named | reload_view_level.c:118; reload_view_level.c:173 | cleaned body in reload_view_level.c; name inferred; fn_0DC9E is the shim; fidelity fn_0DC9E_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
+| 0x0DD23 | load_level_entries | named | load_level_entries.c:527; load_level_entries.c:987 | cleaned body in load_level_entries.c; name inferred; fn_0DD23 is the shim; fidelity fn_0DD23_test 4000 cases; deviations: none |
+| 0x0E1D5 | create_object_from_entry | named | create_object_from_entry.c:119; create_object_from_entry.c:185 | cleaned body in create_object_from_entry.c; name inferred; fn_0E1D5 is the shim; fidelity fn_0E1D5_test 4000 cases; deviations: none |
 | 0x0E281 | load_sprite_from_file | named | load_sprite_from_file.c:132; load_sprite_from_file.c:231 | cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none |
 | 0x0E359 | load_sprite_control | named | load_sprite_control.c:205; load_sprite_control.c:355 | cleaned body in load_sprite_control.c; name inferred (Reads one sprite control record from an open file into a 0x19-byte entry: 8-byte header; header fields copied; handle allocated and locked for the two data lengths; both data chunks read (fatal on short reads); entry +0x13 set to the total length in video mode 2; handle unlocked); fn_0E359 is the shim; fidelity fn_0E359_test 4000 cases; deviations: none |
 | 0x0E659 | release_view_levels | named | release_view_levels.c:222; release_view_levels.c:387 | cleaned body in release_view_levels.c; name inferred (release view levels down to the argument: free entry/level handles |

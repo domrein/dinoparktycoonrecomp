@@ -504,6 +504,14 @@ A name is earned from a traced read, a traced write, or a caller.
   `add_bottom_bar_icon` (`0x0BBF0`), `get_icon_state` (`0x0BEB6`),
   `enable_dragged_icons` (`0x0BEEA`), `save_screen_tables` (`0x0C0D9`) and
   `restore_screen_tables` (`0x0C15D`).
+- [x] Decompile core game helpers batch 28 (9 lifted functions in `recomp_007.c`), each with a
+  4000-case full-state fidelity test: `mark_dirty_rect_other_map` (`0x0C3F6`),
+  `set_timer_deadline` (`0x0C607`), `get_timer_deadline` (`0x0C631`),
+  `poll_skip_or_timeout` (`0x0C662`), `write_be16` (`0x0CF9D`),
+  `get_dos_version` (`0x0D847`), `reload_view_level` (`0x0DC9E`),
+  `load_level_entries` (`0x0DD23`) and `create_object_from_entry` (`0x0E1D5`).
+  No 320/200/4:3 constants in these functions. `0x0CF9D`, `0x0D847` and
+  `0x0DC9E` have no caller found in DINOPARK.EXE (possibly unused code).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
