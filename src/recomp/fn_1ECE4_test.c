@@ -12,6 +12,7 @@
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
 #include "test/harness.h"
+int tutorial_staff_block_click(CPU *cpu, uint16_t id) { (void)cpu; (void)id; return 0; }
 #include "test/callee_stub.h"
 
 FID_FAR_STUB(fn_1EC32, 0x1EC32)

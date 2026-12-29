@@ -865,7 +865,7 @@ over the current screen.
   ceiling stay 5000 until a pass says otherwise. The file on disk stays
   original. Default on.
 
-- [ ] Make the tutorial optional, and make taking it a guided opening.
+- [x] Make the tutorial optional, and make taking it a guided opening.
   The one in the game barely says what to do, and a new player can ruin
   the park before it starts. At the start they choose. Skip leaves every
   purchase open. Taking it walks them through one plot of the right land,

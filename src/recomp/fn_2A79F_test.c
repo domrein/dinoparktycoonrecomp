@@ -12,6 +12,7 @@
 #include "screen.h"
 #define FID_STUB_031FF
 #include "test/harness.h"
+void tutorial_on_load(void) {}
 #include "test/callee_stub.h"
 
 void read_save_game(CPU *cpu);

@@ -11,6 +11,7 @@
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
 #include "test/harness.h"
+void tutorial_on_bank_opening(CPU *cpu) { (void)cpu; }
 #include "test/callee_stub.h"
 
 /* The lifted copy's idiv has a divide-error path (never taken: the

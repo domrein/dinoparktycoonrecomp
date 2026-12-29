@@ -372,6 +372,7 @@ void tick_walkers(CPU *cpu)
         push16(cpu, cpu->ax);
         far_call(cpu, SEG_234B, fn_13336);          /* show_message_box */
         pop_args(cpu, 0xA);
+        { extern void tutorial_on_bank_opening(CPU *cpu); tutorial_on_bank_opening(cpu); }
         mem_write16(cpu, cpu->ds, 0x3C5C, 0x1);
     } else {
         flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x6873), 0xFFFF);
