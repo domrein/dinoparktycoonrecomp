@@ -462,3 +462,11 @@ address,status,name,note
 0x2F6A1,named,resize_handle_block,cleaned body in resize_handle_block.c; name inferred; fn_2F6A1 is the shim; fidelity fn_2F6A1_test 4000 cases; deviations: none
 0x2F831,named,realloc_mem,cleaned body in realloc_mem.c; name inferred; fn_2F831 is the shim; fidelity fn_2F831_test 4000 cases; deviations: none
 0x2F87F,named,swap_out_heap_blocks,cleaned body in swap_out_heap_blocks.c; name inferred; fn_2F87F is the shim; fidelity fn_2F87F_test 4000 cases; deviations: none
+0x0B40A,named,animate_view_flyby,cleaned body in animate_view_flyby.c; name inferred; fn_0B40A is the shim; fidelity fn_0B40A_test 4000 cases; deviations: none
+0x0B6CD,named,redraw_view_page,cleaned body in redraw_view_page.c; name inferred; fn_0B6CD is the shim; fidelity fn_0B6CD_test 4000 cases; deviations: none
+0x0B9EE,named,remove_hotspot_by_id,cleaned body in remove_hotspot_by_id.c; name inferred; fn_0B9EE is the shim; fidelity fn_0B9EE_test 4000 cases; deviations: none
+0x0BBF0,named,add_bottom_bar_icon,cleaned body in add_bottom_bar_icon.c; name inferred; fn_0BBF0 is the shim; fidelity fn_0BBF0_test 4000 cases; deviations: none
+0x0BEB6,named,get_icon_state,cleaned body in get_icon_state.c; name inferred; fn_0BEB6 is the shim; fidelity fn_0BEB6_test 4000 cases; deviations: none
+0x0BEEA,named,enable_dragged_icons,cleaned body in enable_dragged_icons.c; name inferred; fn_0BEEA is the shim; fidelity fn_0BEEA_test 4000 cases; deviations: none
+0x0C0D9,named,save_screen_tables,cleaned body in save_screen_tables.c; name inferred; fn_0C0D9 is the shim; fidelity fn_0C0D9_test 4000 cases; deviations: none
+0x0C15D,named,restore_screen_tables,cleaned body in restore_screen_tables.c; name inferred; fn_0C15D is the shim; fidelity fn_0C15D_test 4000 cases; deviations: none
