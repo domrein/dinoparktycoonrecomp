@@ -2074,6 +2074,23 @@ cleaned state 3 case had dropped `mov word es:[bx+0x28], dx`. Restored.
 The fn_15764 and fn_1590A tests now seed their tables too.
 
 fn_13638 was handled separately (now dialog_park_loop) and was not touched by this batch.
+## 2026-12-29 — core helpers batch 36 (recomp_009.c)
+
+Cleaned 8 functions: fn_15F9E step_dino_ai_4e0a, fn_161C8 step_dino_ai_4edc,
+fn_16692 step_dino_ai_5062, fn_169B3 step_dino_ai_51e8, fn_16B49 step_dino_ai_52ba,
+fn_17118 load_pens_picture, fn_17167 randomize_pen_frame_offsets,
+fn_17751 clear_pen_record_marks (names inferred).
+Also cleaned four species handlers folded into lifted tails:
+0x160F9 step_dino_ai_4ea0 (Panaplosaurus), 0x163B8 step_dino_ai_4f72 (Saurolophus),
+0x16897 step_dino_ai_5116 (Triceratops), 0x16A9A step_dino_ai_529c (Hypsilophodon).
+They are not added to the dispatch table (still 947 entries).
+Each has a 4000-case full-state fidelity test. Deviations: none.
+
+The generated species handlers first returned through an early `far_return`
+without a C `return`, so the init path fell through and ran a second epilogue.
+A `return;` was added after each early `far_return`.
+
+No timing busy-waits in this batch.
 
 ## 2026-12-29 — core helpers batch 35 (recomp_012.c)
 

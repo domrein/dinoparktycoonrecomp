@@ -8,15 +8,15 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 
 | Measure | Count |
 |---|---|
-| Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 383 |
+| Functions (dispatch table plus defined bodies) | 953 |
+| Status `lifted` | 375 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 554 |
+| Status `named` | 566 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 603 (129 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 603 (128 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -367,11 +367,23 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x15BE6 | step_dino_ai_4ca2 | named | step_dino_ai_4ca2.c:110; step_dino_ai_4ca2.c:192 | cleaned body in step_dino_ai_4ca2.c; name inferred; Coelophysis species handler; fn_15BE6 is the shim; fidelity fn_15BE6_test 4000 cases; deviations: none |
 | 0x15CBF | step_dino_ai_4cde | named | step_dino_ai_4cde.c:318; step_dino_ai_4cde.c:446 | cleaned body in step_dino_ai_4cde.c; name inferred; Corythosaurus species handler; fn_15CBF is the shim; fidelity fn_15CBF_test 4000 cases; ledger port_int yes comes from tail data decoded as code; lifted tail held the separate Diplodocus handler 0x15E16; deviations: none |
 | 0x15E16 | step_dino_ai_4d56 | named | step_dino_ai_4d56.c:180; step_dino_ai_4d56.c:313 | cleaned body in step_dino_ai_4d56.c; name inferred; Diplodocus species handler folded into the lifted tail of fn_15CBF; fn_15E16 is the shim; not in the dispatch table; fidelity fn_15E16_test 4000 cases; init stores 0x7B and 0x15 to record +0xC/+0xE; deviations: none |
+| 0x15F9E | step_dino_ai_4e0a | named | step_dino_ai_4e0a.c:263; step_dino_ai_4e0a.c:404 | cleaned body in step_dino_ai_4e0a.c; name inferred; Edmontosaurus species handler; fn_15F9E is the shim; fidelity fn_15F9E_test 4000 cases; ledger port_int yes comes from tail jump-table data decoded as in al dx; lifted tail held the separate Panaplosaurus handler 0x160F9; deviations: none |
+| 0x160F9 | step_dino_ai_4ea0 | named | step_dino_ai_4ea0.c:118; step_dino_ai_4ea0.c:221 | cleaned body in step_dino_ai_4ea0.c; name inferred; Panaplosaurus species handler folded into the lifted tail of fn_15F9E; fn_160F9 is the shim; not in the dispatch table; fidelity fn_160F9_test 4000 cases; deviations: none |
+| 0x161C8 | step_dino_ai_4edc | named | step_dino_ai_4edc.c:377; step_dino_ai_4edc.c:557 | cleaned body in step_dino_ai_4edc.c; name inferred; Pentaceratops species handler; fn_161C8 is the shim; fidelity fn_161C8_test 4000 cases; lifted tail held the separate Saurolophus handler 0x163B8; deviations: none |
+| 0x163B8 | step_dino_ai_4f72 | named | step_dino_ai_4f72.c:184; step_dino_ai_4f72.c:331 | cleaned body in step_dino_ai_4f72.c; name inferred; Saurolophus species handler folded into the lifted tail of fn_161C8; fn_163B8 is the shim; not in the dispatch table; fidelity fn_163B8_test 4000 cases; deviations: none |
 | 0x16527 | step_dino_ai_5008 | named | step_dino_ai_5008.c:231; step_dino_ai_5008.c:358 | cleaned body in step_dino_ai_5008.c; name inferred; fn_16527 is the shim; fidelity fn_16527_test 4000 cases; deviations: none |
+| 0x16692 | step_dino_ai_5062 | named | step_dino_ai_5062.c:337; step_dino_ai_5062.c:545 | cleaned body in step_dino_ai_5062.c; name inferred; Tyrannosaurus species handler; fn_16692 is the shim; fidelity fn_16692_test 4000 cases; mov bx 0xC8 is rand() %% 200 not screen height; lifted tail held the separate Triceratops handler 0x16897; deviations: none |
+| 0x16897 | step_dino_ai_5116 | named | step_dino_ai_5116.c:139; step_dino_ai_5116.c:246 | cleaned body in step_dino_ai_5116.c; name inferred; Triceratops species handler folded into the lifted tail of fn_16692; fn_16897 is the shim; not in the dispatch table; fidelity fn_16897_test 4000 cases; deviations: none |
+| 0x169B3 | step_dino_ai_51e8 | named | step_dino_ai_51e8.c:197; step_dino_ai_51e8.c:293 | cleaned body in step_dino_ai_51e8.c; name inferred; Deinonychus species handler; fn_169B3 is the shim; fidelity fn_169B3_test 4000 cases; lifted tail held the separate Hypsilophodon handler 0x16A9A; deviations: none |
+| 0x16A9A | step_dino_ai_529c | named | step_dino_ai_529c.c:106; step_dino_ai_529c.c:181 | cleaned body in step_dino_ai_529c.c; name inferred; Hypsilophodon species handler folded into the lifted tail of fn_169B3; fn_16A9A is the shim; not in the dispatch table; fidelity fn_16A9A_test 4000 cases; deviations: none |
+| 0x16B49 | step_dino_ai_52ba | named | step_dino_ai_52ba.c:150; step_dino_ai_52ba.c:277 | cleaned body in step_dino_ai_52ba.c; name inferred; Hadrosaurus species handler; fn_16B49 is the shim; fidelity fn_16B49_test 4000 cases; deviations: none |
 | 0x170D0 | set_dino_pen_field8 | named | set_dino_pen_field8.c:70; set_dino_pen_field8.c:102 | cleaned body in set_dino_pen_field8.c; name inferred; fn_170D0 is the shim; fidelity fn_170D0_test 4000 cases; deviations: none |
+| 0x17118 | load_pens_picture | named | load_pens_picture.c:91; load_pens_picture.c:131 | cleaned body in load_pens_picture.c; name inferred; loads pens.pic into slots 0 and 1; fn_17118 is the shim; fidelity fn_17118_test 4000 cases; deviations: none |
+| 0x17167 | randomize_pen_frame_offsets | named | randomize_pen_frame_offsets.c:50; randomize_pen_frame_offsets.c:78 | cleaned body in randomize_pen_frame_offsets.c; name inferred; stores rand() %% 7 for ten pen frame offsets and clears ds:0xBFA1; fn_17167 is the shim; fidelity fn_17167_test 4000 cases; deviations: none |
 | 0x17198 | release_pen_sprite | named | release_pen_sprite.c:131; release_pen_sprite.c:231 | cleaned body in release_pen_sprite.c; name inferred; fn_17198 is the shim; fidelity fn_17198_test 4000 cases; deviations: none |
 | 0x17257 | draw_pens_screen | named | draw_pens_screen.c:567; draw_pens_screen.c:1042 | cleaned body in draw_pens_screen.c; name inferred (draws the pens screen from pens.pic/pens.act: pen slots |
 | 0x176EC | mark_table_records_for_id | named | mark_table_records_for_id.c:109; mark_table_records_for_id.c:162 | cleaned body in mark_table_records_for_id.c; name inferred; fn_176EC is the shim; fidelity fn_176EC_test 4000 cases; deviations: none |
+| 0x17751 | clear_pen_record_marks | named | clear_pen_record_marks.c:44; clear_pen_record_marks.c:66 | cleaned body in clear_pen_record_marks.c; name inferred; clears word +8 of each 0xC-byte pen record; fn_17751 is the shim; fidelity fn_17751_test 4000 cases; deviations: none |
 | 0x17777 | setup_park_screen | named | setup_park_screen.c:458; setup_park_screen.c:528 | cleaned body in setup_park_screen.c; name inferred (fn_0BB0B/fn_13F21/fn_17751 |
 | 0x17874 | load_pen_dino_sprites | named | load_pen_dino_sprites.c:237; load_pen_dino_sprites.c:352 | cleaned body in load_pen_dino_sprites.c; name inferred; fn_17874 is the shim; fidelity fn_17874_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x17AA6 | handle_scroll_view_event | named | handle_scroll_view_event.c:250; handle_scroll_view_event.c:314 | cleaned body in handle_scroll_view_event.c; name inferred (stride 320 |
