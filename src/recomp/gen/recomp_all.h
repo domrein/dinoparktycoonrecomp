@@ -1462,19 +1462,31 @@ void fn_2FAC1(CPU *cpu);
 void fn_2FB1A(CPU *cpu);
 void map_ems_block(CPU *cpu); /* 0x2FB1A; name inferred from behavior, fn_2FB1A is its shim */
 void fn_2FB3E(CPU *cpu);
+void probe_ems_driver(CPU *cpu); /* 0x2FB3E; name inferred from behavior, fn_2FB3E is its shim */
 void fn_2FB80(CPU *cpu);
+void init_swap_file_loader(CPU *cpu); /* 0x2FB80; name inferred from behavior, fn_2FB80 is its shim */
 void fn_2FB90(CPU *cpu);
+void close_swap_file(CPU *cpu); /* 0x2FB90; name inferred from behavior, fn_2FB90 is its shim */
 void fn_2FB9B(CPU *cpu);
+void store_block_in_swap_file(CPU *cpu); /* 0x2FB9B; name inferred from behavior, fn_2FB9B is its shim */
 void fn_2FC0D(CPU *cpu);
+void load_block_from_swap_file(CPU *cpu); /* 0x2FC0D; name inferred from behavior, fn_2FC0D is its shim */
 void fn_2FC6C(CPU *cpu);
 void seek_swap_block(CPU *cpu); /* 0x2FC6C; name inferred from behavior, fn_2FC6C is its shim */
 void fn_2FC9C(CPU *cpu);
+void open_swap_file(CPU *cpu); /* 0x2FC9C; name inferred from behavior, fn_2FC9C is its shim */
 void fn_2FCAB(CPU *cpu);
+void misaligned_init_xms_loader(CPU *cpu); /* 0x2FCAB; name inferred from behavior, fn_2FCAB is its shim */
 void fn_2FCF9(CPU *cpu);
+void free_xms_block(CPU *cpu); /* 0x2FCF9; name inferred from behavior, fn_2FCF9 is its shim */
 void fn_2FD04(CPU *cpu);
+void store_block_in_xms(CPU *cpu); /* 0x2FD04; name inferred from behavior, fn_2FD04 is its shim */
 void fn_2FDAF(CPU *cpu);
+void load_block_from_xms(CPU *cpu); /* 0x2FDAF; name inferred from behavior, fn_2FDAF is its shim */
 void fn_2FE4B(CPU *cpu);
+void probe_xms_driver(CPU *cpu); /* 0x2FE4B; name inferred from behavior, fn_2FE4B is its shim */
 void fn_2FE69(CPU *cpu);
+void misaligned_init_extmem_loader(CPU *cpu); /* 0x2FE69; name inferred from behavior, fn_2FE69 is its shim */
 void fn_2FF5F(CPU *cpu);
 void fn_2FF76(CPU *cpu);
 void fn_2FFE7(CPU *cpu);
