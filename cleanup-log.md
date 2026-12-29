@@ -2048,3 +2048,12 @@ Guided picks: Desert ($500), Wood fence ($1,000), Tour Guide, Ornithomimus
 ($1,250, cash $2,250 after purchase), Grass & Flowers ($18).
 
 Deviations: port behavior only; original code paths unchanged when off.
+
+## 2026-12-29 — core helpers batch 32 (recomp_010.c)
+
+Cleaned 11 functions: fn_1863E title_intro_click_handler, fn_1898A screen_mode_2_click_handler,
+fn_18C63 park_view_intro_click_handler, fn_19158 step_title_screen, fn_19224 start_title_screen,
+fn_193A8 enter_credits_screen, fn_193CE credits_click_handler, fn_193F2 fade_credits_palette,
+fn_19509 run_exit_sequence, fn_19840 reset_all_object_records, fn_1A649 run_object_script_command
+(names inferred). Each has a 4000-case full-state fidelity test. Deviations: none.
+No timing busy-waits in this batch. fn_19224 widescreen hook and fn_19509 enhancements hook kept.
