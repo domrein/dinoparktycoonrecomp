@@ -2108,3 +2108,14 @@ The jump table cs:0xFD of fn_23514 became a switch. Tails after the retf of
 fn_23514 (jump table data, then fn_235BF), fn_247FA (fn_24896) and fn_262A0
 (fn_262B0) are unreachable and kept only in the commented lifts. fn_262A0 has no
 caller found in the EXE. Giants fn_20E95, fn_21F3B and fn_25FE2 left lifted.
+## Core helpers batch 39 (recomp_014.c), 2026-12-29
+
+Cleaned 12 functions: fn_2D2FC format_count_or_article, fn_2D34A
+plural_suffix_for_name, fn_2D760 clear_species_pool, fn_2D772
+add_species_to_pool, fn_2D79A take_random_species_from_pool, fn_2D808
+species_pool_count, fn_2E598 end_park_session, fn_2E5C1 show_memory_error,
+fn_2F041 find_heap_paragraphs, fn_2F0C3 compact_heap_far, fn_2F55B
+lock_resident_handle, fn_2F576 handle_block_size (names inferred). Each has
+a 4000-case full-state fidelity test. No timing waits. Deviations: none.
+
+Open questions: none.
