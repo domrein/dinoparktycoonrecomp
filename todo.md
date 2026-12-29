@@ -949,3 +949,16 @@ over the current screen.
   record +0xC and +0xE. `0x15CBF` is port_int in the ledger only because its
   tail data decodes as port instructions; its widescreen column is no.
   No timing waits in these functions.
+- [x] Decompile core game helpers batch 36 (the 8 lifted functions in `recomp_009.c`: `0x15F9E`, `0x161C8`,
+  `0x16692`, `0x169B3`, `0x16B49`, `0x17118`, `0x17167`, `0x17751`), each with a 4000-case full-state fidelity test:
+  `step_dino_ai_4e0a` (Edmontosaurus), `step_dino_ai_4edc` (Pentaceratops), `step_dino_ai_5062` (Tyrannosaurus),
+  `step_dino_ai_51e8` (Deinonychus), `step_dino_ai_52ba` (Hadrosaurus), `load_pens_picture`,
+  `randomize_pen_frame_offsets` and `clear_pen_record_marks` (names inferred).
+  The lifted tails also held four separate species handlers, cleaned in their own files with their own tests:
+  `0x160F9` (Panaplosaurus, `step_dino_ai_4ea0`), `0x163B8` (Saurolophus, `step_dino_ai_4f72`),
+  `0x16897` (Triceratops, `step_dino_ai_5116`) and `0x16A9A` (Hypsilophodon, `step_dino_ai_529c`).
+  None of the four is in the 947-entry dispatch table, so indirect calls through their species pointers still miss, as before.
+  Constants recorded, unchanged: `0x15F9E` is port_int in the ledger only because a word of its tail jump table
+  decodes as `in al, dx`; it does not access a port. `0x16692` has `mov bx, 0xC8` twice, the divisor of
+  `rand() % 200` stored to record +0x28, a random range rather than the 200-line screen height.
+  No 320/200/4:3 screen constants. No timing waits; the loops in `0x17167` and `0x17751` are counted loops.
