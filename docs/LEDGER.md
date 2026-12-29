@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 500 |
+| Status `lifted` | 492 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 434 |
+| Status `named` | 442 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 517 (151 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 524 (151 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -195,21 +195,29 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0B342 | start_month_widget_animation | named | start_month_widget_animation.c:35; start_month_widget_animation.c:48 | cleaned body in start_month_widget_animation.c; name inferred; fn_0B342 is the shim; fidelity fn_0B342_test 4000 cases; deviations: none |
 | 0x0B354 | set_month_widget | named | set_month_widget.c:304; set_month_widget.c:330 | cleaned body in set_month_widget.c; name inferred (Turns the optional leading month widget of the bottom icon bar on or off: byte ds:[0x3C68] = the argument; then update_hotspot fn_0BA53(0xF; 0xFFFF; 0xFFFF; argument)); fn_0B354 is the shim; fidelity fn_0B354_test 4000 cases; deviations: none |
 | 0x0B37E | draw_month_widget | named | draw_month_widget.c:132; draw_month_widget.c:169 | cleaned body in draw_month_widget.c; name inferred (Far  entry 0B29:00EE. No arguments. If byte ds:[0x3C68] month widget shown != 0: sprite = month ds:[0xCCFE] + 0x27  or 0x27 if > 0x32 signed  push_fontds:[0x9AAB]  draw_shape_and_mark_dirtysprite  3  DG_SCROLL + ds:[0x95ED]  ds:[0x95EB]  0  if word ds:[0x3C6F] != -1  draw sprite ds:[0x3C6F] + 0x21 the same way  increment ds:[0x3C6F]  and set it to -1 when it reaches 6  pop_font.); fn_0B37E is the shim; fidelity fn_0B37E_test 4000 cases; deviations: none |
+| 0x0B40A | animate_view_flyby | named | animate_view_flyby.c:143; animate_view_flyby.c:220 | cleaned body in animate_view_flyby.c; name inferred; fn_0B40A is the shim; fidelity fn_0B40A_test 4000 cases; deviations: none |
 | 0x0B4CC | ctrl_key_down | named | ctrl_key_down.c:42; ctrl_key_down.c:59 | cleaned body in ctrl_key_down.c; name inferred (AX = fn_02353(2) & 4 (INT 16h shift flags Ctrl bit)); fn_0B4CC is the shim; fidelity fn_0B4CC_test 4000 cases; deviations: none |
 | 0x0B4E7 | handle_ctrl_hotkeys | named | handle_ctrl_hotkeys.c:142; handle_ctrl_hotkeys.c:223 | cleaned body in handle_ctrl_hotkeys.c; name inferred (Ctrl shortcuts while Ctrl is held (ctrl_key_down): scan code ds:[0x9AB3] 0x1F Ctrl-S toggles music and sound effects; 0x2D Ctrl-X exits with the farewell screen; 0x2F Ctrl-V shows the message at ds:0x3D1B; 0x32 Ctrl-M reinitialises the mouse); fn_0B4E7 is the shim; fidelity fn_0B4E7_test 4000 cases; deviations: none |
 | 0x0B5A0 | play_demo_record | named | play_demo_record.c:191; play_demo_record.c:324 | cleaned body in play_demo_record.c; name inferred; fn_0B5A0 is the shim; fidelity fn_0B5A0_test 4000 cases; deviations: none |
 | 0x0B666 | play_view_music | named | play_view_music.c:77; play_view_music.c:121 | cleaned body in play_view_music.c; name inferred; fn_0B666 is the shim; fidelity fn_0B666_test 4000 cases; deviations: none |
+| 0x0B6CD | redraw_view_page | named | redraw_view_page.c:91; redraw_view_page.c:150 | cleaned body in redraw_view_page.c; name inferred; fn_0B6CD is the shim; fidelity fn_0B6CD_test 4000 cases; deviations: none |
 | 0x0B73A | run_view_event_loop | named | run_view_event_loop.c:342; run_view_event_loop.c:576 | cleaned body in run_view_event_loop.c; name inferred (view event loop: saves state |
 | 0x0B977 | add_hotspot | named | add_hotspot.c:89; add_hotspot.c:134 | cleaned body in add_hotspot.c; name inferred (append 16-byte hotspot record at ds:0x95FD[ds:0x3C54] and increment count); fn_0B977 is the shim; fidelity fn_0B977_test 4000 cases; deviations: none |
+| 0x0B9EE | remove_hotspot_by_id | named | remove_hotspot_by_id.c:92; remove_hotspot_by_id.c:155 | cleaned body in remove_hotspot_by_id.c; name inferred; fn_0B9EE is the shim; fidelity fn_0B9EE_test 4000 cases; deviations: none |
 | 0x0BA53 | update_hotspot | named | update_hotspot.c:96; update_hotspot.c:156 | cleaned body in update_hotspot.c; name inferred (move hotspot by id (keep size) and set enabled via fn_0BACC; 0xFFFF leaves a field unchanged); fn_0BA53 is the shim; fidelity fn_0BA53_test 4000 cases; deviations: none |
 | 0x0BACC | find_object_by_id | named | find_object_by_id.c:91; find_object_by_id.c:137 | cleaned body in find_object_by_id.c; name inferred (scan 16-byte records ds:0x95FD (ds:[0x3C54]) for id at +8; ds:record or 0:0); fn_0BACC is the shim; fidelity fn_0BACC_test 4000 cases; deviations: unreachable reset_object_tables (fn_0BB0B) after the last retf kept only in the commented lifted copy |
 | 0x0BB0B | reset_object_tables | named | reset_object_tables.c:41; reset_object_tables.c:54 | cleaned body in reset_object_tables.c; name inferred (clears object count ds:[0x3C54] |
 | 0x0BB29 | find_hotspot_at | named | find_hotspot_at.c:111; find_hotspot_at.c:181 | cleaned body in find_hotspot_at.c; name inferred; fn_0BB29 is the shim; fidelity fn_0BB29_test 4000 cases; deviations: none |
 | 0x0BBB0 | find_park_item_index | named | find_park_item_index.c:73; find_park_item_index.c:109 | cleaned body in find_park_item_index.c; name inferred; fn_0BBB0 is the shim; fidelity fn_0BBB0_test 4000 cases; deviations: none |
+| 0x0BBF0 | add_bottom_bar_icon | named | add_bottom_bar_icon.c:136; add_bottom_bar_icon.c:224 | cleaned body in add_bottom_bar_icon.c; name inferred; fn_0BBF0 is the shim; fidelity fn_0BBF0_test 4000 cases; deviations: none |
 | 0x0BCB4 | layout_bottom_icon_bar | named | layout_bottom_icon_bar.c:222; layout_bottom_icon_bar.c:338 | cleaned body in layout_bottom_icon_bar.c; name inferred (panel at y 0xC8 - h - 1 |
 | 0x0BDD6 | draw_park_item | named | draw_park_item.c:178; draw_park_item.c:225 | cleaned body in draw_park_item.c; name inferred (picture table ds:0x913B; screen at x - scroll or map via fn_0C392; mode 0 overlay 0x20 with stride 0x140); fn_0BDD6 is the shim; fidelity fn_0BDD6_test 3000 cases; deviations: none |
+| 0x0BEB6 | get_icon_state | named | get_icon_state.c:56; get_icon_state.c:86 | cleaned body in get_icon_state.c; name inferred; fn_0BEB6 is the shim; fidelity fn_0BEB6_test 4000 cases; deviations: none |
+| 0x0BEEA | enable_dragged_icons | named | enable_dragged_icons.c:69; enable_dragged_icons.c:109 | cleaned body in enable_dragged_icons.c; name inferred; fn_0BEEA is the shim; fidelity fn_0BEEA_test 4000 cases; deviations: none |
 | 0x0BF31 | set_icon_state | named | set_icon_state.c:167; set_icon_state.c:278 | cleaned body in set_icon_state.c; name inferred (set bottom-bar icon state |
 | 0x0C029 | scroll_bottom_icon_bar | named | scroll_bottom_icon_bar.c:278; scroll_bottom_icon_bar.c:473 | cleaned body in scroll_bottom_icon_bar.c; name inferred; fn_0C029 is the shim; fidelity fn_0C029_test 4000 cases; deviations: none |
+| 0x0C0D9 | save_screen_tables | named | save_screen_tables.c:139; save_screen_tables.c:163 | cleaned body in save_screen_tables.c; name inferred; fn_0C0D9 is the shim; fidelity fn_0C0D9_test 4000 cases; deviations: none |
+| 0x0C15D | restore_screen_tables | named | restore_screen_tables.c:139; restore_screen_tables.c:163 | cleaned body in restore_screen_tables.c; name inferred; fn_0C15D is the shim; fidelity fn_0C15D_test 4000 cases; deviations: none |
 | 0x0C1E1 | invalidate_window_scrolls | named | invalidate_window_scrolls.c:40; invalidate_window_scrolls.c:54 | cleaned body in invalidate_window_scrolls.c; name inferred (ds:[0x3D13] and ds:[0x3D15] (window scroll cache) = 0xFFFF); fn_0C1E1 is the shim; fidelity fn_0C1E1_test 4000 cases; deviations: none |
 | 0x0C1F6 | refresh_back_window | named | refresh_back_window.c:201; refresh_back_window.c:309 | cleaned body in refresh_back_window.c; name inferred (hidden window to DG_SCROLL: full 320x200 copy or 21x13 tile pass via slot 0x97DF); fn_0C1F6 is the shim; fidelity fn_0C1F6_test 2000 cases; deviations: none; 0x140/0xC8/0x15/0xD/0x28/0x280 kept |
 | 0x0C2C3 | clear_dirty_map | named | clear_dirty_map.c:95; clear_dirty_map.c:122 | cleaned body in clear_dirty_map.c; name inferred (clear one dirty-tile map to 0 with memset fn_05000); fn_0C2C3 is the shim; fidelity fn_0C2C3_test 4000 cases; deviations: none (unreachable fn_0C2EF copy after the retf kept only in the commented lifted copy) |

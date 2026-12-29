@@ -511,6 +511,7 @@ void set_month_widget(CPU *cpu); /* 0x0B354; name inferred from behavior, fn_0B3
 void fn_0B37E(CPU *cpu);
 void draw_month_widget(CPU *cpu); /* 0x0B37E; name inferred from behavior, fn_0B37E is its shim */
 void fn_0B40A(CPU *cpu);
+void animate_view_flyby(CPU *cpu); /* 0x0B40A; name inferred from behavior, fn_0B40A is its shim */
 void fn_0B4CC(CPU *cpu);
 void ctrl_key_down(CPU *cpu); /* 0x0B4CC; name inferred from behavior, fn_0B4CC is its shim */
 void fn_0B4E7(CPU *cpu);
@@ -520,11 +521,13 @@ void play_demo_record(CPU *cpu); /* 0x0B5A0; name inferred from behavior, fn_0B5
 void fn_0B666(CPU *cpu);
 void play_view_music(CPU *cpu); /* 0x0B666; name inferred from behavior, fn_0B666 is its shim */
 void fn_0B6CD(CPU *cpu);
+void redraw_view_page(CPU *cpu); /* 0x0B6CD; name inferred from behavior, fn_0B6CD is its shim */
 void fn_0B73A(CPU *cpu);
 void run_view_event_loop(CPU *cpu); /* 0x0B73A; name inferred from behavior, fn_0B73A is its shim */
 void fn_0B977(CPU *cpu);
 void add_hotspot(CPU *cpu); /* 0x0B977; name inferred from behavior, fn_0B977 is its shim */
 void fn_0B9EE(CPU *cpu);
+void remove_hotspot_by_id(CPU *cpu); /* 0x0B9EE; name inferred from behavior, fn_0B9EE is its shim */
 void fn_0BA53(CPU *cpu);
 void update_hotspot(CPU *cpu); /* 0x0BA53; name inferred from behavior, fn_0BA53 is its shim */
 void fn_0BACC(CPU *cpu);
@@ -536,18 +539,23 @@ void find_hotspot_at(CPU *cpu); /* 0x0BB29; name inferred from behavior, fn_0BB2
 void fn_0BBB0(CPU *cpu);
 void find_park_item_index(CPU *cpu); /* 0x0BBB0; name inferred from behavior, fn_0BBB0 is its shim */
 void fn_0BBF0(CPU *cpu);
+void add_bottom_bar_icon(CPU *cpu); /* 0x0BBF0; name inferred from behavior, fn_0BBF0 is its shim */
 void layout_bottom_icon_bar(CPU *cpu); /* 0x0BCB4; name inferred from behavior, fn_0BCB4 is its shim */
 void fn_0BCB4(CPU *cpu);
 void draw_park_item(CPU *cpu); /* 0x0BDD6; name inferred from behavior, fn_0BDD6 is its shim */
 void fn_0BDD6(CPU *cpu);
 void fn_0BEB6(CPU *cpu);
+void get_icon_state(CPU *cpu); /* 0x0BEB6; name inferred from behavior, fn_0BEB6 is its shim */
 void fn_0BEEA(CPU *cpu);
+void enable_dragged_icons(CPU *cpu); /* 0x0BEEA; name inferred from behavior, fn_0BEEA is its shim */
 void fn_0BF31(CPU *cpu);
 void set_icon_state(CPU *cpu); /* 0x0BF31; name inferred from behavior, fn_0BF31 is its shim */
 void fn_0C029(CPU *cpu);
 void scroll_bottom_icon_bar(CPU *cpu); /* 0x0C029; name inferred from behavior, fn_0C029 is its shim */
 void fn_0C0D9(CPU *cpu);
+void save_screen_tables(CPU *cpu); /* 0x0C0D9; name inferred from behavior, fn_0C0D9 is its shim */
 void fn_0C15D(CPU *cpu);
+void restore_screen_tables(CPU *cpu); /* 0x0C15D; name inferred from behavior, fn_0C15D is its shim */
 void fn_0C1E1(CPU *cpu);
 void invalidate_window_scrolls(CPU *cpu); /* 0x0C1E1; name inferred from behavior, fn_0C1E1 is its shim */
 void refresh_back_window(CPU *cpu); /* 0x0C1F6; name inferred from behavior, fn_0C1F6 is its shim */

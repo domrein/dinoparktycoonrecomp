@@ -498,6 +498,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `discard_purgeable_blocks` (`0x2F3C6`), `get_heap_stats` (`0x2F603`),
   `resize_handle_block` (`0x2F6A1`), `realloc_mem` (`0x2F831`) and
   `swap_out_heap_blocks` (`0x2F87F`).
+- [x] Decompile core game helpers batch 27 (the last 8 lifted functions in `recomp_006.c`), each with a
+  4000-case full-state fidelity test: `animate_view_flyby` (`0x0B40A`),
+  `redraw_view_page` (`0x0B6CD`), `remove_hotspot_by_id` (`0x0B9EE`),
+  `add_bottom_bar_icon` (`0x0BBF0`), `get_icon_state` (`0x0BEB6`),
+  `enable_dragged_icons` (`0x0BEEA`), `save_screen_tables` (`0x0C0D9`) and
+  `restore_screen_tables` (`0x0C15D`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
