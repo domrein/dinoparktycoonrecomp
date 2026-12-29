@@ -1018,3 +1018,22 @@ over the current screen.
   those entries are in segment 2742 (split tails); kept as lifted. `0x2710D` has four
   unreachable duplicate jmps, kept only in the commented lifted copy. The other lifted
   functions in `recomp_013.c` are left for later. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 40 (12 lifted functions in `recomp_015.c`), each with a
+  4000-case full-state fidelity test: `probe_ems_driver` (`0x2FB3E`), `init_swap_file_loader`
+  (`0x2FB80`), `close_swap_file` (`0x2FB90`), `store_block_in_swap_file` (`0x2FB9B`),
+  `load_block_from_swap_file` (`0x2FC0D`), `open_swap_file` (`0x2FC9C`),
+  `misaligned_init_xms_loader` (`0x2FCAB`), `free_xms_block` (`0x2FCF9`),
+  `store_block_in_xms` (`0x2FD04`), `load_block_from_xms` (`0x2FDAF`), `probe_xms_driver`
+  (`0x2FE4B`) and `misaligned_init_extmem_loader` (`0x2FE69`). These are the memory manager's
+  EMS, swap-file, XMS and extended-memory loader routines, reached through the loader
+  descriptor slots. Screen constants: none of these 12 has a 320/200/4:3 constant.
+  No timing busy-waits in this batch. `0x2FF5F`, `0x2FF76`, `0x2FFE7`, `0x3007A`, `0x30132`
+  and `0x301F5` in `recomp_015.c` are left lifted.
+- [ ] Open question (batch 40): the lifted entries `0x2FCAB` and `0x2FE69` start one byte early,
+  on the `00` padding byte after the previous `ret`. The padding plus the real `push si` /
+  `push di` decodes as `add ss:[bp+0x57], dl`. The XMS loader descriptor `ds:0x7486` init slot
+  holds `0x0E9C` (linear `0x2FCAC`) and the extended-memory loader descriptor `ds:0x74B2` init
+  slot holds `0x105A` (linear `0x2FE6A`). Neither real entry is in the dispatch table, so those
+  init calls are dispatch misses in the port. Both lifted bodies were cleaned as they are.
+  Lifting `0x2FCAC` and `0x2FE6A` and adding their dispatch entries would change port behavior
+  and is left for a decision.

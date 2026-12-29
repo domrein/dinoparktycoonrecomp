@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 949 |
-| Status `lifted` | 389 |
+| Status `lifted` | 377 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 548 |
+| Status `named` | 560 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 597 (129 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 599 (123 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -38,45 +38,45 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | order | address | name | depth | insns | callers | writes mem | port/int | ws |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x2FA52 |  | 0 | 4 | 0 | no | yes |  |
-| 2 | 0x2FCF9 |  | 0 | 4 | 0 | no | no |  |
-| 3 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
-| 4 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
-| 5 | 0x2FB90 |  | 0 | 6 | 0 | no | yes |  |
-| 6 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
-| 7 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
-| 8 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
-| 9 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
-| 10 | 0x2FC9C |  | 0 | 7 | 0 | yes | yes |  |
-| 11 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
-| 12 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
-| 13 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
-| 14 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
-| 15 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
-| 16 | 0x2FB80 |  | 0 | 8 | 0 | yes | no |  |
-| 17 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
-| 18 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
-| 19 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
-| 20 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
-| 21 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
-| 22 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
-| 23 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
-| 24 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
-| 25 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
-| 26 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
-| 27 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
-| 28 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
-| 29 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
-| 30 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
-| 31 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
-| 32 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
-| 33 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
-| 34 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
-| 35 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
-| 36 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
-| 37 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
-| 38 | 0x27C6A |  | 0 | 11 | 0 | yes | no |  |
-| 39 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
-| 40 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
+| 2 | 0x016F5 |  | 0 | 5 | 1 | no | yes |  |
+| 3 | 0x01DB5 |  | 0 | 6 | 2 | yes | no |  |
+| 4 | 0x0016B |  | 0 | 7 | 1 | no | yes |  |
+| 5 | 0x016FF |  | 0 | 7 | 0 | no | yes |  |
+| 6 | 0x02522 |  | 0 | 7 | 3 | no | no |  |
+| 7 | 0x07D18 |  | 0 | 7 | 1 | yes | no |  |
+| 8 | 0x0037E |  | 0 | 8 | 1 | no | yes |  |
+| 9 | 0x004F3 |  | 0 | 8 | 1 | no | yes |  |
+| 10 | 0x02B85 |  | 0 | 8 | 1 | no | yes |  |
+| 11 | 0x03478 |  | 0 | 8 | 1 | no | yes |  |
+| 12 | 0x07C26 |  | 0 | 8 | 1 | yes | no |  |
+| 13 | 0x00502 |  | 0 | 9 | 0 | no | yes |  |
+| 14 | 0x0059C |  | 0 | 9 | 1 | no | yes |  |
+| 15 | 0x005AE |  | 0 | 9 | 1 | no | yes |  |
+| 16 | 0x01673 |  | 0 | 9 | 1 | yes | yes |  |
+| 17 | 0x01686 |  | 0 | 9 | 1 | yes | yes |  |
+| 18 | 0x0170C |  | 0 | 9 | 0 | no | yes |  |
+| 19 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
+| 20 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
+| 21 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
+| 22 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
+| 23 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
+| 24 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
+| 25 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
+| 26 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
+| 27 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
+| 28 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
+| 29 | 0x00C7E |  | 0 | 11 | 0 | no | yes |  |
+| 30 | 0x014C0 |  | 0 | 11 | 2 | yes | yes |  |
+| 31 | 0x01BC2 |  | 0 | 11 | 1 | no | yes |  |
+| 32 | 0x01BD7 |  | 0 | 11 | 1 | no | yes |  |
+| 33 | 0x07A6D |  | 0 | 11 | 0 | yes | no |  |
+| 34 | 0x27C6A |  | 0 | 11 | 0 | yes | no |  |
+| 35 | 0x002BB |  | 0 | 12 | 1 | no | yes |  |
+| 36 | 0x002CE |  | 0 | 12 | 1 | no | yes |  |
+| 37 | 0x00328 |  | 0 | 12 | 0 | no | yes |  |
+| 38 | 0x0074F |  | 0 | 12 | 0 | no | yes |  |
+| 39 | 0x00A51 |  | 0 | 12 | 0 | no | yes |  |
+| 40 | 0x027E6 |  | 0 | 12 | 2 | yes | no |  |
 
 ## Widescreen top 10
 
@@ -672,5 +672,17 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2F9C0 | find_free_table_slot | named | find_free_table_slot.c:59; find_free_table_slot.c:90 | cleaned body in find_free_table_slot.c; name inferred (find first 0xFFFF slot in descriptor BX table; DX = offset; dec free count); fn_2F9C0 is the shim; fidelity fn_2F9C0_test 4000 cases; deviations: none |
 | 0x2F9E2 | copy_huge_words | named | copy_huge_words.c:68; copy_huge_words.c:117 | cleaned body in copy_huge_words.c; name inferred (near copy of DX:CX words DS:SI -> ES:DI in 0x7FF8-word chunks across segments); fn_2F9E2 is the shim; fidelity fn_2F9E2_test 4000 cases; deviations: none |
 | 0x2FB1A | map_ems_block | named | map_ems_block.c:56; map_ems_block.c:86 | cleaned body in map_ems_block.c; name inferred (near; INT 67h AX=4400 BX=DX>>6 DX=ds:0x7467; ES = ds:0x7469; DI = (DX & 0x3F) << 8); fn_2FB1A is the shim; fidelity fn_2FB1A_test 4000 cases; deviations: none |
+| 0x2FB3E | probe_ems_driver | named | probe_ems_driver.c:98; probe_ems_driver.c:155 | cleaned body in probe_ems_driver.c; name inferred; fn_2FB3E is the shim; fidelity fn_2FB3E_test 4000 cases; deviations: none |
+| 0x2FB80 | init_swap_file_loader | named | init_swap_file_loader.c:72; init_swap_file_loader.c:88 | cleaned body in init_swap_file_loader.c; name inferred; fn_2FB80 is the shim; fidelity fn_2FB80_test 4000 cases; deviations: none |
+| 0x2FB90 | close_swap_file | named | close_swap_file.c:70; close_swap_file.c:84 | cleaned body in close_swap_file.c; name inferred; fn_2FB90 is the shim; fidelity fn_2FB90_test 4000 cases; deviations: none |
+| 0x2FB9B | store_block_in_swap_file | named | store_block_in_swap_file.c:126; store_block_in_swap_file.c:198 | cleaned body in store_block_in_swap_file.c; name inferred; fn_2FB9B is the shim; fidelity fn_2FB9B_test 4000 cases; deviations: none |
+| 0x2FC0D | load_block_from_swap_file | named | load_block_from_swap_file.c:118; load_block_from_swap_file.c:185 | cleaned body in load_block_from_swap_file.c; name inferred; fn_2FC0D is the shim; fidelity fn_2FC0D_test 4000 cases; deviations: none |
 | 0x2FC6C | seek_swap_block | named | seek_swap_block.c:59; seek_swap_block.c:83 | cleaned body in seek_swap_block.c; name inferred (near; INT 21h AX=4200h seek handle ds:[0x7482] to DX*256); fn_2FC6C is the shim; fidelity fn_2FC6C_test 4000 cases; deviations: none |
+| 0x2FC9C | open_swap_file | named | open_swap_file.c:71; open_swap_file.c:86 | cleaned body in open_swap_file.c; name inferred; fn_2FC9C is the shim; fidelity fn_2FC9C_test 4000 cases; deviations: none |
+| 0x2FCAB | misaligned_init_xms_loader | named | misaligned_init_xms_loader.c:107; misaligned_init_xms_loader.c:167 | cleaned body in misaligned_init_xms_loader.c; name inferred; fn_2FCAB is the shim; fidelity fn_2FCAB_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot |
+| 0x2FCF9 | free_xms_block | named | free_xms_block.c:68; free_xms_block.c:80 | cleaned body in free_xms_block.c; name inferred; fn_2FCF9 is the shim; fidelity fn_2FCF9_test 4000 cases; deviations: none |
+| 0x2FD04 | store_block_in_xms | named | store_block_in_xms.c:137; store_block_in_xms.c:226 | cleaned body in store_block_in_xms.c; name inferred; fn_2FD04 is the shim; fidelity fn_2FD04_test 4000 cases; deviations: none |
+| 0x2FDAF | load_block_from_xms | named | load_block_from_xms.c:131; load_block_from_xms.c:216 | cleaned body in load_block_from_xms.c; name inferred; fn_2FDAF is the shim; fidelity fn_2FDAF_test 4000 cases; deviations: none |
+| 0x2FE4B | probe_xms_driver | named | probe_xms_driver.c:81; probe_xms_driver.c:109 | cleaned body in probe_xms_driver.c; name inferred; fn_2FE4B is the shim; fidelity fn_2FE4B_test 4000 cases; deviations: none |
+| 0x2FE69 | misaligned_init_extmem_loader | named | misaligned_init_extmem_loader.c:171; misaligned_init_extmem_loader.c:285 | cleaned body in misaligned_init_extmem_loader.c; name inferred; fn_2FE69 is the shim; fidelity fn_2FE69_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot |
 | 0x30100 | store_extmem_block_addr | named | store_extmem_block_addr.c:59; store_extmem_block_addr.c:84 | cleaned body in store_extmem_block_addr.c; name inferred (near; CX:AX = DX << 8; add word ds:[0x7516] to AH:CL; store 24-bit base + DX*256 at ds:[si]); fn_30100 is the shim; fidelity fn_30100_test 4000 cases; deviations: none |

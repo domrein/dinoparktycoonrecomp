@@ -577,3 +577,16 @@ address,status,name,note
 0x2796E,named,enter_whatare_picture_screen,cleaned body in enter_whatare_picture_screen.c; name inferred; fn_2796E is the shim; fidelity fn_2796E_test 4000 cases; lifted cs SEG_2619 kept; deviations: none
 0x27B0F,named,reset_auction_state,cleaned body in reset_auction_state.c; name inferred; fn_27B0F is the shim; fidelity fn_27B0F_test 4000 cases; deviations: none
 0x27B4F,named,clear_auction_removed_flags,cleaned body in clear_auction_removed_flags.c; name inferred; fn_27B4F is the shim; fidelity fn_27B4F_test 4000 cases; deviations: none
+
+0x2FB3E,named,probe_ems_driver,cleaned body in probe_ems_driver.c; name inferred; fn_2FB3E is the shim; fidelity fn_2FB3E_test 4000 cases; deviations: none
+0x2FB80,named,init_swap_file_loader,cleaned body in init_swap_file_loader.c; name inferred; fn_2FB80 is the shim; fidelity fn_2FB80_test 4000 cases; deviations: none
+0x2FB90,named,close_swap_file,cleaned body in close_swap_file.c; name inferred; fn_2FB90 is the shim; fidelity fn_2FB90_test 4000 cases; deviations: none
+0x2FB9B,named,store_block_in_swap_file,cleaned body in store_block_in_swap_file.c; name inferred; fn_2FB9B is the shim; fidelity fn_2FB9B_test 4000 cases; deviations: none
+0x2FC0D,named,load_block_from_swap_file,cleaned body in load_block_from_swap_file.c; name inferred; fn_2FC0D is the shim; fidelity fn_2FC0D_test 4000 cases; deviations: none
+0x2FC9C,named,open_swap_file,cleaned body in open_swap_file.c; name inferred; fn_2FC9C is the shim; fidelity fn_2FC9C_test 4000 cases; deviations: none
+0x2FCAB,named,misaligned_init_xms_loader,cleaned body in misaligned_init_xms_loader.c; name inferred; fn_2FCAB is the shim; fidelity fn_2FCAB_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot
+0x2FCF9,named,free_xms_block,cleaned body in free_xms_block.c; name inferred; fn_2FCF9 is the shim; fidelity fn_2FCF9_test 4000 cases; deviations: none
+0x2FD04,named,store_block_in_xms,cleaned body in store_block_in_xms.c; name inferred; fn_2FD04 is the shim; fidelity fn_2FD04_test 4000 cases; deviations: none
+0x2FDAF,named,load_block_from_xms,cleaned body in load_block_from_xms.c; name inferred; fn_2FDAF is the shim; fidelity fn_2FDAF_test 4000 cases; deviations: none
+0x2FE4B,named,probe_xms_driver,cleaned body in probe_xms_driver.c; name inferred; fn_2FE4B is the shim; fidelity fn_2FE4B_test 4000 cases; deviations: none
+0x2FE69,named,misaligned_init_extmem_loader,cleaned body in misaligned_init_extmem_loader.c; name inferred; fn_2FE69 is the shim; fidelity fn_2FE69_test 4000 cases; deviations: none; lifted entry is one byte before the real entry named by the loader descriptor init slot

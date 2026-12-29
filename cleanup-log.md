@@ -2129,3 +2129,20 @@ fn_2782A enter_types_picture_screen, fn_27879 enter_types_screen, fn_2796E enter
 fn_27B0F reset_auction_state, fn_27B4F clear_auction_removed_flags (names inferred).
 Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
 The lifted cs = SEG_2619 of the split-tail entries in segment 2742 is kept as lifted.
+
+## 2026-12-29 — core helpers batch 40 (recomp_015.c)
+
+Cleaned 12 functions: fn_2FB3E probe_ems_driver, fn_2FB80 init_swap_file_loader,
+fn_2FB90 close_swap_file, fn_2FB9B store_block_in_swap_file, fn_2FC0D
+load_block_from_swap_file, fn_2FC9C open_swap_file, fn_2FCAB
+misaligned_init_xms_loader, fn_2FCF9 free_xms_block, fn_2FD04 store_block_in_xms,
+fn_2FDAF load_block_from_xms, fn_2FE4B probe_xms_driver, fn_2FE69
+misaligned_init_extmem_loader (names inferred). Each has a 4000-case full-state
+fidelity test that compares every register, the flags and carry. Deviations: none.
+No timing busy-waits in this batch. fn_2FCAB and fn_2FE69 are lifted one byte
+before the real entries 0x2FCAC and 0x2FE6A that the loader descriptors name;
+they are cleaned as lifted and the missing real entries are an open question.
+fn_2FF5F, fn_2FF76, fn_2FFE7, fn_3007A, fn_30132 and fn_301F5 left lifted.
+
+Open questions: the real XMS and extended-memory loader init entries 0x2FCAC and
+0x2FE6A are not lifted and not in the dispatch table (see todo.md).
