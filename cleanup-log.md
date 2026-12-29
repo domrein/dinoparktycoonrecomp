@@ -2093,3 +2093,18 @@ update_staff_hire_icons (names inferred). Each has a 4000-case full-state
 fidelity test. No timing waits in these functions. Deviations: none.
 
 Open questions: none.
+
+## 2026-12-29 — core helpers batch 37 (recomp_012.c)
+
+Cleaned 13 functions: fn_23514 store_help_key_handler, fn_23AAE enter_store_screen,
+fn_24532 setup_store_screen, fn_24626 reload_blueprint_picture,
+fn_247FA draw_dinomart_species_picture, fn_24896 position_dinocity_banner,
+fn_25019 species_has_pen_space, fn_258BB draw_centered_money_box,
+fn_26197 enter_picture_text_screen, fn_261C0 picture_screen_click_handler,
+fn_26290 picture_text_draw_hook_noop, fn_262A0 unreferenced_noop_hook,
+fn_26319 picture_text_help_key_handler (names inferred). Each has a 4000-case
+full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The jump table cs:0xFD of fn_23514 became a switch. Tails after the retf of
+fn_23514 (jump table data, then fn_235BF), fn_247FA (fn_24896) and fn_262A0
+(fn_262B0) are unreachable and kept only in the commented lifts. fn_262A0 has no
+caller found in the EXE. Giants fn_20E95, fn_21F3B and fn_25FE2 left lifted.

@@ -977,3 +977,15 @@ over the current screen.
   and `0x21A8F` starts its columns at x `0x188` (world coordinates), kept as in the image.
   `0x20E28` has no caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95` and `0x21F3B`
   in `recomp_012.c` are left lifted. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 37 (13 lifted functions in `recomp_012.c`), each with a
+  4000-case full-state fidelity test: `store_help_key_handler` (`0x23514`),
+  `enter_store_screen` (`0x23AAE`), `setup_store_screen` (`0x24532`),
+  `reload_blueprint_picture` (`0x24626`), `draw_dinomart_species_picture` (`0x247FA`),
+  `position_dinocity_banner` (`0x24896`), `species_has_pen_space` (`0x25019`),
+  `draw_centered_money_box` (`0x258BB`), `enter_picture_text_screen` (`0x26197`),
+  `picture_screen_click_handler` (`0x261C0`), `picture_text_draw_hook_noop` (`0x26290`),
+  `unreferenced_noop_hook` (`0x262A0`) and `picture_text_help_key_handler` (`0x26319`).
+  Screen constants: none of these 13 has a 320/200/4:3 constant. `0x24896` keeps its
+  existing `DINO_DYNAMIC_VGA` hook, which centres with `SCREEN_W`. `0x262A0` has no
+  caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95`, `0x21F3B` and
+  `0x25FE2` in `recomp_012.c` are left lifted. No timing busy-waits in this batch.
