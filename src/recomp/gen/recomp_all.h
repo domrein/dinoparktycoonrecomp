@@ -1489,3 +1489,40 @@ void res_0076EF(CPU *cpu);
 void far_4B5B_295A(CPU *cpu);
 
 #endif
+void draw_cash_caption(CPU *cpu); /* 0x20319; name inferred from behavior, fn_20319 is its shim */
+void picture_view_click_handler(CPU *cpu); /* 0x2078E; name inferred from behavior, fn_2078E is its shim */
+void enter_picture_view_screen(CPU *cpu); /* 0x20817; name inferred from behavior, fn_20817 is its shim */
+void draw_report_year_buttons(CPU *cpu); /* 0x20BF0; name inferred from behavior, fn_20BF0 is its shim */
+void draw_triple_line(CPU *cpu); /* 0x20E28; name inferred from behavior, fn_20E28 is its shim */
+void draw_quarterly_admission_columns(CPU *cpu); /* 0x21A8F; name inferred from behavior, fn_21A8F is its shim */
+void draw_pen_selection_marker(CPU *cpu); /* 0x21CAC; name inferred from behavior, fn_21CAC is its shim */
+void enter_office_screen(CPU *cpu); /* 0x228FB; name inferred from behavior, fn_228FB is its shim */
+void office_help_key_handler(CPU *cpu); /* 0x22964; name inferred from behavior, fn_22964 is its shim */
+void office_screen_draw_hook(CPU *cpu); /* 0x229E8; name inferred from behavior, fn_229E8 is its shim */
+void plural_suffix(CPU *cpu); /* 0x22A4B; name inferred from behavior, fn_22A4B is its shim */
+void store_help_key_handler(CPU *cpu); /* 0x23514; name inferred from behavior, fn_23514 is its shim */
+void enter_store_screen(CPU *cpu); /* 0x23AAE; name inferred from behavior, fn_23AAE is its shim */
+void setup_store_screen(CPU *cpu); /* 0x24532; name inferred from behavior, fn_24532 is its shim */
+void reload_blueprint_picture(CPU *cpu); /* 0x24626; name inferred from behavior, fn_24626 is its shim */
+void draw_dinomart_species_picture(CPU *cpu); /* 0x247FA; name inferred from behavior, fn_247FA is its shim */
+void position_dinocity_banner(CPU *cpu); /* 0x24896; name inferred from behavior, fn_24896 is its shim */
+void species_has_pen_space(CPU *cpu); /* 0x25019; name inferred from behavior, fn_25019 is its shim */
+void draw_centered_money_box(CPU *cpu); /* 0x258BB; name inferred from behavior, fn_258BB is its shim */
+void enter_picture_text_screen(CPU *cpu); /* 0x26197; name inferred from behavior, fn_26197 is its shim */
+void picture_screen_click_handler(CPU *cpu); /* 0x261C0; name inferred from behavior, fn_261C0 is its shim */
+void picture_text_draw_hook_noop(CPU *cpu); /* 0x26290; name inferred from behavior, fn_26290 is its shim */
+void unreferenced_noop_hook(CPU *cpu); /* 0x262A0; name inferred from behavior, fn_262A0 is its shim */
+void picture_text_help_key_handler(CPU *cpu); /* 0x26319; name inferred from behavior, fn_26319 is its shim */
+void theories_screen_enter_hook(CPU *cpu); /* 0x266F3; name inferred from behavior, fn_266F3 is its shim */
+void picker_screen_draw_hook(CPU *cpu); /* 0x2709F; name inferred from behavior, fn_2709F is its shim */
+void picker_screen_event_handler(CPU *cpu); /* 0x2710D; name inferred from behavior, fn_2710D is its shim */
+void evol_screen_enter_hook(CPU *cpu); /* 0x2742F; name inferred from behavior, fn_2742F is its shim */
+void evol_screen_draw_noop(CPU *cpu); /* 0x2744B; name inferred from behavior, fn_2744B is its shim */
+void enter_evol_screen(CPU *cpu); /* 0x274F1; name inferred from behavior, fn_274F1 is its shim */
+void enter_ages_picture_screen(CPU *cpu); /* 0x2763E; name inferred from behavior, fn_2763E is its shim */
+void ages_types_draw_noop(CPU *cpu); /* 0x2768D; name inferred from behavior, fn_2768D is its shim */
+void enter_types_picture_screen(CPU *cpu); /* 0x2782A; name inferred from behavior, fn_2782A is its shim */
+void enter_types_screen(CPU *cpu); /* 0x27879; name inferred from behavior, fn_27879 is its shim */
+void enter_whatare_picture_screen(CPU *cpu); /* 0x2796E; name inferred from behavior, fn_2796E is its shim */
+void reset_auction_state(CPU *cpu); /* 0x27B0F; name inferred from behavior, fn_27B0F is its shim */
+void clear_auction_removed_flags(CPU *cpu); /* 0x27B4F; name inferred from behavior, fn_27B4F is its shim */

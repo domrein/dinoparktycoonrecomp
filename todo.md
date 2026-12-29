@@ -542,6 +542,23 @@ A name is earned from a traced read, a traced write, or a caller.
   without asking as well, as long as the timing stays exactly the same.
   The BIOS tick wait ds:[0x25A]:ds:[0x258] against ds:[0x3C69] is unchanged.
   No 320/200/4:3 constants in this function.
+
+- [x] Decompile core game helpers batch 34 (8 lifted functions in `recomp_011.c`), each with a
+  4000-case full-state fidelity test: `mirror_object_frame_rows` (`0x1B1C4`),
+  `decode_object_script_command` (`0x1B2AC`), `show_key_help_message` (`0x1B5D1`),
+  `draw_land_slot_border` (`0x1D1A4`), `show_land_screen_help` (`0x1D656`),
+  `step_land_sprite_0` (`0x1D786`), `load_panel_object_view` (`0x1E556`) and
+  `update_staff_hire_icons` (`0x1E6DB`). Names inferred.
+  Widescreen notes: `0x1B2AC`, `0x1D656` and `0x1D786` have port_int=yes in the
+  ledger but widescreen=no; the port/int flag comes from unreachable bytes after
+  each retf that decode as in/out/int. None of the eight has a 320/200/4:3 screen
+  constant. `0x1B1C4` has a 320-byte stack row buffer ([bp-0x14E] to [bp-0xE]),
+  which is a buffer size, not a screen width; left unchanged. `0x1D786` uses
+  0xC8 (200) as the modulus of a random timer, not shown to be a screen height;
+  left unchanged. The jump tables of `0x1D656` (cs:0x69C) and `0x1D786`
+  (cs:0x845) are still read from the code segment, and the BX switch of
+  `0x1B5D1` is kept as fixed earlier.
+  `0x1B1C4` and `0x1B5D1` have no caller found in DINOPARK.EXE.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
@@ -962,3 +979,55 @@ over the current screen.
   decodes as `in al, dx`; it does not access a port. `0x16692` has `mov bx, 0xC8` twice, the divisor of
   `rand() % 200` stored to record +0x28, a random range rather than the 200-line screen height.
   No 320/200/4:3 screen constants. No timing waits; the loops in `0x17167` and `0x17751` are counted loops.
+- [x] Decompile core game helpers batch 35 (11 lifted functions in `recomp_012.c`), each with a
+  4000-case full-state fidelity test: `draw_cash_caption` (`0x20319`),
+  `picture_view_click_handler` (`0x2078E`), `enter_picture_view_screen` (`0x20817`),
+  `draw_report_year_buttons` (`0x20BF0`), `draw_triple_line` (`0x20E28`),
+  `draw_quarterly_admission_columns` (`0x21A8F`), `draw_pen_selection_marker` (`0x21CAC`),
+  `enter_office_screen` (`0x228FB`), `office_help_key_handler` (`0x22964`),
+  `office_screen_draw_hook` (`0x229E8`) and `plural_suffix` (`0x22A4B`).
+  Screen constants: none of these 11 has a 320/200/4:3 constant. `0x21CAC` draws at world x `0x24F`
+  and `0x21A8F` starts its columns at x `0x188` (world coordinates), kept as in the image.
+  `0x20E28` has no caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95` and `0x21F3B`
+  in `recomp_012.c` are left lifted. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 37 (13 lifted functions in `recomp_012.c`), each with a
+  4000-case full-state fidelity test: `store_help_key_handler` (`0x23514`),
+  `enter_store_screen` (`0x23AAE`), `setup_store_screen` (`0x24532`),
+  `reload_blueprint_picture` (`0x24626`), `draw_dinomart_species_picture` (`0x247FA`),
+  `position_dinocity_banner` (`0x24896`), `species_has_pen_space` (`0x25019`),
+  `draw_centered_money_box` (`0x258BB`), `enter_picture_text_screen` (`0x26197`),
+  `picture_screen_click_handler` (`0x261C0`), `picture_text_draw_hook_noop` (`0x26290`),
+  `unreferenced_noop_hook` (`0x262A0`) and `picture_text_help_key_handler` (`0x26319`).
+  Screen constants: none of these 13 has a 320/200/4:3 constant. `0x24896` keeps its
+  existing `DINO_DYNAMIC_VGA` hook, which centres with `SCREEN_W`. `0x262A0` has no
+  caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95`, `0x21F3B` and
+  `0x25FE2` in `recomp_012.c` are left lifted. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 39 (12 lifted functions in `recomp_014.c`), each with a
+  4000-case full-state fidelity test: `format_count_or_article` (`0x2D2FC`),
+  `plural_suffix_for_name` (`0x2D34A`), `clear_species_pool` (`0x2D760`),
+  `add_species_to_pool` (`0x2D772`), `take_random_species_from_pool` (`0x2D79A`),
+  `species_pool_count` (`0x2D808`), `end_park_session` (`0x2E598`),
+  `show_memory_error` (`0x2E5C1`), `find_heap_paragraphs` (`0x2F041`),
+  `compact_heap_far` (`0x2F0C3`), `lock_resident_handle` (`0x2F55B`) and
+  `handle_block_size` (`0x2F576`). Names inferred.
+  Screen constants: none of these 12 has a 320/200/4:3 constant.
+  `0x2D79A`'s lifted body runs on into `0x2D808` after its retf; that tail is
+  unreachable and stays only in the commented lifted copy.
+  `0x2F55B` tail-jumps into `lock_handle` at `0x2F50C` (kept as the lift's dispatch).
+  `0x2F55B` and `0x2F576` have no direct caller found in DINOPARK.EXE (dispatch only).
+  Original quirk kept: `0x2D34A` tests the byte before an empty name (len 0, dec ax = 0xFFFF).
+  No timing waits in these functions.
+
+- [x] Decompile core game helpers batch 38 (13 lifted functions in `recomp_013.c`), each with a
+  4000-case full-state fidelity test: `theories_screen_enter_hook` (`0x266F3`),
+  `picker_screen_draw_hook` (`0x2709F`), `picker_screen_event_handler` (`0x2710D`),
+  `evol_screen_enter_hook` (`0x2742F`), `evol_screen_draw_noop` (`0x2744B`),
+  `enter_evol_screen` (`0x274F1`), `enter_ages_picture_screen` (`0x2763E`),
+  `ages_types_draw_noop` (`0x2768D`), `enter_types_picture_screen` (`0x2782A`),
+  `enter_types_screen` (`0x27879`), `enter_whatare_picture_screen` (`0x2796E`),
+  `reset_auction_state` (`0x27B0F`) and `clear_auction_removed_flags` (`0x27B4F`).
+  Screen constants: none of these 13 has a 320/200/4:3 constant. The lifted bodies of
+  `0x2742F`, `0x2744B`, `0x2763E`, `0x2768D` and `0x2796E` set `cpu->cs = SEG_2619` although
+  those entries are in segment 2742 (split tails); kept as lifted. `0x2710D` has four
+  unreachable duplicate jmps, kept only in the commented lifted copy. The other lifted
+  functions in `recomp_013.c` are left for later. No timing busy-waits in this batch.

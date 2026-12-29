@@ -2091,3 +2091,58 @@ without a C `return`, so the init path fell through and ran a second epilogue.
 A `return;` was added after each early `far_return`.
 
 No timing busy-waits in this batch.
+
+## 2026-12-29 — core helpers batch 35 (recomp_012.c)
+
+Cleaned 11 functions: fn_20319 draw_cash_caption, fn_2078E picture_view_click_handler,
+fn_20817 enter_picture_view_screen, fn_20BF0 draw_report_year_buttons, fn_20E28 draw_triple_line,
+fn_21A8F draw_quarterly_admission_columns, fn_21CAC draw_pen_selection_marker,
+fn_228FB enter_office_screen, fn_22964 office_help_key_handler, fn_229E8 office_screen_draw_hook,
+fn_22A4B plural_suffix (names inferred). Each has a 4000-case full-state fidelity test.
+Deviations: none. No timing busy-waits in this batch. Giants fn_20E95 and fn_21F3B left lifted.
+## 2026-12-29 — core helpers batch 34 (recomp_011.c)
+
+Cleaned 8 functions: fn_1B1C4 mirror_object_frame_rows, fn_1B2AC
+decode_object_script_command, fn_1B5D1 show_key_help_message, fn_1D1A4
+draw_land_slot_border, fn_1D656 show_land_screen_help, fn_1D786
+step_land_sprite_0, fn_1E556 load_panel_object_view, fn_1E6DB
+update_staff_hire_icons (names inferred). Each has a 4000-case full-state
+fidelity test. No timing waits in these functions. Deviations: none.
+
+Open questions: none.
+
+## 2026-12-29 — core helpers batch 37 (recomp_012.c)
+
+Cleaned 13 functions: fn_23514 store_help_key_handler, fn_23AAE enter_store_screen,
+fn_24532 setup_store_screen, fn_24626 reload_blueprint_picture,
+fn_247FA draw_dinomart_species_picture, fn_24896 position_dinocity_banner,
+fn_25019 species_has_pen_space, fn_258BB draw_centered_money_box,
+fn_26197 enter_picture_text_screen, fn_261C0 picture_screen_click_handler,
+fn_26290 picture_text_draw_hook_noop, fn_262A0 unreferenced_noop_hook,
+fn_26319 picture_text_help_key_handler (names inferred). Each has a 4000-case
+full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The jump table cs:0xFD of fn_23514 became a switch. Tails after the retf of
+fn_23514 (jump table data, then fn_235BF), fn_247FA (fn_24896) and fn_262A0
+(fn_262B0) are unreachable and kept only in the commented lifts. fn_262A0 has no
+caller found in the EXE. Giants fn_20E95, fn_21F3B and fn_25FE2 left lifted.
+## Core helpers batch 39 (recomp_014.c), 2026-12-29
+
+Cleaned 12 functions: fn_2D2FC format_count_or_article, fn_2D34A
+plural_suffix_for_name, fn_2D760 clear_species_pool, fn_2D772
+add_species_to_pool, fn_2D79A take_random_species_from_pool, fn_2D808
+species_pool_count, fn_2E598 end_park_session, fn_2E5C1 show_memory_error,
+fn_2F041 find_heap_paragraphs, fn_2F0C3 compact_heap_far, fn_2F55B
+lock_resident_handle, fn_2F576 handle_block_size (names inferred). Each has
+a 4000-case full-state fidelity test. No timing waits. Deviations: none.
+
+Open questions: none.
+
+## 2026-12-29 — core helpers batch 38 (recomp_013.c)
+
+Cleaned 13 functions: fn_266F3 theories_screen_enter_hook, fn_2709F picker_screen_draw_hook,
+fn_2710D picker_screen_event_handler, fn_2742F evol_screen_enter_hook, fn_2744B evol_screen_draw_noop,
+fn_274F1 enter_evol_screen, fn_2763E enter_ages_picture_screen, fn_2768D ages_types_draw_noop,
+fn_2782A enter_types_picture_screen, fn_27879 enter_types_screen, fn_2796E enter_whatare_picture_screen,
+fn_27B0F reset_auction_state, fn_27B4F clear_auction_removed_flags (names inferred).
+Each has a 4000-case full-state fidelity test. Deviations: none. No timing busy-waits in this batch.
+The lifted cs = SEG_2619 of the split-tail entries in segment 2742 is kept as lifted.
