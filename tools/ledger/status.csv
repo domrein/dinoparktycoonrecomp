@@ -445,3 +445,12 @@ address,status,name,note
 0x0937C,named,copy_window_rect_to_buf,cleaned body in copy_window_rect_to_buf.c; name inferred; fn_0937C is the shim; fidelity fn_0937C_test 4000 cases; deviations: none
 0x093D2,named,copy_buf_to_window_rect,cleaned body in copy_buf_to_window_rect.c; name inferred; fn_093D2 is the shim; fidelity fn_093D2_test 4000 cases; deviations: none
 0x09501,named,set_mode_x_display_start,cleaned body in set_mode_x_display_start.c; name inferred; fn_09501 is the shim; fidelity fn_09501_test 4000 cases; deviations: none
+0x0A561,named,clear_linear_window_rows,cleaned body in clear_linear_window_rows.c; name inferred; fn_0A561 is the shim; fidelity fn_0A561_test 4000 cases; deviations: none
+0x0AA8F,named,copy_linear_window_rect,cleaned body in copy_linear_window_rect.c; name inferred; fn_0AA8F is the shim; fidelity fn_0AA8F_test 4000 cases; deviations: none
+0x0AB68,named,copy_window_rect_nowrap,cleaned body in copy_window_rect_nowrap.c; name inferred; fn_0AB68 is the shim; fidelity fn_0AB68_test 4000 cases; deviations: none
+0x0ABE8,named,init_linear_window,cleaned body in init_linear_window.c; name inferred; fn_0ABE8 is the shim; fidelity fn_0ABE8_test 4000 cases; deviations: none
+0x0AC38,named,copy_linear_block,cleaned body in copy_linear_block.c; name inferred; fn_0AC38 is the shim; fidelity fn_0AC38_test 4000 cases; deviations: none
+0x0ACC7,named,copy_far_bytes,cleaned body in copy_far_bytes.c; name inferred; fn_0ACC7 is the shim; fidelity fn_0ACC7_test 4000 cases; quirk kept: AX read from ss:[bp+0x12] after BP restored (caller bp); deviations: none
+0x0B2D4,named,init_view_entry,cleaned body in init_view_entry.c; name inferred; fn_0B2D4 is the shim; fidelity fn_0B2D4_test 4000 cases; deviations: none
+0x0B332,named,noop_far_return,cleaned body in noop_far_return.c; name inferred; fn_0B332 is the shim; fidelity fn_0B332_test 4000 cases; unreachable copy of fn_0B342 after retf kept verbatim in comment; deviations: none
+0x0B342,named,start_month_widget_animation,cleaned body in start_month_widget_animation.c; name inferred; fn_0B342 is the shim; fidelity fn_0B342_test 4000 cases; deviations: none
