@@ -518,6 +518,15 @@ A name is earned from a traced read, a traced write, or a caller.
   as is; no other timing code is approved. The separate routine after its retf
   is preserved verbatim, including `cs:[0x1C] = 0x140` for a destination segment
   of 0 (widescreen: still to be handled there).
+- [x] Decompile core game helpers batch 29 (the 9 lifted functions in `recomp_008.c`), each with a
+  4000-case full-state fidelity test: `clear_page_rows` (`0x0FC7D`),
+  `replace_sprite_colour` (`0x0FEF3`), `clip_blit_rect` (`0x0FF69`),
+  `set_clip_rect` (`0x10032`), `plot_pixel` (`0x10903`),
+  `set_font_colour` (`0x10D19`), `render_text_buffer` (`0x10DBC`),
+  `unlock_font_handles` (`0x10EEB`) and `draw_dialog_frame` (`0x12F32`).
+  No hardcoded 320/200/4:3 constants in these nine; the clip rectangle is the
+  global ds:[0xA282..0xA288], and the caller's full-screen call
+  `fn_10032(0, 0, SCREEN_BOTTOM, SCREEN_RIGHT)` keeps its widescreen hook.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

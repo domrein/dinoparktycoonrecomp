@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 483 |
+| Status `lifted` | 474 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 452 |
+| Status `named` | 461 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 531 (149 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 538 (147 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -276,18 +276,26 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:227; fill_rect_rows.c:331 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0FA1E | fill_rect_on_page | named | fill_rect_on_page.c:223; fill_rect_on_page.c:328 | cleaned body in fill_rect_on_page.c; name inferred (page-selected filled rectangle; Mode X slot 0xA258 hlines with stride 0x280/0x140 for page 2 |
 | 0x0FB30 | blit_rect_to_window | named | blit_rect_to_window.c:440; blit_rect_to_window.c:529 | cleaned body in blit_rect_to_window.c; name inferred (mode byte picks Mode X window or buffer; slots 0xA2A2/0xA2B2); fn_0FB30 is the shim; fidelity fn_0FB30_test 3000 cases; deviations: none (unreachable past-retf tail not repeated); stride 0x280/0x140 kept |
+| 0x0FC7D | clear_page_rows | named | clear_page_rows.c:140; clear_page_rows.c:216 | cleaned body in clear_page_rows.c; name inferred (clears rows SI..DI of one page: Mode X slot ds:[0xA296] with window from page byte and ds:[0x4292]; linear slot ds:[0xA292] with buffer ds:[0xA0BF] (page 2) or ds:[0xA0C3]; called by show_fatal_error); fn_0FC7D is the shim; fidelity fn_0FC7D_test 4000 cases; deviations: none |
 | 0x0FD31 | clear_fullscreen | named | clear_fullscreen.c:150; clear_fullscreen.c:190 | cleaned body in clear_fullscreen.c; name inferred from the row-clear calls of rows 0 through 0xC7; fn_0FD31 is the shim; fidelity fn_0FD31_test 245 cases; deviations: none |
 | 0x0FDC1 | clip_screen_rect | named | clip_screen_rect.c:245; clip_screen_rect.c:377 | cleaned body in clip_screen_rect.c; name inferred from the 199/319 reject and the 200/320 trim; fn_0FDC1 is the shim; fidelity fn_0FDC1_test 8094 cases; deviations: none |
+| 0x0FEF3 | replace_sprite_colour | named | replace_sprite_colour.c:113; replace_sprite_colour.c:159 | cleaned body in replace_sprite_colour.c; name inferred (sprite record: lock handle +0x15 |
+| 0x0FF69 | clip_blit_rect | named | clip_blit_rect.c:148; clip_blit_rect.c:255 | cleaned body in clip_blit_rect.c; name inferred (clips x/y/width/height to clip rect ds:[0xA282..0xA288] |
+| 0x10032 | set_clip_rect | named | set_clip_rect.c:46; set_clip_rect.c:68 | cleaned body in set_clip_rect.c; name inferred (stores top/left/bottom/right args to ds:[0xA282]/[0xA284]/[0xA286]/[0xA288]); fn_10032 is the shim; fidelity fn_10032_test 4000 cases; deviations: none |
 | 0x1005A | present_page | named | present_page.c:340; present_page.c:380 | cleaned body in present_page.c; name inferred (fn_06A8D; Mode X slot 0xA2A6 window by page with page-3 dirty-byte flip; linear slot 0xA2A2 full SCREEN_W x SCREEN_H copy for page 2 or 20x13 dirty-tile copy from maps 0x91DB/0x93E3 for page 3; restore_cursor_flip); fn_1005A is the shim; fidelity fn_1005A_test 4000 cases; deviations: none (unreachable duplicate jmp not represented); screen constants named SCREEN_W/SCREEN_H/TILE_COLS/TILE_ROWS |
 | 0x10176 | copy_wide_rect_to_screen | named | copy_wide_rect_to_screen.c:86; copy_wide_rect_to_screen.c:144 | cleaned body in copy_wide_rect_to_screen.c; name inferred (stride 0x280 around fn_09A10 / fn_0AA8F; restores 0x140); fn_10176 is the shim; fidelity fn_10176_test 3000 cases; deviations: none |
 | 0x101F0 | set_palette_range | named | set_palette_range.c:63; set_palette_range.c:97 | cleaned body in set_palette_range.c; name inferred (upload palette entries first..last via fn_0ACEC(first; count; palette + 3*first)); fn_101F0 is the shim; fidelity fn_101F0_test 4000 cases; deviations: none |
 | 0x10224 | draw_shape_clipped | named | draw_shape_clipped.c:634; draw_shape_clipped.c:895 | cleaned body in draw_shape_clipped.c; name inferred (0x19-byte DG_FONT record drawn with clip vs 0xA282..0xA288 and mirror); fn_10224 is the shim; fidelity fn_10224_test 3000 cases; deviations: none; 0x27F/0x13F clip edges and 0x280/0x140 strides kept |
 | 0x10606 | draw_sprite_clipped | named | draw_sprite_clipped.c:513; draw_sprite_clipped.c:712 | cleaned body in draw_sprite_clipped.c; name inferred (clip rect 0xA282..0xA288 |
+| 0x10903 | plot_pixel | named | plot_pixel.c:47; plot_pixel.c:74 | cleaned body in plot_pixel.c; name inferred (fill_rect_rows fn_0F905(page |
 | 0x1092C | set_rect_fill_rows | named | set_rect_fill_rows.c:40; set_rect_fill_rows.c:55 | cleaned body in set_rect_fill_rows.c; name inferred; fn_1092C is the shim; fidelity fn_1092C_test 4000 cases; deviations: none |
 | 0x10942 | draw_line | named | draw_line.c:273; draw_line.c:427 | cleaned body in draw_line.c; name inferred (Draws a line from (x1; y1) to (x2; y2) on a page in a colour: vertical lines go to fn_0F7E9; horizontal lines to fn_0F905; otherwise Bresenham plotting one pixel at a time with fn_10903); fn_10942 is the shim; fidelity fn_10942_test 4000 cases; deviations: none |
 | 0x10AE8 | load_font | named | load_font.c:418; load_font.c:553 | cleaned body in load_font.c; name inferred (record ds:0xA2EE + n*0x92: alloc 0x2008 via fn_2EF2B |
 | 0x10C86 | init_text_system | named | init_text_system.c:136; init_text_system.c:189 | cleaned body in init_text_system.c; name inferred (load_font 0/1 with +0x10 = 8/6 |
+| 0x10D19 | set_font_colour | named | set_font_colour.c:133; set_font_colour.c:201 | cleaned body in set_font_colour.c; name inferred (current font record ds:[0xA2DA]: if +0xE == colour return 0; lock |
+| 0x10DBC | render_text_buffer | named | render_text_buffer.c:85; render_text_buffer.c:133 | cleaned body in render_text_buffer.c; name inferred (fill text scratch bitmap ds:[0xA2E8] with 0xF5 |
 | 0x10E25 | blit_buffer_clamped_to_screen | named | blit_buffer_clamped_to_screen.c:193; blit_buffer_clamped_to_screen.c:255 | cleaned body in blit_buffer_clamped_to_screen.c; name inferred (buffer ds:[0xA2E8] w/h ds:[0xA2E0]/[0xA2E2] clamped to 320x200 |
+| 0x10EEB | unlock_font_handles | named | unlock_font_handles.c:41; unlock_font_handles.c:59 | cleaned body in unlock_font_handles.c; name inferred (unlock_handle on font 0 handle ds:[0xA2EE] and font 1 handle ds:[0xA380]; called by run_game_state_machine); fn_10EEB is the shim; fidelity fn_10EEB_test 4000 cases; deviations: none |
 | 0x10F17 | select_font | named | select_font.c:85; select_font.c:114 | cleaned body in select_font.c; name inferred (saves ds:[0x429C] |
 | 0x10F4A | font_height | named | font_height.c:39; font_height.c:51 | cleaned body in font_height.c; name inferred; fn_10F4A is the shim; fidelity fn_10F4A_test 4000 cases; deviations: none |
 | 0x10F5E | m_char_pixel_width | named | m_char_pixel_width.c:47; m_char_pixel_width.c:64 | cleaned body in m_char_pixel_width.c; name inferred (AX = string_pixel_width(ds:0x42D3 "M") |
@@ -316,6 +324,7 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x12D38 | draw_bevel_panel_page0 | named | draw_bevel_panel_page0.c:51; draw_bevel_panel_page0.c:75 | cleaned body in draw_bevel_panel_page0.c; name inferred (calls fn_12D5F draw_bevel_panel with (0 |
 | 0x12D5F | draw_bevel_panel | named | draw_bevel_panel.c:283; draw_bevel_panel.c:384 | cleaned body in draw_bevel_panel.c; name inferred (fill 0xF7 plus two-pixel 0xF8/0xF6 edges via fn_0FA1E/fn_0F7E9/fn_0F905; stride 0x280/0x140 for page 2); fn_12D5F is the shim; fidelity fn_12D5F_test 4000 cases; deviations: none |
 | 0x12E9A | draw_control_frame | named | draw_control_frame.c:119; draw_control_frame.c:201 | cleaned body in draw_control_frame.c; name inferred (fills rect (x |
+| 0x12F32 | draw_dialog_frame | named | draw_dialog_frame.c:167; draw_dialog_frame.c:298 | cleaned body in draw_dialog_frame.c; name inferred (dialog background incl. title strip (0xF5) |
 | 0x1303B | message_box_callback | named | message_box_callback.c:94; message_box_callback.c:147 | cleaned body in message_box_callback.c; name inferred (dialog callback 10AE:255B stored by message_box fn_130A0; msg 0x32 -> fn_127F8(0xC8); msg 3 id 2 -> set_dialog_result(2); msg 3 id 0xC8 -> dispatch_dialog_callback(2 |
 | 0x130A0 | message_box | named | message_box.c:342; message_box.c:504 | cleaned body in message_box.c; name inferred (wrapped text + button + picture item centred on (0xA0; 0x64); run_dialog); fn_130A0 is the shim; fidelity fn_130A0_test 3000 cases; deviations: none |
 | 0x132F8 | show_message_box_callback | named | show_message_box_callback.c:67; show_message_box_callback.c:100 | cleaned body in show_message_box_callback.c; name inferred (dialog callback 10AE:2818 stored by show_message_box fn_13336; msg 3 id 2 or 4 -> set_dialog_result(id); returns 0); fn_132F8 is the shim; fidelity fn_132F8_test 4000 cases; deviations: none |

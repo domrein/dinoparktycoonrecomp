@@ -680,13 +680,17 @@ void fn_0FA1E(CPU *cpu);
 void blit_rect_to_window(CPU *cpu); /* 0x0FB30; name inferred from behavior, fn_0FB30 is its shim */
 void fn_0FB30(CPU *cpu);
 void fn_0FC7D(CPU *cpu);
+void clear_page_rows(CPU *cpu); /* 0x0FC7D; name inferred from behavior, fn_0FC7D is its shim */
 void clear_fullscreen(CPU *cpu);  /* 0x0FD31; name inferred from behavior, fn_0FD31 is its shim */
 void fn_0FD31(CPU *cpu);
 void fn_0FDC1(CPU *cpu);
 void clip_screen_rect(CPU *cpu);  /* 0x0FDC1; name inferred from behavior, fn_0FDC1 is its shim */
 void fn_0FEF3(CPU *cpu);
+void replace_sprite_colour(CPU *cpu); /* 0x0FEF3; name inferred from behavior, fn_0FEF3 is its shim */
 void fn_0FF69(CPU *cpu);
+void clip_blit_rect(CPU *cpu); /* 0x0FF69; name inferred from behavior, fn_0FF69 is its shim */
 void fn_10032(CPU *cpu);
+void set_clip_rect(CPU *cpu); /* 0x10032; name inferred from behavior, fn_10032 is its shim */
 void present_page(CPU *cpu); /* 0x1005A; name inferred from behavior, fn_1005A is its shim */
 void fn_1005A(CPU *cpu);
 void copy_wide_rect_to_screen(CPU *cpu); /* 0x10176; name inferred from behavior, fn_10176 is its shim */
@@ -698,6 +702,7 @@ void fn_10224(CPU *cpu);
 void draw_sprite_clipped(CPU *cpu); /* 0x10606; name inferred from behavior, fn_10606 is its shim */
 void fn_10606(CPU *cpu);
 void fn_10903(CPU *cpu);
+void plot_pixel(CPU *cpu); /* 0x10903; name inferred from behavior, fn_10903 is its shim */
 void fn_1092C(CPU *cpu);
 void set_rect_fill_rows(CPU *cpu); /* 0x1092C; name inferred from behavior, fn_1092C is its shim */
 void fn_10942(CPU *cpu);
@@ -707,10 +712,13 @@ void fn_10AE8(CPU *cpu);
 void init_text_system(CPU *cpu); /* 0x10C86; name inferred from behavior, fn_10C86 is its shim */
 void fn_10C86(CPU *cpu);
 void fn_10D19(CPU *cpu);
+void set_font_colour(CPU *cpu); /* 0x10D19; name inferred from behavior, fn_10D19 is its shim */
 void fn_10DBC(CPU *cpu);
+void render_text_buffer(CPU *cpu); /* 0x10DBC; name inferred from behavior, fn_10DBC is its shim */
 void blit_buffer_clamped_to_screen(CPU *cpu); /* 0x10E25; name inferred from behavior, fn_10E25 is its shim */
 void fn_10E25(CPU *cpu);
 void fn_10EEB(CPU *cpu);
+void unlock_font_handles(CPU *cpu); /* 0x10EEB; name inferred from behavior, fn_10EEB is its shim */
 void fn_10F17(CPU *cpu);
 void select_font(CPU *cpu); /* 0x10F17; name inferred from behavior, fn_10F17 is its shim */
 void fn_10F4A(CPU *cpu);
@@ -766,6 +774,7 @@ void fn_12D5F(CPU *cpu);
 void fn_12E9A(CPU *cpu);
 void draw_control_frame(CPU *cpu); /* 0x12E9A; name inferred from behavior, fn_12E9A is its shim */
 void fn_12F32(CPU *cpu);
+void draw_dialog_frame(CPU *cpu); /* 0x12F32; name inferred from behavior, fn_12F32 is its shim */
 void fn_1303B(CPU *cpu);
 void message_box_callback(CPU *cpu); /* 0x1303B; name inferred from behavior, fn_1303B is its shim */
 void message_box(CPU *cpu); /* 0x130A0; name inferred from behavior, fn_130A0 is its shim */
