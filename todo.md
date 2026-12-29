@@ -989,3 +989,18 @@ over the current screen.
   existing `DINO_DYNAMIC_VGA` hook, which centres with `SCREEN_W`. `0x262A0` has no
   caller found in DINOPARK.EXE (dispatch only). The giants `0x20E95`, `0x21F3B` and
   `0x25FE2` in `recomp_012.c` are left lifted. No timing busy-waits in this batch.
+- [x] Decompile core game helpers batch 39 (12 lifted functions in `recomp_014.c`), each with a
+  4000-case full-state fidelity test: `format_count_or_article` (`0x2D2FC`),
+  `plural_suffix_for_name` (`0x2D34A`), `clear_species_pool` (`0x2D760`),
+  `add_species_to_pool` (`0x2D772`), `take_random_species_from_pool` (`0x2D79A`),
+  `species_pool_count` (`0x2D808`), `end_park_session` (`0x2E598`),
+  `show_memory_error` (`0x2E5C1`), `find_heap_paragraphs` (`0x2F041`),
+  `compact_heap_far` (`0x2F0C3`), `lock_resident_handle` (`0x2F55B`) and
+  `handle_block_size` (`0x2F576`). Names inferred.
+  Screen constants: none of these 12 has a 320/200/4:3 constant.
+  `0x2D79A`'s lifted body runs on into `0x2D808` after its retf; that tail is
+  unreachable and stays only in the commented lifted copy.
+  `0x2F55B` tail-jumps into `lock_handle` at `0x2F50C` (kept as the lift's dispatch).
+  `0x2F55B` and `0x2F576` have no direct caller found in DINOPARK.EXE (dispatch only).
+  Original quirk kept: `0x2D34A` tests the byte before an empty name (len 0, dec ax = 0xFFFF).
+  No timing waits in these functions.
