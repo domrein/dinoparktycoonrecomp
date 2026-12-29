@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 465 |
+| Status `lifted` | 457 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 470 |
+| Status `named` | 478 |
 | Status `native` | 0 |
 | Status `blocked` | 0 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 541 (147 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 544 (144 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -69,14 +69,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 30 | 0x01956 |  | 0 | 9 | 3 | no | yes |  |
 | 31 | 0x050AD |  | 0 | 9 | 1 | no | yes |  |
 | 32 | 0x08B4A |  | 0 | 9 | 1 | no | no |  |
-| 33 | 0x0F01D |  | 0 | 9 | 0 | yes | no |  |
-| 34 | 0x0F4E8 |  | 0 | 9 | 0 | yes | no |  |
-| 35 | 0x193A8 |  | 0 | 9 | 0 | yes | no |  |
-| 36 | 0x2742F |  | 0 | 9 | 0 | yes | no |  |
-| 37 | 0x27B0F |  | 0 | 9 | 0 | yes | no |  |
-| 38 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
-| 39 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
-| 40 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
+| 33 | 0x193A8 |  | 0 | 9 | 0 | yes | no |  |
+| 34 | 0x2742F |  | 0 | 9 | 0 | yes | no |  |
+| 35 | 0x27B0F |  | 0 | 9 | 0 | yes | no |  |
+| 36 | 0x2FF5F |  | 0 | 9 | 0 | yes | no |  |
+| 37 | 0x00767 |  | 0 | 10 | 0 | no | yes |  |
+| 38 | 0x014AE |  | 0 | 10 | 4 | yes | yes |  |
+| 39 | 0x2F9A6 |  | 0 | 10 | 0 | yes | no |  |
+| 40 | 0x0038D |  | 0 | 11 | 0 | no | yes |  |
 
 ## Widescreen top 10
 
@@ -259,18 +259,26 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x0E1D5 | create_object_from_entry | named | create_object_from_entry.c:119; create_object_from_entry.c:185 | cleaned body in create_object_from_entry.c; name inferred; fn_0E1D5 is the shim; fidelity fn_0E1D5_test 4000 cases; deviations: none |
 | 0x0E281 | load_sprite_from_file | named | load_sprite_from_file.c:132; load_sprite_from_file.c:231 | cleaned body in load_sprite_from_file.c; name inferred; fn_0E281 is the shim; fidelity fn_0E281_test 4000 cases; deviations: none |
 | 0x0E359 | load_sprite_control | named | load_sprite_control.c:205; load_sprite_control.c:355 | cleaned body in load_sprite_control.c; name inferred (Reads one sprite control record from an open file into a 0x19-byte entry: 8-byte header; header fields copied; handle allocated and locked for the two data lengths; both data chunks read (fatal on short reads); entry +0x13 set to the total length in video mode 2; handle unlocked); fn_0E359 is the shim; fidelity fn_0E359_test 4000 cases; deviations: none |
+| 0x0E4CB | load_unc_level_entries | named | load_unc_level_entries.c:238; load_unc_level_entries.c:389 | cleaned body in load_unc_level_entries.c; name inferred (loads the sprite control records and object records of a level whose tag is "UNC"; uncompressed counterpart of load_level_entries); fn_0E4CB is the shim; fidelity fn_0E4CB_test 4000 cases; deviations: none |
 | 0x0E659 | release_view_levels | named | release_view_levels.c:222; release_view_levels.c:387 | cleaned body in release_view_levels.c; name inferred (release view levels down to the argument: free entry/level handles |
+| 0x0E7C8 | set_picture_header_size | named | set_picture_header_size.c:58; set_picture_header_size.c:84 | cleaned body in set_picture_header_size.c; name inferred (writes width and height words of a picture header unless the value is 0xFFFF); fn_0E7C8 is the shim; fidelity fn_0E7C8_test 4000 cases; deviations: none |
 | 0x0E7F5 | load_picture | named | load_picture.c:412; load_picture.c:616 | cleaned body in load_picture.c; name inferred (indexed picture: tag |
 | 0x0EA3E | unpack_rle_bytes | named | unpack_rle_bytes.c:136; unpack_rle_bytes.c:237 | cleaned body in unpack_rle_bytes.c; name inferred; fn_0EA3E is the shim; fidelity fn_0EA3E_test 4000 cases; deviations: none |
+| 0x0EB09 | copy_bytes_return_zero | named | copy_bytes_return_zero.c:58; copy_bytes_return_zero.c:78 | cleaned body in copy_bytes_return_zero.c; name inferred (fn_04FB8 copy from source to destination |
 | 0x0EB32 | show_fatal_error | named | show_fatal_error.c:178; show_fatal_error.c:270 | cleaned body in show_fatal_error.c; name inferred (message n<=12 from ds:0x3F6B; key wait fn_07BA2; fn_0FC7D(..; 0; 0xC7) resets; fn_028C2(1)); fn_0EB32 is the shim; fidelity fn_0EB32_test 3000 cases; deviations: none |
 | 0x0EC2D | load_source_palette | named | load_source_palette.c:62; load_source_palette.c:96 | cleaned body in load_source_palette.c; name inferred; fn_0EC2D is the shim; fidelity fn_0EC2D_test 4000 cases; deviations: none |
 | 0x0EC68 | draw_library_picture | named | draw_library_picture.c:351; draw_library_picture.c:583 | cleaned body in draw_library_picture.c; name inferred (fopen/fread library; picture n read to ds:[0xA240] + 0xFA00 + 4 - size; unpack fn_0EA3E/fn_0E7C8; stride 0x280 blit; reset 0x140); fn_0EC68 is the shim; fidelity fn_0EC68_test 3000 cases; deviations: none |
 | 0x0EEDB | rotate_palette_ranges | named | rotate_palette_ranges.c:195; rotate_palette_ranges.c:345 | cleaned body in rotate_palette_ranges.c; name inferred (far; args direction |
+| 0x0F01D | set_palette_slot | named | set_palette_slot.c:42; set_palette_slot.c:56 | cleaned body in set_palette_slot.c; name inferred (byte ds:[0x3FAF] = slot whose picture supplies the palette); fn_0F01D is the shim; fidelity fn_0F01D_test 4000 cases; deviations: none |
 | 0x0F033 | load_picture_slot | named | load_picture_slot.c:456; load_picture_slot.c:528 | cleaned body in load_picture_slot.c; name inferred (loads picture into slot 0/1 of window 2 at stride 640; DINO_DYNAMIC_VGA wide_wings_set_load_slot hooks kept); fn_0F033 is the shim; fidelity fn_0F033_test 4000 cases; deviations: unreachable code after retf dropped |
 | 0x0F0C5 | init_graphics_driver | named | init_graphics_driver.c:377; init_graphics_driver.c:683 | cleaned body in init_graphics_driver.c; name inferred (startup graphics init: allocates buffers and installs Mode X (mode 4) or linear (mode 3) driver table); fn_0F0C5 is the shim; fidelity fn_0F0C5_test 4000 cases; deviations: none |
+| 0x0F4E8 | set_palette_color_count | named | set_palette_color_count.c:46; set_palette_color_count.c:60 | cleaned body in set_palette_color_count.c; name inferred (word ds:[0xA280] = palette colour count); fn_0F4E8 is the shim; fidelity fn_0F4E8_test 4000 cases; deviations: none |
 | 0x0F4FE | fatal_exit | named | fatal_exit.c:105; fatal_exit.c:163 | cleaned body in fatal_exit.c; name inferred (shutdown sound/graphics |
+| 0x0F57D | blackout_palette | named | blackout_palette.c:70; blackout_palette.c:106 | cleaned body in blackout_palette.c; name inferred (sets an all-zero palette and marks the palette faded unless already faded); fn_0F57D is the shim; fidelity fn_0F57D_test 4000 cases; deviations: none |
 | 0x0F5C8 | fade_out_palette | named | fade_out_palette.c:151; fade_out_palette.c:225 | cleaned body in fade_out_palette.c; name inferred (fade palette to black in 17 steps unless already faded); fn_0F5C8 is the shim; fidelity fn_0F5C8_test 4000 cases; deviations: unreachable fn_0F659 copy after retf kept only in commented lifted copy |
+| 0x0F659 | restore_saved_palette | named | restore_saved_palette.c:74; restore_saved_palette.c:111 | cleaned body in restore_saved_palette.c; name inferred (copies source palette ds:0x9ABF to current ds:0x9DBF and uploads it when faded and 256 colours); fn_0F659 is the shim; fidelity fn_0F659_test 4000 cases; deviations: none |
 | 0x0F6A4 | fade_in_palette | named | fade_in_palette.c:112; fade_in_palette.c:187 | cleaned body in fade_in_palette.c; name inferred; fn_0F6A4 is the shim; fidelity fn_0F6A4_test 4000 cases; deviations: none |
+| 0x0F732 | draw_rect_outline | named | draw_rect_outline.c:107; draw_rect_outline.c:178 | cleaned body in draw_rect_outline.c; name inferred (four draw_line calls around the rectangle); fn_0F732 is the shim; fidelity fn_0F732_test 4000 cases; no caller found in DINOPARK.EXE; deviations: none |
 | 0x0F7A8 | fill_bitmap_rect | named | fill_bitmap_rect.c:73; fill_bitmap_rect.c:112 | cleaned body in fill_bitmap_rect.c; name inferred (draw_hline per row y .. y+height-1 from x to x+width-1 in a linear bitmap); fn_0F7A8 is the shim; fidelity fn_0F7A8_test 4000 cases; deviations: none |
 | 0x0F7E9 | fill_rect_cols | named | fill_rect_cols.c:253; fill_rect_cols.c:362 | cleaned body in fill_rect_cols.c; name inferred (ds:[0x4293] vlines via slot 0xA254 or linear_vline; twin of fill_rect_rows); fn_0F7E9 is the shim; fidelity fn_0F7E9_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
 | 0x0F905 | fill_rect_rows | named | fill_rect_rows.c:227; fill_rect_rows.c:331 | cleaned body in fill_rect_rows.c; name inferred (ds:[0x4293] hlines via slot 0xA258 or draw_hline); fn_0F905 is the shim; fidelity fn_0F905_test 3000 cases; deviations: none; stride 0x280/0x140 kept |
