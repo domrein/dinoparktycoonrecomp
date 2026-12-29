@@ -9,6 +9,7 @@
 #include "screen.h"
 #define FID_STUB_031FF
 #include "test/harness.h"
+int tutorial_food_block_click(CPU *cpu, uint16_t id) { (void)cpu; (void)id; return 0; }
 #include "test/callee_stub.h"
 
 void food_shop_handler(CPU *cpu);

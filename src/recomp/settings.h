@@ -21,6 +21,7 @@ int  settings_sfx(void);
 int  settings_enhanced(void);
 int  settings_economy(void);
 int  settings_wide(void);
+int  settings_tutorial(void);
 
 /* Draw the extra rows while the game's menu is up. The hamburger itself
  * is drawn into the VGA buffer by settings_paint_under_cursor, before

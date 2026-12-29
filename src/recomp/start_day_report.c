@@ -532,9 +532,13 @@ static void place_panel(CPU *cpu)
     cpu->ax = 0x60;
     push16(cpu, cpu->ax);
     far_call(cpu, fn_27B39, 2);
-    cpu->ax = flags_add16(cpu, dsw(cpu, DG_REPORT_TYPE), 8);
-    push16(cpu, cpu->ax);
-    far_call(cpu, fn_195ED, 2);
+    { extern int tutorial_mall_bubble_text(CPU *cpu);
+      if (!tutorial_mall_bubble_text(cpu)) {
+        cpu->ax = flags_add16(cpu, dsw(cpu, DG_REPORT_TYPE), 8);
+        push16(cpu, cpu->ax);
+        far_call(cpu, fn_195ED, 2);
+      }
+    }
     push16(cpu, cpu->dx);
     push16(cpu, cpu->ax);
     far_call(cpu, fn_27C84, 4);
@@ -620,6 +624,7 @@ void start_day_report(CPU *cpu)
         }
         cpu->si = inc16(cpu, cpu->si);
     }
+    { extern void tutorial_on_mall_locks(CPU *cpu); tutorial_on_mall_locks(cpu); }
     near_call(cpu, fn_1CA93);
     flags_cmp16(cpu, local16(cpu, 0x2), 0);
     if (local16(cpu, 0x2) != 0)
@@ -684,6 +689,7 @@ void start_day_report(CPU *cpu)
 
     /* 4 and 5. */
     pick_type(cpu);
+    { extern void tutorial_on_mall_report(CPU *cpu); tutorial_on_mall_report(cpu); }
     flags_cmp16(cpu, dsw(cpu, DG_REPORT_TYPE), 0xFFFF);
     if (dsw(cpu, DG_REPORT_TYPE) != 0xFFFF) {
         place_panel(cpu);

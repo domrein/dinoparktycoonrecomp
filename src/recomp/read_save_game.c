@@ -1694,6 +1694,7 @@ void read_save_game(CPU *cpu)
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, cpu->ax);                    /* push ax */
     push16(cpu, cpu->ds);                    /* push ds */
+    { extern void tutorial_on_load(void); tutorial_on_load(); }
     cpu->ax = REPORT_FLAGS;            /* mov ax, 0xBFBA */
     push16(cpu, cpu->ax);                    /* push ax */
     far_call(cpu, SEG_28FF, fn_19767); /* call 195E:0187 */

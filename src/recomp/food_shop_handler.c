@@ -730,6 +730,8 @@ void food_shop_handler(CPU *cpu)
         }
     }
     if (dispatch) {
+        { extern int tutorial_food_block_click(CPU *cpu, uint16_t id);
+          if (tutorial_food_block_click(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + ARG_ID)))) goto tutorial_blocked; }
     /* Dispatch on the control id. */
     cpu->bx = (uint16_t)(mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + ARG_ID))); /* mov bx, word ss:[bp+ARG_ID] */
     flags_cmp16(cpu, cpu->bx, 0x71);         /* cmp bx, 0x71 */
@@ -1139,6 +1141,7 @@ void food_shop_handler(CPU *cpu)
     near_call(cpu, fn_1FB8B);            /* call 0x0418 */
     }
     /* Return 0. */
+tutorial_blocked:
     cpu->ax = logic16(cpu, 0); /* xor ax, ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */

@@ -66,10 +66,11 @@ static const uint8_t GLYPH[26][7] = {
 
 typedef struct { int x, y, w, h; } Box;
 
-static Box g_row[3];
+#define PORT_ROWS 4
+static Box g_row[PORT_ROWS];
 
 static int g_ready;
-static int g_music = 1, g_sfx = 1, g_enh = 1, g_econ = 1, g_wide = 1;
+static int g_music = 1, g_sfx = 1, g_enh = 1, g_econ = 1, g_wide = 1, g_tut = 1;
 static int g_title, g_park, g_menu, g_opening, g_open_req;
 static int g_mx, g_my, g_mb, g_was_down;
 static int g_cols;
@@ -90,6 +91,7 @@ static void ensure(void)
             else if (sscanf(line, "enhance %d", &v) == 1) g_enh = v != 0;
             else if (sscanf(line, "economy %d", &v) == 1) g_econ = v != 0;
             else if (sscanf(line, "wide %d", &v) == 1) g_wide = v != 0;
+            else if (sscanf(line, "tutorial %d", &v) == 1) g_tut = v != 0;
         }
         fclose(f);
     }
@@ -99,6 +101,7 @@ static void ensure(void)
     if ((e = getenv("DINO_ENHANCE")) && *e) g_enh = atoi(e) != 0;
     if ((e = getenv("DINO_ECONOMY")) && *e) g_econ = atoi(e) != 0;
     if ((e = getenv("DINO_WIDE")) && *e) g_wide = atoi(e) != 0;
+    if ((e = getenv("DINO_TUTORIAL")) && *e) g_tut = atoi(e) != 0;
 }
 
 static void save(void)
@@ -110,8 +113,8 @@ static void save(void)
 #endif
     FILE *f = fopen("work/port.cfg", "w");
     if (!f) return;
-    fprintf(f, "music %d\nsfx %d\nenhance %d\neconomy %d\nwide %d\n",
-            g_music, g_sfx, g_enh, g_econ, g_wide);
+    fprintf(f, "music %d\nsfx %d\nenhance %d\neconomy %d\nwide %d\ntutorial %d\n",
+            g_music, g_sfx, g_enh, g_econ, g_wide, g_tut);
     fclose(f);
 }
 
@@ -120,6 +123,7 @@ int settings_sfx(void) { ensure(); return g_sfx; }
 int settings_enhanced(void) { ensure(); return g_enh; }
 int settings_economy(void) { ensure(); return g_econ; }
 int settings_wide(void) { ensure(); return g_wide; }
+int settings_tutorial(void) { ensure(); return g_tut; }
 
 /* Set while the hamburger is going into the VGA buffer the cursor
  * blits. put() then uses vga_plot, because the park is Mode X and a
@@ -172,16 +176,16 @@ static Box ham_btn(void) { return (Box){W - 26, 3, 20, 16}; }
 
 static void place_rows(void)
 {
-    if (g_band_h < 24 || g_dw < 40) {
-        for (int i = 0; i < 3; i++) g_row[i] = (Box){0, 0, 0, 0};
+    if (g_band_h < 32 || g_dw < 40) {
+        for (int i = 0; i < PORT_ROWS; i++) g_row[i] = (Box){0, 0, 0, 0};
         return;
     }
-    int rh = g_band_h / 3;
-    if (rh > 14) rh = 14;
+    int rh = g_band_h / PORT_ROWS;
+    if (rh > 12) rh = 12;
     if (rh < 8) rh = 8;
-    int y = g_band_y + (g_band_h - rh * 3) / 2;
+    int y = g_band_y + (g_band_h - rh * PORT_ROWS) / 2;
     if (y < g_band_y) y = g_band_y;
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < PORT_ROWS; i++)
         g_row[i] = (Box){g_dx + 6, y + i * rh, g_dw - 12, rh};
 }
 
@@ -256,10 +260,10 @@ static void check(uint8_t *fb, int x, int y, int on, uint8_t ink, uint8_t face)
 
 static void rows(uint8_t *fb)
 {
-    static const char *name[3] = {"ENHANCEMENTS", "ECONOMY", "WIDESCREEN"};
-    if (!g_menu || g_band_h < 24 || g_dw < 40) return;
+    static const char *name[PORT_ROWS] = {"ENHANCEMENTS", "ECONOMY", "WIDESCREEN", "TUTORIAL"};
+    if (!g_menu || g_band_h < 32 || g_dw < 40) return;
     place_rows();
-    int on[3] = {g_enh, g_econ, g_wide};
+    int on[PORT_ROWS] = {g_enh, g_econ, g_wide, g_tut};
     int sy = g_dy + 8;
     int sx = g_dx + 8;
     if (sy < 0 || sy >= H || sx < 0 || sx >= W) return;
@@ -275,7 +279,7 @@ static void rows(uint8_t *fb)
     }
     ink = face < 8 ? 15 : 0;
 inked:
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < PORT_ROWS; i++) {
         Box r = g_row[i];
         text(fb, r.x + 2, r.y + (r.h - 7) / 2, name[i], ink, face);
         /* The row is the whole dialog width, so the box used to sit on the
@@ -470,6 +474,8 @@ int settings_mouse(int x, int y, int buttons)
             g_econ = !g_econ; save(); economy_refresh();
         } else if (inside(g_row[2], x, y)) {
             g_wide = !g_wide; save(); vga_apply_layout();
+        } else if (inside(g_row[3], x, y)) {
+            g_tut = !g_tut; save();
         } else return buttons;
         return buttons & ~1;
     }

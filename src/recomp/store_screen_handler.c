@@ -1370,6 +1370,8 @@ void store_screen_handler(CPU *cpu)
     /* Only event type 3 (ss:[bp+8]) is handled. */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + ARG_EVENT)), 0x3); /* cmp word ss:[bp+ARG_EVENT], 0x3 */
     if (cc_e(cpu)) {
+        { extern int tutorial_store_block_click(CPU *cpu, uint16_t id);
+          if (tutorial_store_block_click(cpu, cpu->di)) goto tutorial_blocked; }
         /* Controls 0x64..0xC8: fn_23936(control - 0x64). */
     flags_cmp16(cpu, cpu->di, 0x64);         /* cmp di, 0x64 */
         int in_items;
@@ -2311,6 +2313,7 @@ void store_screen_handler(CPU *cpu)
         }
     }
     /* Epilogue: return 0. */
+tutorial_blocked:
     cpu->ax = logic16(cpu, 0); /* xor ax, ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
