@@ -454,3 +454,11 @@ address,status,name,note
 0x0B2D4,named,init_view_entry,cleaned body in init_view_entry.c; name inferred; fn_0B2D4 is the shim; fidelity fn_0B2D4_test 4000 cases; deviations: none
 0x0B332,named,noop_far_return,cleaned body in noop_far_return.c; name inferred; fn_0B332 is the shim; fidelity fn_0B332_test 4000 cases; unreachable copy of fn_0B342 after retf kept verbatim in comment; deviations: none
 0x0B342,named,start_month_widget_animation,cleaned body in start_month_widget_animation.c; name inferred; fn_0B342 is the shim; fidelity fn_0B342_test 4000 cases; deviations: none
+0x2ED17,named,show_network_in_use_error,cleaned body in show_network_in_use_error.c; name inferred; fn_2ED17 is the shim; fidelity fn_2ED17_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none
+0x2EE1A,named,init_memory_manager,cleaned body in init_memory_manager.c; name inferred; fn_2EE1A is the shim; fidelity fn_2EE1A_test 4000 cases; deviations: none
+0x2EEFF,named,shutdown_memory_manager,cleaned body in shutdown_memory_manager.c; name inferred; fn_2EEFF is the shim; fidelity fn_2EEFF_test 4000 cases; deviations: none
+0x2F3C6,named,discard_purgeable_blocks,cleaned body in discard_purgeable_blocks.c; name inferred; fn_2F3C6 is the shim; fidelity fn_2F3C6_test 4000 cases; deviations: none
+0x2F603,named,get_heap_stats,cleaned body in get_heap_stats.c; name inferred; fn_2F603 is the shim; fidelity fn_2F603_test 4000 cases; deviations: none
+0x2F6A1,named,resize_handle_block,cleaned body in resize_handle_block.c; name inferred; fn_2F6A1 is the shim; fidelity fn_2F6A1_test 4000 cases; deviations: none
+0x2F831,named,realloc_mem,cleaned body in realloc_mem.c; name inferred; fn_2F831 is the shim; fidelity fn_2F831_test 4000 cases; deviations: none
+0x2F87F,named,swap_out_heap_blocks,cleaned body in swap_out_heap_blocks.c; name inferred; fn_2F87F is the shim; fidelity fn_2F87F_test 4000 cases; deviations: none

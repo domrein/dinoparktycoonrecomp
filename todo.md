@@ -492,6 +492,12 @@ A name is earned from a traced read, a traced write, or a caller.
   `init_linear_window` (`0x0ABE8`), `copy_linear_block` (`0x0AC38`),
   `copy_far_bytes` (`0x0ACC7`), `init_view_entry` (`0x0B2D4`),
   `noop_far_return` (`0x0B332`) and `start_month_widget_animation` (`0x0B342`).
+- [x] Decompile core game helpers batch 25 (8 lifted functions in `recomp_014.c`), each with a
+  4000-case full-state fidelity test: `show_network_in_use_error` (`0x2ED17`),
+  `init_memory_manager` (`0x2EE1A`), `shutdown_memory_manager` (`0x2EEFF`),
+  `discard_purgeable_blocks` (`0x2F3C6`), `get_heap_stats` (`0x2F603`),
+  `resize_handle_block` (`0x2F6A1`), `realloc_mem` (`0x2F831`) and
+  `swap_out_heap_blocks` (`0x2F87F`).
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned

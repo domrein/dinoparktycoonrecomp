@@ -9,14 +9,14 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | Measure | Count |
 |---|---|
 | Functions (dispatch table plus defined bodies) | 947 |
-| Status `lifted` | 508 |
+| Status `lifted` | 500 |
 | Status `cleaned-verified` | 12 |
-| Status `named` | 426 |
+| Status `named` | 434 |
 | Status `native` | 0 |
 | Status `blocked` | 1 |
 | Status `host-recheck` | 0 |
 | Status `host` | 0 |
-| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 511 (153 still lifted) |
+| Leaves (no calls except `fn_031FF`, no indirect dispatch) | 517 (151 still lifted) |
 | In a recursive cycle | 15 |
 | Widescreen-relevant (survey) | 142 |
 | Balance-relevant (survey) | 65 (0 still lifted) |
@@ -536,17 +536,25 @@ The full table is `docs/ledger.csv`. How to use it: `docs/DECOMP_PLAYBOOK.md` se
 | 0x2EC25 | show_disk_damaged_error | named | show_disk_damaged_error.c:97; show_disk_damaged_error.c:112 | cleaned body in show_disk_damaged_error.c; name inferred; fn_2EC25 is the shim; fidelity fn_2EC25_test 4000 cases; deviations: none |
 | 0x2EC83 | show_bad_duplication_error | named | show_bad_duplication_error.c:79; show_bad_duplication_error.c:94 | cleaned body in show_bad_duplication_error.c; name inferred; fn_2EC83 is the shim; fidelity fn_2EC83_test 4000 cases; deviations: none |
 | 0x2ECCD | show_demo_expired_error | named | show_demo_expired_error.c:78; show_demo_expired_error.c:93 | cleaned body in show_demo_expired_error.c; name inferred; fn_2ECCD is the shim; fidelity fn_2ECCD_test 4000 cases; deviations: none |
+| 0x2ED17 | show_network_in_use_error | named | show_network_in_use_error.c:291; show_network_in_use_error.c:340 | cleaned body in show_network_in_use_error.c; name inferred; fn_2ED17 is the shim; fidelity fn_2ED17_test 4000 cases; unreachable tail after retf kept verbatim in comment; deviations: none |
 | 0x2EDA3 | press_any_key_and_exit | named | press_any_key_and_exit.c:97; press_any_key_and_exit.c:125 | cleaned body in press_any_key_and_exit.c; name inferred (print -- Press any key --; read key (retry once on 0); fatal_exit with Aloha); fn_2EDA3 is the shim; fidelity fn_2EDA3_test 4000 cases; deviations: none (unreachable routine at 0x2EDD8 after the retf kept only in the commented lifted copy) |
+| 0x2EE1A | init_memory_manager | named | init_memory_manager.c:186; init_memory_manager.c:336 | cleaned body in init_memory_manager.c; name inferred; fn_2EE1A is the shim; fidelity fn_2EE1A_test 4000 cases; deviations: none |
+| 0x2EEFF | shutdown_memory_manager | named | shutdown_memory_manager.c:73; shutdown_memory_manager.c:110 | cleaned body in shutdown_memory_manager.c; name inferred; fn_2EEFF is the shim; fidelity fn_2EEFF_test 4000 cases; deviations: none |
 | 0x2EF2B | alloc_handle | named | alloc_handle.c:151; alloc_handle.c:275 | cleaned body in alloc_handle.c; name inferred (resource memory manager: allocate handle and block); fn_2EF2B is the shim; fidelity fn_2EF2B_test 4000 cases; deviations: none |
 | 0x2EFE1 | alloc_mem | named | alloc_mem.c:146; alloc_mem.c:215 | cleaned body in alloc_mem.c; name inferred; fn_2EFE1 is the shim; fidelity fn_2EFE1_test 4000 cases; deviations: fn_2F041 appended after the retf kept only in the commented lifted copy |
 | 0x2F0CD | compact_heap | named | compact_heap.c:290; compact_heap.c:485 | cleaned body in compact_heap.c; name inferred (Compacts the game heap: walks blocks chained by segment; slides movable blocks down into free blocks; and when the next block is fixed moves the largest suitable movable block forward; freeing and splitting as needed; finally ds:[0x742C] = ds:[0x742A]); fn_2F0CD is the shim; fidelity fn_2F0CD_test 4000 cases; deviations: none |
 | 0x2F28C | free_handle | named | free_handle.c:109; free_handle.c:175 | cleaned body in free_handle.c; name inferred (resource memory manager: free handle (errors 4/5/6; moved blocks via fn_2F9A6 |
 | 0x2F30B | free_mem | named | free_mem.c:209; free_mem.c:253 | cleaned body in free_mem.c; name inferred (companion of alloc_mem: free far pointer segment-1 via free_heap_block unless manager not set up / below table / 0:0); fn_2F30B is the shim; fidelity fn_2F30B_test 4000 cases; deviations: none |
 | 0x2F33A | alloc_heap_block | named | alloc_heap_block.c:110; alloc_heap_block.c:186 | cleaned body in alloc_heap_block.c; name inferred (Near  entry 2EE1:052A. AX = size in paragraphs. Walks the game heap blocks chained by segment  size word +2  flags byte +8 with 0x80 = in use from the rover ds:[0x742C]  wrapping from ds:[0x742E] to ds:[0x742A]  until a free block with size >= AX is found or the walk returns to the start failure: returns with the flags of the last compare. A found block larger than AX + 1 is split: the remainder gets a cleared header  its size  prev links  the block is sized AX. Then word +4 = 0  flags = 0x80  rover = block  AX = block segment  ZF from "and ax  ax".); fn_2F33A is the shim; fidelity fn_2F33A_test 4000 cases; deviations: none |
+| 0x2F3C6 | discard_purgeable_blocks | named | discard_purgeable_blocks.c:80; discard_purgeable_blocks.c:124 | cleaned body in discard_purgeable_blocks.c; name inferred; fn_2F3C6 is the shim; fidelity fn_2F3C6_test 4000 cases; deviations: none |
 | 0x2F40B | free_heap_block | named | free_heap_block.c:89; free_heap_block.c:149 | cleaned body in free_heap_block.c; name inferred; fn_2F40B is the shim; fidelity fn_2F40B_test 4000 cases; deviations: none |
 | 0x2F48A | clear_block_header | named | clear_block_header.c:41; clear_block_header.c:60 | cleaned body in clear_block_header.c; name inferred (clear 16-byte block header at ES:0000 (rep stosw 8 words)); fn_2F48A is the shim; fidelity fn_2F48A_test 4000 cases; deviations: none |
 | 0x2F498 | lock_handle | named | lock_handle.c:150; lock_handle.c:259 | cleaned body in lock_handle.c; name inferred (resource memory manager: lock handle |
 | 0x2F5A7 | unlock_handle | named | unlock_handle.c:90; unlock_handle.c:145 | cleaned body in unlock_handle.c; name inferred (resource memory manager: unlock handle (clear bit 0x20 on handle and block header; error 4 if not a handle)); fn_2F5A7 is the shim; fidelity fn_2F5A7_test 4000 cases; deviations: none |
+| 0x2F603 | get_heap_stats | named | get_heap_stats.c:161; get_heap_stats.c:212 | cleaned body in get_heap_stats.c; name inferred; fn_2F603 is the shim; fidelity fn_2F603_test 4000 cases; deviations: none |
+| 0x2F6A1 | resize_handle_block | named | resize_handle_block.c:293; resize_handle_block.c:511 | cleaned body in resize_handle_block.c; name inferred; fn_2F6A1 is the shim; fidelity fn_2F6A1_test 4000 cases; deviations: none |
+| 0x2F831 | realloc_mem | named | realloc_mem.c:93; realloc_mem.c:144 | cleaned body in realloc_mem.c; name inferred; fn_2F831 is the shim; fidelity fn_2F831_test 4000 cases; deviations: none |
+| 0x2F87F | swap_out_heap_blocks | named | swap_out_heap_blocks.c:196; swap_out_heap_blocks.c:357 | cleaned body in swap_out_heap_blocks.c; name inferred; fn_2F87F is the shim; fidelity fn_2F87F_test 4000 cases; deviations: none |
 | 0x2F984 | init_block_table | named | init_block_table.c:58; init_block_table.c:87 | cleaned body in init_block_table.c; name inferred (near; ds:[si+0xE] = AX; fill ds:[si+0xA]/2 words at AX:0 with 0xFFFF; AX = AX + size>>4); fn_2F984 is the shim; fidelity fn_2F984_test 4000 cases; deviations: none |
 | 0x2F9C0 | find_free_table_slot | named | find_free_table_slot.c:59; find_free_table_slot.c:90 | cleaned body in find_free_table_slot.c; name inferred (find first 0xFFFF slot in descriptor BX table; DX = offset; dec free count); fn_2F9C0 is the shim; fidelity fn_2F9C0_test 4000 cases; deviations: none |
 | 0x2F9E2 | copy_huge_words | named | copy_huge_words.c:68; copy_huge_words.c:117 | cleaned body in copy_huge_words.c; name inferred (near copy of DX:CX words DS:SI -> ES:DI in 0x7FF8-word chunks across segments); fn_2F9E2 is the shim; fidelity fn_2F9E2_test 4000 cases; deviations: none |
