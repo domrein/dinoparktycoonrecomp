@@ -472,15 +472,21 @@ void fn_0A41E(CPU *cpu);
 void linear_vline(CPU *cpu);  /* 0x0A4C0; name inferred from behavior, fn_0A4C0 is its shim */
 void fn_0A4C0(CPU *cpu);
 void fn_0A561(CPU *cpu);
+void clear_linear_window_rows(CPU *cpu); /* 0x0A561; name inferred from behavior, fn_0A561 is its shim */
 void draw_rle_sprite(CPU *cpu); /* 0x0A648; name inferred from behavior, fn_0A648 is its shim */
 void fn_0A648(CPU *cpu);
 void draw_rle_sprite_unclipped(CPU *cpu); /* 0x0A905; name inferred from behavior, fn_0A905 is its shim */
 void fn_0A905(CPU *cpu);
 void fn_0AA8F(CPU *cpu);
+void copy_linear_window_rect(CPU *cpu); /* 0x0AA8F; name inferred from behavior, fn_0AA8F is its shim */
 void fn_0AB68(CPU *cpu);
+void copy_window_rect_nowrap(CPU *cpu); /* 0x0AB68; name inferred from behavior, fn_0AB68 is its shim */
 void fn_0ABE8(CPU *cpu);
+void init_linear_window(CPU *cpu); /* 0x0ABE8; name inferred from behavior, fn_0ABE8 is its shim */
 void fn_0AC38(CPU *cpu);
+void copy_linear_block(CPU *cpu); /* 0x0AC38; name inferred from behavior, fn_0AC38 is its shim */
 void fn_0ACC7(CPU *cpu);
+void copy_far_bytes(CPU *cpu); /* 0x0ACC7; name inferred from behavior, fn_0ACC7 is its shim */
 void fn_0ACEC(CPU *cpu);
 void draw_sheet_cell(CPU *cpu); /* 0x0AE54; name inferred from behavior, fn_0AE54 is its shim */
 void fn_0AE54(CPU *cpu);
@@ -495,8 +501,11 @@ void fn_0B198(CPU *cpu);
 void flush_keys_reset_cursor(CPU *cpu); /* 0x0B299; name inferred from behavior, fn_0B299 is its shim */
 void fn_0B299(CPU *cpu);
 void fn_0B2D4(CPU *cpu);
+void init_view_entry(CPU *cpu); /* 0x0B2D4; name inferred from behavior, fn_0B2D4 is its shim */
 void fn_0B332(CPU *cpu);
+void noop_far_return(CPU *cpu); /* 0x0B332; name inferred from behavior, fn_0B332 is its shim */
 void fn_0B342(CPU *cpu);
+void start_month_widget_animation(CPU *cpu); /* 0x0B342; name inferred from behavior, fn_0B342 is its shim */
 void fn_0B354(CPU *cpu);
 void set_month_widget(CPU *cpu); /* 0x0B354; name inferred from behavior, fn_0B354 is its shim */
 void fn_0B37E(CPU *cpu);
