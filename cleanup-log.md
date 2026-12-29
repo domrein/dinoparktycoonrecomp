@@ -2065,7 +2065,7 @@ fn_15615 update_park_actor_sprites, fn_15764 step_dino_ai_4a3a,
 fn_15BE6 step_dino_ai_4ca2, fn_15CBF step_dino_ai_4cde (names inferred).
 Also cleaned the two species handlers folded into lifted tails:
 0x1590A step_dino_ai_4ab2 (Allosaurus) and 0x15E16 step_dino_ai_4d56
-(Diplodocus). They are not added to the dispatch table (still 947 entries).
+(Diplodocus). They were not added to the dispatch table then (947 entries). They were added later with the park-open fix; the table is now 955 entries.
 Each has a 4000-case full-state fidelity test. Deviations: none.
 
 The fn_15CBF test initially did not seed the jump table cs:0x21BE, so both
@@ -2083,7 +2083,7 @@ fn_17751 clear_pen_record_marks (names inferred).
 Also cleaned four species handlers folded into lifted tails:
 0x160F9 step_dino_ai_4ea0 (Panaplosaurus), 0x163B8 step_dino_ai_4f72 (Saurolophus),
 0x16897 step_dino_ai_5116 (Triceratops), 0x16A9A step_dino_ai_529c (Hypsilophodon).
-They are not added to the dispatch table (still 947 entries).
+They were not added to the dispatch table then (947 entries). They were added later with the park-open fix; the table is now 955 entries.
 Each has a 4000-case full-state fidelity test. Deviations: none.
 
 The generated species handlers first returned through an early `far_return`

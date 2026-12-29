@@ -8,7 +8,7 @@ Far call. One far pointer argument: dinosaur instance record. SI saved. Stack ch
 
 The lifter folded this routine into the tail of fn_169B3. Its push bp was decoded as part of the jump table at cs:0x2E42. The lifted copy in the test is rebuilt from work/image.bin (0x16A9A: 55 8b ec 56).
 
-Not in the 947-entry dispatch table, so an indirect call through the species pointer currently misses, as before.
+Was not in the dispatch table when this handler was cleaned (947 entries), so an indirect call through the species pointer missed. It is now a dispatch entry. The table has 955 entries.
 
 The name step_dino_ai_529c is inferred from behavior. fn_16A9A is a one-line shim.
 
