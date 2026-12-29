@@ -564,6 +564,8 @@ void land_screen_handler(CPU *cpu)
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + ARG_EVENT)), 0x3); /* cmp word ss:[bp+ARG_EVENT], 0x3 */
     if (cc_e(cpu)) {
         /* Event 3 (click). */
+        { extern int tutorial_land_block_click(CPU *cpu, uint16_t id);
+          if (tutorial_land_block_click(cpu, cpu->di)) goto tutorial_blocked; }
         flags_cmp16(cpu, cpu->di, 0x1388);       /* cmp di, 0x1388 */
         int pen_click;
         if (cc_ge(cpu)) {
@@ -867,6 +869,7 @@ void land_screen_handler(CPU *cpu)
         far_call(cpu, SEG_1D0A, fn_0C392);       /* call 0B29:1102 */
         pop_args(cpu, 0xA);                          /* add sp, 0xA */
     }
+tutorial_blocked:
     cpu->ax = logic16(cpu, 0); /* xor ax, ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */

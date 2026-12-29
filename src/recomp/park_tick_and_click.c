@@ -736,6 +736,8 @@ static void id_11(CPU *cpu)
 
 static void on_click(CPU *cpu, uint16_t id)
 {
+    { extern int tutorial_mall_block_click(CPU *cpu, uint16_t id);
+      if (tutorial_mall_block_click(cpu, id)) return; }
     flags_cmp16(cpu, id, 0x64);
     if (!cc_l(cpu)) {
         flags_cmp16(cpu, id, 0x69);

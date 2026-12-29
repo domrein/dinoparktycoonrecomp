@@ -642,6 +642,8 @@ void dinomart_screen_handler(CPU *cpu)
     flags_cmp16(cpu, mem_read16(cpu, cpu->ss, (uint16_t)(cpu->bp + 0x8)), 0x3); /* cmp word ss:[bp+0x8], 0x3 */
     if (cc_e(cpu)) {
         /* Click event. */
+        { extern int tutorial_dinomart_block_click(CPU *cpu, uint16_t id);
+          if (tutorial_dinomart_block_click(cpu, cpu->di)) goto tutorial_blocked; }
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, STORE_BUSY), 0x0); /* cmp word ds:[STORE_BUSY], 0x0 */
         int species_button;
         if (cc_e(cpu)) {
@@ -1048,6 +1050,7 @@ void dinomart_screen_handler(CPU *cpu)
      * sell mode returns 0. */
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, STORE_BUSY), 0x0); /* cmp word ds:[STORE_BUSY], 0x0 */
     if (cc_ne(cpu)) {
+tutorial_blocked:
     cpu->ax = logic16(cpu, 0); /* xor ax, ax */
     cpu->di = (uint16_t)(pop16(cpu));        /* pop di */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */

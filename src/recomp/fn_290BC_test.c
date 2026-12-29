@@ -12,6 +12,7 @@
 #define FID_STUB_031FF
 #include "gen/recomp_all.h"
 #include "test/harness.h"
+void tutorial_on_new_game(void) {}
 
 #define CLEANED reset_park_session_state
 

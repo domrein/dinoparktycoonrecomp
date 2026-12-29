@@ -508,6 +508,8 @@ void handle_object_panel_control(CPU *cpu)
 
     flags_cmp16(cpu, bp16(cpu, 0x8), 0x3);
     if (cc_e(cpu)) {                                /* event 3: run the control */
+        { extern int tutorial_staff_block_click(CPU *cpu, uint16_t id);
+          if (tutorial_staff_block_click(cpu, cpu->di)) goto tutorial_blocked; }
         switch (control_target(cpu)) {
         case -1:
             return;                                 /* unknown table entry: dispatched, as in the lift */
@@ -653,6 +655,7 @@ void handle_object_panel_control(CPU *cpu)
     flags_cmp8(cpu, mem_read8(cpu, cpu->ds, 0x6FC8), 0x0);
     if (!cc_e(cpu))
         far_call(cpu, SEG_1D0A, fn_1E74D);
+tutorial_blocked:
     cpu->ax = logic16(cpu, 0);
     cpu->di = pop16(cpu);
     cpu->si = pop16(cpu);
