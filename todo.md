@@ -542,6 +542,23 @@ A name is earned from a traced read, a traced write, or a caller.
   without asking as well, as long as the timing stays exactly the same.
   The BIOS tick wait ds:[0x25A]:ds:[0x258] against ds:[0x3C69] is unchanged.
   No 320/200/4:3 constants in this function.
+
+- [x] Decompile core game helpers batch 34 (8 lifted functions in `recomp_011.c`), each with a
+  4000-case full-state fidelity test: `mirror_object_frame_rows` (`0x1B1C4`),
+  `decode_object_script_command` (`0x1B2AC`), `show_key_help_message` (`0x1B5D1`),
+  `draw_land_slot_border` (`0x1D1A4`), `show_land_screen_help` (`0x1D656`),
+  `step_land_sprite_0` (`0x1D786`), `load_panel_object_view` (`0x1E556`) and
+  `update_staff_hire_icons` (`0x1E6DB`). Names inferred.
+  Widescreen notes: `0x1B2AC`, `0x1D656` and `0x1D786` have port_int=yes in the
+  ledger but widescreen=no; the port/int flag comes from unreachable bytes after
+  each retf that decode as in/out/int. None of the eight has a 320/200/4:3 screen
+  constant. `0x1B1C4` has a 320-byte stack row buffer ([bp-0x14E] to [bp-0xE]),
+  which is a buffer size, not a screen width; left unchanged. `0x1D786` uses
+  0xC8 (200) as the modulus of a random timer, not shown to be a screen height;
+  left unchanged. The jump tables of `0x1D656` (cs:0x69C) and `0x1D786`
+  (cs:0x845) are still read from the code segment, and the BX switch of
+  `0x1B5D1` is kept as fixed earlier.
+  `0x1B1C4` and `0x1B5D1` have no caller found in DINOPARK.EXE.
 - [x] Check the other indirect jumps that dispatch and then return. That is
   the Fences class: `jmp word cs:[bx+…]` or `jmp word ds:[…]` became
   `recomp_dispatch(...); return`, so a frame still on the stack is abandoned
