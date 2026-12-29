@@ -1335,10 +1335,13 @@ void show_bad_duplication_error(CPU *cpu); /* 0x2EC83; name inferred from behavi
 void fn_2ECCD(CPU *cpu);
 void show_demo_expired_error(CPU *cpu); /* 0x2ECCD; name inferred from behavior, fn_2ECCD is its shim */
 void fn_2ED17(CPU *cpu);
+void show_network_in_use_error(CPU *cpu); /* 0x2ED17; name inferred from behavior, fn_2ED17 is its shim */
 void fn_2EDA3(CPU *cpu);
 void press_any_key_and_exit(CPU *cpu); /* 0x2EDA3; name inferred from behavior, fn_2EDA3 is its shim */
 void fn_2EE1A(CPU *cpu);
+void init_memory_manager(CPU *cpu); /* 0x2EE1A; name inferred from behavior, fn_2EE1A is its shim */
 void fn_2EEFF(CPU *cpu);
+void shutdown_memory_manager(CPU *cpu); /* 0x2EEFF; name inferred from behavior, fn_2EEFF is its shim */
 void fn_2EF2B(CPU *cpu);
 void alloc_handle(CPU *cpu); /* 0x2EF2B; name inferred from behavior, fn_2EF2B is its shim */
 void fn_2EFE1(CPU *cpu);
@@ -1355,6 +1358,7 @@ void free_mem(CPU *cpu); /* 0x2F30B; name inferred from behavior, fn_2F30B is it
 void fn_2F33A(CPU *cpu);
 void alloc_heap_block(CPU *cpu); /* 0x2F33A; name inferred from behavior, fn_2F33A is its shim */
 void fn_2F3C6(CPU *cpu);
+void discard_purgeable_blocks(CPU *cpu); /* 0x2F3C6; name inferred from behavior, fn_2F3C6 is its shim */
 void fn_2F40B(CPU *cpu);
 void free_heap_block(CPU *cpu); /* 0x2F40B; name inferred from behavior, fn_2F40B is its shim */
 void fn_2F48A(CPU *cpu);
@@ -1366,9 +1370,13 @@ void fn_2F576(CPU *cpu);
 void fn_2F5A7(CPU *cpu);
 void unlock_handle(CPU *cpu); /* 0x2F5A7; name inferred from behavior, fn_2F5A7 is its shim */
 void fn_2F603(CPU *cpu);
+void get_heap_stats(CPU *cpu); /* 0x2F603; name inferred from behavior, fn_2F603 is its shim */
 void fn_2F6A1(CPU *cpu);
+void resize_handle_block(CPU *cpu); /* 0x2F6A1; name inferred from behavior, fn_2F6A1 is its shim */
 void fn_2F831(CPU *cpu);
+void realloc_mem(CPU *cpu); /* 0x2F831; name inferred from behavior, fn_2F831 is its shim */
 void fn_2F87F(CPU *cpu);
+void swap_out_heap_blocks(CPU *cpu); /* 0x2F87F; name inferred from behavior, fn_2F87F is its shim */
 void fn_2F984(CPU *cpu);
 void init_block_table(CPU *cpu); /* 0x2F984; name inferred from behavior, fn_2F984 is its shim */
 void fn_2F9A6(CPU *cpu);
