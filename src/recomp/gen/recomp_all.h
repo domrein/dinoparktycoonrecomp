@@ -488,6 +488,7 @@ void copy_linear_block(CPU *cpu); /* 0x0AC38; name inferred from behavior, fn_0A
 void fn_0ACC7(CPU *cpu);
 void copy_far_bytes(CPU *cpu); /* 0x0ACC7; name inferred from behavior, fn_0ACC7 is its shim */
 void fn_0ACEC(CPU *cpu);
+void load_palette_retrace(CPU *cpu); /* 0x0ACEC; name inferred from behavior, fn_0ACEC is its shim */
 void draw_sheet_cell(CPU *cpu); /* 0x0AE54; name inferred from behavior, fn_0AE54 is its shim */
 void fn_0AE54(CPU *cpu);
 void blit_sprite_mode_x(CPU *cpu); /* 0x0AF6F; name inferred from behavior, fn_0AF6F is its shim */

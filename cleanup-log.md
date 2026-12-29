@@ -1444,6 +1444,9 @@ Deviations: none.
 
 ## 2026-12-17 — fn_0ACEC blocked (timing)
 
+Update 2026-12-29: Paul approved this cleanup with the wait unchanged; see
+the 2026-12-29 fn_0ACEC entry at the end of this log.
+
 | | |
 |---|---|
 | Function | `fn_0ACEC` `0x0ACEC` (widescreen slice 3, rank 7) |
@@ -1801,13 +1804,12 @@ Deviations: none observable.
 
 ### Open questions
 
-- fn_0ACEC (0x0ACEC): may the retrace busy-wait on port 0x3DA be cleaned,
-  keeping the poll loop exactly, or should it stay lifted? Paul to decide.
-  The post-retf entry sets cs:[0x1C] = 0x140 (320) when the destination
-  segment is 0; step 3 of the widescreen guide will need that constant
-  whatever the answer. An unmerged branch `decomp/fn_0ACEC` (pushed
-  2026-12-15, no PR) already has a cleaned body and a 113-case test; it is
-  not merged here because of this guardrail.
+- fn_0ACEC (0x0ACEC): **Resolved 2026-12-29.** Paul approved cleaning up
+  fn_0ACEC with its refresh wait kept exactly as is: the same port reads,
+  the same order, the same conditions and polling, and the same DAC writes.
+  No other timing code is approved. The post-retf routine, including its
+  cs:[0x1C] = 0x140 (320) when the destination segment is 0, is preserved
+  unchanged. See docs/examples/fn_0ACEC.md.
 
 ## 2026-12-15 — fn_1FFA3 update_flyby_critter
 
@@ -1977,3 +1979,21 @@ Deviations: none observable (jump table at cs:0x125C as a switch; unreachable du
 Park tick/click handler; strip right clip SCREEN_W 0x140 (x3); 0xC7 is a message number (false positive); jump table (4 words at cs:0x14BB) became a switch.
 
 Deviations: none observable (jump table at cs:0x14BB as a switch over the same constant entries; unreachable duplicate jmps not represented).
+
+## 2026-12-29 — fn_0ACEC load_palette_retrace
+
+| | |
+|---|---|
+| Functions | fn_0ACEC 0x0ACEC, named load_palette_retrace (inferred) |
+| File | src/recomp/load_palette_retrace.c |
+| Status | named |
+| Test | fn_0ACEC_test, 4000 cases, in make test |
+| Docs | docs/examples/fn_0ACEC.md |
+
+Approved by Paul on 2026-12-29: clean up fn_0ACEC with the refresh wait
+kept exactly as is. The port 0x3DA polling loops, their conditions and
+ticks, and the DAC writes are unchanged. No other timing code is approved.
+The separate routine after the retf is kept verbatim, including
+cs:[0x1C] = 0x140.
+
+Deviations: none.

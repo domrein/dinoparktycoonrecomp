@@ -322,4 +322,4 @@ Left as literals (not screen values, or role not settled):
 - id / message compares and arguments with 0x64: fn_1446A, fn_17257, fn_18E69, fn_1DFF3, fn_1FCA3 (idiv 100), fn_22A6D, fn_23B05, fn_25216, fn_29A05, fn_29FEE, fn_2A79F, escape_menu.
 - escape_menu [bp-6] = 0xC8: dialog width, not the screen height.
 - Ambiguous, left alone: fn_17257 0x140 width argument (recomp_009.c:6899); fn_17E58 0x64 at 7951/7959/8025 (y-ish values next to centring, not traced); fn_18E69 0xC8 at recomp_010.c:848 (pushed after right edge 0x13F, unclear if height or edge), ds:0xBB42 <= 0x140 and ds:0x5850 = 0x140 (slide start); fn_2220C 0xC8 with width 0x145 (cursor rect, recomp_012.c:3622) and 0x64 at 3652; fn_28063 0xC8 vertical clamp / 200 - h (recomp_013.c:3638-3665) and 0x64 at 3909.
-- fn_0ACEC: blocked, untouched. draw_sheet_cell cs:[0x1C] = 0x140: uncertain.
+- fn_0ACEC: cleaned as load_palette_retrace (inferred) with Paul's 2026-12-29 approval, retrace wait unchanged; its cs:[0x1C] = 0x140 is in the separate post-retf tail, kept verbatim. draw_sheet_cell cs:[0x1C] = 0x140: uncertain.
