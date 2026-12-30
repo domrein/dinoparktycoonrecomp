@@ -2213,7 +2213,19 @@ static void mouse33(CPU *cpu)
     }
     g_m_prev = b;
     x *= 2;                                      /* pixels -> mouse units: VGA_W pixels across VGA_W*2 units */
-    if (x < g_m_xmin) x = g_m_xmin; else if (x > g_m_xmax) x = g_m_xmax;
+    {
+        int xmin = g_m_xmin, xmax = g_m_xmax;
+#ifdef DINO_DYNAMIC_VGA
+        /* Winged 320x200 screens keep picture-relative coords, including the
+         * side margins, so the cursor can travel across the full present. */
+        if (wide_wings_active()) {
+            int m = wide_wings_margin();
+            xmin = -m * 2;
+            xmax = (VGA_MIN_W + m) * 2 - 1;
+        }
+#endif
+        if (x < xmin) x = xmin; else if (x > xmax) x = xmax;
+    }
     if (y < g_m_ymin) y = g_m_ymin; else if (y > g_m_ymax) y = g_m_ymax;
 
     switch (cpu->ax) {

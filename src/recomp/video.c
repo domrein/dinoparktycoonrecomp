@@ -428,8 +428,10 @@ static void note_mouse(int wx, int wy, int btn)
     g_my = ry * g_h / g_view.h;
     if (!g_screen_wide && g_w > VGA_MIN_W) {
         int x_off = (g_w - VGA_MIN_W) / 2;
+        int xmin = -x_off;
+        int xmax = g_w - x_off - 1;
         g_mx = px - x_off;
-        if (g_mx < 0) g_mx = 0; else if (g_mx >= VGA_MIN_W) g_mx = VGA_MIN_W - 1;
+        if (g_mx < xmin) g_mx = xmin; else if (g_mx > xmax) g_mx = xmax;
     } else {
         g_mx = px;
         if (g_mx < 0) g_mx = 0; else if (g_w && g_mx >= g_w) g_mx = g_w - 1;

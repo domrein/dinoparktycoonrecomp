@@ -91,6 +91,11 @@ static uint8_t g_left_wing[WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_right_wing[WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_page_left[2][WIDE_WING_W * WIDE_WING_H];
 static uint8_t g_page_right[2][WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_cursor_left[WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_cursor_right[WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_cursor_mask_left[WIDE_WING_W * WIDE_WING_H];
+static uint8_t g_cursor_mask_right[WIDE_WING_W * WIDE_WING_H];
+static int g_drawing_cursor;
 
 static void decode_packbits(uint8_t *dst, size_t dst_len,
                             const uint8_t *src, size_t src_len)
@@ -240,6 +245,45 @@ int wide_wings_margin(void)
     return m;
 }
 
+int wide_wings_clip_guest_rect(uint16_t *x, uint16_t *w)
+{
+    if (!x || !w || !wide_wings_active()) return 1;
+    int sx = (int16_t)*x;
+    int sw = (int16_t)*w;
+    if (sx < 0) {
+        sw += sx;
+        sx = 0;
+    }
+    if (sx >= VGA_MIN_W || sw <= 0) return 0;
+    if (sx + sw > VGA_MIN_W) sw = VGA_MIN_W - sx;
+    if (sw <= 0) return 0;
+    *x = (uint16_t)sx;
+    *w = (uint16_t)sw;
+    return 1;
+}
+
+void wide_wings_clear_cursor_overlay(void)
+{
+    memset(g_cursor_mask_left, 0, sizeof g_cursor_mask_left);
+    memset(g_cursor_mask_right, 0, sizeof g_cursor_mask_right);
+}
+
+void wide_wings_begin_cursor_draw(void)
+{
+    wide_wings_clear_cursor_overlay();
+    g_drawing_cursor = 1;
+}
+
+void wide_wings_end_cursor_draw(void)
+{
+    g_drawing_cursor = 0;
+}
+
+int wide_wings_drawing_cursor(void)
+{
+    return g_drawing_cursor;
+}
+
 void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
                                 uint16_t width,
                                 uint16_t cmd_seg, uint16_t cmd_off,
@@ -258,8 +302,10 @@ void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
     int max_row = clip_bottom < (VGA_H - 1) ? (int)clip_bottom : (VGA_H - 1);
     if (min_row > max_row) return;
 
-    uint8_t *left_buf  = g_page_left[page];
-    uint8_t *right_buf = g_page_right[page];
+    uint8_t *left_buf  = g_drawing_cursor ? g_cursor_left  : g_page_left[page];
+    uint8_t *right_buf = g_drawing_cursor ? g_cursor_right : g_page_right[page];
+    uint8_t *left_mask  = g_drawing_cursor ? g_cursor_mask_left  : NULL;
+    uint8_t *right_mask = g_drawing_cursor ? g_cursor_mask_right : NULL;
     int row = (int)y;
     int col = 0;
     int x_base = mirror ? ((int)x + (int)width - 1) : (int)x;
@@ -293,12 +339,20 @@ void wide_wings_draw_rle_sprite(const CPU *cpu, int page,
             if (sx < 0) {
                 if (allow_left) {
                     int lx = WIDE_WING_W + sx;
-                    if (lx >= 0 && lx < WIDE_WING_W) lrow[lx] = px;
+                    if (lx >= 0 && lx < WIDE_WING_W) {
+                        lrow[lx] = px;
+                        if (left_mask)
+                            left_mask[(size_t)row * WIDE_WING_W + (size_t)lx] = 1;
+                    }
                 }
             } else if (sx >= VGA_MIN_W) {
                 if (allow_right) {
                     int rx = sx - VGA_MIN_W;
-                    if (rx >= 0 && rx < WIDE_WING_W) rrow[rx] = px;
+                    if (rx >= 0 && rx < WIDE_WING_W) {
+                        rrow[rx] = px;
+                        if (right_mask)
+                            right_mask[(size_t)row * WIDE_WING_W + (size_t)rx] = 1;
+                    }
                 }
             }
         }
@@ -338,6 +392,19 @@ void wide_wings_compose(uint8_t *dst, int dst_w, const uint8_t *src320,
             memcpy(row + x_off + VGA_MIN_W,
                    right_src + (size_t)y * WIDE_WING_W,
                    (size_t)right_w);
+        }
+        if (x_off > 0) {
+            const uint8_t *mask = g_cursor_mask_left + (size_t)y * WIDE_WING_W + (size_t)left_src_x;
+            const uint8_t *pix  = g_cursor_left + (size_t)y * WIDE_WING_W + (size_t)left_src_x;
+            for (int x = 0; x < x_off; x++)
+                if (mask[x]) row[x] = pix[x];
+        }
+        if (right_w > 0) {
+            const uint8_t *mask = g_cursor_mask_right + (size_t)y * WIDE_WING_W;
+            const uint8_t *pix  = g_cursor_right + (size_t)y * WIDE_WING_W;
+            uint8_t *dst_right = row + x_off + VGA_MIN_W;
+            for (int x = 0; x < right_w; x++)
+                if (mask[x]) dst_right[x] = pix[x];
         }
     }
 }

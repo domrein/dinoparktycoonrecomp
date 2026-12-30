@@ -19,6 +19,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 static void retf(CPU *cpu)
 {
@@ -121,16 +124,29 @@ void restore_cursor(CPU *cpu)
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_SAVED), 0);
     if (!cc_e(cpu)) {
         mem_write16(cpu, cpu->ds, DG_CURSOR_SAVED, 0);
+#ifdef DINO_DYNAMIC_VGA
+        wide_wings_clear_cursor_overlay();
+#endif
         flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0xA27E), 0);
         if (!cc_e(cpu)) {
             /* Mode X. Last push is the first argument. Width is w + 3. */
+            uint16_t blit_x = mem_read16(cpu, cpu->ds, DG_CURSOR_X);
+            uint16_t blit_w = mem_read16(cpu, cpu->ds, DG_CURSOR_W);
+            int do_blit = 1;
+#ifdef DINO_DYNAMIC_VGA
+            do_blit = wide_wings_clip_guest_rect(&blit_x, &blit_w);
+#endif
+            if (!do_blit) {
+                cpu->si = pop16(cpu);
+                retf(cpu);
+                return;
+            }
             push16(cpu, mem_read16(cpu, cpu->ds, 0x7B88));
             push16(cpu, cpu->si);
-            cpu->ax = mem_read16(cpu, cpu->ds, DG_CURSOR_W);
-            cpu->ax = flags_add16(cpu, cpu->ax, 3);
+            cpu->ax = flags_add16(cpu, blit_w, 3);
             push16(cpu, cpu->ax);
             push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_Y));
-            push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_X));
+            push16(cpu, blit_x);
             cpu->al = mem_read8(cpu, cpu->ds, 0x4292);
             cpu->ah = 0;
             push16(cpu, cpu->ax);
@@ -147,12 +163,25 @@ void restore_cursor(CPU *cpu)
             return;
         }
         /* Mode 0. Width is not adjusted. */
-        push16(cpu, mem_read16(cpu, cpu->ds, 0x4290));
-        push16(cpu, mem_read16(cpu, cpu->ds, 0x428E));
-        push16(cpu, cpu->si);
-        push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_W));
-        push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_Y));
-        push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_X));
+        {
+            uint16_t blit_x = mem_read16(cpu, cpu->ds, DG_CURSOR_X);
+            uint16_t blit_w = mem_read16(cpu, cpu->ds, DG_CURSOR_W);
+            int do_blit = 1;
+#ifdef DINO_DYNAMIC_VGA
+            do_blit = wide_wings_clip_guest_rect(&blit_x, &blit_w);
+#endif
+            if (!do_blit) {
+                cpu->si = pop16(cpu);
+                retf(cpu);
+                return;
+            }
+            push16(cpu, mem_read16(cpu, cpu->ds, 0x4290));
+            push16(cpu, mem_read16(cpu, cpu->ds, 0x428E));
+            push16(cpu, cpu->si);
+            push16(cpu, blit_w);
+            push16(cpu, mem_read16(cpu, cpu->ds, DG_CURSOR_Y));
+            push16(cpu, blit_x);
+        }
         {
             uint16_t o = 0xA248;
             uint16_t s = cpu->ds;

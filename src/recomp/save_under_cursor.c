@@ -41,6 +41,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -272,36 +275,50 @@ void save_under_cursor(CPU *cpu)
         cpu->di = cpu->ax;
         cpu->ax = flags_add16(cpu, cpu->si, cpu->di);
         flags_cmp16(cpu, cpu->ax, g(cpu, PTR_RIGHT));
-        if (!cc_l(cpu)) {
-            cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), cpu->si);
-            cpu->di = cpu->ax;
-        }
-        flags_logic16(cpu, cpu->si);                    /* or si, si */
-        if (!cc_ge(cpu)) {
-            flags_logic16(cpu, 0);                      /* xor si, si */
-            cpu->si = 0;
+#ifdef DINO_DYNAMIC_VGA
+        if (!wide_wings_active())
+#endif
+        {
+            if (!cc_l(cpu)) {
+                cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), cpu->si);
+                cpu->di = cpu->ax;
+            }
+            flags_logic16(cpu, cpu->si);                    /* or si, si */
+            if (!cc_ge(cpu)) {
+                flags_logic16(cpu, 0);                      /* xor si, si */
+                cpu->si = 0;
+            }
         }
 
-        flags_cmp16(cpu, g(cpu, MODE_X), 0);
-        if (!zf(cpu)) {
-            push16(cpu, g(cpu, BLIT_ARG));
-            push16(cpu, local(cpu, H_LOCAL));
-            cpu->ax = flags_add16(cpu, cpu->di, 0x3);
-            push16(cpu, cpu->ax);
-            push16(cpu, local(cpu, Y_LOCAL));
-            push16(cpu, cpu->si);
-            cpu->al = mem_read8(cpu, cpu->ds, DIRTY_MAP);
-            cpu->ah = 0;
-            push16(cpu, cpu->ax);
-            call_slot(cpu, SLOT_MODEX_SAVE);
-        } else {
-            push16(cpu, g(cpu, LIN_BUF_HI));
-            push16(cpu, g(cpu, LIN_BUF_LO));
-            push16(cpu, local(cpu, H_LOCAL));
-            push16(cpu, cpu->di);
-            push16(cpu, local(cpu, Y_LOCAL));
-            push16(cpu, cpu->si);
-            call_slot(cpu, SLOT_LINEAR_SAVE);
+        {
+            uint16_t blit_x = cpu->si, blit_w = cpu->di;
+            int do_blit = 1;
+#ifdef DINO_DYNAMIC_VGA
+            do_blit = wide_wings_clip_guest_rect(&blit_x, &blit_w);
+#endif
+            if (do_blit) {
+                flags_cmp16(cpu, g(cpu, MODE_X), 0);
+                if (!zf(cpu)) {
+                    push16(cpu, g(cpu, BLIT_ARG));
+                    push16(cpu, local(cpu, H_LOCAL));
+                    cpu->ax = flags_add16(cpu, blit_w, 0x3);
+                    push16(cpu, cpu->ax);
+                    push16(cpu, local(cpu, Y_LOCAL));
+                    push16(cpu, blit_x);
+                    cpu->al = mem_read8(cpu, cpu->ds, DIRTY_MAP);
+                    cpu->ah = 0;
+                    push16(cpu, cpu->ax);
+                    call_slot(cpu, SLOT_MODEX_SAVE);
+                } else {
+                    push16(cpu, g(cpu, LIN_BUF_HI));
+                    push16(cpu, g(cpu, LIN_BUF_LO));
+                    push16(cpu, local(cpu, H_LOCAL));
+                    push16(cpu, blit_w);
+                    push16(cpu, local(cpu, Y_LOCAL));
+                    push16(cpu, blit_x);
+                    call_slot(cpu, SLOT_LINEAR_SAVE);
+                }
+            }
         }
 
         mem_write16(cpu, cpu->ds, DG_CURSOR_X, cpu->si);

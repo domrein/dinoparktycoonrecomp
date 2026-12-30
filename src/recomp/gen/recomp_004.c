@@ -1,4 +1,7 @@
 #include "recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "../wide_wings.h"
+#endif
 
 void fn_0527D(CPU *cpu)
 {
@@ -3866,6 +3869,9 @@ void fn_072B0(CPU *cpu)
 L_fn_072B0_000012:;
     { extern void settings_paint_under_cursor(CPU *cpu);
       settings_paint_under_cursor(cpu); }
+#ifdef DINO_DYNAMIC_VGA
+    wide_wings_begin_cursor_draw();
+#endif
     push16(cpu, mem_read16(cpu, cpu->ds, 0x9AAB)); /* push word ds:[0x9AAB] */
     push16(cpu, SEG_0693); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0DC3F(cpu);                           /* call 0D88:03BF */
@@ -3895,6 +3901,9 @@ L_fn_072B0_000038:;
     fn_10224(cpu);                           /* call 0F0B:1174 */
     cpu->sp = (uint16_t)(flags_add16(cpu, cpu->sp, 0xA)); /* add sp, 0xA */
 L_fn_072B0_00005A:;
+#ifdef DINO_DYNAMIC_VGA
+    wide_wings_end_cursor_draw();
+#endif
     push16(cpu, SEG_0693); push16(cpu, 0xFFFF); /* far call return addr */
     fn_0DC76(cpu);                           /* call 0D88:03F6 */
     cpu->si = (uint16_t)(pop16(cpu));        /* pop si */
@@ -4606,6 +4615,15 @@ L_fn_07793_000245:;
     cpu->dx = (uint16_t)(flags_sub16(cpu, cpu->dx, cpu->ax)); /* sub dx, ax */
     cpu->dx = (uint16_t)(flags_add16(cpu, cpu->dx, mem_read16(cpu, cpu->ds, 0x7BBE))); /* add dx, word ds:[0x7BBE] */
     cpu->di = (uint16_t)(cpu->dx);           /* mov di, dx */
+#ifdef DINO_DYNAMIC_VGA
+    {
+        int m = wide_wings_margin();
+        if (m > 0) {
+            cpu->cx = (uint16_t)((int16_t)cpu->cx - (int16_t)m);
+            cpu->di = (uint16_t)((int16_t)cpu->di + (int16_t)m);
+        }
+    }
+#endif
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x7BBA), cpu->cx); /* cmp word ds:[0x7BBA], cx */
     if (cc_g(cpu)) goto L_fn_07793_000286;   /* jg 0x0286 */
     mem_write16(cpu, cpu->ds, 0x7BBA, (uint16_t)(cpu->cx)); /* mov word ds:[0x7BBA], cx */

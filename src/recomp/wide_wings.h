@@ -49,6 +49,18 @@ int  wide_wings_active(void);
  * widescreen viewport; 0 when wings are inactive or viewport is 320px wide. */
 int  wide_wings_margin(void);
 
+/* Clip a guest cursor save/restore rectangle to the 320-wide buffer.
+ * When wings are inactive the rectangle is left unchanged and 1 is returned.
+ * Returns 0 when nothing remains on the guest screen. */
+int  wide_wings_clip_guest_rect(uint16_t *x, uint16_t *w);
+
+/* Bracket a cursor sprite draw so wing pixels land on a present-time overlay
+ * instead of the persistent actor wing pages. */
+void wide_wings_begin_cursor_draw(void);
+void wide_wings_end_cursor_draw(void);
+int  wide_wings_drawing_cursor(void);
+void wide_wings_clear_cursor_overlay(void);
+
 /* Restore clean static wing art on Mode X display page 0 or 1 before actors
  * redraw onto that back page. */
 void wide_wings_reset_page(int page);

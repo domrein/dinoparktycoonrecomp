@@ -37,6 +37,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -306,44 +309,67 @@ void draw_mouse_cursor(CPU *cpu)
     }
 
     flags_cmp16(cpu, dsw(cpu, 0xAF), 0);
+#ifdef DINO_DYNAMIC_VGA
+    if (cc_e(cpu))
+        wide_wings_clear_cursor_overlay();
+#endif
     if (!cc_e(cpu)) {
         near_call(cpu, fn_079CB);
         settings_paint_under_cursor(cpu);
 
         cpu->ax = (uint16_t)(dsw(cpu, 0x7BBA) - dsw(cpu, 0x7BBE));
         cpu->si = cpu->ax;                                   /* left */
-        if ((int16_t)cpu->si < 0)
-            cpu->si = 0;
+#ifdef DINO_DYNAMIC_VGA
+        if (!wide_wings_active())
+#endif
+        {
+            if ((int16_t)cpu->si < 0)
+                cpu->si = 0;
+        }
         cpu->ax = mem_read8(cpu, cpu->ds, 0x7BC2);
         cpu->di = cpu->ax;                                   /* width */
         cpu->ax = (uint16_t)(cpu->si + cpu->di);
-        if ((int16_t)cpu->ax > (int16_t)dsw(cpu, 0x7BCC)) {
-            cpu->ax = (uint16_t)(dsw(cpu, 0x7BCC) - cpu->si);
-            cpu->di = cpu->ax;
+#ifdef DINO_DYNAMIC_VGA
+        if (!wide_wings_active())
+#endif
+        {
+            if ((int16_t)cpu->ax > (int16_t)dsw(cpu, 0x7BCC)) {
+                cpu->ax = (uint16_t)(dsw(cpu, 0x7BCC) - cpu->si);
+                cpu->di = cpu->ax;
+            }
         }
 
-        if (dsw(cpu, 0xA27E) != 0) {
-            push16(cpu, dsw(cpu, 0x7B86));
-            push16(cpu, loc(cpu, L_HEIGHT));
-            cpu->ax = (uint16_t)(cpu->di + 3);
-            push16(cpu, cpu->ax);
-            push16(cpu, loc(cpu, L_TOP));
-            push16(cpu, cpu->si);
-            cpu->ax = mem_read8(cpu, cpu->ds, 0x4292) ? 0 : 1;   /* neg/sbb/inc */
-            push16(cpu, cpu->ax);
-            call_slot(cpu, 0xA2C6);
-            cpu->sp = flags_add16(cpu, cpu->sp, 0xC);
-        } else {
-            push16(cpu, dsw(cpu, 0xA0C5));
-            push16(cpu, dsw(cpu, 0xA0C3));
-            push16(cpu, dsw(cpu, 0x4290));
-            push16(cpu, dsw(cpu, 0x428E));
-            push16(cpu, loc(cpu, L_HEIGHT));
-            push16(cpu, cpu->di);
-            push16(cpu, loc(cpu, L_TOP));
-            push16(cpu, cpu->si);
-            call_slot(cpu, 0xA24C);
-            cpu->sp = flags_add16(cpu, cpu->sp, 0x10);
+        {
+            uint16_t blit_x = cpu->si, blit_w = cpu->di;
+            int do_blit = 1;
+#ifdef DINO_DYNAMIC_VGA
+            do_blit = wide_wings_clip_guest_rect(&blit_x, &blit_w);
+#endif
+            if (do_blit) {
+                if (dsw(cpu, 0xA27E) != 0) {
+                    push16(cpu, dsw(cpu, 0x7B86));
+                    push16(cpu, loc(cpu, L_HEIGHT));
+                    cpu->ax = (uint16_t)(blit_w + 3);
+                    push16(cpu, cpu->ax);
+                    push16(cpu, loc(cpu, L_TOP));
+                    push16(cpu, blit_x);
+                    cpu->ax = mem_read8(cpu, cpu->ds, 0x4292) ? 0 : 1;   /* neg/sbb/inc */
+                    push16(cpu, cpu->ax);
+                    call_slot(cpu, 0xA2C6);
+                    cpu->sp = flags_add16(cpu, cpu->sp, 0xC);
+                } else {
+                    push16(cpu, dsw(cpu, 0xA0C5));
+                    push16(cpu, dsw(cpu, 0xA0C3));
+                    push16(cpu, dsw(cpu, 0x4290));
+                    push16(cpu, dsw(cpu, 0x428E));
+                    push16(cpu, loc(cpu, L_HEIGHT));
+                    push16(cpu, blit_w);
+                    push16(cpu, loc(cpu, L_TOP));
+                    push16(cpu, blit_x);
+                    call_slot(cpu, 0xA24C);
+                    cpu->sp = flags_add16(cpu, cpu->sp, 0x10);
+                }
+            }
         }
 
         cpu->ax = 3;

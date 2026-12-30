@@ -1,4 +1,7 @@
 #include "recomp_all.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "../wide_wings.h"
+#endif
 
 void fn_079CB(CPU *cpu)
 {
@@ -27,6 +30,15 @@ L_fn_079CB_00000D:;
     cpu->dx = (uint16_t)(flags_sub16(cpu, cpu->dx, cpu->ax)); /* sub dx, ax */
     cpu->dx = (uint16_t)(flags_add16(cpu, cpu->dx, mem_read16(cpu, cpu->ds, 0x7BBE))); /* add dx, word ds:[0x7BBE] */
     cpu->di = (uint16_t)(cpu->dx);           /* mov di, dx */
+#ifdef DINO_DYNAMIC_VGA
+    {
+        int m = wide_wings_margin();
+        if (m > 0) {
+            cpu->cx = (uint16_t)((int16_t)cpu->cx - (int16_t)m);
+            cpu->di = (uint16_t)((int16_t)cpu->di + (int16_t)m);
+        }
+    }
+#endif
     flags_cmp16(cpu, mem_read16(cpu, cpu->ds, 0x7BBA), cpu->cx); /* cmp word ds:[0x7BBA], cx */
     if (cc_g(cpu)) goto L_fn_079CB_00004E;   /* jg 0x004E */
     mem_write16(cpu, cpu->ds, 0x7BBA, (uint16_t)(cpu->cx)); /* mov word ds:[0x7BBA], cx */

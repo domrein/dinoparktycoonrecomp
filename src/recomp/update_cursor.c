@@ -57,6 +57,9 @@
  */
 #include "gen/recomp_all.h"
 #include "screen.h"
+#ifdef DINO_DYNAMIC_VGA
+#include "wide_wings.h"
+#endif
 
 // Old lifted code (src/recomp/gen/recomp_004.c), kept for review:
 //
@@ -454,6 +457,10 @@ static void call_slot(CPU *cpu, uint16_t slot)
 static void cursor_blit(CPU *cpu, uint16_t mx_slot, uint16_t lin_slot,
                         uint16_t x, uint16_t y, uint16_t w, uint16_t h)
 {
+#ifdef DINO_DYNAMIC_VGA
+    if (!wide_wings_clip_guest_rect(&x, &w))
+        return;
+#endif
     flags_cmp16(cpu, g(cpu, MODE_X), 0);
     if (!zf(cpu)) {
         push16(cpu, g(cpu, BLIT_ARG));
@@ -584,15 +591,20 @@ static void redraw_cursor(CPU *cpu)
     /* new x, clamped to 0 .. pointer right - hotspot x */
     cpu->ax = flags_sub16(cpu, g(cpu, MOUSE_X), g(cpu, HOT_X));
     s(cpu, NEW_X, cpu->ax);
-    flags_cmp16(cpu, g(cpu, NEW_X), 0);
-    if (!cc_ge(cpu)) {
-        s(cpu, NEW_X, 0);
-    } else {
-        cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), g(cpu, HOT_X));
-        flags_cmp16(cpu, cpu->ax, g(cpu, NEW_X));
+#ifdef DINO_DYNAMIC_VGA
+    if (!wide_wings_active())
+#endif
+    {
+        flags_cmp16(cpu, g(cpu, NEW_X), 0);
         if (!cc_ge(cpu)) {
+            s(cpu, NEW_X, 0);
+        } else {
             cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), g(cpu, HOT_X));
-            s(cpu, NEW_X, cpu->ax);
+            flags_cmp16(cpu, cpu->ax, g(cpu, NEW_X));
+            if (!cc_ge(cpu)) {
+                cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), g(cpu, HOT_X));
+                s(cpu, NEW_X, cpu->ax);
+            }
         }
     }
     cpu->ax = flags_sub16(cpu, g(cpu, MOUSE_Y), g(cpu, HOT_Y));
@@ -629,9 +641,14 @@ static void redraw_cursor(CPU *cpu)
     s(cpu, NEW_W, cpu->ax);
     cpu->ax = flags_add16(cpu, g(cpu, NEW_X), g(cpu, NEW_W));
     flags_cmp16(cpu, cpu->ax, g(cpu, PTR_RIGHT));
-    if (!cc_le(cpu)) {
-        cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), g(cpu, NEW_X));
-        s(cpu, NEW_W, cpu->ax);
+#ifdef DINO_DYNAMIC_VGA
+    if (!wide_wings_active())
+#endif
+    {
+        if (!cc_le(cpu)) {
+            cpu->ax = flags_sub16(cpu, g(cpu, PTR_RIGHT), g(cpu, NEW_X));
+            s(cpu, NEW_W, cpu->ax);
+        }
     }
 
     cursor_blit(cpu, SLOT_MX_RESTORE, SLOT_LIN_RESTORE,
