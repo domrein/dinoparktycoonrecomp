@@ -30,7 +30,8 @@
  * are not kept.
  *
  * The name draw_sheet_cell is inferred from behavior (no symbols or debug info).
- * fn_0AE54 is a one-line shim.
+ * fn_0AE54 is a one-line shim. The same 281 bytes also sit at linear 0x0AD3B
+ * (091D:1B6B), the glyph routine draw_text uses for bitmap modes -1 and -2.
  *
  * src/recomp/fn_0AE54_test.c runs a verbatim lifted copy beside this body.
  */
@@ -343,3 +344,8 @@ void draw_sheet_cell(CPU *cpu)
 }
 
 void fn_0AE54(CPU *cpu) { draw_sheet_cell(cpu); }
+
+/* 0x0AD3B (091D:1B6B): the bitmap glyph routine. The 281 image bytes match
+ * draw_sheet_cell exactly. Mode -1 and mode -2 text, including the mall
+ * blimp ticker, call this entry. */
+void fn_0AD3B(CPU *cpu) { draw_sheet_cell(cpu); }

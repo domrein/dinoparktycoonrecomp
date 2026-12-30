@@ -4,7 +4,7 @@
 
 typedef void (*recomp_fn)(CPU *);
 typedef struct { unsigned addr; recomp_fn fn; } DispEntry;
-static const DispEntry g_disp[955] = {
+static const DispEntry g_disp[956] = {
   {0x00000, fn_00000},
   {0x00157, fn_00157},
   {0x0016A, empty_far_proc},
@@ -398,6 +398,7 @@ static const DispEntry g_disp[955] = {
   {0x0AC38, copy_linear_block},
   {0x0ACC7, copy_far_bytes},
   {0x0ACEC, load_palette_retrace},
+  {0x0AD3B, fn_0AD3B},
   {0x0AE54, draw_sheet_cell},
   {0x0AF6F, blit_sprite_mode_x},
   {0x0B099, set_plane_stride},
@@ -962,7 +963,7 @@ static const DispEntry g_disp[955] = {
   {0x301F5, fn_301F5},
 };
 
-#define N_DISP 955
+#define N_DISP 956
 #define CODE_END 0x00295u  /* startup end; real code begins here */
 #define CODE_TOP 0x301F5u
 
